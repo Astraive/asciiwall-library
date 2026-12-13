@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from collections import Counter
 import html
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -282,14 +283,32 @@ def check_yaml_and_workflow(relative: str, text: str, errors: list[str]) -> None
                 errors.append(f"{relative}:{line_no}: pass untrusted GitHub event fields via env:, never inline in run:")
 
 
-def check_art_gate_fail_closed(files: list[Path], errors: list[str]) -> None:
+def load_recipe_checker():
+    spec = importlib.util.spec_from_file_location("check_recipe", ROOT / "scripts" / "check-recipe.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def check_art_gate_fail_closed(files: list[Path], errors: list[str]) -> list[str]:
+    """Rejects art/package/catalog inputs, except draft recipes verified by check-recipe.py.
+
+    Returns the draft recipe directories admitted. Archives, collections, catalogs and packages
+    stay fail-closed until the L1 pipeline exists.
+    """
+    recipes, recipe_errors = load_recipe_checker().recipe_errors()
+    errors.extend(f"draft recipe gate: {error}" for error in recipe_errors)
+    admitted = tuple(f"{recipe}/" for recipe in recipes)
     art_inputs: list[str] = []
     for path in files:
         rel = path.relative_to(ROOT)
-        if rel.parts[0] in ART_INPUT_DIRS or path.suffix.lower() in ART_EXTENSIONS:
+        if path.suffix.lower() in ART_EXTENSIONS:
             art_inputs.append(rel.as_posix())
+        elif rel.parts[0] in ART_INPUT_DIRS and not rel.as_posix().startswith(admitted):
+            if not (rel.parts[0] == "wallpapers" and recipe_errors):
+                art_inputs.append(rel.as_posix())
     if not art_inputs:
-        return
+        return recipes
 
     missing = [
         f"{rel_path} ({ticket_desc})"
@@ -304,6 +323,7 @@ def check_art_gate_fail_closed(files: list[Path], errors: list[str]) -> None:
         f"art/package/catalog input(s) present [{sample}{suffix}] cannot be accepted before the L1 pipeline is implemented and invoked (fail-closed): "
         f"{details}. File presence alone is not verification."
     )
+    return recipes
 
 
 def main() -> int:
@@ -338,7 +358,7 @@ def main() -> int:
             yaml_files.append(path)
             check_yaml_and_workflow(relative, text, errors)
 
-    check_art_gate_fail_closed(files, errors)
+    recipes = check_art_gate_fail_closed(files, errors)
 
     if errors:
         for error in errors:
@@ -348,7 +368,7 @@ def main() -> int:
 
     print(
         f"PASS: checked {len(markdown_files)} Markdown, {len(yaml_files)} YAML, and {len(json_files)} JSON file(s); "
-        "no external backlog artifacts or unvalidated art inputs."
+        f"{len(recipes)} receipt-verified draft recipe(s); no external backlog artifacts or unvalidated art inputs."
     )
     return 0
 

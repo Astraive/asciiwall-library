@@ -18,7 +18,19 @@ On a fresh clone with **zero secrets** and **zero dependency on external `../.is
 Automated package building (`LIB-003`), preview baking (`LQA-002`), asset lock verification (`LIB-004`), rights ledger validation (`LLEG-002`), duplicate detection (`LQA-003`), and catalog validation (`CAT-001`–`CAT-005`) require pinned AsciiWall engine binaries (`package pack`, `package validate`, `bake`) and reviewed `schemas/engine-schema-lock.json` contracts from `Astraive/asciiwall`.
 
 - **No empty release workflow:** this repository intentionally omits release/publish workflows until those binaries and signing key custody exist.
-- **No skipped-green passes:** `scripts/check-repository.py` rejects files under `wallpapers/`, `collections/`, `catalog/`, `packages/`, or with extensions `.asciiwall` / `.ascii-clip` while the artifact pipeline is unimplemented. It lists missing prerequisites and owning tickets (`LIB-002`, `PKG-001`, `CLI-001`, `PKG-010`, `LIB-003`, `LIB-004`, `LLEG-002`, `CAT-002`). Adding prerequisite-shaped files does not unlock acceptance: the L1 implementation must replace this guard with actual pinned-engine builds and independent semantic, integrity, and rights validation.
+- **No skipped-green passes:** `scripts/check-repository.py` rejects files under `wallpapers/`, `collections/`, `catalog/`, `packages/`, or with extensions `.asciiwall` / `.ascii-clip` while the artifact pipeline is unimplemented, with the single draft-recipe exception below. It lists missing prerequisites and owning tickets (`LIB-002`, `PKG-001`, `CLI-001`, `PKG-010`, `LIB-003`, `LIB-004`, `LLEG-002`, `CAT-002`). Adding prerequisite-shaped files does not unlock acceptance: the L1 implementation must replace this guard with actual pinned-engine builds and independent semantic, integrity, and rights validation.
+
+### Draft Recipe Intake (`AST-039`)
+
+A `wallpapers/<slug>/` directory is admitted only as a **draft recipe** (authoring input, never a package, catalog entry or release) and only when `scripts/check-recipe.py` (stdlib, read-only, executes nothing) passes for it. Any failure fails the whole gate; `collections/`, `catalog/`, `packages/` and any `.asciiwall` / `.ascii-clip` file stay fail-closed. The check requires:
+
+- the closed draft layout (`manifest-source.json`, `scene.json`, `assets.lock.json`, `attribution.md`, `engine-receipt.json`, `preview.png`, `fallback.png`, optional `preview-portrait.png`, `presets/*.json` including `low-power` and `reduced-motion`, `licenses/*.txt`) with portable lowercase paths;
+- strict JSON; a `manifest-source.json` that omits computed `sha256`/`size`, declares every scene, preview and license file as a same-license asset and requires no platform capability;
+- known scene node kinds at the scene version and engine feature they need (for example `event-horizon` needs scene `1.1` and `scene-event-horizon-v1`), with in-range parameters;
+- bounded, complete PNG previews; an empty `assets.lock.json` (`{"lock_version": 1, "fetched": []}`) because the `LIB-004` resolver does not exist; an `attribution.md` naming every file;
+- an `engine-receipt.json` pinning the 40-hex `Astraive/asciiwall` commit whose own validator (`cargo run -p ascii-package --example validate_recipe`) passed and whose engine rendered every preview, plus the SHA-256 and size of every other recipe file, which must match the committed bytes exactly.
+
+This binds committed bytes to a recorded engine run; it does not re-run the engine, pack, sign or curate. Draft recipes remain unpublished until `LIB-002`/`LIB-003`/`PKG-010` packing, `LLEG-002` rights validation, `CAT-*` catalogs and `LQA-002` reference-hardware measurements exist.
 
 ## 3. Hard Format and Resource Budgets (L1–L3 Gates)
 

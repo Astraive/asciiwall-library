@@ -41,7 +41,7 @@ Those 36 rows are **design briefs only**, not published wallpapers, downloaded m
 
 ### Planned Structure (Blocked Pending Pinned Engine and Reviewed Assets)
 
-Once upstream `Astraive/asciiwall` delivers reviewed schema/packer binaries (`PKG-001`, `CLI-001`, `PKG-010`) and `L0`/`L1` prerequisites (`LIB-002`, `LIB-003`, `LIB-004`, `LLEG-002`, `CAT-001`..`CAT-005`), the repository will host `schemas/engine-schema-lock.json`, `wallpapers/<slug>/`, `collections/`, `tests/`, build/catalog scripts, and static release outputs outside ordinary Git history. New art/package inputs added before those validation gates exist **fail closed** in CI rather than passing unvalidated.
+Once upstream `Astraive/asciiwall` delivers reviewed schema/packer binaries (`PKG-001`, `CLI-001`, `PKG-010`) and `L0`/`L1` prerequisites (`LIB-002`, `LIB-003`, `LIB-004`, `LLEG-002`, `CAT-001`..`CAT-005`), the repository will host `schemas/engine-schema-lock.json`, `wallpapers/<slug>/`, `collections/`, `tests/`, build/catalog scripts, and static release outputs outside ordinary Git history. New art/package inputs added before those validation gates exist **fail closed** in CI rather than passing unvalidated; the only exception is a draft recipe under `wallpapers/<slug>/` that matches an engine receipt (see [quality requirements](docs/quality-requirements.md#draft-recipe-intake-ast-039)), currently `wallpapers/event-horizon/`.
 
 ## Local Documentation (`docs/`)
 

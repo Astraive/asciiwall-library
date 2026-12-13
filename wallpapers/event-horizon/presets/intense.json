@@ -1,0 +1,25 @@
+{
+  "scene_version": "1.1",
+  "seed": 4128,
+  "nodes": [
+    {
+      "id": "hole",
+      "kind": "event-horizon",
+      "params": {
+        "speed": 9,
+        "inclination": 5,
+        "roll": -8,
+        "horizon": 0.2,
+        "disk_extent": 8,
+        "brightness": 1.35,
+        "stars": 0.5,
+        "twinkle": 0.8,
+        "core_color": "#ffffffff",
+        "rim_color": "#ff8c2aff"
+      }
+    }
+  ],
+  "edges": [],
+  "output": "hole",
+  "controls": []
+}
