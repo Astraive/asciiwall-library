@@ -4,52 +4,52 @@
   "note": "Draft recipe evidence only: not a packed, signed or published package. Generated from the recorded engine commit; regenerate after any engine scene change.",
   "engine": {
     "repository": "Astraive/asciiwall",
-    "commit": "9060b431075b26f2c5d7f13b5fafccd1e823740b",
-    "generator": "builtin.event-horizon v1",
-    "scene_version": "1.1",
-    "feature": "scene-event-horizon-v1",
+    "commit": "cc3feb29260be28236f1a07d598c249970fb1723",
+    "generator": "builtin.event-horizon v2",
+    "scene_version": "1.2",
+    "feature": "scene-event-horizon-v2",
     "validator": "cargo run -p ascii-package --example validate_recipe -- wallpapers/event-horizon"
   },
   "validation": {
     "result": "pass",
     "report": [
-      "PASS org.asciiwall.library.event-horizon 1.0.0",
-      "scene_version 1.1",
+      "PASS org.asciiwall.library.event-horizon 2.0.0",
+      "scene_version 1.2",
       "graph_order hole",
-      "features declared=scene-v1,scene-event-horizon-v1 implied=scene-event-horizon-v1,scene-v1"
+      "features declared=scene-v1,scene-event-horizon-v2 implied=scene-event-horizon-v2,scene-v1"
     ],
     "features_declared": [
       "scene-v1",
-      "scene-event-horizon-v1"
+      "scene-event-horizon-v2"
     ],
     "features_implied": [
-      "scene-event-horizon-v1",
+      "scene-event-horizon-v2",
       "scene-v1"
     ],
     "presets": {
       "presets/calm.json": [
-        "PASS org.asciiwall.library.event-horizon 1.0.0",
-        "scene_version 1.1",
+        "PASS org.asciiwall.library.event-horizon 2.0.0",
+        "scene_version 1.2",
         "graph_order hole",
-        "features declared=scene-v1,scene-event-horizon-v1 implied=scene-event-horizon-v1,scene-v1"
+        "features declared=scene-v1,scene-event-horizon-v2 implied=scene-event-horizon-v2,scene-v1"
       ],
       "presets/intense.json": [
-        "PASS org.asciiwall.library.event-horizon 1.0.0",
-        "scene_version 1.1",
+        "PASS org.asciiwall.library.event-horizon 2.0.0",
+        "scene_version 1.2",
         "graph_order hole",
-        "features declared=scene-v1,scene-event-horizon-v1 implied=scene-event-horizon-v1,scene-v1"
+        "features declared=scene-v1,scene-event-horizon-v2 implied=scene-event-horizon-v2,scene-v1"
       ],
       "presets/low-power.json": [
-        "PASS org.asciiwall.library.event-horizon 1.0.0",
-        "scene_version 1.1",
+        "PASS org.asciiwall.library.event-horizon 2.0.0",
+        "scene_version 1.2",
         "graph_order hole",
-        "features declared=scene-v1,scene-event-horizon-v1 implied=scene-event-horizon-v1,scene-v1"
+        "features declared=scene-v1,scene-event-horizon-v2 implied=scene-event-horizon-v2,scene-v1"
       ],
       "presets/reduced-motion.json": [
-        "PASS org.asciiwall.library.event-horizon 1.0.0",
-        "scene_version 1.1",
+        "PASS org.asciiwall.library.event-horizon 2.0.0",
+        "scene_version 1.2",
         "graph_order hole",
-        "features declared=scene-v1,scene-event-horizon-v1 implied=scene-event-horizon-v1,scene-v1"
+        "features declared=scene-v1,scene-event-horizon-v2 implied=scene-event-horizon-v2,scene-v1"
       ]
     }
   },
@@ -64,9 +64,9 @@
       "simulation_hz": 60,
       "width": 1600,
       "height": 896,
-      "engine_png_sha256": "5be66569c6a2e410e18f69329036c80bb9f57cc29a74732a824d3a0e7be7b71d",
+      "engine_png_sha256": "7908556e15b0c7ed0730835238c17c9c18732f5dec0858ae7a7270d3f01036cd",
       "engine_png_size": 5753099,
-      "scanline_sha256": "7b81ddfcdf71003f5bae143e92e58a9fc1a6d63aa51c5358202e92e6fe457916",
+      "scanline_sha256": "c446302b7ebba0972c419ffb13edd77eecf32a28c00bab750314930575673cb4",
       "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
       "command": "cargo run --release -p ascii-render --example event_horizon_preview -- --out <dir> --scene wallpapers/event-horizon/scene.json --layout wide --step 600"
     },
@@ -80,9 +80,9 @@
       "simulation_hz": 60,
       "width": 544,
       "height": 1920,
-      "engine_png_sha256": "bbf1467bd8aacb7264d26ac68c1ce70eaa273ec3b94cff878c072b5a0778c020",
+      "engine_png_sha256": "acaa6d858cd72b3824e3623f9abaeb3c38d3b62d2ef4e7451afa79cf3b054adb",
       "engine_png_size": 4192838,
-      "scanline_sha256": "fe0843e5ec74892b4869ee1bf3bc872f0606201bd480cf9b6fd724ed83792580",
+      "scanline_sha256": "a9a3b796f638ca87d924acc1917ab95bddd0963b4e85cd3b91f07b3b3c103c63",
       "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
       "command": "cargo run --release -p ascii-render --example event_horizon_preview -- --out <dir> --scene wallpapers/event-horizon/scene.json --layout portrait --step 600"
     },
@@ -96,9 +96,9 @@
       "simulation_hz": 60,
       "width": 1600,
       "height": 896,
-      "engine_png_sha256": "158cb2828aa240a17ec9a7ec5eb75b74e3ee014475b7b93511153e2a6ff35639",
+      "engine_png_sha256": "fb5b8c1e90474631960173a829b06467d32137266d7467cde5a7c72152b938e4",
       "engine_png_size": 5753099,
-      "scanline_sha256": "f16b3b903ea19b82423bbb480e01035b3bcb2e7e3c32c48981703f472a1dbf73",
+      "scanline_sha256": "93c08a0318a37cf32a8d6e002797d5d170395c01fd678eb77aff072a34c52bb5",
       "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
       "command": "cargo run --release -p ascii-render --example event_horizon_preview -- --out <dir> --scene wallpapers/event-horizon/presets/reduced-motion.json --layout wide --step 600"
     }
@@ -111,13 +111,13 @@
     },
     {
       "path": "attribution.md",
-      "sha256": "3cf2099e9ecd9c8b45573091cc9b023209c3eca46efd530de4af4d8833492471",
-      "size": 2555
+      "sha256": "7872cf0896756bcdab95b1c21aab808205af01b047d6c062863ef16e3ac3f431",
+      "size": 2734
     },
     {
       "path": "fallback.png",
-      "sha256": "54eef0f93010fcfa2539763efa340776962c6835cf75cbec4516a0d59851dd85",
-      "size": 60809
+      "sha256": "1ed6983d4370642d13354fe14f879f3e8f054b3f7511ff0b6869eca02de167b5",
+      "size": 141268
     },
     {
       "path": "licenses/cc0-1.0.txt",
@@ -126,43 +126,43 @@
     },
     {
       "path": "manifest-source.json",
-      "sha256": "4a18712bdd15b0303d2579f7dc2a0543bb8e1785d7d355eb5067edcbafcff533",
-      "size": 1924
+      "sha256": "218c57b2ba1a79b0e6a6a1db69dd323713b9f2f5ed41c3cdf0f7533f05f8c584",
+      "size": 1985
     },
     {
       "path": "presets/calm.json",
-      "sha256": "421b312dd7cf6b3f5674d4564479a2b8d2ab86c1f217c17459ba2a3fe886ebce",
-      "size": 466
+      "sha256": "0cfd02a65d766c7c87bd1eb3f6e93c696d6c70fdefefad0fc84af0e9db01f42b",
+      "size": 541
     },
     {
       "path": "presets/intense.json",
-      "sha256": "0f6c82e6c2e35106cf0c9a40ea4713a5ce2bd2e4c477d7d9b279bce4fbe619b0",
-      "size": 463
+      "sha256": "2e0c98ea243a2ec756e2647d31da37d0dea567b3f7cb1292eeb830471fbae3fd",
+      "size": 535
     },
     {
       "path": "presets/low-power.json",
-      "sha256": "83aafc2d2d8f4b94d7e87b93642c291b1c7349e90111c182ba04040b14b221fc",
-      "size": 463
+      "sha256": "2fb5fe21838bca6ce9e84c74379f38c570129db628d41b0ccce4aae8cd8e2aab",
+      "size": 531
     },
     {
       "path": "presets/reduced-motion.json",
-      "sha256": "f9deda97a693f401be3bb26a2604e9177767a87277a6fd4c2e5d40b1cf89cc1d",
-      "size": 460
+      "sha256": "26f80b304386a2e12d4669c5ae151d1166024c536a94c1a99a8b4b4809faea49",
+      "size": 538
     },
     {
       "path": "preview-portrait.png",
-      "sha256": "c14e48701e255ec0cbc029a0b52cf8636262e1ac6ff8f24c9ed8c388d5ac6b88",
-      "size": 25539
+      "sha256": "66800852d539b410304b7f87956a1be0c701995de37eb336550325495a7243ff",
+      "size": 59190
     },
     {
       "path": "preview.png",
-      "sha256": "bf2bdad9c9b10e6e96cf9c7d3915d7138ade198fd1f9e778b9b90a3d79b17d41",
-      "size": 60163
+      "sha256": "48673cd5737ad693c5c6b773e861f5821cc1535605de59d31c3f642acc44e3b4",
+      "size": 150604
     },
     {
       "path": "scene.json",
-      "sha256": "d56fa9f387854decaa3ca684c479c3e5e88a21156f41f0557bd71d3b8a2316f8",
-      "size": 462
+      "sha256": "43d155b1bfaf8b4c7e1285e6aa456f8a339f365aebd33657b596578b8cbe9a04",
+      "size": 534
     }
   ]
 }
