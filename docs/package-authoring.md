@@ -36,6 +36,14 @@ wallpapers/<slug>/
 - **Never distribute `manifest-source.json` as a finished package.** Only the pinned upstream packer (`asciiwall package pack`) resolves all inventoried files and emits strict closed-world `manifest.json` (`format: "asciiwall"`, `format_version: "1.0"`) with actual SHA-256 digests and exact file sizes.
 - Never embed the outer `.asciiwall` archive's own SHA-256 inside `manifest.json`; outer archive digests are external to the archive (`ArtifactReceipt` and `catalog.json`).
 
+### Draft Recipe Maintenance (Receipts, Previews, Versions)
+
+Until the pinned packer ships, committed recipes are verified by `scripts/check-recipe.py` against `engine-receipt.json` (see [quality requirements](quality-requirements.md#draft-recipe-intake-ast-039)). Maintainers keep them current as follows:
+
+- **Any recipe file change** (scene, preset, manifest source, attribution, license, preview) invalidates the receipt: re-run the engine validator and preview commands recorded in `engine-receipt.json` at a clean `Astraive/asciiwall` commit, commit the regenerated PNGs and receipt together, and bump `version` in `manifest-source.json` (patch for metadata/preview-only fixes, minor for parameter or preset changes, major when the scene needs a newer scene version or engine feature).
+- **Engine scene changes** (a new generator descriptor version, changed goldens, or a changed cell font in `crates/ascii-render/examples/support/cell_font.rs`) require regenerating previews from the new commit even when the recipe text is unchanged, so previews always show what the pinned engine actually renders. Never hand-edit a preview or a receipt digest.
+- **Later-capability scenes** such as `wallpapers/event-horizon/` (scene `1.1`, `scene-event-horizon-v1`) must keep the feature in `engine.features_required`; older hosts then report it as unsupported instead of activating.
+
 ## 3. Five Source Kinds and Representation Honesty
 
 Per [Wallpaper modes and editing capabilities](https://github.com/Astraive/asciiwall/blob/main/docs/product/mode-comparison.md):

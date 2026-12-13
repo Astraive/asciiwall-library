@@ -14,8 +14,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Added opt-in local `.githooks/` (`pre-commit`, `commit-msg`, `install.ps1`, `README.md`) and standalone stdlib validation scripts (`scripts/check-repository.py`, `scripts/check-conventions.py`, `scripts/check-powershell.ps1`) with a fail-closed gate if art/package inputs appear before pinned engine prerequisites.
 - Authored independent library documentation under `docs/` (`development-plan.md`, `roadmap.md`, `package-authoring.md`, `quality-requirements.md`, `licensing-and-review.md`, `release-process.md`).
 
+- Added the first draft recipe, `wallpapers/event-horizon/` (`AST-039`): an original, procedurally generated CC0 black-hole scene for the first-party `event-horizon` scene 1.1 extension (`scene-event-horizon-v1`), with calm/intense/low-power/reduced-motion presets, engine-rendered wide/portrait previews and fallback, attribution ledger and CC0 legal text.
+- Added `scripts/check-recipe.py` and narrowed the fail-closed art gate in `scripts/check-repository.py` to admit only draft recipes whose files match an `engine-receipt.json` from a pinned `Astraive/asciiwall` commit; collections, catalogs, packages and archives remain fail-closed.
+
 ### Not Yet Implemented or Published
 
-- **No curated wallpaper packages (`.asciiwall`), media assets, fonts, static `catalog.json` releases, or `catalog.sig` signatures exist yet.**
+- **No curated wallpaper packages (`.asciiwall`), fonts, static `catalog.json` releases, or `catalog.sig` signatures exist yet.** The `event-horizon` draft recipe is unpacked authoring input, not a published package or catalog entry.
 - Pinned upstream engine binaries (`package pack`, `package validate`, `bake`) and `schemas/engine-schema-lock.json` remain blocked on `Astraive/asciiwall` implementation milestones.
 - Catalog signing key custody and nonproduction key rotation rehearsals (`LREL-003`) are planned and unconfigured.
