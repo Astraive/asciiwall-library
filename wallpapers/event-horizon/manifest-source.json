@@ -2,9 +2,9 @@
   "format": "asciiwall",
   "format_version": "1.0",
   "id": "org.asciiwall.library.event-horizon",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "name": "Event Horizon",
-  "summary": "An original procedural ASCII black hole: a lensed accretion disk arching over a dark shadow, a thin photon ring and a faint twinkling starfield.",
+  "summary": "An original procedural ASCII black hole, ray-traced through Schwarzschild spacetime: a solid shadow, a thin photon ring, a beamed accretion disk lensed over and under it, and gently lensed twinkling stars.",
   "authors": [
     {
       "name": "AsciiWall contributors"
@@ -18,7 +18,7 @@
     "min_version": "0.1.0",
     "features_required": [
       "scene-v1",
-      "scene-event-horizon-v1"
+      "scene-event-horizon-v2"
     ]
   },
   "source": {

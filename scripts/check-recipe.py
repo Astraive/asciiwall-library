@@ -9,7 +9,8 @@ the unshipped pinned packer (LIB-002 / LIB-003 / PKG-010):
 * strict duplicate-key-free JSON for every descriptor;
 * ``manifest-source.json`` shape (computed ``sha256`` / ``size`` omitted, every file declared);
 * scene documents and presets use known node kinds at the scene version and engine feature
-  they require (``event-horizon`` needs scene 1.1 and ``scene-event-horizon-v1``);
+  they require (``event-horizon`` needs scene 1.1 and ``scene-event-horizon-v1``;
+  ``event-horizon-v2`` needs scene 1.2 and ``scene-event-horizon-v2``);
 * static PNG previews are complete, CRC-valid, bounded PNG files whose decoded scanlines hash to
   the ``scanline_sha256`` the engine render produced (the committed file may be losslessly
   re-deflated, never re-rendered or edited);
@@ -63,8 +64,11 @@ SCENE_1_0_KINDS = {
     "window-avoid", "trails", "composite",
 }
 # Later reviewed extensions: kind -> (minimum scene version, required engine feature).
-SCENE_EXTENSIONS = {"event-horizon": ((1, 1), "scene-event-horizon-v1")}
-SUPPORTED_SCENE_VERSIONS = {"1.0": (1, 0), "1.1": (1, 1)}
+SCENE_EXTENSIONS = {
+    "event-horizon": ((1, 1), "scene-event-horizon-v1"),
+    "event-horizon-v2": ((1, 2), "scene-event-horizon-v2"),
+}
+SUPPORTED_SCENE_VERSIONS = {"1.0": (1, 0), "1.1": (1, 1), "1.2": (1, 2)}
 EVENT_HORIZON_BOUNDS = {
     "speed": (0.0, 10.0),
     "inclination": (1.0, 30.0),
@@ -74,6 +78,23 @@ EVENT_HORIZON_BOUNDS = {
     "brightness": (0.1, 2.0),
     "stars": (0.0, 1.0),
     "twinkle": (0.0, 1.0),
+}
+EVENT_HORIZON_V2_BOUNDS = {
+    "speed": (0.0, 10.0),
+    "inclination": (1.0, 30.0),
+    "roll": (-20.0, 20.0),
+    "horizon": (0.05, 0.4),
+    "disk_inner": (6.0, 20.0),
+    "disk_outer": (10.0, 60.0),
+    "temperature": (1500.0, 30000.0),
+    "beaming": (0.0, 1.0),
+    "exposure": (0.1, 4.0),
+    "stars": (0.0, 1.0),
+    "twinkle": (0.0, 1.0),
+}
+EVENT_HORIZON_V2_ENUMS = {
+    "spin": {"counterclockwise", "clockwise"},
+    "quality": {"low", "standard", "high"},
 }
 
 
@@ -175,6 +196,8 @@ def check_scene(path: Path, declared_features: set[str], errors: list[str]) -> N
             errors.append(f"{rel(path)}: {kind} requires engine feature {feature} in manifest-source.json")
         if kind == "event-horizon":
             check_event_horizon(path, node, errors)
+        elif kind == "event-horizon-v2":
+            check_event_horizon_v2(path, node, errors)
 
 
 def check_event_horizon(path: Path, node: dict[str, object], errors: list[str]) -> None:
@@ -190,6 +213,26 @@ def check_event_horizon(path: Path, node: dict[str, object], errors: list[str]) 
     for name in ("core_color", "rim_color"):
         if not isinstance(params[name], str) or not COLOR.fullmatch(params[name]):
             errors.append(f"{rel(path)}: {name} must be #rrggbbaa")
+
+
+def check_event_horizon_v2(path: Path, node: dict[str, object], errors: list[str]) -> None:
+    params = node.get("params")
+    expected = set(EVENT_HORIZON_V2_BOUNDS) | set(EVENT_HORIZON_V2_ENUMS)
+    if set(node) != {"id", "kind", "params"} or not isinstance(params, dict) or set(params) != expected:
+        errors.append(f"{rel(path)}: event-horizon-v2 node must carry exactly {sorted(expected)}")
+        return
+    numbers_ok = True
+    for name, (minimum, maximum) in EVENT_HORIZON_V2_BOUNDS.items():
+        value = params[name]
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not minimum <= value <= maximum:
+            errors.append(f"{rel(path)}: {name} must be a number in {minimum}..{maximum}")
+            numbers_ok = False
+    for name, allowed in EVENT_HORIZON_V2_ENUMS.items():
+        if params[name] not in allowed:
+            errors.append(f"{rel(path)}: {name} must be one of {sorted(allowed)}")
+    # Cross-field rule the engine also enforces: the disk spans at least 4 gravitational radii.
+    if numbers_ok and params["disk_outer"] < params["disk_inner"] + 4:
+        errors.append(f"{rel(path)}: disk_outer must be at least disk_inner + 4")
 
 
 def png_scanline_sha256(raw: bytes, path: Path, errors: list[str]) -> str | None:

@@ -26,7 +26,7 @@ A `wallpapers/<slug>/` directory is admitted only as a **draft recipe** (authori
 
 - the closed draft layout (`manifest-source.json`, `scene.json`, `assets.lock.json`, `attribution.md`, `engine-receipt.json`, `preview.png`, `fallback.png`, optional `preview-portrait.png`, `presets/*.json` including `low-power` and `reduced-motion`, `licenses/*.txt`) with portable lowercase paths;
 - strict JSON; a `manifest-source.json` that omits computed `sha256`/`size`, declares every scene, preview and license file as a same-license asset and requires no platform capability;
-- known scene node kinds at the scene version and engine feature they need (for example `event-horizon` needs scene `1.1` and `scene-event-horizon-v1`), with in-range parameters;
+- known scene node kinds at the scene version and engine feature they need (for example `event-horizon` needs scene `1.1` and `scene-event-horizon-v1`, `event-horizon-v2` needs scene `1.2` and `scene-event-horizon-v2`), with in-range parameters and cross-field rules;
 - bounded, complete PNG previews; an empty `assets.lock.json` (`{"lock_version": 1, "fetched": []}`) because the `LIB-004` resolver does not exist; an `attribution.md` naming every file;
 - an `engine-receipt.json` pinning the 40-hex `Astraive/asciiwall` commit whose own validator (`cargo run -p ascii-package --example validate_recipe`) passed and whose engine rendered every preview, plus the SHA-256 and size of every other recipe file, which must match the committed bytes exactly.
 

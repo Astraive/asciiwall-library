@@ -1,21 +1,24 @@
 {
-  "scene_version": "1.1",
+  "scene_version": "1.2",
   "seed": 4128,
   "nodes": [
     {
       "id": "hole",
-      "kind": "event-horizon",
+      "kind": "event-horizon-v2",
       "params": {
-        "speed": 9,
-        "inclination": 5,
-        "roll": -8,
-        "horizon": 0.2,
-        "disk_extent": 8,
-        "brightness": 1.35,
+        "speed": 7,
+        "inclination": 4,
+        "roll": -6,
+        "spin": "counterclockwise",
+        "horizon": 0.19,
+        "disk_inner": 6,
+        "disk_outer": 28,
+        "temperature": 10000,
+        "beaming": 1,
+        "exposure": 1.4,
         "stars": 0.5,
         "twinkle": 0.8,
-        "core_color": "#ffffffff",
-        "rim_color": "#ff8c2aff"
+        "quality": "high"
       }
     }
   ],

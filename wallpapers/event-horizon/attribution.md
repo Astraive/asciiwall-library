@@ -20,7 +20,7 @@ Event Horizon is an original procedural wallpaper by AsciiWall contributors, ded
 
 ## Rendering provenance
 
-Every visual element comes from the first-party `builtin.event-horizon` generator in `Astraive/asciiwall` (scene version 1.1, engine feature `scene-event-horizon-v1`). Previews are rasterized with a cell font generated from constants in that repository (`crates/ascii-render/examples/support/cell_font.rs`); no system or third-party font is embedded, sampled or redistributed. The pinned engine commit, the exact commands and the SHA-256 of every file are recorded in `engine-receipt.json`.
+Every visual element comes from the first-party `builtin.event-horizon` version 2 generator in `Astraive/asciiwall` (node `event-horizon-v2`, scene version 1.2, engine feature `scene-event-horizon-v2`), which ray-traces the image from Schwarzschild geodesics, a Novikov-Thorne disk and blackbody colour computed from constants in that repository. Previews are rasterized with a cell font generated from constants in that repository (`crates/ascii-render/examples/support/cell_font.rs`); no system or third-party font is embedded, sampled or redistributed. The pinned engine commit, the exact commands and the SHA-256 of every file are recorded in `engine-receipt.json`.
 
 ## Obligations
 
