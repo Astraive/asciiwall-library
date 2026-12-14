@@ -1,0 +1,2774 @@
+{
+ "description": "CAT-001 boundary corpus: each case mutates 'base' with set/delete ops ($repeat/$concat build long strings; 'entries' replicates unique sorted entries) and lists the exact (code, path) diagnostics scripts/validate-catalog.py must return, in order. 'app' is the result ascii-library::verify_catalog gives for the same bytes once signed (closed-schema failures surface there as json_malformed). The base is a fixture: its digests are not release receipts.",
+ "base": {
+  "catalog_version": "1.0",
+  "catalog_id": "org.asciiwall.fixtures",
+  "sequence": 1,
+  "published_at": "2026-11-11T00:00:00Z",
+  "expires_at": "2026-12-11T00:00:00Z",
+  "entries": [
+   {
+    "id": "org.asciiwall.fixtures.alpha",
+    "version": "1.0.0",
+    "name": "Alpha Fixture",
+    "summary": "Boundary fixture entry for catalog validation tests; not a published wallpaper.",
+    "source_kind": "scene",
+    "license": "CC0-1.0",
+    "authors": [
+     "AsciiWall fixtures"
+    ],
+    "tags": [
+     "fixture",
+     "procedural"
+    ],
+    "engine_min_version": "0.1.0",
+    "features_required": [
+     "scene-v1"
+    ],
+    "capabilities_required": [],
+    "capabilities_optional": [
+     "pointer-position"
+    ],
+    "package": {
+     "url": "https://github.com/Astraive/asciiwall-library/releases/download/fixtures-1/alpha-1.0.0.asciiwall",
+     "sha256": "3f1c8a0d5e6b7c2a9f4e1d0c8b7a6f5e4d3c2b1a0f9e8d7c6b5a4f3e2d1c0b9a",
+     "size": 40960
+    },
+    "preview": {
+     "url": "https://github.com/Astraive/asciiwall-library/releases/download/fixtures-1/alpha-1.0.0.png",
+     "sha256": "0b9a8c7d6e5f4a3b2c1d0e9f8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d2e1f0a9b",
+     "size": 20480
+    }
+   }
+  ]
+ },
+ "cases": [
+  {
+   "name": "valid-base",
+   "expect": [],
+   "app": "accept"
+  },
+  {
+   "name": "missing-root-catalog_version",
+   "ops": [
+    {
+     "op": "delete",
+     "path": [
+      "catalog_version"
+     ]
+    }
+   ],
+   "expect": [
+    [
+     "missing_field",
+     "$.catalog_version"
+    ]
+   ],
+   "app": "json_malformed"
+  },
+  {
+   "name": "missing-root-catalog_id",
+   "ops": [
+    {
+     "op": "delete",
+     "path": [
+      "catalog_id"
+     ]
+    }
+   ],
+   "expect": [
+    [
+     "missing_field",
+     "$.catalog_id"
+    ]
+   ],
+   "app": "json_malformed"
+  },
+  {
+   "name": "missing-root-sequence",
+   "ops": [
+    {
+     "op": "delete",
+     "path": [
+      "sequence"
+     ]
+    }
+   ],
+   "expect": [
+    [
+     "missing_field",
+     "$.sequence"
+    ]
+   ],
+   "app": "json_malformed"
+  },
+  {
+   "name": "missing-root-published_at",
+   "ops": [
+    {
+     "op": "delete",
+     "path": [
+      "published_at"
+     ]
+    }
+   ],
+   "expect": [
+    [
+     "missing_field",
+     "$.published_at"
+    ]
+   ],
+   "app": "json_malformed"
+  },
+  {
+   "name": "missing-root-expires_at",
+   "ops": [
+    {
+     "op": "delete",
+     "path": [
+      "expires_at"
+     ]
+    }
+   ],
+   "expect": [
+    [
+     "missing_field",
+     "$.expires_at"
+    ]
+   ],
+   "app": "json_malformed"
+  },
+  {
+   "name": "missing-root-entries",
+   "ops": [
+    {
+     "op": "delete",
+     "path": [
+      "entries"
+     ]
+    }
+   ],
+   "expect": [
+    [
+     "missing_field",
+     "$.entries"
+    ]
+   ],
+   "app": "json_malformed"
+  },
+  {
+   "name": "missing-entry-id",
+   "ops": [
+    {
+     "op": "delete",
+     "path": [
+      "entries",
+      0,
+      "id"
+     ]
+    }
+   ],
+   "expect": [
+    [
+     "missing_field",
+     "$.entries[0].id"
+    ]
+   ],
+   "app": "json_malformed"
+  },
+  {
+   "name": "missing-entry-version",
+   "ops": [
+    {
+     "op": "delete",
+     "path": [
+      "entries",
+      0,
+      "version"
+     ]
+    }
+   ],
+   "expect": [
+    [
+     "missing_field",
+     "$.entries[0].version"
+    ]
+   ],
+   "app": "json_malformed"
+  },
+  {
+   "name": "missing-entry-name",
+   "ops": [
+    {
+     "op": "delete",
+     "path": [
+      "entries",
+      0,
+      "name"
+     ]
+    }
+   ],
+   "expect": [
+    [
+     "missing_field",
+     "$.entries[0].name"
+    ]
+   ],
+   "app": "json_malformed"
+  },
+  {
+   "name": "missing-entry-summary",
+   "ops": [
+    {
+     "op": "delete",
+     "path": [
+      "entries",
+      0,
+      "summary"
+     ]
+    }
+   ],
+   "expect": [
+    [
+     "missing_field",
+     "$.entries[0].summary"
+    ]
+   ],
+   "app": "json_malformed"
+  },
+  {
+   "name": "missing-entry-source_kind",
+   "ops": [
+    {
+     "op": "delete",
+     "path": [
+      "entries",
+      0,
+      "source_kind"
+     ]
+    }
+   ],
+   "expect": [
+    [
+     "missing_field",
+     "$.entries[0].source_kind"
+    ]
+   ],
+   "app": "json_malformed"
+  },
+  {
+   "name": "missing-entry-license",
+   "ops": [
+    {
+     "op": "delete",
+     "path": [
+      "entries",
+      0,
+      "license"
+     ]
+    }
+   ],
+   "expect": [
+    [
+     "missing_field",
+     "$.entries[0].license"
+    ]
+   ],
+   "app": "json_malformed"
+  },
+  {
+   "name": "missing-entry-authors",
+   "ops": [
+    {
+     "op": "delete",
+     "path": [
+      "entries",
+      0,
+      "authors"
+     ]
+    }
+   ],
+   "expect": [
+    [
+     "missing_field",
+     "$.entries[0].authors"
+    ]
+   ],
+   "app": "json_malformed"
+  },
+  {
+   "name": "missing-entry-tags",
+   "ops": [
+    {
+     "op": "delete",
+     "path": [
+      "entries",
+      0,
+      "tags"
+     ]
+    }
+   ],
+   "expect": [
+    [
+     "missing_field",
+     "$.entries[0].tags"
+    ]
+   ],
+   "app": "json_malformed"
+  },
+  {
+   "name": "missing-entry-engine_min_version",
+   "ops": [
+    {
+     "op": "delete",
+     "path": [
+      "entries",
+      0,
+      "engine_min_version"
+     ]
+    }
+   ],
+   "expect": [
+    [
+     "missing_field",
+     "$.entries[0].engine_min_version"
+    ]
+   ],
+   "app": "json_malformed"
+  },
+  {
+   "name": "missing-entry-features_required",
+   "ops": [
+    {
+     "op": "delete",
+     "path": [
+      "entries",
+      0,
+      "features_required"
+     ]
+    }
+   ],
+   "expect": [
+    [
+     "missing_field",
+     "$.entries[0].features_required"
+    ]
+   ],
+   "app": "json_malformed"
+  },
+  {
+   "name": "missing-entry-capabilities_required",
+   "ops": [
+    {
+     "op": "delete",
+     "path": [
+      "entries",
+      0,
+      "capabilities_required"
+     ]
+    }
+   ],
+   "expect": [
+    [
+     "missing_field",
+     "$.entries[0].capabilities_required"
+    ]
+   ],
+   "app": "json_malformed"
+  },
+  {
+   "name": "missing-entry-capabilities_optional",
+   "ops": [
+    {
+     "op": "delete",
+     "path": [
+      "entries",
+      0,
+      "capabilities_optional"
+     ]
+    }
+   ],
+   "expect": [
+    [
+     "missing_field",
+     "$.entries[0].capabilities_optional"
+    ]
+   ],
+   "app": "json_malformed"
+  },
+  {
+   "name": "missing-entry-package",
+   "ops": [
+    {
+     "op": "delete",
+     "path": [
+      "entries",
+      0,
+      "package"
+     ]
+    }
+   ],
+   "expect": [
+    [
+     "missing_field",
+     "$.entries[0].package"
+    ]
+   ],
+   "app": "json_malformed"
+  },
+  {
+   "name": "missing-package-url",
+   "ops": [
+    {
+     "op": "delete",
+     "path": [
+      "entries",
+      0,
+      "package",
+      "url"
+     ]
+    }
+   ],
+   "expect": [
+    [
+     "missing_field",
+     "$.entries[0].package.url"
+    ]
+   ],
+   "app": "json_malformed"
+  },
+  {
+   "name": "missing-preview-url",
+   "ops": [
+    {
+     "op": "delete",
+     "path": [
+      "entries",
+      0,
+      "preview",
+      "url"
+     ]
+    }
+   ],
+   "expect": [
+    [
+     "missing_field",
+     "$.entries[0].preview.url"
+    ]
+   ],
+   "app": "json_malformed"
+  },
+  {
+   "name": "missing-package-sha256",
+   "ops": [
+    {
+     "op": "delete",
+     "path": [
+      "entries",
+      0,
+      "package",
+      "sha256"
+     ]
+    }
+   ],
+   "expect": [
+    [
+     "missing_field",
+     "$.entries[0].package.sha256"
+    ]
+   ],
+   "app": "json_malformed"
+  },
+  {
+   "name": "missing-preview-sha256",
+   "ops": [
+    {
+     "op": "delete",
+     "path": [
+      "entries",
+      0,
+      "preview",
+      "sha256"
+     ]
+    }
+   ],
+   "expect": [
+    [
+     "missing_field",
+     "$.entries[0].preview.sha256"
+    ]
+   ],
+   "app": "json_malformed"
+  },
+  {
+   "name": "missing-package-size",
+   "ops": [
+    {
+     "op": "delete",
+     "path": [
+      "entries",
+      0,
+      "package",
+      "size"
+     ]
+    }
+   ],
+   "expect": [
+    [
+     "missing_field",
+     "$.entries[0].package.size"
+    ]
+   ],
+   "app": "json_malformed"
+  },
+  {
+   "name": "missing-preview-size",
+   "ops": [
+    {
+     "op": "delete",
+     "path": [
+      "entries",
+      0,
+      "preview",
+      "size"
+     ]
+    }
+   ],
+   "expect": [
+    [
+     "missing_field",
+     "$.entries[0].preview.size"
+    ]
+   ],
+   "app": "json_malformed"
+  },
+  {
+   "name": "preview-is-optional",
+   "ops": [
+    {
+     "op": "delete",
+     "path": [
+      "entries",
+      0,
+      "preview"
+     ]
+    }
+   ],
+   "expect": [],
+   "app": "accept"
+  },
+  {
+   "name": "unknown-root-field",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "signature"
+     ],
+     "value": "x"
+    }
+   ],
+   "expect": [
+    [
+     "unknown_field",
+     "$.signature"
+    ]
+   ],
+   "app": "json_malformed"
+  },
+  {
+   "name": "unknown-entry-field",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "download_count"
+     ],
+     "value": 1
+    }
+   ],
+   "expect": [
+    [
+     "unknown_field",
+     "$.entries[0].download_count"
+    ]
+   ],
+   "app": "json_malformed"
+  },
+  {
+   "name": "unknown-package-field",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "package",
+      "mirror"
+     ],
+     "value": "https://github.com/Astraive/asciiwall-library/releases/download/fixtures-1/x"
+    }
+   ],
+   "expect": [
+    [
+     "unknown_field",
+     "$.entries[0].package.mirror"
+    ]
+   ],
+   "app": "json_malformed"
+  },
+  {
+   "name": "unknown-preview-field",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "preview",
+      "width"
+     ],
+     "value": 1
+    }
+   ],
+   "expect": [
+    [
+     "unknown_field",
+     "$.entries[0].preview.width"
+    ]
+   ],
+   "app": "json_malformed"
+  },
+  {
+   "name": "catalog-version-1-1",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "catalog_version"
+     ],
+     "value": "1.1"
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.catalog_version"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "catalog-id-empty",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "catalog_id"
+     ],
+     "value": ""
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.catalog_id"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "catalog-id-120",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "catalog_id"
+     ],
+     "value": {
+      "$repeat": "c",
+      "count": 120
+     }
+    }
+   ],
+   "expect": [],
+   "app": "accept"
+  },
+  {
+   "name": "catalog-id-121",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "catalog_id"
+     ],
+     "value": {
+      "$repeat": "c",
+      "count": 121
+     }
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.catalog_id"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "sequence-0",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "sequence"
+     ],
+     "value": 0
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.sequence"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "sequence-1",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "sequence"
+     ],
+     "value": 1
+    }
+   ],
+   "expect": [],
+   "app": "accept"
+  },
+  {
+   "name": "sequence-large",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "sequence"
+     ],
+     "value": 9007199254740991
+    }
+   ],
+   "expect": [],
+   "app": "accept"
+  },
+  {
+   "name": "sequence-string",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "sequence"
+     ],
+     "value": "1"
+    }
+   ],
+   "expect": [
+    [
+     "wrong_type",
+     "$.sequence"
+    ]
+   ],
+   "app": "json_malformed"
+  },
+  {
+   "name": "sequence-float",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "sequence"
+     ],
+     "value": 2.0
+    }
+   ],
+   "expect": [
+    [
+     "wrong_type",
+     "$.sequence"
+    ]
+   ],
+   "app": "json_malformed"
+  },
+  {
+   "name": "sequence-bool",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "sequence"
+     ],
+     "value": true
+    }
+   ],
+   "expect": [
+    [
+     "wrong_type",
+     "$.sequence"
+    ]
+   ],
+   "app": "json_malformed"
+  },
+  {
+   "name": "entries-empty",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries"
+     ],
+     "value": []
+    }
+   ],
+   "expect": [],
+   "app": "accept"
+  },
+  {
+   "name": "entries-object",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries"
+     ],
+     "value": {}
+    }
+   ],
+   "expect": [
+    [
+     "wrong_type",
+     "$.entries"
+    ]
+   ],
+   "app": "json_malformed"
+  },
+  {
+   "name": "entries-10000",
+   "policy": "structural",
+   "ops": [
+    {
+     "op": "entries",
+     "count": 10000
+    }
+   ],
+   "expect": [],
+   "app": "accept"
+  },
+  {
+   "name": "entries-10001",
+   "policy": "structural",
+   "ops": [
+    {
+     "op": "entries",
+     "count": 10001
+    }
+   ],
+   "expect": [
+    [
+     "too_many_entries",
+     "$.entries"
+    ]
+   ],
+   "app": "too_many_entries"
+  },
+  {
+   "name": "source-kind-scene",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "source_kind"
+     ],
+     "value": "scene"
+    },
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "features_required"
+     ],
+     "value": [
+      "scene-v1"
+     ]
+    }
+   ],
+   "expect": [],
+   "app": "accept"
+  },
+  {
+   "name": "source-kind-image",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "source_kind"
+     ],
+     "value": "image"
+    },
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "features_required"
+     ],
+     "value": []
+    }
+   ],
+   "expect": [],
+   "app": "accept"
+  },
+  {
+   "name": "source-kind-video",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "source_kind"
+     ],
+     "value": "video"
+    },
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "features_required"
+     ],
+     "value": []
+    }
+   ],
+   "expect": [],
+   "app": "accept"
+  },
+  {
+   "name": "source-kind-ascii-clip",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "source_kind"
+     ],
+     "value": "ascii-clip"
+    },
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "features_required"
+     ],
+     "value": []
+    }
+   ],
+   "expect": [],
+   "app": "accept"
+  },
+  {
+   "name": "source-kind-rendered-video",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "source_kind"
+     ],
+     "value": "rendered-video"
+    },
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "features_required"
+     ],
+     "value": []
+    }
+   ],
+   "expect": [],
+   "app": "accept"
+  },
+  {
+   "name": "source-kind-gif",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "source_kind"
+     ],
+     "value": "gif"
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].source_kind"
+    ]
+   ],
+   "app": "json_malformed"
+  },
+  {
+   "name": "source-kind-uppercase",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "source_kind"
+     ],
+     "value": "Scene"
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].source_kind"
+    ]
+   ],
+   "app": "json_malformed"
+  },
+  {
+   "name": "id-120",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "id"
+     ],
+     "value": {
+      "$concat": [
+       "org.",
+       {
+        "$repeat": "a",
+        "count": 116
+       }
+      ]
+     }
+    }
+   ],
+   "expect": [],
+   "app": "accept"
+  },
+  {
+   "name": "id-121",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "id"
+     ],
+     "value": {
+      "$concat": [
+       "org.",
+       {
+        "$repeat": "a",
+        "count": 117
+       }
+      ]
+     }
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].id"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "id-empty",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "id"
+     ],
+     "value": ""
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].id"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "name-120",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "name"
+     ],
+     "value": {
+      "$repeat": "n",
+      "count": 120
+     }
+    }
+   ],
+   "expect": [],
+   "app": "accept"
+  },
+  {
+   "name": "name-121",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "name"
+     ],
+     "value": {
+      "$repeat": "n",
+      "count": 121
+     }
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].name"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "name-empty",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "name"
+     ],
+     "value": ""
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].name"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "summary-300",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "summary"
+     ],
+     "value": {
+      "$repeat": "s",
+      "count": 300
+     }
+    }
+   ],
+   "expect": [],
+   "app": "accept"
+  },
+  {
+   "name": "summary-301",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "summary"
+     ],
+     "value": {
+      "$repeat": "s",
+      "count": 301
+     }
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].summary"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "summary-empty",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "summary"
+     ],
+     "value": ""
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].summary"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "license-120",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "license"
+     ],
+     "value": {
+      "$repeat": "L",
+      "count": 120
+     }
+    }
+   ],
+   "expect": [],
+   "app": "accept"
+  },
+  {
+   "name": "license-121",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "license"
+     ],
+     "value": {
+      "$repeat": "L",
+      "count": 121
+     }
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].license"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "license-empty",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "license"
+     ],
+     "value": ""
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].license"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "version-80",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "version"
+     ],
+     "value": {
+      "$concat": [
+       "1.0.0-",
+       {
+        "$repeat": "a",
+        "count": 74
+       }
+      ]
+     }
+    }
+   ],
+   "expect": [],
+   "app": "accept"
+  },
+  {
+   "name": "version-81",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "version"
+     ],
+     "value": {
+      "$concat": [
+       "1.0.0-",
+       {
+        "$repeat": "a",
+        "count": 75
+       }
+      ]
+     }
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].version"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "version-empty",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "version"
+     ],
+     "value": ""
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].version"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "engine_min_version-80",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "engine_min_version"
+     ],
+     "value": {
+      "$concat": [
+       "0.1.0-",
+       {
+        "$repeat": "a",
+        "count": 74
+       }
+      ]
+     }
+    }
+   ],
+   "expect": [],
+   "app": "accept"
+  },
+  {
+   "name": "engine_min_version-81",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "engine_min_version"
+     ],
+     "value": {
+      "$concat": [
+       "0.1.0-",
+       {
+        "$repeat": "a",
+        "count": 75
+       }
+      ]
+     }
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].engine_min_version"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "engine_min_version-empty",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "engine_min_version"
+     ],
+     "value": ""
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].engine_min_version"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "authors-empty",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "authors"
+     ],
+     "value": []
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].authors"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "authors-16",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "authors"
+     ],
+     "value": [
+      "Author 0",
+      "Author 1",
+      "Author 2",
+      "Author 3",
+      "Author 4",
+      "Author 5",
+      "Author 6",
+      "Author 7",
+      "Author 8",
+      "Author 9",
+      "Author 10",
+      "Author 11",
+      "Author 12",
+      "Author 13",
+      "Author 14",
+      "Author 15"
+     ]
+    }
+   ],
+   "expect": [],
+   "app": "accept"
+  },
+  {
+   "name": "authors-17",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "authors"
+     ],
+     "value": [
+      "Author 0",
+      "Author 1",
+      "Author 2",
+      "Author 3",
+      "Author 4",
+      "Author 5",
+      "Author 6",
+      "Author 7",
+      "Author 8",
+      "Author 9",
+      "Author 10",
+      "Author 11",
+      "Author 12",
+      "Author 13",
+      "Author 14",
+      "Author 15",
+      "Author 16"
+     ]
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].authors"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "author-empty",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "authors"
+     ],
+     "value": [
+      ""
+     ]
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].authors[0]"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "author-120",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "authors"
+     ],
+     "value": [
+      {
+       "$repeat": "a",
+       "count": 120
+      }
+     ]
+    }
+   ],
+   "expect": [],
+   "app": "accept"
+  },
+  {
+   "name": "author-121",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "authors"
+     ],
+     "value": [
+      {
+       "$repeat": "a",
+       "count": 121
+      }
+     ]
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].authors[0]"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "author-not-string",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "authors"
+     ],
+     "value": [
+      {
+       "name": "x"
+      }
+     ]
+    }
+   ],
+   "expect": [
+    [
+     "wrong_type",
+     "$.entries[0].authors[0]"
+    ]
+   ],
+   "app": "json_malformed"
+  },
+  {
+   "name": "tags-empty",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "tags"
+     ],
+     "value": []
+    }
+   ],
+   "expect": [],
+   "app": "accept"
+  },
+  {
+   "name": "tags-16",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "tags"
+     ],
+     "value": [
+      "tag-0",
+      "tag-1",
+      "tag-2",
+      "tag-3",
+      "tag-4",
+      "tag-5",
+      "tag-6",
+      "tag-7",
+      "tag-8",
+      "tag-9",
+      "tag-10",
+      "tag-11",
+      "tag-12",
+      "tag-13",
+      "tag-14",
+      "tag-15"
+     ]
+    }
+   ],
+   "expect": [],
+   "app": "accept"
+  },
+  {
+   "name": "tags-17",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "tags"
+     ],
+     "value": [
+      "tag-0",
+      "tag-1",
+      "tag-2",
+      "tag-3",
+      "tag-4",
+      "tag-5",
+      "tag-6",
+      "tag-7",
+      "tag-8",
+      "tag-9",
+      "tag-10",
+      "tag-11",
+      "tag-12",
+      "tag-13",
+      "tag-14",
+      "tag-15",
+      "tag-16"
+     ]
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].tags"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "tag-40",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "tags"
+     ],
+     "value": [
+      {
+       "$repeat": "t",
+       "count": 40
+      }
+     ]
+    }
+   ],
+   "expect": [],
+   "app": "accept"
+  },
+  {
+   "name": "tag-41",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "tags"
+     ],
+     "value": [
+      {
+       "$repeat": "t",
+       "count": 41
+      }
+     ]
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].tags[0]"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "tag-empty",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "tags"
+     ],
+     "value": [
+      ""
+     ]
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].tags[0]"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "features-32",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "features_required"
+     ],
+     "value": [
+      "scene-v1",
+      "feature-0",
+      "feature-1",
+      "feature-2",
+      "feature-3",
+      "feature-4",
+      "feature-5",
+      "feature-6",
+      "feature-7",
+      "feature-8",
+      "feature-9",
+      "feature-10",
+      "feature-11",
+      "feature-12",
+      "feature-13",
+      "feature-14",
+      "feature-15",
+      "feature-16",
+      "feature-17",
+      "feature-18",
+      "feature-19",
+      "feature-20",
+      "feature-21",
+      "feature-22",
+      "feature-23",
+      "feature-24",
+      "feature-25",
+      "feature-26",
+      "feature-27",
+      "feature-28",
+      "feature-29",
+      "feature-30"
+     ]
+    }
+   ],
+   "expect": [],
+   "app": "accept"
+  },
+  {
+   "name": "features-33",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "features_required"
+     ],
+     "value": [
+      "scene-v1",
+      "feature-0",
+      "feature-1",
+      "feature-2",
+      "feature-3",
+      "feature-4",
+      "feature-5",
+      "feature-6",
+      "feature-7",
+      "feature-8",
+      "feature-9",
+      "feature-10",
+      "feature-11",
+      "feature-12",
+      "feature-13",
+      "feature-14",
+      "feature-15",
+      "feature-16",
+      "feature-17",
+      "feature-18",
+      "feature-19",
+      "feature-20",
+      "feature-21",
+      "feature-22",
+      "feature-23",
+      "feature-24",
+      "feature-25",
+      "feature-26",
+      "feature-27",
+      "feature-28",
+      "feature-29",
+      "feature-30",
+      "feature-31"
+     ]
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].features_required"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "feature-80",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "features_required"
+     ],
+     "value": [
+      "scene-v1",
+      {
+       "$repeat": "f",
+       "count": 80
+      }
+     ]
+    }
+   ],
+   "expect": [],
+   "app": "accept"
+  },
+  {
+   "name": "feature-81",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "features_required"
+     ],
+     "value": [
+      "scene-v1",
+      {
+       "$repeat": "f",
+       "count": 81
+      }
+     ]
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].features_required[1]"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "capabilities_required-16",
+   "policy": "structural",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "capabilities_optional"
+     ],
+     "value": []
+    },
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "capabilities_required"
+     ],
+     "value": [
+      "cap-0",
+      "cap-1",
+      "cap-2",
+      "cap-3",
+      "cap-4",
+      "cap-5",
+      "cap-6",
+      "cap-7",
+      "cap-8",
+      "cap-9",
+      "cap-10",
+      "cap-11",
+      "cap-12",
+      "cap-13",
+      "cap-14",
+      "cap-15"
+     ]
+    }
+   ],
+   "expect": [],
+   "app": "accept"
+  },
+  {
+   "name": "capabilities_required-17",
+   "policy": "structural",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "capabilities_optional"
+     ],
+     "value": []
+    },
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "capabilities_required"
+     ],
+     "value": [
+      "cap-0",
+      "cap-1",
+      "cap-2",
+      "cap-3",
+      "cap-4",
+      "cap-5",
+      "cap-6",
+      "cap-7",
+      "cap-8",
+      "cap-9",
+      "cap-10",
+      "cap-11",
+      "cap-12",
+      "cap-13",
+      "cap-14",
+      "cap-15",
+      "cap-16"
+     ]
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].capabilities_required"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "capabilities_required-item-80",
+   "policy": "structural",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "capabilities_optional"
+     ],
+     "value": []
+    },
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "capabilities_required"
+     ],
+     "value": [
+      {
+       "$repeat": "c",
+       "count": 80
+      }
+     ]
+    }
+   ],
+   "expect": [],
+   "app": "accept"
+  },
+  {
+   "name": "capabilities_required-item-81",
+   "policy": "structural",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "capabilities_optional"
+     ],
+     "value": []
+    },
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "capabilities_required"
+     ],
+     "value": [
+      {
+       "$repeat": "c",
+       "count": 81
+      }
+     ]
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].capabilities_required[0]"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "capabilities_optional-16",
+   "policy": "structural",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "capabilities_optional"
+     ],
+     "value": []
+    },
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "capabilities_optional"
+     ],
+     "value": [
+      "cap-0",
+      "cap-1",
+      "cap-2",
+      "cap-3",
+      "cap-4",
+      "cap-5",
+      "cap-6",
+      "cap-7",
+      "cap-8",
+      "cap-9",
+      "cap-10",
+      "cap-11",
+      "cap-12",
+      "cap-13",
+      "cap-14",
+      "cap-15"
+     ]
+    }
+   ],
+   "expect": [],
+   "app": "accept"
+  },
+  {
+   "name": "capabilities_optional-17",
+   "policy": "structural",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "capabilities_optional"
+     ],
+     "value": []
+    },
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "capabilities_optional"
+     ],
+     "value": [
+      "cap-0",
+      "cap-1",
+      "cap-2",
+      "cap-3",
+      "cap-4",
+      "cap-5",
+      "cap-6",
+      "cap-7",
+      "cap-8",
+      "cap-9",
+      "cap-10",
+      "cap-11",
+      "cap-12",
+      "cap-13",
+      "cap-14",
+      "cap-15",
+      "cap-16"
+     ]
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].capabilities_optional"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "capabilities_optional-item-80",
+   "policy": "structural",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "capabilities_optional"
+     ],
+     "value": []
+    },
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "capabilities_optional"
+     ],
+     "value": [
+      {
+       "$repeat": "c",
+       "count": 80
+      }
+     ]
+    }
+   ],
+   "expect": [],
+   "app": "accept"
+  },
+  {
+   "name": "capabilities_optional-item-81",
+   "policy": "structural",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "capabilities_optional"
+     ],
+     "value": []
+    },
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "capabilities_optional"
+     ],
+     "value": [
+      {
+       "$repeat": "c",
+       "count": 81
+      }
+     ]
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].capabilities_optional[0]"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "package-url-2048",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "package",
+      "url"
+     ],
+     "value": {
+      "$concat": [
+       "https://github.com/Astraive/asciiwall-library/releases/download/fixtures-1/",
+       {
+        "$repeat": "u",
+        "count": 1973
+       }
+      ]
+     }
+    }
+   ],
+   "expect": [],
+   "app": "accept"
+  },
+  {
+   "name": "package-url-2049",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "package",
+      "url"
+     ],
+     "value": {
+      "$concat": [
+       "https://github.com/Astraive/asciiwall-library/releases/download/fixtures-1/",
+       {
+        "$repeat": "u",
+        "count": 1974
+       }
+      ]
+     }
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].package.url"
+    ]
+   ],
+   "app": "invalid_url"
+  },
+  {
+   "name": "package-url-http",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "package",
+      "url"
+     ],
+     "value": "http://github.com/Astraive/asciiwall-library/releases/download/fixtures-1/a.asciiwall"
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].package.url"
+    ]
+   ],
+   "app": "invalid_url"
+  },
+  {
+   "name": "package-sha256-uppercase",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "package",
+      "sha256"
+     ],
+     "value": "3F1C8A0D5E6B7C2A9F4E1D0C8B7A6F5E4D3C2B1A0F9E8D7C6B5A4F3E2D1C0B9A"
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].package.sha256"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "package-sha256-63",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "package",
+      "sha256"
+     ],
+     "value": "3f1c8a0d5e6b7c2a9f4e1d0c8b7a6f5e4d3c2b1a0f9e8d7c6b5a4f3e2d1c0b9"
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].package.sha256"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "package-size-0",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "package",
+      "size"
+     ],
+     "value": 0
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].package.size"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "package-size-1",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "package",
+      "size"
+     ],
+     "value": 1
+    }
+   ],
+   "expect": [],
+   "app": "accept"
+  },
+  {
+   "name": "package-size-1gib",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "package",
+      "size"
+     ],
+     "value": 1073741824
+    }
+   ],
+   "expect": [],
+   "app": "accept"
+  },
+  {
+   "name": "package-size-1gib-plus-1",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "package",
+      "size"
+     ],
+     "value": 1073741825
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].package.size"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "package-size-string",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "package",
+      "size"
+     ],
+     "value": "4096"
+    }
+   ],
+   "expect": [
+    [
+     "wrong_type",
+     "$.entries[0].package.size"
+    ]
+   ],
+   "app": "json_malformed"
+  },
+  {
+   "name": "package-size-fraction",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "package",
+      "size"
+     ],
+     "value": 4096.5
+    }
+   ],
+   "expect": [
+    [
+     "wrong_type",
+     "$.entries[0].package.size"
+    ]
+   ],
+   "app": "json_malformed"
+  },
+  {
+   "name": "preview-url-2048",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "preview",
+      "url"
+     ],
+     "value": {
+      "$concat": [
+       "https://github.com/Astraive/asciiwall-library/releases/download/fixtures-1/",
+       {
+        "$repeat": "u",
+        "count": 1973
+       }
+      ]
+     }
+    }
+   ],
+   "expect": [],
+   "app": "accept"
+  },
+  {
+   "name": "preview-url-2049",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "preview",
+      "url"
+     ],
+     "value": {
+      "$concat": [
+       "https://github.com/Astraive/asciiwall-library/releases/download/fixtures-1/",
+       {
+        "$repeat": "u",
+        "count": 1974
+       }
+      ]
+     }
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].preview.url"
+    ]
+   ],
+   "app": "invalid_url"
+  },
+  {
+   "name": "preview-url-http",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "preview",
+      "url"
+     ],
+     "value": "http://github.com/Astraive/asciiwall-library/releases/download/fixtures-1/a.asciiwall"
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].preview.url"
+    ]
+   ],
+   "app": "invalid_url"
+  },
+  {
+   "name": "preview-sha256-uppercase",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "preview",
+      "sha256"
+     ],
+     "value": "3F1C8A0D5E6B7C2A9F4E1D0C8B7A6F5E4D3C2B1A0F9E8D7C6B5A4F3E2D1C0B9A"
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].preview.sha256"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "preview-sha256-63",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "preview",
+      "sha256"
+     ],
+     "value": "3f1c8a0d5e6b7c2a9f4e1d0c8b7a6f5e4d3c2b1a0f9e8d7c6b5a4f3e2d1c0b9"
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].preview.sha256"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "preview-size-0",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "preview",
+      "size"
+     ],
+     "value": 0
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].preview.size"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "preview-size-1",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "preview",
+      "size"
+     ],
+     "value": 1
+    }
+   ],
+   "expect": [],
+   "app": "accept"
+  },
+  {
+   "name": "preview-size-1gib",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "preview",
+      "size"
+     ],
+     "value": 1073741824
+    }
+   ],
+   "expect": [],
+   "app": "accept"
+  },
+  {
+   "name": "preview-size-1gib-plus-1",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "preview",
+      "size"
+     ],
+     "value": 1073741825
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].preview.size"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "preview-size-string",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "preview",
+      "size"
+     ],
+     "value": "4096"
+    }
+   ],
+   "expect": [
+    [
+     "wrong_type",
+     "$.entries[0].preview.size"
+    ]
+   ],
+   "app": "json_malformed"
+  },
+  {
+   "name": "preview-size-fraction",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "preview",
+      "size"
+     ],
+     "value": 4096.5
+    }
+   ],
+   "expect": [
+    [
+     "wrong_type",
+     "$.entries[0].preview.size"
+    ]
+   ],
+   "app": "json_malformed"
+  }
+ ]
+}

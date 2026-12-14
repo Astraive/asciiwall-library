@@ -1,0 +1,30 @@
+{
+  "policy_version": 1,
+  "status": "draft",
+  "note": "Reviewed static artifact origins for curated catalogs (LREL-002). Release assets only: no API, account, database, search or analytics endpoint. Every redirect hop is independently approved by the client; a catalog can never add an origin.",
+  "artifact_origins": [
+    {
+      "origin": "https://github.com",
+      "path_prefix": "/Astraive/asciiwall-library/releases/download/",
+      "purpose": "immutable versioned GitHub Release assets: .asciiwall packages, preview PNGs, catalog.json, catalog.sig, SHA256SUMS",
+      "versioning": "one release tag per immutable artifact set; assets are never replaced in place"
+    }
+  ],
+  "redirect_origins": [
+    {
+      "origin": "https://release-assets.githubusercontent.com",
+      "reason": "GitHub Releases answer asset downloads with a redirect to this storage host; clients approve the hop explicitly and still verify size and SHA-256 against the signed entry"
+    },
+    {
+      "origin": "https://objects.githubusercontent.com",
+      "reason": "legacy GitHub release-asset storage host; same per-hop approval and digest rules"
+    }
+  ],
+  "limits": {
+    "max_package_bytes": 1073741824,
+    "reviewed_package_bytes": 268435456,
+    "max_preview_bytes": 8388608,
+    "max_catalog_bytes": 16777216,
+    "max_release_asset_bytes": 2147483648
+  }
+}

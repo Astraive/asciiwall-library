@@ -1,0 +1,1715 @@
+{
+ "description": "CAT-002 semantic corpus over the same base document as schema/cases.json. Ops: set/delete (JSON paths), append_entry (copy an entry, optionally overriding fields), replace_text/suffix_text/prefix_hex (byte-level edits of the canonical serialization), pad (append spaces up to total_bytes); raw_text/raw_hex replace the document. 'accepted_sequence' and 'now' feed the rollback and freshness checks. 'app' is the ascii-library::verify_catalog result for the same bytes once signed; curated-policy codes (private_address, unapproved_origin, placeholder_artifact, unknown_capability, entry_order) are library publication rules the app leaves to its downloader, so the app accepts those documents.",
+ "base_ref": "../schema/cases.json",
+ "cases": [
+  {
+   "name": "valid-base",
+   "expect": [],
+   "app": "accept"
+  },
+  {
+   "name": "oversized-16mib-plus-1",
+   "ops": [
+    {
+     "op": "pad",
+     "total_bytes": 16777217
+    }
+   ],
+   "expect": [
+    [
+     "catalog_too_large",
+     "$"
+    ]
+   ],
+   "app": "catalog_too_large"
+  },
+  {
+   "name": "exactly-16mib",
+   "ops": [
+    {
+     "op": "pad",
+     "total_bytes": 16777216
+    }
+   ],
+   "expect": [],
+   "app": "accept"
+  },
+  {
+   "name": "invalid-utf8",
+   "raw_hex": "7b22636174616c6f675f76657273696f6e223a2231ff227d",
+   "expect": [
+    [
+     "catalog_not_utf8",
+     "$"
+    ]
+   ],
+   "app": "catalog_not_utf8"
+  },
+  {
+   "name": "byte-order-mark",
+   "ops": [
+    {
+     "op": "prefix_hex",
+     "hex": "efbbbf"
+    }
+   ],
+   "expect": [
+    [
+     "json_malformed",
+     "$"
+    ]
+   ],
+   "app": "json_malformed"
+  },
+  {
+   "name": "nesting-depth-9",
+   "raw_text": "{\"a\":[[[[[[[[1]]]]]]]]}",
+   "expect": [
+    [
+     "json_too_deep",
+     "$"
+    ]
+   ],
+   "app": "json_too_deep"
+  },
+  {
+   "name": "duplicate-root-key",
+   "ops": [
+    {
+     "op": "replace_text",
+     "old": "\"sequence\": 1,",
+     "new": "\"sequence\": 1, \"sequence\": 2,"
+    }
+   ],
+   "expect": [
+    [
+     "json_malformed",
+     "$"
+    ]
+   ],
+   "app": "json_malformed"
+  },
+  {
+   "name": "duplicate-entry-key",
+   "ops": [
+    {
+     "op": "replace_text",
+     "old": "\"license\": \"CC0-1.0\",",
+     "new": "\"license\": \"CC0-1.0\", \"license\": \"MIT\","
+    }
+   ],
+   "expect": [
+    [
+     "json_malformed",
+     "$"
+    ]
+   ],
+   "app": "json_malformed"
+  },
+  {
+   "name": "nan-literal",
+   "ops": [
+    {
+     "op": "replace_text",
+     "old": "\"sequence\": 1,",
+     "new": "\"sequence\": NaN,"
+    }
+   ],
+   "expect": [
+    [
+     "json_malformed",
+     "$"
+    ]
+   ],
+   "app": "json_malformed"
+  },
+  {
+   "name": "trailing-garbage",
+   "ops": [
+    {
+     "op": "suffix_text",
+     "text": "{}"
+    }
+   ],
+   "expect": [
+    [
+     "json_malformed",
+     "$"
+    ]
+   ],
+   "app": "json_malformed"
+  },
+  {
+   "name": "not-an-object",
+   "raw_text": "[]",
+   "expect": [
+    [
+     "wrong_type",
+     "$"
+    ]
+   ],
+   "app": "json_malformed"
+  },
+  {
+   "name": "published-at-feb-30",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "published_at"
+     ],
+     "value": "2026-02-30T00:00:00Z"
+    }
+   ],
+   "expect": [
+    [
+     "invalid_timestamp",
+     "$.published_at"
+    ]
+   ],
+   "app": "invalid_timestamp"
+  },
+  {
+   "name": "published-at-offset",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "published_at"
+     ],
+     "value": "2026-11-11T00:00:00+00:00"
+    }
+   ],
+   "expect": [
+    [
+     "invalid_timestamp",
+     "$.published_at"
+    ]
+   ],
+   "app": "invalid_timestamp"
+  },
+  {
+   "name": "published-at-leap-second",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "published_at"
+     ],
+     "value": "2026-06-30T23:59:60Z"
+    }
+   ],
+   "expect": [
+    [
+     "invalid_timestamp",
+     "$.published_at"
+    ]
+   ],
+   "app": "invalid_timestamp"
+  },
+  {
+   "name": "published-at-lowercase-z",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "published_at"
+     ],
+     "value": "2026-11-11T00:00:00z"
+    }
+   ],
+   "expect": [
+    [
+     "invalid_timestamp",
+     "$.published_at"
+    ]
+   ],
+   "app": "invalid_timestamp"
+  },
+  {
+   "name": "published-at-no-seconds",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "published_at"
+     ],
+     "value": "2026-11-11T00:00Z"
+    }
+   ],
+   "expect": [
+    [
+     "invalid_timestamp",
+     "$.published_at"
+    ]
+   ],
+   "app": "invalid_timestamp"
+  },
+  {
+   "name": "published-at-empty-fraction",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "published_at"
+     ],
+     "value": "2026-11-11T00:00:00.Z"
+    }
+   ],
+   "expect": [
+    [
+     "invalid_timestamp",
+     "$.published_at"
+    ]
+   ],
+   "app": "invalid_timestamp"
+  },
+  {
+   "name": "published-at-month-13",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "published_at"
+     ],
+     "value": "2026-13-01T00:00:00Z"
+    }
+   ],
+   "expect": [
+    [
+     "invalid_timestamp",
+     "$.published_at"
+    ]
+   ],
+   "app": "invalid_timestamp"
+  },
+  {
+   "name": "published-at-year-0",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "published_at"
+     ],
+     "value": "0000-01-01T00:00:00Z"
+    }
+   ],
+   "expect": [
+    [
+     "invalid_timestamp",
+     "$.published_at"
+    ]
+   ],
+   "app": "invalid_timestamp"
+  },
+  {
+   "name": "published-at-space-separator",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "published_at"
+     ],
+     "value": "2026-11-11 00:00:00Z"
+    }
+   ],
+   "expect": [
+    [
+     "invalid_timestamp",
+     "$.published_at"
+    ]
+   ],
+   "app": "invalid_timestamp"
+  },
+  {
+   "name": "expires-at-not-a-date",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "expires_at"
+     ],
+     "value": "tomorrow"
+    }
+   ],
+   "expect": [
+    [
+     "invalid_timestamp",
+     "$.expires_at"
+    ]
+   ],
+   "app": "invalid_timestamp"
+  },
+  {
+   "name": "leap-day-2028",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "published_at"
+     ],
+     "value": "2028-02-29T12:00:00Z"
+    },
+    {
+     "op": "set",
+     "path": [
+      "expires_at"
+     ],
+     "value": "2028-03-29T12:00:00Z"
+    }
+   ],
+   "expect": [],
+   "app": "accept"
+  },
+  {
+   "name": "fractional-seconds",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "published_at"
+     ],
+     "value": "2026-11-11T00:00:00.123456Z"
+    }
+   ],
+   "expect": [],
+   "app": "accept"
+  },
+  {
+   "name": "expires-equals-published",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "expires_at"
+     ],
+     "value": "2026-11-11T00:00:00Z"
+    }
+   ],
+   "expect": [
+    [
+     "timestamp_order",
+     "$.expires_at"
+    ]
+   ],
+   "app": "timestamp_order"
+  },
+  {
+   "name": "expires-before-published",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "expires_at"
+     ],
+     "value": "2026-11-10T23:59:59Z"
+    }
+   ],
+   "expect": [
+    [
+     "timestamp_order",
+     "$.expires_at"
+    ]
+   ],
+   "app": "timestamp_order"
+  },
+  {
+   "name": "duplicate-id-version",
+   "ops": [
+    {
+     "op": "append_entry",
+     "from": 0
+    }
+   ],
+   "expect": [
+    [
+     "duplicate_entry",
+     "$.entries[1].id"
+    ]
+   ],
+   "app": "duplicate_entry"
+  },
+  {
+   "name": "duplicate-ignoring-build-metadata",
+   "ops": [
+    {
+     "op": "append_entry",
+     "from": 0,
+     "set": {
+      "version": "1.0.0+rebuild.2"
+     }
+    }
+   ],
+   "expect": [
+    [
+     "duplicate_entry",
+     "$.entries[1].id"
+    ]
+   ],
+   "app": "duplicate_entry"
+  },
+  {
+   "name": "same-id-new-version",
+   "ops": [
+    {
+     "op": "append_entry",
+     "from": 0,
+     "set": {
+      "version": "1.1.0"
+     }
+    }
+   ],
+   "expect": [],
+   "app": "accept"
+  },
+  {
+   "name": "version-two-parts",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "version"
+     ],
+     "value": "1.0"
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].version"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "version-leading-zero",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "version"
+     ],
+     "value": "01.0.0"
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].version"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "version-v-prefix",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "version"
+     ],
+     "value": "v1.0.0"
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].version"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "version-empty-prerelease",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "version"
+     ],
+     "value": "1.0.0-"
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].version"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "version-prerelease-leading-zero",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "version"
+     ],
+     "value": "1.0.0-01"
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].version"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "version-prerelease",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "version"
+     ],
+     "value": "1.0.0-alpha.1"
+    }
+   ],
+   "expect": [],
+   "app": "accept"
+  },
+  {
+   "name": "engine-min-version-invalid",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "engine_min_version"
+     ],
+     "value": "0.1"
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].engine_min_version"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "id-uppercase",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "id"
+     ],
+     "value": "Org.Asciiwall.Alpha"
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].id"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "id-one-segment",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "id"
+     ],
+     "value": "alpha"
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].id"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "id-double-dot",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "id"
+     ],
+     "value": "org..alpha"
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].id"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "id-underscore",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "id"
+     ],
+     "value": "org.ascii_wall"
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].id"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "tag-uppercase",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "tags"
+     ],
+     "value": [
+      "Ambient"
+     ]
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].tags[0]"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "tag-double-hyphen",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "tags"
+     ],
+     "value": [
+      "a--b"
+     ]
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].tags[0]"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "tag-space",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "tags"
+     ],
+     "value": [
+      "deep space"
+     ]
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].tags[0]"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "tag-duplicate",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "tags"
+     ],
+     "value": [
+      "fixture",
+      "fixture"
+     ]
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].tags[1]"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "feature-uppercase",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "features_required"
+     ],
+     "value": [
+      "scene-v1",
+      "Scene-Event"
+     ]
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].features_required[1]"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "capability-overlap",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "capabilities_required"
+     ],
+     "value": [
+      "pointer-position"
+     ]
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].capabilities_optional"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "scene-without-scene-v1",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "features_required"
+     ],
+     "value": []
+    }
+   ],
+   "expect": [
+    [
+     "source_feature_mismatch",
+     "$.entries[0].features_required"
+    ]
+   ],
+   "app": "source_feature_mismatch"
+  },
+  {
+   "name": "image-with-scene-v1",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "source_kind"
+     ],
+     "value": "image"
+    }
+   ],
+   "expect": [
+    [
+     "source_feature_mismatch",
+     "$.entries[0].features_required"
+    ]
+   ],
+   "app": "source_feature_mismatch"
+  },
+  {
+   "name": "control-character-in-name",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "name"
+     ],
+     "value": "Alpha\u0007Fixture"
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].name"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "control-character-in-summary",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "summary"
+     ],
+     "value": "line one\nline two"
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].summary"
+    ]
+   ],
+   "app": "schema_violation"
+  },
+  {
+   "name": "url-userinfo",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "package",
+      "url"
+     ],
+     "value": "https://user:token@github.com/Astraive/asciiwall-library/releases/download/fixtures-1/a.asciiwall"
+    }
+   ],
+   "expect": [
+    [
+     "invalid_url",
+     "$.entries[0].package.url"
+    ]
+   ],
+   "app": "invalid_url"
+  },
+  {
+   "name": "url-whitespace",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "package",
+      "url"
+     ],
+     "value": "https://github.com/Astraive/asciiwall-library/releases/download/fixtures-1/a b.asciiwall"
+    }
+   ],
+   "expect": [
+    [
+     "invalid_url",
+     "$.entries[0].package.url"
+    ]
+   ],
+   "app": "invalid_url"
+  },
+  {
+   "name": "url-backslash",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "package",
+      "url"
+     ],
+     "value": "https://github.com\\Astraive/asciiwall-library/releases/download/fixtures-1/a.asciiwall"
+    }
+   ],
+   "expect": [
+    [
+     "invalid_url",
+     "$.entries[0].package.url"
+    ]
+   ],
+   "app": "invalid_url"
+  },
+  {
+   "name": "url-no-host",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "package",
+      "url"
+     ],
+     "value": "https:///Astraive/a.asciiwall"
+    }
+   ],
+   "expect": [
+    [
+     "invalid_url",
+     "$.entries[0].package.url"
+    ]
+   ],
+   "app": "invalid_url"
+  },
+  {
+   "name": "url-non-ascii",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "package",
+      "url"
+     ],
+     "value": "https://github.com/Astraive/asciiwall-library/releases/download/fixtures-1/\u00e4.asciiwall"
+    }
+   ],
+   "expect": [
+    [
+     "invalid_url",
+     "$.entries[0].package.url"
+    ]
+   ],
+   "app": "invalid_url"
+  },
+  {
+   "name": "url-file-scheme",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "package",
+      "url"
+     ],
+     "value": "file:///C:/Users/creator/alpha.asciiwall"
+    }
+   ],
+   "expect": [
+    [
+     "schema_violation",
+     "$.entries[0].package.url"
+    ]
+   ],
+   "app": "invalid_url"
+  },
+  {
+   "name": "url-loopback-v4",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "package",
+      "url"
+     ],
+     "value": "https://127.0.0.1/a.asciiwall"
+    }
+   ],
+   "expect": [
+    [
+     "private_address",
+     "$.entries[0].package.url"
+    ]
+   ],
+   "app": "accept"
+  },
+  {
+   "name": "url-private-v4",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "package",
+      "url"
+     ],
+     "value": "https://192.168.1.10/a.asciiwall"
+    }
+   ],
+   "expect": [
+    [
+     "private_address",
+     "$.entries[0].package.url"
+    ]
+   ],
+   "app": "accept"
+  },
+  {
+   "name": "url-rfc1918-10",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "package",
+      "url"
+     ],
+     "value": "https://10.0.0.5/a.asciiwall"
+    }
+   ],
+   "expect": [
+    [
+     "private_address",
+     "$.entries[0].package.url"
+    ]
+   ],
+   "app": "accept"
+  },
+  {
+   "name": "url-link-local-metadata",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "package",
+      "url"
+     ],
+     "value": "https://169.254.169.254/latest/meta-data"
+    }
+   ],
+   "expect": [
+    [
+     "private_address",
+     "$.entries[0].package.url"
+    ]
+   ],
+   "app": "accept"
+  },
+  {
+   "name": "url-cgnat",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "package",
+      "url"
+     ],
+     "value": "https://100.64.0.1/a.asciiwall"
+    }
+   ],
+   "expect": [
+    [
+     "private_address",
+     "$.entries[0].package.url"
+    ]
+   ],
+   "app": "accept"
+  },
+  {
+   "name": "url-loopback-v6",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "package",
+      "url"
+     ],
+     "value": "https://[::1]/a.asciiwall"
+    }
+   ],
+   "expect": [
+    [
+     "private_address",
+     "$.entries[0].package.url"
+    ]
+   ],
+   "app": "accept"
+  },
+  {
+   "name": "url-ula-v6",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "package",
+      "url"
+     ],
+     "value": "https://[fd00::1]/a.asciiwall"
+    }
+   ],
+   "expect": [
+    [
+     "private_address",
+     "$.entries[0].package.url"
+    ]
+   ],
+   "app": "accept"
+  },
+  {
+   "name": "url-v4-mapped-private",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "package",
+      "url"
+     ],
+     "value": "https://[::ffff:192.168.0.1]/a.asciiwall"
+    }
+   ],
+   "expect": [
+    [
+     "private_address",
+     "$.entries[0].package.url"
+    ]
+   ],
+   "app": "accept"
+  },
+  {
+   "name": "url-public-ip-literal",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "package",
+      "url"
+     ],
+     "value": "https://8.8.8.8/a.asciiwall"
+    }
+   ],
+   "expect": [
+    [
+     "private_address",
+     "$.entries[0].package.url"
+    ]
+   ],
+   "app": "accept"
+  },
+  {
+   "name": "url-localhost",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "package",
+      "url"
+     ],
+     "value": "https://localhost/a.asciiwall"
+    }
+   ],
+   "expect": [
+    [
+     "private_address",
+     "$.entries[0].package.url"
+    ]
+   ],
+   "app": "accept"
+  },
+  {
+   "name": "url-dot-local",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "package",
+      "url"
+     ],
+     "value": "https://nas.local/a.asciiwall"
+    }
+   ],
+   "expect": [
+    [
+     "private_address",
+     "$.entries[0].package.url"
+    ]
+   ],
+   "app": "accept"
+  },
+  {
+   "name": "url-single-label",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "package",
+      "url"
+     ],
+     "value": "https://intranet/a.asciiwall"
+    }
+   ],
+   "expect": [
+    [
+     "private_address",
+     "$.entries[0].package.url"
+    ]
+   ],
+   "app": "accept"
+  },
+  {
+   "name": "url-decimal-host",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "package",
+      "url"
+     ],
+     "value": "https://3232235777/a.asciiwall"
+    }
+   ],
+   "expect": [
+    [
+     "private_address",
+     "$.entries[0].package.url"
+    ]
+   ],
+   "app": "accept"
+  },
+  {
+   "name": "url-other-host",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "package",
+      "url"
+     ],
+     "value": "https://example.com/asciiwall/a.asciiwall"
+    }
+   ],
+   "expect": [
+    [
+     "unapproved_origin",
+     "$.entries[0].package.url"
+    ]
+   ],
+   "app": "accept"
+  },
+  {
+   "name": "url-other-repo",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "package",
+      "url"
+     ],
+     "value": "https://github.com/attacker/asciiwall-library/releases/download/v1/a.asciiwall"
+    }
+   ],
+   "expect": [
+    [
+     "unapproved_origin",
+     "$.entries[0].package.url"
+    ]
+   ],
+   "app": "accept"
+  },
+  {
+   "name": "url-repo-page-not-release",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "package",
+      "url"
+     ],
+     "value": "https://github.com/Astraive/asciiwall-library/blob/main/a.asciiwall"
+    }
+   ],
+   "expect": [
+    [
+     "unapproved_origin",
+     "$.entries[0].package.url"
+    ]
+   ],
+   "app": "accept"
+  },
+  {
+   "name": "url-query-string",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "package",
+      "url"
+     ],
+     "value": "https://github.com/Astraive/asciiwall-library/releases/download/fixtures-1/a.asciiwall?token=1"
+    }
+   ],
+   "expect": [
+    [
+     "unapproved_origin",
+     "$.entries[0].package.url"
+    ]
+   ],
+   "app": "accept"
+  },
+  {
+   "name": "url-fragment",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "package",
+      "url"
+     ],
+     "value": "https://github.com/Astraive/asciiwall-library/releases/download/fixtures-1/a.asciiwall#x"
+    }
+   ],
+   "expect": [
+    [
+     "unapproved_origin",
+     "$.entries[0].package.url"
+    ]
+   ],
+   "app": "accept"
+  },
+  {
+   "name": "url-dot-segments",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "package",
+      "url"
+     ],
+     "value": "https://github.com/Astraive/asciiwall-library/releases/download/../../attacker/x.asciiwall"
+    }
+   ],
+   "expect": [
+    [
+     "unapproved_origin",
+     "$.entries[0].package.url"
+    ]
+   ],
+   "app": "accept"
+  },
+  {
+   "name": "url-lookalike-host",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "package",
+      "url"
+     ],
+     "value": "https://github.com.evil.example/Astraive/asciiwall-library/releases/download/fixtures-1/a.asciiwall"
+    }
+   ],
+   "expect": [
+    [
+     "unapproved_origin",
+     "$.entries[0].package.url"
+    ]
+   ],
+   "app": "accept"
+  },
+  {
+   "name": "url-explicit-port",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "package",
+      "url"
+     ],
+     "value": "https://github.com:8443/Astraive/asciiwall-library/releases/download/fixtures-1/a.asciiwall"
+    }
+   ],
+   "expect": [
+    [
+     "unapproved_origin",
+     "$.entries[0].package.url"
+    ]
+   ],
+   "app": "accept"
+  },
+  {
+   "name": "url-uppercase-host-approved",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "package",
+      "url"
+     ],
+     "value": "https://GitHub.com/Astraive/asciiwall-library/releases/download/fixtures-1/a.asciiwall"
+    }
+   ],
+   "expect": [],
+   "app": "accept"
+  },
+  {
+   "name": "placeholder-example-invalid",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "package",
+      "url"
+     ],
+     "value": "https://example.invalid/asciiwall/a.asciiwall"
+    }
+   ],
+   "expect": [
+    [
+     "placeholder_artifact",
+     "$.entries[0].package"
+    ]
+   ],
+   "app": "accept"
+  },
+  {
+   "name": "placeholder-repeated-hash",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "preview",
+      "sha256"
+     ],
+     "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   ],
+   "expect": [
+    [
+     "placeholder_artifact",
+     "$.entries[0].preview"
+    ]
+   ],
+   "app": "accept"
+  },
+  {
+   "name": "placeholder-allowed-structurally",
+   "policy": "structural",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "package",
+      "url"
+     ],
+     "value": "https://example.invalid/asciiwall/a.asciiwall"
+    }
+   ],
+   "expect": [],
+   "app": "accept"
+  },
+  {
+   "name": "unknown-capability",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "capabilities_optional"
+     ],
+     "value": [
+      "telepathy"
+     ]
+    }
+   ],
+   "expect": [
+    [
+     "unknown_capability",
+     "$.entries[0]"
+    ]
+   ],
+   "app": "accept"
+  },
+  {
+   "name": "entries-unsorted",
+   "ops": [
+    {
+     "op": "append_entry",
+     "from": 0,
+     "set": {
+      "id": "org.asciiwall.fixtures.aardvark"
+     }
+    }
+   ],
+   "expect": [
+    [
+     "entry_order",
+     "$.entries[1]"
+    ]
+   ],
+   "app": "accept"
+  },
+  {
+   "name": "entries-version-order",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "entries",
+      0,
+      "version"
+     ],
+     "value": "2.0.0"
+    },
+    {
+     "op": "append_entry",
+     "from": 0,
+     "set": {
+      "version": "1.10.0"
+     }
+    }
+   ],
+   "expect": [
+    [
+     "entry_order",
+     "$.entries[1]"
+    ]
+   ],
+   "app": "accept"
+  },
+  {
+   "name": "rollback",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "sequence"
+     ],
+     "value": 4
+    }
+   ],
+   "accepted_sequence": 5,
+   "expect": [
+    [
+     "rollback",
+     "$.sequence"
+    ]
+   ],
+   "app": "rollback"
+  },
+  {
+   "name": "same-sequence-accepted",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "sequence"
+     ],
+     "value": 5
+    }
+   ],
+   "accepted_sequence": 5,
+   "expect": [],
+   "app": "accept"
+  },
+  {
+   "name": "freshness-fresh",
+   "now": "2026-11-20T00:00:00Z",
+   "freshness": "fresh",
+   "expect": [],
+   "app": "accept"
+  },
+  {
+   "name": "freshness-expired-browsable",
+   "now": "2026-12-11T00:00:00Z",
+   "freshness": "expired",
+   "expect": [],
+   "app": "accept"
+  },
+  {
+   "name": "freshness-not-yet-published",
+   "now": "2026-11-10T00:00:00Z",
+   "freshness": "not-yet-published",
+   "expect": [],
+   "app": "accept"
+  }
+ ]
+}

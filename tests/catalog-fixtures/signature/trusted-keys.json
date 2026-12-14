@@ -1,0 +1,13 @@
+{
+  "trust_version": 1,
+  "keys": [
+    {
+      "key_id": "org.asciiwall.library.test-catalog-1",
+      "public_key": "6252a7270f1e448e09f1ac9584430bc861032269cd8027f2eaf413a2fadcf87b",
+      "purpose": "catalog",
+      "status": "nonproduction",
+      "seed": "174ca589ceab4dfc7f2035e4d8f5c2f0a8a21e18db27b428a898bc5fa322b215",
+      "note": "Nonproduction test key for CAT-005 vectors only. Its seed is public; it must never be trusted by a shipped client."
+    }
+  ]
+}

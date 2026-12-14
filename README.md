@@ -36,7 +36,7 @@ Those 36 rows are **design briefs only**, not published wallpapers, downloaded m
 - `.editorconfig`, `.gitattributes`, `.gitignore` — cross-platform LF/UTF-8 formatting and defensive ignore rules
 - `.github/` — issue forms, default & art PR templates, `CODEOWNERS`, release notes config, weekly Actions Dependabot, and least-privileged SHA-pinned CI workflows
 - `.githooks/` — opt-in local `pre-commit` and `commit-msg` hooks plus `.githooks/install.ps1`
-- `scripts/` — standalone stdlib checkers: `check-repository.py`, `check-recipe.py` (draft recipes and intake rejection codes), `verify-engine.py` (reviewed engine pin), `check-license-policy.py` (license decision table), `check-gate-signoff.py` (milestone gate records), `check-conventions.py`, `check-powershell.ps1`
+- `scripts/` — standalone stdlib checkers: `check-repository.py`, `check-recipe.py` (draft recipes and intake rejection codes), `verify-engine.py` (reviewed engine pin), `check-license-policy.py` (license decision table), `check-gate-signoff.py` (milestone gate records), `validate-catalog.py` and `catalog-signature.py` (static catalog structure, semantics and detached signatures), `app-conformance.py` (replays the catalog corpora through the pinned application verifier), `check-conventions.py`, `check-powershell.ps1`
 - `schemas/engine-schema-lock.json` — the reviewed `Astraive/asciiwall` engine pin: source commit, version, schema digests, executable digests and packer interface status (`LIB-002`)
 - `licenses/repository-metadata-license.txt` — the metadata license, which never relicenses assets (`LLEG-001`)
 - `tests/` — stdlib unit suite plus `catalog-fixtures/engine-pin/` and `license-fixtures/policy/`
@@ -62,6 +62,8 @@ Once the pinned engine's `package pack`, `package validate` and `bake` pass libr
 | [docs/quality-requirements.md](docs/quality-requirements.md) | Current CI checks, fail-closed missing-engine rules, hard budgets, and hardware evidence |
 | [docs/licensing-and-review.md](docs/licensing-and-review.md) | Separate rights layers, asset ledgers, human curation, moderation, and takedowns |
 | [docs/release-process.md](docs/release-process.md) | Immutable releases, static catalog schema, Ed25519 signature profile, and key custody |
+| [docs/catalog-format.md](docs/catalog-format.md) | Closed draft catalog schema, bounded semantic validation, curated origin policy and application conformance (`CAT-001`, `CAT-002`) |
+| [docs/signing-profile.md](docs/signing-profile.md) | Exact-byte detached `ed25519` catalog signatures, rollback and expiry semantics, and shared vectors (`CAT-005`) |
 
 ## Upstream Reference Specifications (`Astraive/asciiwall`)
 

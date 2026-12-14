@@ -1,0 +1,249 @@
+#!/usr/bin/env python3
+"""Replay the library catalog corpora through the pinned application verifier (CAT-001/002/005).
+
+The library validates catalogs with stdlib Python (``scripts/validate-catalog.py`` and
+``scripts/catalog-signature.py``); the application verifies them with ``ascii_library::verify_catalog``
+in ``Astraive/asciiwall``. This tool proves the two agree byte for byte:
+
+1. the engine checkout must sit exactly at the reviewed commit in ``schemas/engine-schema-lock.json``
+   with no local changes to the crates it compiles (``E-PIN-MISMATCH`` / ``E-PIN-DIRTY`` otherwise);
+2. it builds ``tests/app-conformance`` (a small Rust harness) against that checkout's
+   ``ascii-library`` crate, offline, with the checkout's ``Cargo.lock`` and toolchain file;
+3. it feeds every CAT-005 signature vector and every CAT-001/CAT-002 corpus case to the harness and
+   compares the application's result with the expectation recorded in the fixtures (``expect`` for
+   signature vectors, ``app`` for the corpora).
+
+It runs only maintainer-side: CI on untrusted pull requests never needs a sibling checkout. Use
+``--receipt`` to write a JSON record of the run (engine commit, case counts, digests of every input
+file and of the harness output) for gate evidence.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+HARNESS = ROOT / "tests" / "app-conformance"
+FIXTURES = ROOT / "tests" / "catalog-fixtures"
+LOCK = ROOT / "schemas" / "engine-schema-lock.json"
+COMPILED_PATHS = ("crates/ascii-library", "crates/ascii-package", "crates/ascii-core", "Cargo.lock", "rust-toolchain.toml")
+PAD_THRESHOLD = 1 << 20
+
+
+class ConformanceError(Exception):
+    def __init__(self, code: str, message: str) -> None:
+        super().__init__(f"{code}: {message}")
+        self.code = code
+
+
+def _git(checkout: Path, *args: str) -> str:
+    env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+    done = subprocess.run(["git", "-C", str(checkout), *args], capture_output=True, text=True, env=env, timeout=120)
+    if done.returncode != 0:
+        raise ConformanceError("E-PIN-GIT", f"git {' '.join(args)} failed: {done.stderr.strip()[:200]}")
+    return done.stdout
+
+
+def check_checkout(checkout: Path) -> str:
+    lock = json.loads(LOCK.read_text(encoding="utf-8"))
+    pinned = lock["engine"]["commit"]
+    head = _git(checkout, "rev-parse", "HEAD").strip()
+    if head != pinned:
+        raise ConformanceError("E-PIN-MISMATCH", f"engine checkout is at {head[:12]}, the reviewed pin is {pinned[:12]}")
+    dirty = _git(checkout, "status", "--porcelain", "--", *COMPILED_PATHS).strip()
+    if dirty:
+        raise ConformanceError("E-PIN-DIRTY", f"engine checkout has local changes in compiled paths: {dirty[:200]}")
+    return pinned
+
+
+def _load(name: str):
+    sys.path.insert(0, str(ROOT / "tests"))
+    try:
+        return __import__(name)
+    finally:
+        sys.path.pop(0)
+
+
+def _compact(raw: bytes) -> dict[str, Any]:
+    if len(raw) > PAD_THRESHOLD and raw.endswith(b" "):
+        stripped = raw.rstrip(b" ")
+        return {"catalog_hex": stripped.hex(), "pad_to": len(raw)}
+    return {"catalog_hex": raw.hex()}
+
+
+def collect_cases() -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """Returns harness input plus the expectation for every case."""
+    vectors_module = _load("_signature_vectors")
+    cases_module = _load("_catalog_cases")
+    validate = _load_script("validate-catalog.py")
+    keys_doc = json.loads((FIXTURES / "signature" / "trusted-keys.json").read_text(encoding="utf-8"))
+    keys = [{"key_id": k["key_id"], "public_hex": k["public_key"], "seed_hex": k["seed"]} for k in keys_doc["keys"]]
+    vectors = json.loads((FIXTURES / "signature" / "vectors.json").read_text(encoding="utf-8"))["vectors"]
+    signed_catalog_id = vectors_module.catalog_document()["catalog_id"]
+    cases: list[dict[str, Any]] = []
+    expected: list[dict[str, Any]] = []
+    for vector in vectors:
+        case: dict[str, Any] = {"name": f"signature/{vector['name']}", "catalog_hex": vector["catalog_hex"],
+                                "envelope_hex": vector["envelope_hex"]}
+        if "catalog_pad_to" in vector:
+            case["pad_to"] = vector["catalog_pad_to"]
+        if "accepted_sequence" in vector:
+            case["accepted_catalog_id"], case["accepted_sequence"] = signed_catalog_id, vector["accepted_sequence"]
+        if "now" in vector:
+            case["now_unix"] = validate.parse_utc(vector["now"])
+        cases.append(case)
+        want: dict[str, Any] = {"result": vector["expect"]}
+        if vector["expect"] != "accept":
+            want["location"] = vector["location"]
+        if "freshness" in vector:
+            want["freshness"], want["remote_install"] = vector["freshness"], vector["remote_install"]
+        expected.append(want)
+    for corpus in ("schema", "semantic"):
+        base, corpus_cases = cases_module.load_corpus(corpus)
+        for item in corpus_cases:
+            raw = cases_module.materialize(base, item)
+            case = {"name": f"{corpus}/{item['name']}", **_compact(raw)}
+            if "accepted_sequence" in item:
+                try:
+                    catalog_id = json.loads(raw.decode("utf-8"))["catalog_id"]
+                except (UnicodeError, ValueError, KeyError, TypeError):
+                    catalog_id = base["catalog_id"]
+                case["accepted_catalog_id"], case["accepted_sequence"] = catalog_id, item["accepted_sequence"]
+            cases.append(case)
+            expected.append({"result": item["app"]})
+    return {"keys": keys, "cases": cases}, expected
+
+
+def _load_script(filename: str):
+    import importlib.util
+
+    name = filename.removesuffix(".py").replace("-", "_")
+    if name in sys.modules:
+        return sys.modules[name]
+    spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / filename)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+def build_harness(checkout: Path, work: Path) -> Path:
+    project = work / "project"
+    if project.exists():
+        shutil.rmtree(project)
+    (project / "src").mkdir(parents=True)
+    shutil.copyfile(HARNESS / "src" / "main.rs", project / "src" / "main.rs")
+    shutil.copyfile(checkout / "Cargo.lock", project / "Cargo.lock")
+    if (checkout / "rust-toolchain.toml").is_file():
+        shutil.copyfile(checkout / "rust-toolchain.toml", project / "rust-toolchain.toml")
+    library = (checkout / "crates" / "ascii-library").resolve().as_posix()
+    (project / "Cargo.toml").write_text(
+        "[package]\n"
+        'name = "asciiwall-library-app-conformance"\n'
+        'version = "0.0.0"\n'
+        'edition = "2024"\n'
+        "publish = false\n\n"
+        "[dependencies]\n"
+        f'ascii-library = {{ path = "{library}" }}\n'
+        'base64 = "=0.22.1"\n'
+        'ed25519-dalek = { version = "=2.2.0", default-features = false, features = ["std"] }\n'
+        'serde_json = "=1.0.149"\n\n'
+        "[workspace]\n",
+        encoding="utf-8",
+    )
+    env = dict(os.environ)
+    env["CARGO_TARGET_DIR"] = str(work / "target")
+    env.setdefault("CARGO_BUILD_JOBS", "4")
+    done = subprocess.run(["cargo", "build", "--release", "--offline", "--quiet"], cwd=project, env=env,
+                          capture_output=True, text=True, timeout=3600)
+    if done.returncode != 0:
+        raise ConformanceError("E-HARNESS-BUILD", done.stderr.strip()[-2000:])
+    binary = work / "target" / "release" / ("asciiwall-library-app-conformance" + (".exe" if os.name == "nt" else ""))
+    if not binary.is_file():
+        raise ConformanceError("E-HARNESS-BUILD", f"harness binary missing at {binary}")
+    return binary
+
+
+def compare(results: list[dict[str, Any]], cases: list[dict[str, Any]], expected: list[dict[str, Any]]) -> list[str]:
+    failures: list[str] = []
+    if len(results) != len(cases):
+        return [f"harness returned {len(results)} results for {len(cases)} cases"]
+    for case, want, got in zip(cases, expected, results):
+        for key, value in want.items():
+            if got.get(key) != value:
+                failures.append(f"{case['name']}: {key} expected {value!r}, application gave {got.get(key)!r}")
+    return failures
+
+
+def _sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def main(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--engine-checkout", type=Path, required=True, help="Astraive/asciiwall checkout at the pinned commit")
+    parser.add_argument("--work-dir", type=Path, default=ROOT / "target" / "app-conformance",
+                        help="scratch directory for the harness build (default: target/app-conformance)")
+    parser.add_argument("--receipt", type=Path, help="write a JSON evidence record of the run")
+    args = parser.parse_args(argv)
+    try:
+        commit = check_checkout(args.engine_checkout)
+        harness_input, expected = collect_cases()
+        args.work_dir.mkdir(parents=True, exist_ok=True)
+        binary = build_harness(args.engine_checkout, args.work_dir)
+        cases_path = args.work_dir / "cases.json"
+        cases_path.write_text(json.dumps(harness_input), encoding="utf-8")
+        done = subprocess.run([str(binary), str(cases_path)], capture_output=True, text=True, timeout=600)
+        if done.returncode != 0:
+            raise ConformanceError("E-HARNESS-RUN", done.stderr.strip()[-2000:])
+        results = json.loads(done.stdout)
+    except ConformanceError as exc:
+        print(f"FAIL {exc}", file=sys.stderr)
+        return 1
+    failures = compare(results, harness_input["cases"], expected)
+    for failure in failures:
+        print(f"MISMATCH {failure}", file=sys.stderr)
+    counts: dict[str, int] = {}
+    for case in harness_input["cases"]:
+        group = case["name"].split("/", 1)[0]
+        counts[group] = counts.get(group, 0) + 1
+    if args.receipt:
+        receipt = {
+            "receipt_version": 1,
+            "kind": "library-app-catalog-conformance",
+            "engine": {"repository": "Astraive/asciiwall", "commit": commit, "crate": "ascii-library",
+                       "entry_point": "ascii_library::verify_catalog"},
+            "inputs": {
+                path: _sha256(ROOT / path)
+                for path in (
+                    "tests/catalog-fixtures/signature/vectors.json",
+                    "tests/catalog-fixtures/signature/trusted-keys.json",
+                    "tests/catalog-fixtures/schema/cases.json",
+                    "tests/catalog-fixtures/semantic/cases.json",
+                    "tests/app-conformance/src/main.rs",
+                )
+            },
+            "cases": counts,
+            "mismatches": failures,
+            "results_sha256": hashlib.sha256(done.stdout.encode("utf-8")).hexdigest(),
+            "result": "pass" if not failures else "fail",
+        }
+        args.receipt.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+    if failures:
+        print(f"FAIL: {len(failures)} mismatch(es) between the library fixtures and ascii-library at {commit[:12]}.",
+              file=sys.stderr)
+        return 1
+    summary = ", ".join(f"{count} {group}" for group, count in sorted(counts.items()))
+    print(f"PASS: ascii-library::verify_catalog at {commit[:12]} agrees with every library expectation ({summary}).")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

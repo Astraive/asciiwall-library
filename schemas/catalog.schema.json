@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:asciiwall:schema:catalog:1.0",
+  "$comment": "DRAFT. Extracted verbatim (structure only) from Astraive/asciiwall docs/library/catalog-and-index-schema.md at commit 4ab448608423ba2f4a3e281c950f6f1c6847ba69, section 'Catalog schema' (CAT-001). It stays draft until the engine/library conformance gate (LQA-L1). Passing this schema proves shape only: never trust, freshness, rights or package safety. Semantic rules beyond JSON Schema live in scripts/validate-catalog.py.",
+  "title": "AsciiWall draft static catalog 1.0",
+  "type": "object",
+  "properties": {
+    "catalog_version": {
+      "const": "1.0"
+    },
+    "catalog_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "published_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "source_kind": {
+            "enum": [
+              "scene",
+              "image",
+              "video",
+              "ascii-clip",
+              "rendered-video"
+            ]
+          },
+          "license": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "authors": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            },
+            "maxItems": 16,
+            "minItems": 1
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            },
+            "maxItems": 16,
+            "minItems": 0
+          },
+          "engine_min_version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "features_required": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "maxItems": 32,
+            "minItems": 0
+          },
+          "capabilities_required": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "maxItems": 16,
+            "minItems": 0
+          },
+          "capabilities_optional": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "maxItems": 16,
+            "minItems": 0
+          },
+          "package": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string",
+                "pattern": "^https://",
+                "maxLength": 2048
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1073741824
+              }
+            },
+            "required": [
+              "url",
+              "sha256",
+              "size"
+            ],
+            "additionalProperties": false
+          },
+          "preview": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string",
+                "pattern": "^https://",
+                "maxLength": 2048
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1073741824
+              }
+            },
+            "required": [
+              "url",
+              "sha256",
+              "size"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "name",
+          "summary",
+          "source_kind",
+          "license",
+          "authors",
+          "tags",
+          "engine_min_version",
+          "features_required",
+          "capabilities_required",
+          "capabilities_optional",
+          "package"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 10000,
+      "minItems": 0
+    }
+  },
+  "required": [
+    "catalog_version",
+    "catalog_id",
+    "sequence",
+    "published_at",
+    "expires_at",
+    "entries"
+  ],
+  "additionalProperties": false
+}

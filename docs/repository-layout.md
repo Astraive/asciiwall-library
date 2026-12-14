@@ -29,7 +29,9 @@ This table is the contract for every path in `Astraive/asciiwall-library` (`LIB-
 | `licenses/repository-metadata-license.txt` | Policy: license for repository metadata. It never relicenses assets | Maintainers | [license policy](license-policy.md) | Present |
 | `README.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `SUPPORT.md`, `GOVERNANCE.md`, `LICENSE`, `docs/` | Policy and documentation | Maintainers | `scripts/check-repository.py` | Present |
 | `scripts/` | Tooling: stdlib checkers and verifiers | Maintainers | `tests/` unit suite | Present |
-| `tests/catalog-fixtures/` | Test fixture: engine-pin and future catalog fixtures | Maintainers | `tests/test_verify_engine.py` | Present (`engine-pin/`) |
+| `tests/catalog-fixtures/` | Test fixture: engine-pin fixtures and the catalog schema, semantic and signature corpora | Maintainers | `tests/test_verify_engine.py`, `tests/test_catalog_validation.py`, `tests/test_catalog_signature.py`, `scripts/app-conformance.py` | Present (`engine-pin/`, `schema/`, `semantic/`, `signature/`) |
+| `schemas/catalog.schema.json`, `schemas/approved-origins.json` | Policy: closed draft catalog 1.0 schema and reviewed static artifact origins | Maintainers | `scripts/validate-catalog.py` | Present (draft until `LQA-L1`) |
+| `tests/app-conformance/` | Test fixture: Rust harness replaying the catalog corpora through `ascii_library::verify_catalog` | Maintainers | `scripts/app-conformance.py` (maintainer-side, needs the pinned engine checkout) | Present |
 | `tests/license-fixtures/` | Test fixture: license policy decision cases | Maintainers | `scripts/check-license-policy.py` | Present (`policy/`) |
 | `reviews/gates/<milestone>/signoff.json` | Review record: milestone gate evidence and named reviewer | Named reviewer | `scripts/check-gate-signoff.py` | Present (`L0`, blocked until reviewed) |
 | `.github/workflows/repository-checks.yml`, `security-analysis.yml` | Tooling: **validation** workflows. They run on untrusted pull requests with `contents: read`, no secrets and no `pull_request_target` | Maintainers | `scripts/check-repository.py` workflow policy | Present |
