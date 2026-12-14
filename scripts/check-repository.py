@@ -349,6 +349,9 @@ def check_foundation_contracts(errors: list[str]) -> list[str]:
     compat_errors, compat_notes = load_script("check-compatibility.py").check()
     errors.extend(f"compatibility matrix: {error}" for error in compat_errors)
     notes.extend(compat_notes)
+    moderation_errors, moderation_notes = load_script("check-moderation.py").check()
+    errors.extend(f"moderation records: {error}" for error in moderation_errors)
+    notes.extend(moderation_notes)
     return notes
 
 
