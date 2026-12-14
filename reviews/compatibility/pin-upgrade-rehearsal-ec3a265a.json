@@ -1,0 +1,294 @@
+{
+  "evidence_version": 1,
+  "kind": "library-pin-upgrade-rehearsal-evidence",
+  "ticket": "LIB-005",
+  "environment": "Windows 11 (10.0.26300) x86_64, Python 3.12, Rust 1.100.0",
+  "reviewed_pin": {
+    "commit": "4ab448608423ba2f4a3e281c950f6f1c6847ba69",
+    "executable_sha256": "be08ccb60d1b385ba0a3f4e11fe3282c06360d81ba121d63d9be1671f299357a"
+  },
+  "candidate_pin": {
+    "commit": "ec3a265a24632ef67d262206c43f7e74d7c01356",
+    "executable_sha256": "558682e958ee068dac5bfe47a5520a29d7cf886e975ed14a28f371a9fa6faa28",
+    "executable_size": 18061312,
+    "build": "python scripts/build-engine.py --engine-checkout <asciiwall@ec3a265a> --candidate",
+    "schemas": [
+      {
+        "id": "manifest-1.0",
+        "sha256": "565595130e508e74fe10caecf5c99ffb41605a309a9ae2fdb8c5892e968a6d85"
+      },
+      {
+        "id": "scene-1.0",
+        "sha256": "6382f97db056bced14c5a9732347f13bdbc6607f2eb812d2036e0618145927ed"
+      },
+      {
+        "id": "scene-1.1",
+        "sha256": "876778274c6485128e026eea16055231351c5a84205e79fed2967b629b602752"
+      },
+      {
+        "id": "scene-1.2",
+        "sha256": "4a423aca189bc25c73f4e371809ccfcded1c65731e091766bcc3fcabc3bab651"
+      },
+      {
+        "id": "scene-1.3",
+        "sha256": "d02ce7dd853c50b6dfad333987de07a39ea5596c34da95d5f621962a09c66710"
+      },
+      {
+        "id": "scene-1.4",
+        "sha256": "68ea76e9fda774ab432402a614ed73e0dbe110bffa490eb9fbd1583a8abdd87e"
+      }
+    ]
+  },
+  "procedure": [
+    "python scripts/build-library.py build wallpapers/event-horizon --engine-bin <reviewed asciiwall.exe> --out old",
+    "copy wallpapers/event-horizon twice: version 2.0.1 (same scene) and version 3.0.0 (scene and presets moved to scene_version 1.3, rights ledger digests re-reviewed)",
+    "python scripts/check-compatibility.py candidate-lock --engine-checkout <asciiwall@ec3a265a> --engine-bin <candidate asciiwall.exe> --out candidate-lock.json",
+    "python scripts/build-library.py build <2.0.1> <3.0.0> --fixture --engine-bin <candidate asciiwall.exe> --lock candidate-lock.json --out new",
+    "python scripts/check-compatibility.py rehearse --old old --new new --receipt rehearsal-receipt.json"
+  ],
+  "observations": [
+    {
+      "check": "reviewed engine refuses the newer scene version at pack time",
+      "command": "python scripts/build-library.py build <3.0.0> --fixture --engine-bin <reviewed asciiwall.exe> --out major-old",
+      "result": "refused: package.unsupported-scene-version ($.scene_version: only scene versions 1.0, 1.1 and 1.2 are supported); no archive or receipt was written"
+    },
+    {
+      "check": "unchanged recipe rebuilt by the candidate engine",
+      "command": "python scripts/build-library.py build <copy of 2.0.0> --fixture --engine-bin <candidate asciiwall.exe> --lock candidate-lock.json --out same && python scripts/check-compatibility.py identities old same",
+      "result": "identical triple deduplicates: 41b3ab4e3f22471507a40ffd974d91005aaa1fa642730e7aac784841d6f5540b (the candidate packer reproduces the published 2.0.0 bytes); a differing archive under the same version would be an integrity conflict"
+    }
+  ],
+  "rehearsal": {
+    "receipt_version": 1,
+    "kind": "library-pin-upgrade-rehearsal",
+    "old": [
+      {
+        "id": "org.asciiwall.library.event-horizon",
+        "version": "2.0.0",
+        "sha256": "41b3ab4e3f22471507a40ffd974d91005aaa1fa642730e7aac784841d6f5540b",
+        "size": 361803,
+        "engine_commit": "4ab448608423ba2f4a3e281c950f6f1c6847ba69"
+      }
+    ],
+    "new": [
+      {
+        "id": "org.asciiwall.library.event-horizon",
+        "version": "2.0.1",
+        "sha256": "c0966203324f40a2acae8727892120e1acb252142fee2729201649656db76834",
+        "size": 361803,
+        "engine_commit": "ec3a265a24632ef67d262206c43f7e74d7c01356"
+      },
+      {
+        "id": "org.asciiwall.library.event-horizon",
+        "version": "3.0.0",
+        "sha256": "9b3ec4cb867de6b713c7d34de63b6f2cd063e845efa4acf6adb71c2805aefd48",
+        "size": 361803,
+        "engine_commit": "ec3a265a24632ef67d262206c43f7e74d7c01356"
+      }
+    ],
+    "identities": {
+      "unique": 3,
+      "duplicates": [],
+      "conflicts": [],
+      "coexisting": {
+        "org.asciiwall.library.event-horizon": [
+          "2.0.0",
+          "2.0.1",
+          "3.0.0"
+        ]
+      }
+    },
+    "evaluations": [
+      {
+        "id": "org.asciiwall.library.event-horizon",
+        "version": "2.0.1",
+        "pin": "reviewed-0.1.0-4ab44860",
+        "profile": "conformance-full",
+        "importable": true,
+        "activatable": "live",
+        "fallback_only": false,
+        "reasons": []
+      },
+      {
+        "id": "org.asciiwall.library.event-horizon",
+        "version": "2.0.1",
+        "pin": "reviewed-0.1.0-4ab44860",
+        "profile": "windows-default",
+        "importable": true,
+        "activatable": "live",
+        "fallback_only": false,
+        "reasons": []
+      },
+      {
+        "id": "org.asciiwall.library.event-horizon",
+        "version": "2.0.1",
+        "pin": "reviewed-0.1.0-4ab44860",
+        "profile": "windows-observers-denied",
+        "importable": true,
+        "activatable": "live",
+        "fallback_only": false,
+        "reasons": []
+      },
+      {
+        "id": "org.asciiwall.library.event-horizon",
+        "version": "2.0.1",
+        "pin": "reviewed-0.1.0-4ab44860",
+        "profile": "limited-preview",
+        "importable": true,
+        "activatable": "live",
+        "fallback_only": false,
+        "reasons": []
+      },
+      {
+        "id": "org.asciiwall.library.event-horizon",
+        "version": "2.0.1",
+        "pin": "candidate-0.1.0-ec3a265a",
+        "profile": "conformance-full",
+        "importable": true,
+        "activatable": "live",
+        "fallback_only": false,
+        "reasons": []
+      },
+      {
+        "id": "org.asciiwall.library.event-horizon",
+        "version": "2.0.1",
+        "pin": "candidate-0.1.0-ec3a265a",
+        "profile": "windows-default",
+        "importable": true,
+        "activatable": "live",
+        "fallback_only": false,
+        "reasons": []
+      },
+      {
+        "id": "org.asciiwall.library.event-horizon",
+        "version": "2.0.1",
+        "pin": "candidate-0.1.0-ec3a265a",
+        "profile": "windows-observers-denied",
+        "importable": true,
+        "activatable": "live",
+        "fallback_only": false,
+        "reasons": []
+      },
+      {
+        "id": "org.asciiwall.library.event-horizon",
+        "version": "2.0.1",
+        "pin": "candidate-0.1.0-ec3a265a",
+        "profile": "limited-preview",
+        "importable": true,
+        "activatable": "live",
+        "fallback_only": false,
+        "reasons": []
+      },
+      {
+        "id": "org.asciiwall.library.event-horizon",
+        "version": "2.0.1",
+        "pin": "candidate-0.1.0-ec3a265a",
+        "profile": "desktop-live",
+        "importable": true,
+        "activatable": "live",
+        "fallback_only": false,
+        "reasons": []
+      },
+      {
+        "id": "org.asciiwall.library.event-horizon",
+        "version": "3.0.0",
+        "pin": "reviewed-0.1.0-4ab44860",
+        "profile": "conformance-full",
+        "importable": true,
+        "activatable": "blocked",
+        "fallback_only": true,
+        "reasons": [
+          "scene-version-unsupported"
+        ]
+      },
+      {
+        "id": "org.asciiwall.library.event-horizon",
+        "version": "3.0.0",
+        "pin": "reviewed-0.1.0-4ab44860",
+        "profile": "windows-default",
+        "importable": true,
+        "activatable": "blocked",
+        "fallback_only": true,
+        "reasons": [
+          "scene-version-unsupported"
+        ]
+      },
+      {
+        "id": "org.asciiwall.library.event-horizon",
+        "version": "3.0.0",
+        "pin": "reviewed-0.1.0-4ab44860",
+        "profile": "windows-observers-denied",
+        "importable": true,
+        "activatable": "blocked",
+        "fallback_only": true,
+        "reasons": [
+          "scene-version-unsupported"
+        ]
+      },
+      {
+        "id": "org.asciiwall.library.event-horizon",
+        "version": "3.0.0",
+        "pin": "reviewed-0.1.0-4ab44860",
+        "profile": "limited-preview",
+        "importable": true,
+        "activatable": "blocked",
+        "fallback_only": true,
+        "reasons": [
+          "scene-version-unsupported"
+        ]
+      },
+      {
+        "id": "org.asciiwall.library.event-horizon",
+        "version": "3.0.0",
+        "pin": "candidate-0.1.0-ec3a265a",
+        "profile": "conformance-full",
+        "importable": true,
+        "activatable": "live",
+        "fallback_only": false,
+        "reasons": []
+      },
+      {
+        "id": "org.asciiwall.library.event-horizon",
+        "version": "3.0.0",
+        "pin": "candidate-0.1.0-ec3a265a",
+        "profile": "windows-default",
+        "importable": true,
+        "activatable": "live",
+        "fallback_only": false,
+        "reasons": []
+      },
+      {
+        "id": "org.asciiwall.library.event-horizon",
+        "version": "3.0.0",
+        "pin": "candidate-0.1.0-ec3a265a",
+        "profile": "windows-observers-denied",
+        "importable": true,
+        "activatable": "live",
+        "fallback_only": false,
+        "reasons": []
+      },
+      {
+        "id": "org.asciiwall.library.event-horizon",
+        "version": "3.0.0",
+        "pin": "candidate-0.1.0-ec3a265a",
+        "profile": "limited-preview",
+        "importable": true,
+        "activatable": "live",
+        "fallback_only": false,
+        "reasons": []
+      },
+      {
+        "id": "org.asciiwall.library.event-horizon",
+        "version": "3.0.0",
+        "pin": "candidate-0.1.0-ec3a265a",
+        "profile": "desktop-live",
+        "importable": true,
+        "activatable": "live",
+        "fallback_only": false,
+        "reasons": []
+      }
+    ],
+    "findings": [],
+    "result": "pass"
+  }
+}

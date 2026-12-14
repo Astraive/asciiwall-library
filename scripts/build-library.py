@@ -551,7 +551,8 @@ def build_one(recipe: Path, engine: Engine, work: Path, cache: Path, allow_fixtu
     curation = curation_gate(recipe, allow_fixture)
     desc = strict_json(read_regular_file(recipe / DESCRIPTOR, MAX_DESCRIPTOR_BYTES, DESCRIPTOR), DESCRIPTOR)
     slug = desc["id"].rsplit(".", 1)[-1] if isinstance(desc, dict) and isinstance(desc.get("id"), str) else recipe.name
-    scratch = work / ".scratch" / slug
+    # Versions of one package may share a release (pin-upgrade rehearsals, LIB-005): scratch per version.
+    scratch = work / ".scratch" / f"{slug}-{desc['version'] if isinstance(desc, dict) else 'unknown'}"
     resolved, resolution = resolve_inputs(recipe, scratch / "resolved", cache)
     plan = build_plan(recipe, resolved)
     source = scratch / "source"

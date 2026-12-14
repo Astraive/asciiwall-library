@@ -212,6 +212,21 @@ class IdentityAndRehearsalTests(unittest.TestCase):
         self.assertEqual(compat.main(["identities", str(a), str(b)]), 1)
 
 
+class RehearsalEvidenceTests(unittest.TestCase):
+    def test_committed_rehearsal_passed_and_kept_prior_versions(self) -> None:
+        evidence = json.loads((ROOT / "reviews" / "compatibility" / "pin-upgrade-rehearsal-ec3a265a.json").read_text(encoding="utf-8"))
+        rehearsal = evidence["rehearsal"]
+        self.assertEqual(rehearsal["result"], "pass")
+        self.assertEqual(rehearsal["findings"], [])
+        self.assertEqual(rehearsal["identities"]["coexisting"]["org.asciiwall.library.event-horizon"], ["2.0.0", "2.0.1", "3.0.0"])
+        self.assertEqual({r["engine_commit"] for r in rehearsal["old"]}, {lock()["engine"]["commit"]})
+        self.assertEqual({r["engine_commit"] for r in rehearsal["new"]}, {evidence["candidate_pin"]["commit"]})
+        doc = compat.load_matrix()
+        self.assertIn(evidence["candidate_pin"]["commit"], {p["commit"] for p in doc["pins"]})
+        newer = [e for e in rehearsal["evaluations"] if e["version"] == "3.0.0"]
+        self.assertTrue(all(e["activatable"] == ("blocked" if e["pin"] == REVIEWED else "live") for e in newer))
+
+
 class CandidateBuildTests(unittest.TestCase):
     def test_candidate_builds_cannot_be_checked_against_the_lock(self) -> None:
         self.assertEqual(build_engine.main(["--engine-checkout", str(ROOT), "--candidate", "--check"]), 1)

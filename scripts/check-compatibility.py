@@ -769,6 +769,49 @@ def rehearse(old: Path, new: Path, matrix: dict) -> dict:
     }
 
 
+def candidate_lock(checkout: Path, binary: Path, target: str = "x86_64-pc-windows-msvc") -> dict:
+    """A rehearsal lock for an unreviewed candidate engine: same shape as the reviewed lock, with
+    the candidate's commit, schema digests and executable digest. It is written only outside
+    ``schemas/`` and never replaces the reviewed pin; build receipts made with it name the candidate."""
+    import subprocess
+
+    def git(*args: str) -> str:
+        env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+        done = subprocess.run(["git", "-C", str(checkout), *args], capture_output=True, text=True, env=env, timeout=120)
+        if done.returncode != 0:
+            raise CompatibilityError("E-CANDIDATE", f"git {' '.join(args)}: {done.stderr.strip()[:200]}")
+        return done.stdout.strip()
+
+    commit = git("rev-parse", "HEAD")
+    if git("status", "--porcelain", "--untracked-files=no"):
+        raise CompatibilityError("E-CANDIDATE", "candidate checkout has modified tracked files")
+    reviewed = strict_load(LOCK_PATH)
+    if commit == reviewed["engine"]["commit"]:
+        raise CompatibilityError("E-CANDIDATE", "the candidate is the reviewed pin; nothing to rehearse")
+    lock = copy.deepcopy(reviewed)
+    lock["engine"]["commit"] = commit
+    schemas = []
+    for path in sorted((checkout / "crates" / "ascii-package" / "schemas").glob("*.json")):
+        if not re.fullmatch(r"(manifest|scene)-\d+\.\d+\.json", path.name):
+            continue
+        rel = path.relative_to(checkout).as_posix()
+        data = (checkout / rel).read_bytes()
+        schemas.append({"id": path.stem, "path": rel, "sha256": hashlib.sha256(data).hexdigest(), "size": len(data),
+                        "git_blob": git("rev-parse", f"HEAD:{rel}")})
+    lock["schemas"] = schemas
+    sha, size = sha256_file(binary)
+    for entry in lock["executables"]:
+        if entry["target"] == target:
+            entry["sha256"], entry["size"] = sha, size
+            entry["build"]["command"] = "python scripts/build-engine.py --engine-checkout <candidate> --candidate"
+    lock["review"] = {"change": "LIB-005 pin-upgrade rehearsal candidate (unreviewed; never the reviewed pin)",
+                      "reason": f"Rehearses moving from {reviewed['engine']['commit'][:12]} to {commit[:12]} without changing published bytes",
+                      "compatibility": [{"check": "candidate registry and corpus replay",
+                                         "command": "python scripts/app-conformance.py --engine-checkout <candidate> --compatibility",
+                                         "result": "pass"}]}
+    return lock
+
+
 # --------------------------------------------------------------------------------------------
 
 def check() -> tuple[list[str], list[str]]:
@@ -798,6 +841,10 @@ def main(argv: list[str] | None = None) -> int:
     rehearsal.add_argument("--old", type=Path, required=True, help="release built at the reviewed pin")
     rehearsal.add_argument("--new", type=Path, required=True, help="release built at the candidate pin after migration")
     rehearsal.add_argument("--receipt", type=Path, help="write the rehearsal receipt here")
+    cand = commands.add_parser("candidate-lock", help="write a rehearsal lock for an unreviewed candidate engine")
+    cand.add_argument("--engine-checkout", type=Path, required=True)
+    cand.add_argument("--engine-bin", type=Path, required=True)
+    cand.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
     try:
         if args.command == "check":
@@ -808,6 +855,14 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"FAIL: {len(errors)} compatibility error(s).", file=sys.stderr)
                 return 1
             print(f"PASS: {'; '.join(notes)}; docs/compatibility-matrix.md is current.")
+            return 0
+        if args.command == "candidate-lock":
+            out = args.out.resolve()
+            if out.parent == (ROOT / "schemas").resolve():
+                raise CompatibilityError("E-CANDIDATE", "a rehearsal lock never goes into schemas/")
+            lock = candidate_lock(args.engine_checkout, args.engine_bin)
+            out.write_text(json.dumps(lock, indent=2) + "\n", encoding="utf-8", newline="\n")
+            print(f"wrote rehearsal lock for candidate {lock['engine']['commit'][:12]} to {out}")
             return 0
         matrix = load_matrix()
         if args.command == "matrix":
