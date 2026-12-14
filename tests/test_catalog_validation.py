@@ -131,6 +131,29 @@ class CatalogSemanticTests(CorpusMixin, unittest.TestCase):
                 with self.subTest(case=case["name"]):
                     self.assertFalse(validate_catalog.validate_bytes(materialize(base, case)).ok)
 
+    def test_semver_precedence_follows_semver_2(self) -> None:
+        ordered = ["1.0.0-alpha", "1.0.0-alpha.1", "1.0.0-alpha.beta", "1.0.0-beta", "1.0.0-beta.2",
+                   "1.0.0-beta.11", "1.0.0-rc.1", "1.0.0", "1.0.1", "1.2.0", "1.10.0", "2.0.0"]
+        keys = [validate_catalog.semver_precedence(version) for version in ordered]
+        self.assertEqual(keys, sorted(keys))
+        self.assertEqual(validate_catalog.semver_precedence("1.0.0+build.7"), validate_catalog.semver_precedence("1.0.0"))
+        self.assertIsNone(validate_catalog.semver_precedence("01.0.0"))
+
+    def test_curated_order_uses_semver_precedence(self) -> None:
+        base, _ = load_corpus("semantic")
+
+        def entries(*versions: str) -> bytes:
+            document = json.loads(canonical(base))
+            template = document["entries"][0]
+            document["entries"] = [dict(template, version=version) for version in versions]
+            return canonical(document)
+
+        self.assertTrue(validate_catalog.validate_bytes(entries("1.0.0-rc.1", "1.0.0", "1.10.0")).ok)
+        wrong = validate_catalog.validate_bytes(entries("1.0.0", "1.0.0-rc.1"))
+        self.assertEqual([d.as_tuple() for d in wrong.diagnostics], [("entry_order", "$.entries[1]")])
+        textual = validate_catalog.validate_bytes(entries("1.10.0", "1.9.0"))
+        self.assertEqual([d.code for d in textual.diagnostics], ["entry_order"])
+
     def test_cli_reports_failures_with_nonzero_exit(self) -> None:
         base, _ = load_corpus("semantic")
         with tempfile.TemporaryDirectory() as tmp:

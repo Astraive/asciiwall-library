@@ -1030,7 +1030,7 @@
      "$.entries[0].source_kind"
     ]
    ],
-   "app": "schema_violation"
+   "app": "json_malformed"
   },
   {
    "name": "source-kind-uppercase",
@@ -1051,7 +1051,7 @@
      "$.entries[0].source_kind"
     ]
    ],
-   "app": "schema_violation"
+   "app": "json_malformed"
   },
   {
    "name": "id-120",

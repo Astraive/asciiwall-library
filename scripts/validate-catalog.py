@@ -263,6 +263,19 @@ def semver_key(value: str) -> tuple[int, int, int, str] | None:
     return int(match[1]), int(match[2]), int(match[3]), match[4] or ""
 
 
+def semver_precedence(value: str) -> tuple[Any, ...] | None:
+    """SemVer 2.0.0 precedence key: numeric core, a release after its prereleases, prerelease identifiers
+    compared numerically when numeric and in ASCII order otherwise, build metadata ignored."""
+    key = semver_key(value)
+    if key is None:
+        return None
+    major, minor, patch, prerelease = key
+    if not prerelease:
+        return major, minor, patch, (1,)
+    identifiers = tuple((0, int(part), "") if part.isdigit() else (1, 0, part) for part in prerelease.split("."))
+    return major, minor, patch, (0, identifiers)
+
+
 def _has_control(text: str) -> bool:
     return _CONTROL.search(text) is not None
 
@@ -404,7 +417,7 @@ def private_target(host: str) -> str | None:
 
 
 def check_curated(catalog: dict[str, Any], origins: list[dict[str, str]], result: Result) -> None:
-    previous: tuple[str, tuple[int, int, int, str]] | None = None
+    previous: tuple[str, tuple[Any, ...]] | None = None
     for index, entry in enumerate(catalog["entries"]):
         at = f"$.entries[{index}]"
         for name in entry["capabilities_required"] + entry["capabilities_optional"]:
@@ -435,7 +448,7 @@ def check_curated(catalog: dict[str, Any], origins: list[dict[str, str]], result
                 result.add("unapproved_origin", where, f"{origin} with this path is not an approved artifact origin")
             elif "/../" in parts.path or parts.path.endswith("/..") or "/./" in parts.path or "%2f" in parts.path.lower():
                 result.add("unapproved_origin", where, "artifact URL path must not contain dot segments or encoded slashes")
-        version = semver_key(entry["version"])
+        version = semver_precedence(entry["version"])
         if version is not None:
             current = (entry["id"], version)
             if previous is not None and current <= previous:
