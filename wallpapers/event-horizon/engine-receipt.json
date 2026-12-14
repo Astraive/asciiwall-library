@@ -4,7 +4,7 @@
   "note": "Draft recipe evidence only: not a packed, signed or published package. Generated from the recorded engine commit; regenerate after any engine scene change.",
   "engine": {
     "repository": "Astraive/asciiwall",
-    "commit": "cc3feb29260be28236f1a07d598c249970fb1723",
+    "commit": "4ab448608423ba2f4a3e281c950f6f1c6847ba69",
     "generator": "builtin.event-horizon v2",
     "scene_version": "1.2",
     "feature": "scene-event-horizon-v2",
@@ -111,8 +111,8 @@
     },
     {
       "path": "attribution.md",
-      "sha256": "7872cf0896756bcdab95b1c21aab808205af01b047d6c062863ef16e3ac3f431",
-      "size": 2734
+      "sha256": "3315bbbe1c08690f80db2b3250e2fc866615aa7ff654b6715530f3c13a4fa20a",
+      "size": 2989
     },
     {
       "path": "fallback.png",
@@ -158,6 +158,16 @@
       "path": "preview.png",
       "sha256": "48673cd5737ad693c5c6b773e861f5821cc1535605de59d31c3f642acc44e3b4",
       "size": 150604
+    },
+    {
+      "path": "recipe.json",
+      "sha256": "e76f2d1c23d3ad20b510e4e24db6cb883c77d46c7eb294072b8acbf9bab20f4b",
+      "size": 3148
+    },
+    {
+      "path": "rights.json",
+      "sha256": "5323b633b76eab0deeac104a9d8eaf47f7e7f8a42272b8ab16474380767a2e55",
+      "size": 5458
     },
     {
       "path": "scene.json",
