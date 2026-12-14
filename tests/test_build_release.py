@@ -300,8 +300,7 @@ class RealEngineTests(ReleaseCase):
         manifest["source"]["kind"] = "video"
         manifest["assets"][0]["media_type"] = "video/webm"
         (recipe / "manifest-source.json").write_text(json.dumps(manifest), encoding="utf-8")
-        codes = self.refused([recipe], self.engine(), allow_fixture=True)
-        self.assertTrue({"E-ENGINE-RUN", "E-RIGHTS"} & set(codes), codes)
+        self.assertEqual(self.refused([recipe], self.engine(), allow_fixture=True), ["E-ENGINE-RUN"])
 
 
 if __name__ == "__main__":

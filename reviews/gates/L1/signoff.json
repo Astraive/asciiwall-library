@@ -1,0 +1,202 @@
+{
+  "gate": "LQA-L1",
+  "milestone": "L1 — Package and Catalog Tooling",
+  "status": "blocked",
+  "status_reason": "Awaiting a named reviewer to open each blocker's evidence, trace it to the exact merged candidate revision and approve. LQA-001 and LREL-002 also keep blocked items (see their reasons). Evidence was exercised by the implementing changes; no reviewer has signed.",
+  "candidate_revision": null,
+  "reviewer": null,
+  "environment": {
+    "os": "Windows 11 (10.0.26300), x86_64",
+    "python": "3.12.10",
+    "engine": "Astraive/asciiwall 4ab448608423ba2f4a3e281c950f6f1c6847ba69, Rust 1.100.0, reproducible asciiwall.exe sha256 be08ccb60d1b385ba0a3f4e11fe3282c06360d81ba121d63d9be1671f299357a",
+    "unsupported": "macOS and Linux evidence deferred by maintainer decision; CI runs ubuntu-latest checks without the engine"
+  },
+  "blockers": [
+    {
+      "ticket": "CAT-003",
+      "issue": 68,
+      "status": "evidence-complete",
+      "reason": null,
+      "owner": "@NeerajCodz",
+      "evidence": [
+        {
+          "kind": "pull-request",
+          "ref": "Astraive/asciiwall-library#92"
+        },
+        {
+          "kind": "file",
+          "ref": "scripts/build-catalog.py"
+        },
+        {
+          "kind": "command",
+          "ref": "python -m unittest tests.test_build_catalog",
+          "result": "pass"
+        },
+        {
+          "kind": "command",
+          "ref": "python scripts/build-library.py build wallpapers/event-horizon --engine-bin <reviewed asciiwall.exe> --out dist && python scripts/build-catalog.py build --release dist ... && python scripts/build-catalog.py verify --catalog dist/catalog.json --release dist --receipt dist/catalog-receipt.json",
+          "result": "pass"
+        }
+      ]
+    },
+    {
+      "ticket": "CAT-004",
+      "issue": 24,
+      "status": "evidence-complete",
+      "reason": null,
+      "owner": "@NeerajCodz",
+      "evidence": [
+        {
+          "kind": "pull-request",
+          "ref": "Astraive/asciiwall-library#92"
+        },
+        {
+          "kind": "file",
+          "ref": "scripts/check-collections.py"
+        },
+        {
+          "kind": "file",
+          "ref": "scripts/search-catalog.py"
+        },
+        {
+          "kind": "file",
+          "ref": "tests/catalog-fixtures/search/queries.json"
+        },
+        {
+          "kind": "command",
+          "ref": "python scripts/check-collections.py",
+          "result": "pass"
+        },
+        {
+          "kind": "command",
+          "ref": "python -m unittest tests.test_collections_search",
+          "result": "pass"
+        }
+      ]
+    },
+    {
+      "ticket": "CAT-005",
+      "issue": 19,
+      "status": "evidence-complete",
+      "reason": null,
+      "owner": "@NeerajCodz",
+      "evidence": [
+        {
+          "kind": "pull-request",
+          "ref": "Astraive/asciiwall-library#89"
+        },
+        {
+          "kind": "file",
+          "ref": "docs/signing-profile.md"
+        },
+        {
+          "kind": "file",
+          "ref": "tests/catalog-fixtures/signature/vectors.json"
+        },
+        {
+          "kind": "command",
+          "ref": "python -m unittest tests.test_catalog_signature",
+          "result": "pass"
+        },
+        {
+          "kind": "command",
+          "ref": "python scripts/app-conformance.py --engine-checkout <asciiwall at the pinned commit>",
+          "result": "pass"
+        }
+      ]
+    },
+    {
+      "ticket": "AST-037",
+      "issue": 15,
+      "status": "evidence-complete",
+      "reason": null,
+      "owner": "@NeerajCodz",
+      "evidence": [
+        {
+          "kind": "pull-request",
+          "ref": "Astraive/asciiwall-library#91"
+        },
+        {
+          "kind": "pull-request",
+          "ref": "Astraive/asciiwall-library#92"
+        },
+        {
+          "kind": "file",
+          "ref": "wallpapers/event-horizon/recipe.json"
+        },
+        {
+          "kind": "command",
+          "ref": "python -m unittest tests.test_recipe_metadata",
+          "result": "pass"
+        },
+        {
+          "kind": "command",
+          "ref": "LIBRARY_ENGINE_BIN=<reviewed asciiwall.exe> python -m unittest tests.test_build_release",
+          "result": "pass"
+        }
+      ]
+    },
+    {
+      "ticket": "LQA-001",
+      "issue": 69,
+      "status": "blocked",
+      "reason": "Bounded subprocesses, workflow-policy regressions and the trusted-boundary recheck are exercised locally, but no isolated unprivileged CI job builds the pinned engine or renders previews (CI has no reviewed engine executable), and the protected release workflow does not exist until LREL-001 signing custody.",
+      "owner": "@NeerajCodz",
+      "evidence": [
+        {
+          "kind": "pull-request",
+          "ref": "Astraive/asciiwall-library#92"
+        },
+        {
+          "kind": "file",
+          "ref": "scripts/bounded-run.py"
+        },
+        {
+          "kind": "file",
+          "ref": "tests/workflow-fixtures/expected.json"
+        },
+        {
+          "kind": "command",
+          "ref": "python -m unittest tests.test_bounded_run tests.test_repository_gate",
+          "result": "pass"
+        },
+        {
+          "kind": "command",
+          "ref": "isolated CI engine build and bounded preview render",
+          "result": "unsupported"
+        }
+      ]
+    },
+    {
+      "ticket": "LREL-002",
+      "issue": 23,
+      "status": "blocked",
+      "reason": "The offline kit imports through the ordinary engine validator with --offline and an isolated data root, but the run did not physically block the network (no firewall change was allowed on the build machine); a reference-machine run with networking disabled is still required.",
+      "owner": "@NeerajCodz",
+      "evidence": [
+        {
+          "kind": "pull-request",
+          "ref": "Astraive/asciiwall-library#92"
+        },
+        {
+          "kind": "file",
+          "ref": "docs/distribution-policy.md"
+        },
+        {
+          "kind": "file",
+          "ref": "scripts/build-offline-kit.py"
+        },
+        {
+          "kind": "command",
+          "ref": "LIBRARY_ENGINE_BIN=<reviewed asciiwall.exe> python -m unittest tests.test_distribution",
+          "result": "pass"
+        },
+        {
+          "kind": "command",
+          "ref": "python scripts/build-offline-kit.py import kit --engine-bin <reviewed asciiwall.exe> --data-root <dir> with networking physically disabled",
+          "result": "unsupported"
+        }
+      ]
+    }
+  ]
+}

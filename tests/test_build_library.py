@@ -177,10 +177,17 @@ class PlanTests(unittest.TestCase):
 
 
 class GateTests(unittest.TestCase):
-    def test_reviewed_lock_keeps_the_packer_closed_until_conformance(self) -> None:
+    def test_reviewed_lock_opens_only_the_conformed_packer_interfaces(self) -> None:
         lock = build_library.load_lock(LOCK_PATH)
-        findings = build_library.gate_findings(lock)
-        commands = sorted(finding[1] for finding in findings if finding.code == "E-BUILD-GATE")
+        self.assertEqual(build_library.gate_findings(lock), [])
+        statuses = {entry["command"]: entry["status"] for entry in lock["interfaces"]}
+        self.assertEqual(statuses, {"package pack": "conformant", "package validate": "conformant", "bake": "implemented"})
+
+    def test_gate_stays_closed_while_an_interface_is_unconformed(self) -> None:
+        lock = copy.deepcopy(build_library.load_lock(LOCK_PATH))
+        for entry in lock["interfaces"]:
+            entry["status"] = "implemented"
+        commands = sorted(f[1] for f in build_library.gate_findings(lock) if f.code == "E-BUILD-GATE")
         self.assertEqual(commands, ["package pack", "package validate"])
 
     def test_gate_opens_only_when_both_interfaces_are_conformant(self) -> None:
