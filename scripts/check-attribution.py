@@ -246,6 +246,15 @@ def submission_for(record: dict[str, Any], records: dict[str, dict[str, Any]], d
     return submission
 
 
+def requires_credit(record: dict[str, Any], records: dict[str, dict[str, Any]]) -> bool:
+    """True when the accepted license obliges visible credit that must survive packing and export."""
+    if record.get("role") == "license-text":
+        return False
+    decision = _load_script("check-license-policy.py").evaluate(submission_for(record, records))
+    return decision.policy_class in ATTRIBUTION_CLASSES or (decision.policy_class == "original"
+                                                            and record["license"] != "CC0-1.0")
+
+
 def _license_text_ok(recipe: Path, name: str) -> bool:
     path = recipe / name
     try:

@@ -44,10 +44,10 @@
     {
       "target": "x86_64-pc-windows-msvc",
       "binary": "asciiwall.exe",
-      "sha256": "20530999a0055c9caa52f879a97379dc6b9fcca795b272bd66b0a998cb973dd4",
-      "size": 16093184,
+      "sha256": "be08ccb60d1b385ba0a3f4e11fe3282c06360d81ba121d63d9be1671f299357a",
+      "size": 16079360,
       "build": {
-        "command": "cargo build --release --locked -p asciiwall-cli (at the pinned commit)",
+        "command": "python scripts/build-engine.py --engine-checkout <Astraive/asciiwall at the pinned commit> --check (cargo rustc --release --locked -p asciiwall-cli --bin asciiwall -- -C link-arg=/Brepro, with RUSTFLAGS remapping the checkout, target directory, CARGO_HOME and RUSTUP_HOME prefixes)",
         "toolchain": "1.100.0",
         "profile": "release"
       }
@@ -56,23 +56,23 @@
   "interfaces": [
     {
       "command": "package pack",
-      "status": "implemented",
-      "evidence": "asciiwall-cli PackageCommand::Pack exists at the pinned commit; library conformance (LIB-003) has not run, so library builds may not use it"
+      "status": "conformant",
+      "evidence": "LIB-003 conformance at the pinned commit: scripts/build-library.py build packed wallpapers/event-horizon (scene) and an engine-rendered image fixture twice each with byte-identical archives through the reviewed executable; tests/test_build_release.py RealEngineTests and the scripted negative matrix (nondeterminism, undeclared entries, creator paths, dropped credits, build hooks) pass"
     },
     {
       "command": "package validate",
-      "status": "implemented",
-      "evidence": "asciiwall-cli PackageCommand::Validate exists at the pinned commit; library conformance (LIB-003) has not run, so library builds may not use it"
+      "status": "conformant",
+      "evidence": "LIB-003 conformance at the pinned commit: package validate accepted every built archive (valid, network false) and refused a media-type lie (image bytes declared as video/webm); library builds also inspect each archive independently"
     },
     {
       "command": "bake",
       "status": "implemented",
-      "evidence": "asciiwall-cli bake exists at the pinned commit; library preview conformance (LQA-002) has not run, so library builds may not use it"
+      "evidence": "asciiwall-cli bake exists at the pinned commit but has no ascii-clip writer or video encoder (VID-012/VID-013); library preview conformance (LQA-002) has not run, so library builds may not use it"
     }
   ],
   "review": {
-    "change": "LIB-002 initial reviewed engine pin",
-    "reason": "First trusted engine pin for library verification; Astraive/asciiwall main at the time of review",
+    "change": "LIB-003 reproducible packer re-pin and package pack/validate conformance",
+    "reason": "Same engine commit as the LIB-002 pin; the executable digest is re-pinned to a byte-reproducible build (remapped paths, /Brepro) so any maintainer can rebuild and verify it, and the packer interfaces passed the LIB-003 conformance run",
     "compatibility": [
       {
         "check": "manifest and scene schema bytes match git objects at the pinned commit",
@@ -87,6 +87,16 @@
       {
         "check": "wallpapers/event-horizon validates with the pinned engine",
         "command": "cargo run --release --locked -p ascii-package --example validate_recipe -- <library>/wallpapers/event-horizon",
+        "result": "pass"
+      },
+      {
+        "check": "two independent checkouts and target directories reproduce the reviewed x86_64-pc-windows-msvc asciiwall.exe byte for byte",
+        "command": "python scripts/build-engine.py --engine-checkout <checkout> --target-dir <dir> --check",
+        "result": "pass"
+      },
+      {
+        "check": "scene and image recipes pack reproducibly, validate and pass independent archive inspection",
+        "command": "python -m unittest tests.test_build_release (LIBRARY_ENGINE_BIN=<reviewed asciiwall.exe>)",
         "result": "pass"
       }
     ]

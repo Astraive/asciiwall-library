@@ -36,7 +36,10 @@ EVIDENCE_KIND = {"pull-request", "command", "file", "issue-comment"}
 BLOCKER_STATUS = {"evidence-complete", "blocked", "unsupported"}
 GATE_STATUS = {"approved", "blocked"}
 # Hard blockers each gate must list (from the LQA-Lx dependency graph).
-REQUIRED_BLOCKERS = {"LQA-L0": {"LIB-001", "LIB-002", "LLEG-001", "LCOM-001"}}
+REQUIRED_BLOCKERS = {
+    "LQA-L0": {"LIB-001", "LIB-002", "LLEG-001", "LCOM-001"},
+    "LQA-L1": {"CAT-003", "CAT-004", "CAT-005", "AST-037", "LQA-001", "LREL-002"},
+}
 
 
 def strict_json(path: Path) -> object:

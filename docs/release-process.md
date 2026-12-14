@@ -26,7 +26,24 @@ Syntactic validity does not guarantee activation compatibility: an imported pack
 - **v1 offline distribution:** Users without network access import several ordinary validated `.asciiwall` files plus checksums and attribution directly through the normal offline importer. A dedicated offline multi-package bundle index (`LREL-005`) is deferred to `L4`.
 - **Consentful download checks (upstream `LIBAPP` contract):** Clients display byte size, origin, author, license, required features, and trust state before download, validate TLS and every redirect strictly, reject captive-portal HTML, verify full-file SHA-256 before extraction, and keep already-installed local packages usable regardless of network availability.
 
+The full contract (host selection, size policy, consent display metadata, download, redirect, resume and retry rules, and the v1 offline kit) is in [static distribution and offline kits](distribution-policy.md).
+
 ## 3. Immutable Release Pipeline (`LREL-001`, Planned `L1`–`L3`)
+
+The worker and verification steps are implemented as library tooling; the protected release workflow and signing custody (`LREL-001`, `LREL-003`) are not:
+
+```sh
+python scripts/build-engine.py --engine-checkout <asciiwall at the pinned commit> --check  # reproduce the reviewed packer
+python scripts/build-library.py build wallpapers/<slug>... --engine-bin <asciiwall.exe> --out dist
+python scripts/build-catalog.py build --release dist --release-tag library-YYYY.MM.DD --catalog-id <id> \
+  --sequence <n> --published-at <UTC> --expires-at <UTC> --ledger <sequence ledger> [--record]
+python scripts/build-catalog.py verify --catalog dist/catalog.json --release dist --receipt dist/catalog-receipt.json
+```
+
+- `build-library.py build` (`LIB-003`) verifies the engine executable digest before starting it. It packs each recipe twice and requires byte-identical archives, runs `package validate`, and inspects every archive independently (inventory, digests, closed manifest, preserved credits, and no creator path, private setting or self-digest). It writes `receipts/<slug>-<version>.json` ArtifactReceipts without timestamps or local paths. The set is all or nothing.
+- `build-catalog.py build` (`CAT-003`) accepts only curated, reproducible, engine-validated receipts from the reviewed engine and schema pins and a clean library revision. It re-hashes the final bytes and derives entries from the manifest inside each archive. It writes canonical `catalog.json` bytes that `validate-catalog.py` accepts, plus a `catalog-receipt.json` provenance record. The sequence ledger refuses rollback, and it refuses reuse of a sequence for different bytes.
+- `build-catalog.py verify` is the trusted-boundary recheck. It re-hashes every artifact the catalog names instead of trusting a pull-request job's status.
+
 
 Future trusted releases follow strict privilege separation:
 
