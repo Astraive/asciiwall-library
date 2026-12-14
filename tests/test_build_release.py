@@ -265,6 +265,8 @@ class EngineIdentityTests(unittest.TestCase):
         with self.assertRaises(BuildRefused) as caught:
             build_library.open_engine(fake, path)
         self.assertEqual(caught.exception.findings[0].code, "E-ENGINE")
+        with self.assertRaises(BuildRefused) as caught:
+            build_library.Engine(fake, verify_engine.load_lock(path), "x86_64-pc-windows-msvc")
         self.assertIn("E-EXECUTABLE-TAMPERED", str(caught.exception))
 
     def test_closed_gate_blocks_before_identity(self) -> None:
