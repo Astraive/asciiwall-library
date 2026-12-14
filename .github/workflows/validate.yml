@@ -69,9 +69,10 @@ jobs:
         shell: pwsh
         run: python scripts/ci-engine.py build --engine-checkout ../engine --target-dir "$env:RUNNER_TEMP/engine-target" >> $env:GITHUB_OUTPUT
 
-      - name: Pack, validate and inspect every recipe through the reviewed engine
+      - name: Pack, validate and inspect every recipe through the pinned engine
         working-directory: library
         shell: pwsh
         env:
           ENGINE_BIN: ${{ steps.engine.outputs.binary }}
-        run: python scripts/ci-engine.py validate --engine-bin $env:ENGINE_BIN --out "$env:RUNNER_TEMP/release"
+          ENGINE_IDENTITY: ${{ steps.engine.outputs.identity }}
+        run: python scripts/ci-engine.py validate --engine-bin $env:ENGINE_BIN --identity $env:ENGINE_IDENTITY --engine-checkout ../engine --out "$env:RUNNER_TEMP/release"
