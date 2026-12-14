@@ -16,6 +16,8 @@ Event Horizon is an original procedural wallpaper by AsciiWall contributors, ded
 | `fallback.png` | Rendered from `presets/reduced-motion.json` by the pinned engine, 200 x 56 cells | AsciiWall contributors | CC0-1.0 | None after rendering |
 | `manifest-source.json` | Original build-input descriptor | AsciiWall contributors | CC0-1.0 | None |
 | `assets.lock.json` | Original; declares no fetched inputs | AsciiWall contributors | CC0-1.0 | None |
+| `rights.json` | Original machine-readable rights ledger for every asset above | AsciiWall contributors | CC0-1.0 | None |
+| `recipe.json` | Original preset, preview-parameter and resource-observation metadata | AsciiWall contributors | CC0-1.0 | None |
 | `licenses/cc0-1.0.txt` | Creative Commons CC0 1.0 Universal legal code, verbatim | Creative Commons | Legal text, reproduced unmodified | None |
 
 ## Rendering provenance

@@ -54,6 +54,8 @@ FIXED_FILES = {
     "assets.lock.json",
     "attribution.md",
     "engine-receipt.json",
+    "rights.json",
+    "recipe.json",
 }
 PNG_FILES = {"preview.png", "preview-portrait.png", "fallback.png"}
 REQUIRED_PRESETS = {"low-power", "reduced-motion"}
@@ -193,16 +195,19 @@ def rel(path: Path) -> str:
         return path.as_posix()
 
 
-def load_license_policy():
-    if "check_license_policy" in sys.modules:
-        return sys.modules["check_license_policy"]
-    spec = importlib.util.spec_from_file_location(
-        "check_license_policy", Path(__file__).resolve().with_name("check-license-policy.py")
-    )
+def load_script(filename: str):
+    name = filename.removesuffix(".py").replace("-", "_")
+    if name in sys.modules:
+        return sys.modules[name]
+    spec = importlib.util.spec_from_file_location(name, Path(__file__).resolve().with_name(filename))
     module = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = module
     spec.loader.exec_module(module)
     return module
+
+
+def load_license_policy():
+    return load_script("check-license-policy.py")
 
 
 def sha256(path: Path) -> str:
@@ -423,8 +428,8 @@ def check_manifest(recipe: Path, files: list[str], errors: list[str]) -> set[str
         if "sha256" in asset or "size" in asset:
             errors.append(f"{where}: {asset.get('path')}: computed sha256/size belong to the packer, not the recipe")
         path = asset.get("path")
-        if path not in files:
-            errors.append(f"{where}: declared asset {path!r} does not exist")
+        if path not in files and path not in locked_paths(recipe):
+            errors.append(f"{where}: declared asset {path!r} does not exist and is not a locked fetched input")
         if asset.get("license") != manifest["license"]:
             errors.append(f"{where}: {path}: asset license must match the recipe license")
         declared.add(str(path))
@@ -468,13 +473,23 @@ def check_manifest(recipe: Path, files: list[str], errors: list[str]) -> set[str
     return features
 
 
-def check_lock(recipe: Path, errors: list[str]) -> None:
-    lock = strict_json(recipe / "assets.lock.json", errors)
-    if lock != {"lock_version": 1, "fetched": []}:
-        errors.append(
-            f"{rel(recipe / 'assets.lock.json')}: must be {{\"lock_version\": 1, \"fetched\": []}}; "
-            "fetched inputs need the LIB-004 resolver"
-        )
+def check_lock(recipe: Path, errors: list[str]) -> set[str]:
+    """LIB-004 lock checks without network access; returns the locked (fetched) asset paths."""
+    resolver = load_script("resolve-assets.py")
+    try:
+        records = resolver.parse_lock(recipe, resolver.load_policy())
+        resolver.check_rights(recipe, records)
+    except resolver.ResolveError as exc:
+        errors.append(f"{rel(recipe / 'assets.lock.json')}: {exc}")
+        return set()
+    return {record.path for record in records}
+
+
+def locked_paths(recipe: Path) -> set[str]:
+    lock = strict_json(recipe / "assets.lock.json", [])
+    if not isinstance(lock, dict) or not isinstance(lock.get("fetched"), list):
+        return set()
+    return {item.get("path") for item in lock["fetched"] if isinstance(item, dict) and isinstance(item.get("path"), str)}
 
 
 def check_attribution(recipe: Path, files: list[str], errors: list[str]) -> None:
@@ -530,6 +545,175 @@ def check_receipt(recipe: Path, files: list[str], errors: list[str]) -> None:
         errors.append(f"{where}: every PNG must have a preview record")
 
 
+PRESET_ROLES = {"quality", "alternate", "low-power", "reduced-motion"}
+PRESET_KEYS = {"id", "role", "scene", "settings", "capabilities", "fallback", "validated_by"}
+PREVIEW_KEYS = {"path", "layout", "scene", "columns", "rows", "step", "simulation_hz", "seed", "network", "optional_feeds"}
+MEASUREMENT_KEYS = {
+    "machine", "os_build", "cpu", "gpu", "gpu_driver", "engine_commit", "preset", "layout", "columns", "rows",
+    "fps", "cpu_percent", "memory_mib", "gpu_percent", "idle_redraw", "measured_at", "command",
+}
+LOW_POWER_MAX_FPS = 10
+FEATURED_MAX_FPS = 30
+CAPABILITY_NAMES = {"pointer-position", "pointer-buttons", "window-rectangles", "window-state", "local-clock"}
+
+
+def _setting_errors(settings: object, where: str, errors: list[str]) -> None:
+    if not isinstance(settings, dict) or not settings:
+        errors.append(f"{where}: settings must be a non-empty object of concrete portable settings")
+        return
+    for key, value in settings.items():
+        if not str(key).startswith(PORTABLE_SETTING_PREFIXES):
+            reject(errors, where, "R-PERMISSION", f"setting {key!r}")
+        elif not isinstance(value, (int, float, str, bool)) or isinstance(value, float) and value != value:
+            errors.append(f"{where}: setting {key!r} must be a concrete scalar value")
+        elif key == "font.face" and not (isinstance(value, str) and value.startswith("builtin-")):
+            reject(errors, where, "R-FONT", f"font.face = {value!r}")
+
+
+def check_recipe_metadata(recipe: Path, files: list[str], errors: list[str]) -> None:
+    """AST-037: presets with concrete portable settings, fallbacks, capabilities and evidence; reproducible
+    preview parameters; measured (never invented) resource observations."""
+    where = rel(recipe / "recipe.json")
+    meta = strict_json(recipe / "recipe.json", errors)
+    manifest = strict_json(recipe / "manifest-source.json", [])
+    receipt = strict_json(recipe / "engine-receipt.json", [])
+    if not isinstance(meta, dict) or not isinstance(manifest, dict) or not isinstance(receipt, dict):
+        if not isinstance(meta, dict):
+            errors.append(f"{where}: must be a JSON object")
+        return
+    scan_strings(meta, where, errors, remote=False)
+    expected = {"recipe_version", "featured_candidate", "presets", "previews", "resource_observations"}
+    if set(meta) != expected or meta["recipe_version"] != 1 or not isinstance(meta["featured_candidate"], bool):
+        errors.append(f"{where}: must hold exactly {sorted(expected)} with recipe_version 1")
+        return
+    featured = meta["featured_candidate"]
+    declared_caps = manifest.get("capabilities", {})
+    allowed_caps = set(declared_caps.get("required", [])) | set(declared_caps.get("optional", []))
+    validated = receipt.get("validation", {})
+    validated_presets = validated.get("presets", {}) if isinstance(validated.get("presets"), dict) else {}
+    presets = meta["presets"]
+    if not isinstance(presets, list) or not presets:
+        errors.append(f"{where}: presets must be a non-empty list")
+        return
+    scenes_described: set[str] = set()
+    roles: dict[str, list[str]] = {}
+    ids: set[str] = set()
+    for index, preset in enumerate(presets):
+        at = f"{where} presets[{index}]"
+        if not isinstance(preset, dict) or set(preset) != PRESET_KEYS:
+            errors.append(f"{at}: must hold exactly {sorted(PRESET_KEYS)}")
+            continue
+        if not isinstance(preset["id"], str) or not SLUG.fullmatch(preset["id"]) or preset["id"] in ids:
+            errors.append(f"{at}: id must be a unique kebab-case name")
+        ids.add(str(preset["id"]))
+        if preset["role"] not in PRESET_ROLES:
+            errors.append(f"{at}: role must be one of {sorted(PRESET_ROLES)}, not a generic quality label")
+            continue
+        roles.setdefault(preset["role"], []).append(str(preset["id"]))
+        scene = preset["scene"]
+        if scene not in files or not (scene == "scene.json" or str(scene).startswith("presets/")):
+            errors.append(f"{at}: scene {scene!r} must be scene.json or a committed presets/*.json")
+        scenes_described.add(str(scene))
+        _setting_errors(preset["settings"], at, errors)
+        settings = preset["settings"] if isinstance(preset["settings"], dict) else {}
+        caps = preset["capabilities"]
+        if not isinstance(caps, dict) or set(caps) != {"required", "optional"} or \
+                not all(isinstance(caps[k], list) and set(caps[k]) <= CAPABILITY_NAMES for k in caps):
+            errors.append(f"{at}: capabilities must be {{required: [...], optional: [...]}} of known capability names")
+        else:
+            if set(caps["required"]) & set(caps["optional"]):
+                errors.append(f"{at}: a capability cannot be both required and optional")
+            if not set(caps["required"]) | set(caps["optional"]) <= allowed_caps:
+                errors.append(f"{at}: capabilities must be declared by manifest-source.json")
+            if caps["required"]:
+                reject(errors, at, "R-CAPABILITY", "a preset requires a platform capability")
+        fallback = preset["fallback"]
+        if fallback not in files or fallback not in PNG_FILES:
+            errors.append(f"{at}: fallback must be a committed static PNG ({sorted(PNG_FILES)})")
+        evidence = preset["validated_by"]
+        if evidence != "engine-receipt.json":
+            errors.append(f"{at}: validated_by must be engine-receipt.json")
+        elif scene == "scene.json":
+            if validated.get("result") != "pass":
+                errors.append(f"{at}: the receipt has no passing validation for scene.json")
+        elif not any(str(line).startswith("PASS ") for line in validated_presets.get(scene, [])):
+            errors.append(f"{at}: the receipt has no passing engine validation for {scene}")
+        fps = settings.get("playback.fps")
+        if preset["role"] == "low-power" and not (isinstance(fps, int) and 1 <= fps <= LOW_POWER_MAX_FPS):
+            errors.append(f"{at}: low-power presets set playback.fps to 1..{LOW_POWER_MAX_FPS}")
+        if preset["role"] == "reduced-motion":
+            fallback_decl = manifest.get("fallback", {})
+            if not isinstance(fallback_decl, dict) or fallback_decl.get("path") != fallback:
+                errors.append(f"{at}: the reduced-motion fallback must be the manifest's static fallback")
+        if featured and isinstance(fps, int) and fps > FEATURED_MAX_FPS:
+            errors.append(f"{at}: featured candidates keep restrained defaults (playback.fps <= {FEATURED_MAX_FPS})")
+    for role in ("quality", "low-power", "reduced-motion"):
+        if role not in roles:
+            errors.append(f"{where}: needs a {role} preset")
+    if len(roles.get("quality", [])) > 1:
+        errors.append(f"{where}: exactly one quality (default) preset")
+    for name in files:
+        if (name == "scene.json" or name.startswith("presets/")) and name not in scenes_described:
+            errors.append(f"{where}: {name} has no preset description")
+    for role, scene_name in (("low-power", "presets/low-power.json"), ("reduced-motion", "presets/reduced-motion.json")):
+        if not any(p.get("role") == role and p.get("scene") == scene_name for p in presets if isinstance(p, dict)):
+            errors.append(f"{where}: the {role} preset must use {scene_name}")
+    quality = [p for p in presets if isinstance(p, dict) and p.get("role") == "quality"]
+    if quality and quality[0].get("scene") != "scene.json":
+        errors.append(f"{where}: the quality preset is the default scene.json")
+    if quality and isinstance(manifest.get("settings"), dict) and quality[0].get("settings") != manifest["settings"]:
+        errors.append(f"{where}: the quality preset settings must equal the manifest's default settings")
+
+    previews = meta["previews"]
+    receipt_previews = {p.get("path"): p for p in receipt.get("previews", []) if isinstance(p, dict)}
+    if not isinstance(previews, list):
+        errors.append(f"{where}: previews must be a list")
+        previews = []
+    described = set()
+    for index, preview in enumerate(previews):
+        at = f"{where} previews[{index}]"
+        if not isinstance(preview, dict) or set(preview) != PREVIEW_KEYS:
+            errors.append(f"{at}: must hold exactly {sorted(PREVIEW_KEYS)}")
+            continue
+        described.add(preview["path"])
+        record = receipt_previews.get(preview["path"])
+        if record is None:
+            errors.append(f"{at}: {preview['path']!r} has no engine receipt preview record")
+            continue
+        for key in ("layout", "scene", "columns", "rows", "step", "simulation_hz"):
+            if preview[key] != record.get(key) and not (key == "scene" and str(record.get(key, "")).endswith(str(preview[key]))):
+                errors.append(f"{at}: {key} {preview[key]!r} differs from the receipt ({record.get(key)!r})")
+        scene_doc = strict_json(recipe / str(preview["scene"]), []) if preview["scene"] in files else None
+        if not isinstance(scene_doc, dict) or scene_doc.get("seed") != preview["seed"]:
+            errors.append(f"{at}: seed must equal the rendered scene's seed")
+        if preview["network"] is not False or preview["optional_feeds"] is not False:
+            errors.append(f"{at}: static previews bake with network and optional feeds off")
+        if preview["layout"] not in {"wide", "portrait"}:
+            errors.append(f"{at}: layout must be wide or portrait")
+    if described != set(receipt_previews):
+        errors.append(f"{where}: previews must describe every receipt preview ({sorted(receipt_previews)})")
+    layouts = {p.get("layout") for p in previews if isinstance(p, dict) and p.get("path") != "fallback.png"}
+    if featured and not {"wide", "portrait"} <= layouts:
+        errors.append(f"{where}: featured candidates need wide and portrait previews")
+
+    observations = meta["resource_observations"]
+    if not isinstance(observations, dict) or observations.get("status") not in {"unmeasured", "measured"}:
+        errors.append(f"{where}: resource_observations.status must be unmeasured or measured")
+    elif observations["status"] == "unmeasured":
+        if set(observations) != {"status", "reason"} or not str(observations.get("reason", "")).strip():
+            errors.append(f"{where}: unmeasured observations carry only a reason (never invented numbers)")
+    else:
+        records = observations.get("measurements")
+        if set(observations) != {"status", "measurements"} or not isinstance(records, list) or not records:
+            errors.append(f"{where}: measured observations list real measurements")
+        else:
+            for index, record in enumerate(records):
+                if not isinstance(record, dict) or set(record) != MEASUREMENT_KEYS:
+                    errors.append(f"{where}: measurements[{index}] must hold exactly {sorted(MEASUREMENT_KEYS)}")
+                elif not COMMIT.fullmatch(str(record["engine_commit"])) or record["preset"] not in ids:
+                    errors.append(f"{where}: measurements[{index}] needs a 40-hex engine commit and a known preset")
+
+
 def check_recipe(recipe: Path) -> list[str]:
     errors: list[str] = []
     if not SLUG.fullmatch(recipe.name):
@@ -545,6 +729,9 @@ def check_recipe(recipe: Path) -> list[str]:
     check_lock(recipe, errors)
     check_attribution(recipe, files, errors)
     check_receipt(recipe, files, errors)
+    check_recipe_metadata(recipe, files, errors)
+    for finding in load_script("check-attribution.py").ledger_findings(recipe):
+        errors.append(f"{rel(recipe)}: rights ledger {finding!r}")
     return errors
 
 

@@ -10,6 +10,13 @@
       "versioning": "one release tag per immutable artifact set; assets are never replaced in place"
     }
   ],
+  "source_origins": [
+    {
+      "origin": "https://github.com",
+      "path_prefix": "/Astraive/asciiwall-library/releases/download/sources-",
+      "purpose": "immutable versioned source-media release assets (one sources-<slug>-<n> tag per reviewed source set) fetched by the LIB-004 resolver; large originals never enter Git history"
+    }
+  ],
   "redirect_origins": [
     {
       "origin": "https://release-assets.githubusercontent.com",
@@ -25,6 +32,10 @@
     "reviewed_package_bytes": 268435456,
     "max_preview_bytes": 8388608,
     "max_catalog_bytes": 16777216,
-    "max_release_asset_bytes": 2147483648
+    "max_release_asset_bytes": 2147483648,
+    "max_source_bytes": 1073741824,
+    "reviewed_source_bytes": 268435456,
+    "max_fetched_assets": 64,
+    "max_fetch_seconds": 900
   }
 }
