@@ -84,12 +84,18 @@ class EnginePinTests(unittest.TestCase):
         data = bytearray((FIXTURES / "fixture-engine.txt").read_bytes())
         data[0] ^= 0x20
         exe.write_bytes(bytes(data))
-        original = verify_engine.probe_version
-        verify_engine.probe_version = lambda *_: self.fail("a tampered executable must never be started")
+        original = verify_engine.probe_interfaces
+        verify_engine.probe_interfaces = lambda *_: self.fail("a tampered executable must never be started")
         try:
             self.assert_code("E-EXECUTABLE-TAMPERED", engine_bin=exe, target=TARGET, probe=True)
         finally:
-            verify_engine.probe_version = original
+            verify_engine.probe_interfaces = original
+
+    def test_probe_rejects_an_executable_without_the_pinned_commands(self) -> None:
+        lock = verify_engine.load_lock(FIXTURES / "reviewed-lock.json")
+        with self.assertRaises(PinError) as caught:
+            verify_engine.probe_interfaces(lock, Path(sys.executable))
+        self.assertEqual(caught.exception.code, "E-EXECUTABLE-PROBE")
 
     def test_executable_for_unpinned_target_is_rejected(self) -> None:
         self.assert_code("E-EXECUTABLE-UNPINNED", engine_bin=FIXTURES / "fixture-engine.txt",

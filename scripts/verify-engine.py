@@ -18,8 +18,8 @@ Verification is fail-closed and happens strictly before execution:
    redirection are ignored) or from a directory of fetched bytes, and must match size, SHA-256
    and git blob id exactly;
 4. an engine executable is hashed (bounded, streamed) and must match the reviewed digest for
-   its target before it is ever started; only then may ``--probe-version`` run it, bounded by a
-   timeout and an output cap, and its version must match the lock;
+   its target before it is ever started; only then may ``--probe-interfaces`` run its help
+   output, bounded by a timeout and an output cap, to confirm it exposes the pinned commands;
 5. ``--require-interface`` fails unless that packer interface is ``conformant`` in the lock;
    ``package pack``, ``package validate`` and ``bake`` stay unavailable to library builds until
    the library conformance run (LIB-003) marks them so.
@@ -321,20 +321,41 @@ def verify_executable(lock: dict, path: Path, target: str) -> dict:
     return {"target": target, "binary": entry["binary"], "sha256": entry["sha256"], "size": entry["size"]}
 
 
-def probe_version(lock: dict, path: Path) -> str:
-    """Runs the already-verified executable with --version, bounded; returns its first line."""
+PROBES = (
+    (("--help",), ("package", "bake")),
+    (("package", "--help"), ("pack", "validate")),
+)
+
+
+def run_probe(path: Path, args: tuple[str, ...]) -> str:
     env = {name: os.environ[name] for name in ("SYSTEMROOT", "WINDIR", "PATH") if name in os.environ}
     try:
-        result = subprocess.run([str(path), "--version"], capture_output=True, timeout=PROBE_TIMEOUT_SECONDS,
+        result = subprocess.run([str(path), *args], capture_output=True, timeout=PROBE_TIMEOUT_SECONDS,
                                 env=env, stdin=subprocess.DEVNULL, check=False)
     except (OSError, subprocess.TimeoutExpired) as exc:
-        raise PinError("E-EXECUTABLE-PROBE", f"version probe failed ({exc})") from exc
-    output = result.stdout[:MAX_PROBE_OUTPUT].decode("utf-8", errors="replace").strip().splitlines()
-    line = output[0] if output else ""
-    require(result.returncode == 0, "E-EXECUTABLE-PROBE", f"version probe exited {result.returncode}")
-    require(line.split()[-1:] == [lock["engine"]["version"]], "E-EXECUTABLE-PROBE",
-            f"version probe reported {line!r}, the lock pins {lock['engine']['version']}")
-    return line
+        raise PinError("E-EXECUTABLE-PROBE", f"probe {' '.join(args)} failed ({exc})") from exc
+    require(result.returncode == 0, "E-EXECUTABLE-PROBE", f"probe {' '.join(args)} exited {result.returncode}")
+    return result.stdout[:MAX_PROBE_OUTPUT * 4].decode("utf-8", errors="replace")
+
+
+def probe_interfaces(lock: dict, path: Path) -> list[str]:
+    """Runs the already-verified executable's bounded help output; every pinned command must exist.
+
+    The engine CLI has no ``--version`` flag: its identity is the reviewed digest and commit. The
+    probe only confirms that the reviewed bytes expose the interfaces the lock describes.
+    """
+    found: list[str] = []
+    for args, commands in PROBES:
+        text = run_probe(path, args)
+        listed = {line.split()[0] for line in text.splitlines() if line.startswith("  ") and line.split()}
+        for command in commands:
+            require(command in listed, "E-EXECUTABLE-PROBE",
+                    f"`{' '.join(args)}` does not list the {command!r} command the lock pins")
+            found.append(" ".join((*args[:-1], command)))
+    implemented = [entry["command"] for entry in lock["interfaces"] if entry["status"] != "unavailable"]
+    for command in implemented:
+        require(command in found, "E-EXECUTABLE-PROBE", f"{command!r} is pinned as available but not exposed")
+    return sorted(found)
 
 
 def require_interfaces(lock: dict, required: list[str]) -> None:
@@ -346,7 +367,7 @@ def require_interfaces(lock: dict, required: list[str]) -> None:
                 f"({status[command]['evidence']}); library builds may not use it until it is conformant")
 
 
-def build_receipt(lock: dict, schemas: list[dict], executable: dict | None, probe: str | None) -> dict:
+def build_receipt(lock: dict, schemas: list[dict], executable: dict | None, probe: list[str] | None) -> dict:
     engine = lock["engine"]
     return {
         "receipt_version": 1,
@@ -355,7 +376,7 @@ def build_receipt(lock: dict, schemas: list[dict], executable: dict | None, prob
         "engine": {"repository": engine["repository"], "commit": engine["commit"], "version": engine["version"],
                    "toolchain": engine["toolchain"]},
         "schemas": sorted(schemas, key=lambda item: item["id"]),
-        "executable": None if executable is None else dict(executable, version_probe=probe),
+        "executable": None if executable is None else dict(executable, interface_probe=probe),
         "interfaces": {entry["command"]: entry["status"] for entry in lock["interfaces"]},
         "result": "pass",
     }
@@ -383,15 +404,15 @@ def verify(
     elif schema_dir is not None:
         schemas = verify_schemas_from_dir(lock, schema_dir)
     executable = None
-    version_line = None
+    probed = None
     if engine_bin is not None:
         executable = verify_executable(lock, engine_bin, target or host_target())
         if probe:
-            version_line = probe_version(lock, engine_bin)
+            probed = probe_interfaces(lock, engine_bin)
     else:
-        require(not probe, "E-USAGE", "--probe-version needs --engine-bin")
+        require(not probe, "E-USAGE", "--probe-interfaces needs --engine-bin")
     require_interfaces(lock, interfaces or [])
-    return build_receipt(lock, schemas, executable, version_line)
+    return build_receipt(lock, schemas, executable, probed)
 
 
 def receipt_bytes(receipt: dict) -> bytes:
@@ -404,7 +425,8 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--schema-dir", type=Path, help="directory of fetched schema files to verify")
     parser.add_argument("--engine-bin", type=Path, help="engine executable to verify before use")
     parser.add_argument("--target", help="target triple of --engine-bin (default: this host)")
-    parser.add_argument("--probe-version", action="store_true", help="after the digest matches, run --version")
+    parser.add_argument("--probe-interfaces", action="store_true",
+                        help="after the digest matches, run bounded --help probes for the pinned commands")
     parser.add_argument("--require-interface", action="append", default=[], choices=INTERFACES)
     parser.add_argument("--receipt", type=Path, help="write the deterministic verification receipt here")
     try:
@@ -416,7 +438,7 @@ def main(argv: list[str]) -> int:
     try:
         receipt = verify(
             LOCK_PATH, engine_checkout=args.engine_checkout, schema_dir=args.schema_dir, engine_bin=args.engine_bin,
-            target=args.target, probe=args.probe_version, interfaces=args.require_interface, argv=argv,
+            target=args.target, probe=args.probe_interfaces, interfaces=args.require_interface, argv=argv,
         )
     except PinError as exc:
         print(f"ERROR {exc}", file=sys.stderr)

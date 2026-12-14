@@ -17,7 +17,7 @@ All commands are real and run today. Paths are illustrative, and no step needs n
    python scripts/verify-engine.py --engine-checkout ../asciiwall
    ```
 
-   This reads the manifest and scene schemas from git objects at the pinned commit and fails closed if any byte differs. Add `--engine-bin <path-to-asciiwall> --probe-version` to verify a built CLI against its reviewed digest before running it.
+   This reads the manifest and scene schemas from git objects at the pinned commit and fails closed if any byte differs. Add `--engine-bin <path-to-asciiwall> --probe-interfaces` to verify a built CLI against its reviewed digest before running it.
 2. **Author the recipe** under `wallpapers/<slug>/` with the closed draft layout. Use a lowercase kebab-case slug, declarative `scene.json` and presets (including `low-power` and `reduced-motion`), `manifest-source.json`, an empty `assets.lock.json`, `attribution.md` and full license texts in `licenses/`.
 3. **Validate with the pinned engine.** From the engine checkout at the pinned commit:
 
