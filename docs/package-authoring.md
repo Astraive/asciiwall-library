@@ -1,6 +1,6 @@
 # Package Authoring Guide
 
-This guide defines how contributors author portable wallpaper recipes for AsciiWall and curated `Astraive/asciiwall-library` submissions once the pinned engine packer (`package pack`, `package validate`, `bake`) ships under `LIB-002` and `LIB-003`.
+The contributor and reviewer intake contract (local-only path, required evidence, rejection codes and routing) is the [authoring guide](authoring-guide.md). This guide defines how contributors author portable wallpaper recipes for AsciiWall and curated `Astraive/asciiwall-library` submissions once the pinned engine packer (`package pack`, `package validate`, `bake`) ships under `LIB-002` and `LIB-003`.
 
 Normative upstream specifications live in `Astraive/asciiwall`:
 - [Format specification](https://github.com/Astraive/asciiwall/blob/main/docs/package/format-specification.md)

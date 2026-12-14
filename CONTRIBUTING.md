@@ -1,8 +1,8 @@
 # Contributing to AsciiWall Library
 
-Thank you for contributing to `Astraive/asciiwall-library`. Before proposing changes, read [README.md](README.md), [docs/package-authoring.md](docs/package-authoring.md), [docs/quality-requirements.md](docs/quality-requirements.md), and [docs/licensing-and-review.md](docs/licensing-and-review.md).
+Thank you for contributing to `Astraive/asciiwall-library`. Before proposing changes, read [README.md](README.md), the [authoring guide](docs/authoring-guide.md) (intake contract, required evidence and rejection reasons), [docs/package-authoring.md](docs/package-authoring.md), [docs/quality-requirements.md](docs/quality-requirements.md), the [license policy](docs/license-policy.md), and [docs/licensing-and-review.md](docs/licensing-and-review.md).
 
-**Current status:** This repository is in its **foundation phase** (`LIB-001`). Pinned AsciiWall engine binaries (`package pack`, `package validate`, `bake`) and reviewed recipe/catalog build tooling (`LIB-002`, `LIB-003`, `CAT-001`–`CAT-005`) are not shipped yet, so curated wallpaper submissions cannot pass automated packaging gates until those prerequisites exist.
+**Current status:** This repository is in its **L0 foundation phase**. The engine is pinned and verified (`schemas/engine-schema-lock.json`, `scripts/verify-engine.py`), but the library may not use `package pack`, `package validate` or `bake` until library conformance marks them `conformant` (`LIB-003`). Until then, curated submissions enter only as receipt-checked draft recipes under `wallpapers/<slug>/`, and collections, catalogs and packages stay fail-closed (`CAT-001`–`CAT-005`).
 
 ## What Belongs Here vs. `Astraive/asciiwall`
 
@@ -49,6 +49,7 @@ This sets **only** repository-local `core.hooksPath = .githooks` (see [.githooks
 
 ```sh
 python scripts/check-repository.py
+python -m unittest discover -s tests -p "test_*.py"
 python scripts/check-conventions.py --title "docs(library): clarify authoring layout [LIB-001]"
 pwsh -NoProfile -File scripts/check-powershell.ps1
 ```

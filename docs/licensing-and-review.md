@@ -8,6 +8,8 @@ Normative upstream references:
 
 ## Separate Rights Layers (`LLEG-001`)
 
+The normative decision table, evidence requirements and fixtures live in the [license policy](license-policy.md). This section summarizes it.
+
 1. **Repository foundation (`LICENSE`):** scripts, policies, documentation, schemas, and templates in `Astraive/asciiwall-library` are licensed under the **MIT License**.
 2. **Upstream AsciiWall engine:** proposed `MIT OR Apache-2.0` code license (subject to dependency audit in `Astraive/asciiwall`).
 3. **Per-asset artwork, media, fonts, audio, and previews:** every wallpaper recipe, source photograph/video, font, audio clip, thumbnail, and fallback image keeps **its own explicit license and attribution record**. The repository's MIT license **never** automatically relicenses submitted third-party artwork or media.
