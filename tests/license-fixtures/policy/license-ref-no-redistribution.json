@@ -1,0 +1,22 @@
+{
+  "case": "license-ref-no-redistribution",
+  "description": "Custom license whose text forbids redistribution.",
+  "submission": {
+    "asset": "source.png",
+    "role": "source",
+    "origin": "third-party",
+    "license": "LicenseRef-personal-use",
+    "evidence": {
+      "origin_url": "https://example.invalid/studio",
+      "rights_holder": "Example Studio",
+      "license_file": "licenses/licenseref-personal-use.txt",
+      "custom_license_grants_redistribution": false
+    }
+  },
+  "expected": {
+    "outcome": "reject",
+    "reasons": [
+      "L-NO-REDISTRIBUTION"
+    ]
+  }
+}

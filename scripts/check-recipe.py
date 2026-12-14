@@ -17,7 +17,11 @@ the unshipped pinned packer (LIB-002 / LIB-003 / PKG-010):
 * ``assets.lock.json`` declares no fetched inputs (the LIB-004 resolver does not exist yet);
 * ``attribution.md`` names every inventoried file;
 * ``engine-receipt.json`` records the pinned engine commit that validated the recipe and
-  rendered its previews, and the SHA-256 and size of every other recipe file match it exactly.
+  rendered its previews, and the SHA-256 and size of every other recipe file match it exactly;
+* intake safety (LCOM-001): hidden scripts, binaries, plugins, shaders, nested archives, font
+  files, creator-local paths, remote loaders, permission-granting settings and licenses outside
+  the compatible policy (LLEG-001) are rejected with a stable ``[R-...]`` reason code that names
+  the remediation. The codes are documented in ``docs/authoring-guide.md``.
 
 The engine validation itself runs in ``Astraive/asciiwall`` at the receipt's commit; this
 script proves the committed bytes are the bytes that run covered. It executes nothing.
@@ -25,6 +29,7 @@ script proves the committed bytes are the bytes that run covered. It executes no
 from __future__ import annotations
 
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
 import re
@@ -98,6 +103,69 @@ EVENT_HORIZON_V2_ENUMS = {
 }
 
 
+# Stable intake rejection codes (LCOM-001). Each names what is wrong and the only remediation;
+# none of them has a workaround such as renaming, encoding or relocating the offending input.
+REJECTIONS = {
+    "R-SLUG": "recipe slug must be lowercase kebab-case; rename the directory",
+    "R-LAYOUT": "file is not part of the closed draft recipe layout; remove it",
+    "R-PATH": "path is not portable (lowercase ASCII, '/', no dot segments, <= 240 chars); rename it",
+    "R-EXECUTABLE": (
+        "hidden scripts, binaries, plugins, shaders, WebAssembly and nested archives are never "
+        "wallpaper data; remove the file (there is no supported way to ship code in a recipe)"
+    ),
+    "R-FONT": (
+        "draft recipes use built-in engine fonts only; font files and non-built-in font.face values "
+        "are rejected until an embedded font passes the reviewed redistribution path (LLEG-003)"
+    ),
+    "R-PRIVATE-PATH": (
+        "creator-local or absolute paths leak private data and cannot resolve on other machines; "
+        "use recipe-relative inventoried paths only"
+    ),
+    "R-REMOTE": (
+        "remote URLs, loaders and plugins are not allowed in scene or preset data; fetched inputs "
+        "need the digest-pinned LIB-004 resolver"
+    ),
+    "R-CODE-KEY": (
+        "metadata cannot declare scripts, commands, install steps, plugins or shaders; remove the key"
+    ),
+    "R-PERMISSION": (
+        "packages can never grant permissions or set privacy, network, autostart or output settings; "
+        "only registered portable visual settings are allowed"
+    ),
+    "R-CAPABILITY": "draft recipes must not require platform capabilities; make them optional with a fallback",
+    "R-RIGHTS": "the declared license is outside the compatible distribution policy (docs/license-policy.md)",
+}
+EXECUTABLE_SUFFIXES = {
+    ".sh", ".bash", ".zsh", ".fish", ".ps1", ".psm1", ".psd1", ".bat", ".cmd", ".com", ".exe",
+    ".scr", ".msi", ".dll", ".so", ".dylib", ".node", ".js", ".mjs", ".cjs", ".ts", ".py", ".pyc",
+    ".rb", ".pl", ".lua", ".php", ".vbs", ".jar", ".class", ".wasm", ".wat", ".wgsl", ".glsl",
+    ".hlsl", ".frag", ".vert", ".comp", ".spv", ".metal", ".zip", ".7z", ".rar", ".tar", ".gz",
+    ".asciiwall", ".ascii-clip",
+}
+FONT_SUFFIXES = {".ttf", ".otf", ".ttc", ".woff", ".woff2", ".fon", ".fnt", ".pfb", ".bdf", ".pcf"}
+EXECUTABLE_MAGIC = (b"#!", b"MZ", b"\x7fELF", b"\x00asm", b"\xcf\xfa\xed\xfe", b"\xca\xfe\xba\xbe", b"PK\x03\x04")
+FONT_MAGIC = (b"\x00\x01\x00\x00", b"OTTO", b"ttcf", b"wOFF", b"wOF2")
+PRIVATE_PATH = re.compile(
+    r"(?:^|[\s\"'(=])(?:[A-Za-z]:[\\/]|\\\\|file:/|~[\\/]|/home/|/Users/|/root/|/tmp/|/var/|/etc/|"
+    r"%[A-Za-z_]+%|\$HOME\b|\$\{?USERPROFILE)",
+    re.IGNORECASE,
+)
+REMOTE = re.compile(r"[a-z][a-z0-9+.-]*://", re.IGNORECASE)
+CODE_KEYS = {
+    "script", "scripts", "command", "commands", "exec", "execute", "shell", "run", "install",
+    "preinstall", "postinstall", "dependencies", "plugin", "plugins", "shader", "shaders", "wasm",
+    "import", "imports", "require", "eval", "hook", "hooks", "build",
+}
+PORTABLE_SETTING_PREFIXES = (
+    "grid.", "font.", "charset.", "conversion.", "color.", "playback.", "scene.", "effects.",
+    "interaction.", "transition.",
+)
+
+
+def reject(errors: list[str], where: str, code: str, detail: str) -> None:
+    errors.append(f"{where}: [{code}] {detail}: {REJECTIONS[code]}")
+
+
 def strict_json(path: Path, errors: list[str]) -> object | None:
     def no_duplicates(pairs: list[tuple[str, object]]) -> dict[str, object]:
         result: dict[str, object] = {}
@@ -119,7 +187,22 @@ def strict_json(path: Path, errors: list[str]) -> object | None:
 
 
 def rel(path: Path) -> str:
-    return path.relative_to(ROOT).as_posix()
+    try:
+        return path.relative_to(ROOT).as_posix()
+    except ValueError:
+        return path.as_posix()
+
+
+def load_license_policy():
+    if "check_license_policy" in sys.modules:
+        return sys.modules["check_license_policy"]
+    spec = importlib.util.spec_from_file_location(
+        "check_license_policy", Path(__file__).resolve().with_name("check-license-policy.py")
+    )
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    return module
 
 
 def sha256(path: Path) -> str:
@@ -132,6 +215,20 @@ def recipe_files(recipe: Path) -> list[str]:
     )
 
 
+def classify_disallowed(recipe: Path, name: str) -> str:
+    suffix = Path(name).suffix.lower()
+    try:
+        with (recipe / name).open("rb") as handle:
+            head = handle.read(8)
+    except OSError:
+        head = b""
+    if suffix in EXECUTABLE_SUFFIXES or head.startswith(EXECUTABLE_MAGIC):
+        return "R-EXECUTABLE"
+    if suffix in FONT_SUFFIXES or head.startswith(FONT_MAGIC):
+        return "R-FONT"
+    return "R-LAYOUT"
+
+
 def check_file_set(recipe: Path, files: list[str], errors: list[str]) -> None:
     for name in files:
         allowed = (
@@ -141,9 +238,9 @@ def check_file_set(recipe: Path, files: list[str], errors: list[str]) -> None:
             or re.fullmatch(r"licenses/[a-z0-9][a-z0-9.-]*\.txt", name)
         )
         if not allowed:
-            errors.append(f"{rel(recipe / name)}: file is not part of the draft recipe layout")
+            reject(errors, rel(recipe / name), classify_disallowed(recipe, name), "unexpected file")
         if not PORTABLE.fullmatch(name) or len(name) > 240 or "/." in name or ".." in name:
-            errors.append(f"{rel(recipe / name)}: path is not portable")
+            reject(errors, rel(recipe / name), "R-PATH", "path is not portable")
     for name in sorted(FIXED_FILES | {"preview.png", "fallback.png"}):
         if name not in files:
             errors.append(f"{rel(recipe)}: missing required {name}")
@@ -152,12 +249,30 @@ def check_file_set(recipe: Path, files: list[str], errors: list[str]) -> None:
         errors.append(f"{rel(recipe)}: missing required presets/{preset}.json")
 
 
+def scan_strings(value: object, where: str, errors: list[str], *, remote: bool, trail: str = "$") -> None:
+    """Rejects creator-local paths, remote loaders and code-bearing keys anywhere in a document."""
+    if isinstance(value, dict):
+        for key, item in value.items():
+            if str(key).lower() in CODE_KEYS:
+                reject(errors, where, "R-CODE-KEY", f"{trail}.{key}")
+            scan_strings(item, where, errors, remote=remote, trail=f"{trail}.{key}")
+    elif isinstance(value, list):
+        for index, item in enumerate(value):
+            scan_strings(item, where, errors, remote=remote, trail=f"{trail}[{index}]")
+    elif isinstance(value, str):
+        if PRIVATE_PATH.search(value) or "\\" in value:
+            reject(errors, where, "R-PRIVATE-PATH", f"{trail} = {value[:80]!r}")
+        elif remote and REMOTE.search(value):
+            reject(errors, where, "R-REMOTE", f"{trail} = {value[:80]!r}")
+
+
 def check_scene(path: Path, declared_features: set[str], errors: list[str]) -> None:
     scene = strict_json(path, errors)
     if not isinstance(scene, dict):
         if scene is not None:
             errors.append(f"{rel(path)}: scene must be a JSON object")
         return
+    scan_strings(scene, rel(path), errors, remote=True)
     allowed = {"scene_version", "seed", "nodes", "edges", "output", "controls"}
     if set(scene) - allowed or {"scene_version", "seed", "nodes", "edges", "output"} - set(scene):
         errors.append(f"{rel(path)}: scene keys must be {sorted(allowed)}")
@@ -286,6 +401,7 @@ def check_manifest(recipe: Path, files: list[str], errors: list[str]) -> set[str
     where = rel(recipe / "manifest-source.json")
     if not isinstance(manifest, dict):
         return set()
+    scan_strings(manifest, where, errors, remote=False)
     unknown = set(manifest) - MANIFEST_KEYS
     missing = MANIFEST_REQUIRED - set(manifest)
     if unknown or missing:
@@ -322,8 +438,33 @@ def check_manifest(recipe: Path, files: list[str], errors: list[str]) -> set[str
     for key in ("preview", "fallback"):
         if key in manifest and manifest[key].get("path") not in declared:
             errors.append(f"{where}: {key} path must be a declared asset")
-    if manifest["capabilities"].get("required"):
-        errors.append(f"{where}: draft recipes must not require platform capabilities")
+    capabilities = manifest["capabilities"]
+    if not isinstance(capabilities, dict) or capabilities.get("required"):
+        reject(errors, where, "R-CAPABILITY", "capabilities.required is not empty")
+    settings = manifest["settings"]
+    if not isinstance(settings, dict):
+        errors.append(f"{where}: settings must be an object")
+    else:
+        for key, value in settings.items():
+            if not str(key).startswith(PORTABLE_SETTING_PREFIXES):
+                reject(errors, where, "R-PERMISSION", f"setting {key!r}")
+            elif key == "font.face" and not (isinstance(value, str) and value.startswith("builtin-")):
+                reject(errors, where, "R-FONT", f"font.face = {value!r}")
+    if "font" in manifest:
+        reject(errors, where, "R-FONT", "manifest declares a package font")
+    outcome = load_license_policy().evaluate(
+        {
+            "asset": "manifest-source.json",
+            "origin": "original",
+            "license": manifest["license"],
+            "evidence": {
+                "author_declaration": bool(manifest["authors"]),
+                "license_file": (manifest["license_files"] or [None])[0],
+            },
+        }
+    )
+    if outcome.outcome != "accept":
+        reject(errors, where, "R-RIGHTS", f"license {manifest['license']!r} -> {outcome.outcome} {outcome.reasons}")
     return features
 
 
@@ -338,6 +479,9 @@ def check_lock(recipe: Path, errors: list[str]) -> None:
 
 def check_attribution(recipe: Path, files: list[str], errors: list[str]) -> None:
     text = (recipe / "attribution.md").read_text(encoding="utf-8")
+    for line_no, line in enumerate(text.splitlines(), 1):
+        if PRIVATE_PATH.search(line):
+            reject(errors, f"{rel(recipe / 'attribution.md')}:{line_no}", "R-PRIVATE-PATH", "local path in attribution")
     for path in files:
         if path not in {"attribution.md", "engine-receipt.json"} and f"`{path}`" not in text:
             errors.append(f"{rel(recipe / 'attribution.md')}: does not name `{path}`")
@@ -389,7 +533,7 @@ def check_receipt(recipe: Path, files: list[str], errors: list[str]) -> None:
 def check_recipe(recipe: Path) -> list[str]:
     errors: list[str] = []
     if not SLUG.fullmatch(recipe.name):
-        errors.append(f"{rel(recipe)}: recipe slug must be lowercase kebab-case")
+        reject(errors, rel(recipe), "R-SLUG", f"slug {recipe.name!r}")
     files = recipe_files(recipe)
     check_file_set(recipe, files, errors)
     if errors:

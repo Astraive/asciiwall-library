@@ -1,0 +1,35 @@
+{
+  "case": "cc-by-sa-adaptation-relicensed",
+  "description": "Adaptation of a share-alike source declared under a permissive license.",
+  "submission": {
+    "asset": "preview.png",
+    "role": "preview",
+    "origin": "third-party",
+    "license": "CC0-1.0",
+    "adaptation": true,
+    "evidence": {
+      "origin_url": "https://example.invalid/works/aurora",
+      "license_file": "licenses/cc0-1.0.txt"
+    },
+    "derived_from": {
+      "asset": "upstream.png",
+      "role": "source",
+      "origin": "third-party",
+      "license": "CC-BY-SA-4.0",
+      "evidence": {
+        "origin_url": "https://example.invalid/works/aurora",
+        "rights_holder": "Example Photographer",
+        "attribution_text": "\"Aurora\" by Example Photographer, CC BY 4.0",
+        "license_file": "licenses/cc-by-sa-4.0.txt",
+        "share_alike_review": true
+      }
+    }
+  },
+  "expected": {
+    "outcome": "reject",
+    "reasons": [
+      "L-SA-LICENSE-MISMATCH",
+      "L-CONVERSION-KEEPS-RIGHTS"
+    ]
+  }
+}

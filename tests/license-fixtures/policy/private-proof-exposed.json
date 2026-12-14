@@ -1,0 +1,23 @@
+{
+  "case": "private-proof-exposed",
+  "description": "Original asset whose public files include the private consent document.",
+  "submission": {
+    "asset": "source.png",
+    "role": "source",
+    "origin": "original",
+    "license": "CC-BY-4.0",
+    "depicts_person": true,
+    "evidence": {
+      "author_declaration": true,
+      "license_file": "licenses/cc-by-4.0.txt",
+      "subject_consent": "model release on file",
+      "private_proof_public": true
+    }
+  },
+  "expected": {
+    "outcome": "reject",
+    "reasons": [
+      "L-PRIVATE-PROOF-EXPOSED"
+    ]
+  }
+}

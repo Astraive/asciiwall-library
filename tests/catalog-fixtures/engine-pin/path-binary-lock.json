@@ -1,0 +1,70 @@
+{
+  "lock_version": 1,
+  "engine": {
+    "repository": "Astraive/asciiwall",
+    "commit": "0123456789abcdef0123456789abcdef01234567",
+    "version": "0.1.0",
+    "toolchain": "1.100.0",
+    "packer": {
+      "package": "asciiwall-cli",
+      "binary": "asciiwall"
+    }
+  },
+  "schemas": [
+    {
+      "id": "manifest-1.0",
+      "path": "crates/ascii-package/schemas/manifest-1.0.json",
+      "sha256": "060562c42e576c310e8e5518019df877fef5233c5935f34078593e0c70c8d125",
+      "size": 117,
+      "git_blob": "34536890ea26ae2dda9bb266d71723cd19bdc7fa"
+    },
+    {
+      "id": "scene-1.2",
+      "path": "crates/ascii-package/schemas/scene-1.2.json",
+      "sha256": "e0426afff1d2ff91fdeb2e3f2e3f17d18fbc5bd37397e78862ba465e55f82206",
+      "size": 114,
+      "git_blob": "6189cb7f264689bc7b08161652fc9efd18d3573b"
+    }
+  ],
+  "executables": [
+    {
+      "target": "x86_64-unknown-fixture",
+      "binary": "C:/Users/contributor/asciiwall.exe",
+      "sha256": "910e4b4694f3cd0bd030ddc6fa4e5ceacfe58d7df87de3b831fc2df3d69fca54",
+      "size": 91,
+      "build": {
+        "command": "fixture: not built",
+        "toolchain": "1.100.0",
+        "profile": "release"
+      }
+    }
+  ],
+  "interfaces": [
+    {
+      "command": "package pack",
+      "status": "conformant",
+      "evidence": "fixture conformance record"
+    },
+    {
+      "command": "package validate",
+      "status": "implemented",
+      "evidence": "fixture: implemented, not yet conformance-verified"
+    },
+    {
+      "command": "bake",
+      "status": "unavailable",
+      "evidence": "fixture: not in the pinned engine"
+    }
+  ],
+  "review": {
+    "change": "fixture reviewed pin",
+    "reason": "engine-pin verification tests",
+    "compatibility": [
+      {
+        "check": "fixture",
+        "command": "python -m unittest tests.test_verify_engine",
+        "result": "pass"
+      }
+    ]
+  }
+}

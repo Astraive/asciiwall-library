@@ -1,0 +1,25 @@
+{
+  "case": "cc-by-sa-adaptation-pending-review",
+  "description": "Share-alike adaptation with no share-alike review or maintainer approval yet.",
+  "submission": {
+    "asset": "preview.png",
+    "role": "preview",
+    "origin": "third-party",
+    "license": "CC-BY-SA-4.0",
+    "adaptation": true,
+    "evidence": {
+      "origin_url": "https://example.invalid/works/aurora",
+      "rights_holder": "Example Photographer",
+      "attribution_text": "\"Aurora\" by Example Photographer, CC BY 4.0",
+      "license_file": "licenses/cc-by-sa-4.0.txt",
+      "modifications": "Converted to ASCII glyphs"
+    }
+  },
+  "expected": {
+    "outcome": "clarify",
+    "policy_class": "cc-by-sa",
+    "missing_evidence": [
+      "share_alike_review"
+    ]
+  }
+}

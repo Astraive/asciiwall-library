@@ -1,0 +1,72 @@
+{
+  "lock_version": 1,
+  "engine": {
+    "repository": "Astraive/asciiwall",
+    "commit": "4ab448608423ba2f4a3e281c950f6f1c6847ba69",
+    "version": "0.1.0",
+    "toolchain": "1.100.0",
+    "packer": {
+      "package": "asciiwall-cli",
+      "binary": "asciiwall"
+    }
+  },
+  "schemas": [
+    {
+      "id": "manifest-1.0",
+      "path": "crates/ascii-package/schemas/manifest-1.0.json",
+      "sha256": "565595130e508e74fe10caecf5c99ffb41605a309a9ae2fdb8c5892e968a6d85",
+      "size": 21511,
+      "git_blob": "87196f82166b9e0bb624af3a6290e8d5eed4d433"
+    },
+    {
+      "id": "scene-1.0",
+      "path": "crates/ascii-package/schemas/scene-1.0.json",
+      "sha256": "6382f97db056bced14c5a9732347f13bdbc6607f2eb812d2036e0618145927ed",
+      "size": 20873,
+      "git_blob": "9ca4448fc029cd0afe043871ad8e496f5b1c673f"
+    },
+    {
+      "id": "scene-1.1",
+      "path": "crates/ascii-package/schemas/scene-1.1.json",
+      "sha256": "876778274c6485128e026eea16055231351c5a84205e79fed2967b629b602752",
+      "size": 23449,
+      "git_blob": "3d4251ac50cb067ec55f88ca258ad6aa6d0ca1e7"
+    },
+    {
+      "id": "scene-1.2",
+      "path": "crates/ascii-package/schemas/scene-1.2.json",
+      "sha256": "4a423aca189bc25c73f4e371809ccfcded1c65731e091766bcc3fcabc3bab651",
+      "size": 26637,
+      "git_blob": "2a572aca36348f67c3536fa4aec464cdc75aaf45"
+    }
+  ],
+  "executables": [],
+  "interfaces": [
+    {
+      "command": "package pack",
+      "status": "implemented",
+      "evidence": "asciiwall-cli PackageCommand::Pack exists at the pinned commit; library conformance (LIB-003) has not run, so library builds may not use it"
+    },
+    {
+      "command": "package validate",
+      "status": "implemented",
+      "evidence": "asciiwall-cli PackageCommand::Validate exists at the pinned commit; library conformance (LIB-003) has not run, so library builds may not use it"
+    },
+    {
+      "command": "bake",
+      "status": "implemented",
+      "evidence": "asciiwall-cli bake exists at the pinned commit; library preview conformance (LQA-002) has not run, so library builds may not use it"
+    }
+  ],
+  "review": {
+    "change": "LIB-002 initial reviewed engine pin",
+    "reason": "First trusted engine pin for library verification; Astraive/asciiwall main at the time of review",
+    "compatibility": [
+      {
+        "check": "manifest and scene schema bytes match git objects at the pinned commit",
+        "command": "python scripts/verify-engine.py --engine-checkout ../asciiwall",
+        "result": "pass"
+      }
+    ]
+  }
+}

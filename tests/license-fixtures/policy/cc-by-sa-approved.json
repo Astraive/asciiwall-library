@@ -1,0 +1,25 @@
+{
+  "case": "cc-by-sa-approved",
+  "description": "Share-alike source with review and a recorded maintainer approval.",
+  "submission": {
+    "asset": "source.png",
+    "role": "source",
+    "origin": "third-party",
+    "license": "CC-BY-SA-4.0",
+    "evidence": {
+      "origin_url": "https://example.invalid/works/aurora",
+      "rights_holder": "Example Photographer",
+      "attribution_text": "\"Aurora\" by Example Photographer, CC BY 4.0",
+      "license_file": "licenses/cc-by-sa-4.0.txt",
+      "share_alike_review": true,
+      "explicit_policy_approval": "maintainer decision recorded in the curation review"
+    }
+  },
+  "expected": {
+    "outcome": "accept",
+    "policy_class": "cc-by-sa",
+    "reasons": [
+      "L-CC-BY-SA"
+    ]
+  }
+}

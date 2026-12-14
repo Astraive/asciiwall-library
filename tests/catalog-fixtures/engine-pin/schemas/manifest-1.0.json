@@ -1,0 +1,5 @@
+{
+  "$id": "fixture:manifest-1.0",
+  "title": "Engine-pin test fixture, not the engine schema",
+  "type": "object"
+}

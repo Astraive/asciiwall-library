@@ -1,0 +1,22 @@
+{
+  "case": "gpl-artwork",
+  "description": "Artwork under a license outside the compatible table.",
+  "submission": {
+    "asset": "source.png",
+    "role": "source",
+    "origin": "third-party",
+    "license": "GPL-3.0-only",
+    "evidence": {
+      "origin_url": "https://example.invalid/art",
+      "rights_holder": "Example Artist",
+      "license_file": "licenses/gpl-3.0.txt"
+    }
+  },
+  "expected": {
+    "outcome": "review",
+    "policy_class": "not-in-policy",
+    "reasons": [
+      "L-NOT-IN-POLICY"
+    ]
+  }
+}

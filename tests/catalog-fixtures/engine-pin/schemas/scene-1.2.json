@@ -1,0 +1,5 @@
+{
+  "$id": "fixture:scene-1.2",
+  "title": "Engine-pin test fixture, not the engine schema",
+  "type": "object"
+}

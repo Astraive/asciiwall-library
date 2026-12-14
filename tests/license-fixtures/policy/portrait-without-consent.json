@@ -1,0 +1,26 @@
+{
+  "case": "portrait-without-consent",
+  "description": "CC BY portrait of an identifiable person with no recorded consent.",
+  "submission": {
+    "asset": "source.png",
+    "role": "source",
+    "origin": "third-party",
+    "license": "CC-BY-4.0",
+    "depicts_person": true,
+    "evidence": {
+      "origin_url": "https://example.invalid/works/aurora",
+      "rights_holder": "Example Photographer",
+      "attribution_text": "\"Aurora\" by Example Photographer, CC BY 4.0",
+      "license_file": "licenses/cc-by-4.0.txt"
+    }
+  },
+  "expected": {
+    "outcome": "clarify",
+    "reasons": [
+      "L-CONSENT-MISSING"
+    ],
+    "missing_evidence": [
+      "subject_consent"
+    ]
+  }
+}

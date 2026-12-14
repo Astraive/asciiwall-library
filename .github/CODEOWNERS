@@ -1,6 +1,7 @@
 # Code owners for Astraive/asciiwall-library.
 # Single-maintainer bootstrap: only verified repository maintainer @NeerajCodz
-# is listed (no invented teams or non-existent wallpaper/catalog directories).
+# is listed (no invented teams). Engine pins (schemas/), review records
+# (reviews/) and workflows change only by reviewed maintenance changes.
 #
 # During single-maintainer bootstrap, GitHub branch protection sets required
 # approvals to 0 because a sole maintainer cannot approve their own PR;
@@ -13,6 +14,13 @@
 /.githooks/             @NeerajCodz
 /docs/                  @NeerajCodz
 /scripts/               @NeerajCodz
+/schemas/               @NeerajCodz
+/reviews/               @NeerajCodz
+/licenses/              @NeerajCodz
+/tests/                 @NeerajCodz
+/wallpapers/            @NeerajCodz
+/collections/           @NeerajCodz
+/catalog/               @NeerajCodz
 /CHANGELOG.md           @NeerajCodz
 /CODE_OF_CONDUCT.md     @NeerajCodz
 /CONTRIBUTING.md        @NeerajCodz

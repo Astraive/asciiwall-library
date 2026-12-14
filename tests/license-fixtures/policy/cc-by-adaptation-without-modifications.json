@@ -1,0 +1,28 @@
+{
+  "case": "cc-by-adaptation-without-modifications",
+  "description": "ASCII adaptation of a CC BY photo that does not state its modifications.",
+  "submission": {
+    "asset": "preview.png",
+    "role": "preview",
+    "origin": "third-party",
+    "license": "CC-BY-4.0",
+    "adaptation": true,
+    "evidence": {
+      "origin_url": "https://example.invalid/works/aurora",
+      "rights_holder": "Example Photographer",
+      "attribution_text": "\"Aurora\" by Example Photographer, CC BY 4.0",
+      "license_file": "licenses/cc-by-4.0.txt"
+    }
+  },
+  "expected": {
+    "outcome": "clarify",
+    "policy_class": "cc-by",
+    "reasons": [
+      "L-CC-BY",
+      "L-MISSING-EVIDENCE"
+    ],
+    "missing_evidence": [
+      "modifications"
+    ]
+  }
+}

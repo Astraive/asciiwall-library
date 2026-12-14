@@ -1,0 +1,21 @@
+{
+  "case": "branded-video",
+  "description": "Clip from a commercial film converted to ASCII without authorization.",
+  "submission": {
+    "asset": "source.webm",
+    "role": "source",
+    "origin": "third-party",
+    "license": "CC0-1.0",
+    "source_category": "branded-media",
+    "evidence": {
+      "origin_url": "https://example.invalid/film/trailer"
+    }
+  },
+  "expected": {
+    "outcome": "reject",
+    "policy_class": "branded-media",
+    "reasons": [
+      "L-BRANDED-UNAUTHORIZED"
+    ]
+  }
+}

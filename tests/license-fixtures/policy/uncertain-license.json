@@ -1,0 +1,20 @@
+{
+  "case": "uncertain-license",
+  "description": "Asset whose license is unknown.",
+  "submission": {
+    "asset": "source.png",
+    "role": "source",
+    "origin": "third-party",
+    "license": "unknown",
+    "evidence": {
+      "origin_url": "https://example.invalid/blog/post"
+    }
+  },
+  "expected": {
+    "outcome": "clarify",
+    "policy_class": "uncertain",
+    "reasons": [
+      "L-UNCERTAIN"
+    ]
+  }
+}

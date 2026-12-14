@@ -1,0 +1,24 @@
+{
+  "case": "nd-adaptation",
+  "description": "ASCII conversion of a NoDerivatives image.",
+  "submission": {
+    "asset": "preview.png",
+    "role": "preview",
+    "origin": "third-party",
+    "license": "CC-BY-ND-4.0",
+    "adaptation": true,
+    "evidence": {
+      "origin_url": "https://example.invalid/works/aurora",
+      "rights_holder": "Example Photographer",
+      "attribution_text": "\"Aurora\" by Example Photographer, CC BY 4.0",
+      "license_file": "licenses/cc-by-nd-4.0.txt",
+      "explicit_policy_approval": "maintainer decision"
+    }
+  },
+  "expected": {
+    "outcome": "reject",
+    "reasons": [
+      "L-ND-ADAPTATION"
+    ]
+  }
+}

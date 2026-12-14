@@ -1,0 +1,21 @@
+{
+  "case": "original-procedural-scene",
+  "description": "Original procedural scene by the contributor under CC0.",
+  "submission": {
+    "asset": "scene.json",
+    "role": "scene",
+    "origin": "original",
+    "license": "CC0-1.0",
+    "evidence": {
+      "author_declaration": true,
+      "license_file": "licenses/cc0-1.0.txt"
+    }
+  },
+  "expected": {
+    "outcome": "accept",
+    "policy_class": "original",
+    "reasons": [
+      "L-ORIGINAL"
+    ]
+  }
+}

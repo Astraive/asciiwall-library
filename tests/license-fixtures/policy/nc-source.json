@@ -1,0 +1,23 @@
+{
+  "case": "nc-source",
+  "description": "NonCommercial source with complete credit but no policy approval.",
+  "submission": {
+    "asset": "source.png",
+    "role": "source",
+    "origin": "third-party",
+    "license": "CC-BY-NC-4.0",
+    "evidence": {
+      "origin_url": "https://example.invalid/works/aurora",
+      "rights_holder": "Example Photographer",
+      "attribution_text": "\"Aurora\" by Example Photographer, CC BY 4.0",
+      "license_file": "licenses/cc-by-nc-4.0.txt"
+    }
+  },
+  "expected": {
+    "outcome": "reject",
+    "policy_class": "nc-nd",
+    "reasons": [
+      "L-NC-ND-EXCLUDED"
+    ]
+  }
+}
