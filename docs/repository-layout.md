@@ -16,7 +16,9 @@ This table is the contract for every path in `Astraive/asciiwall-library` (`LIB-
 | --- | --- | --- | --- | --- |
 | `wallpapers/<slug>/manifest-source.json` | Author input: build-input descriptor. May omit computed `sha256`/`size`. It is **not** a published `manifest.json` | Contributor, reviewed by maintainers | `scripts/check-recipe.py` | Present (draft recipes) |
 | `wallpapers/<slug>/scene.json`, `presets/*.json` | Author input: declarative scene graph and parameter presets | Contributor | `scripts/check-recipe.py`, engine `validate_recipe` at the receipt commit | Present |
-| `wallpapers/<slug>/assets.lock.json` | Author input: digest-pinned fetched inputs. Empty until the `LIB-004` resolver exists | Contributor | `scripts/check-recipe.py` | Present (empty locks only) |
+| `wallpapers/<slug>/assets.lock.json` | Author input: digest-pinned fetched inputs on approved immutable release origins | Contributor | `scripts/resolve-assets.py` (via `scripts/check-recipe.py`) | Present (procedural recipes lock nothing) |
+| `wallpapers/<slug>/rights.json` | Author input: machine-readable per-asset rights ledger | Contributor, reviewed by maintainers | `scripts/check-attribution.py` | Present |
+| `wallpapers/<slug>/recipe.json` | Author input: presets, preview bake parameters and resource observations | Contributor | `scripts/check-recipe.py` | Present |
 | `wallpapers/<slug>/attribution.md`, `licenses/*.txt` | Author input: per-asset rights ledger and full license texts | Contributor | `scripts/check-recipe.py`, [license policy](license-policy.md) | Present |
 | `wallpapers/<slug>/preview.png`, `preview-portrait.png`, `fallback.png` | Generated artifact: static renders from the pinned engine (losslessly re-deflated only) | Pinned engine | Receipt scanline hashes in `scripts/check-recipe.py` | Present |
 | `wallpapers/<slug>/engine-receipt.json` | Generated artifact: engine commit, validation report and every file digest | Pinned engine run | `scripts/check-recipe.py` | Present |

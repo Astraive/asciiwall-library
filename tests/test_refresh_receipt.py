@@ -1,0 +1,48 @@
+"""Maintainer receipt refresh: honest engine runs only, lossless PNG re-deflation."""
+from __future__ import annotations
+
+import unittest
+
+from _support import ROOT, load_script
+
+refresh = load_script("refresh-receipt.py")
+EVENT_HORIZON = ROOT / "wallpapers" / "event-horizon"
+
+
+class RefreshReceiptTests(unittest.TestCase):
+    def test_redeflate_keeps_pixels_exactly(self) -> None:
+        for name in ("preview.png", "preview-portrait.png", "fallback.png"):
+            with self.subTest(png=name):
+                raw = (EVENT_HORIZON / name).read_bytes()
+                again = refresh.redeflate(raw)
+                self.assertEqual(refresh.scanline_sha256(again), refresh.scanline_sha256(raw))
+                self.assertEqual(refresh.redeflate(again), again, "re-deflation is idempotent")
+
+    def test_committed_preview_matches_its_receipt_record(self) -> None:
+        import json
+
+        receipt = json.loads((EVENT_HORIZON / "engine-receipt.json").read_text(encoding="utf-8"))
+        for record in receipt["previews"]:
+            width, height, digest = refresh.scanline_sha256((EVENT_HORIZON / record["path"]).read_bytes())
+            self.assertEqual((width, height, digest), (record["width"], record["height"], record["scanline_sha256"]))
+
+    def test_refresh_refuses_a_checkout_off_the_pin(self) -> None:
+        with self.assertRaises(refresh.RefreshError) as caught:
+            refresh.refresh(EVENT_HORIZON, ROOT, update_previews=False)
+        self.assertIn("E-PIN-MISMATCH", str(caught.exception))
+
+    def test_unknown_generators_have_no_preview_example(self) -> None:
+        import json
+        import tempfile
+        from pathlib import Path
+
+        with tempfile.TemporaryDirectory() as tmp:
+            scene = Path(tmp) / "scene.json"
+            scene.write_text(json.dumps({"nodes": [{"id": "a", "kind": "matrix-rain"}]}), encoding="utf-8")
+            with self.assertRaises(refresh.RefreshError):
+                refresh.node_kind(scene)
+        self.assertEqual(refresh.node_kind(EVENT_HORIZON / "scene.json"), "event-horizon-v2")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -27,6 +27,9 @@ wallpapers/<slug>/
   preview.png             # Static preview image (portrait and wide previews required for featured L2+ review)
   fallback.png            # Static reduced-motion / incompatible fallback image
   attribution.md          # Human-readable credits, origins, modifications, and license obligations
+  rights.json             # Machine-readable per-asset rights ledger (LLEG-002)
+  recipe.json             # Presets, preview parameters and resource observations (AST-037)
+  engine-receipt.json     # Generated: pinned-engine validation and every file digest
   licenses/               # Full license text files referenced by license_files
 ```
 
@@ -40,7 +43,7 @@ wallpapers/<slug>/
 
 Until the pinned packer ships, committed recipes are verified by `scripts/check-recipe.py` against `engine-receipt.json` (see [quality requirements](quality-requirements.md#draft-recipe-intake-ast-039)). Maintainers keep them current as follows:
 
-- **Any recipe file change** (scene, preset, manifest source, attribution, license, preview) invalidates the receipt: re-run the engine validator and preview commands recorded in `engine-receipt.json` at a clean `Astraive/asciiwall` commit, commit the regenerated PNGs and receipt together, and bump `version` in `manifest-source.json` (patch for metadata/preview-only fixes, minor for parameter or preset changes, major when the scene needs a newer scene version or engine feature).
+- **Any recipe file change** (scene, preset, manifest source, attribution, ledger, recipe metadata, license, preview) invalidates the receipt: run `python scripts/refresh-receipt.py wallpapers/<slug> --engine-checkout <asciiwall at the pinned commit>`, which re-runs the engine validator for the recipe and every preset, re-renders every preview, keeps a committed PNG only when its decoded pixels are identical (otherwise `--update-previews` writes the new render, losslessly re-deflated) and rewrites the receipt with every file digest. Bump `version` in `manifest-source.json` whenever the **packaged** bytes change (patch for metadata or preview-only fixes, minor for parameter or preset changes, major when the scene needs a newer scene version or engine feature); library-only curation files (`rights.json`, `recipe.json`, `attribution.md`) are not packaged and need only the refreshed receipt.
 - **Engine scene changes** (a new generator descriptor version, changed goldens, or a changed cell font in `crates/ascii-render/examples/support/cell_font.rs`) require regenerating previews from the new commit even when the recipe text is unchanged, so previews always show what the pinned engine actually renders. Never hand-edit a preview or a receipt digest.
 - **Later-capability scenes** such as `wallpapers/event-horizon/` (scene `1.2`, `event-horizon-v2`, `scene-event-horizon-v2` since `2.0.0`; scene `1.1` and `scene-event-horizon-v1` before) must keep the feature in `engine.features_required`; older hosts then report it as unsupported instead of activating.
 - **Moving a recipe to a newer generator version** (for example Event Horizon v1 to v2, AST-040) is a major recipe version: rewrite `scene.json` and every preset for the new node kind and scene version, swap the feature in `manifest-source.json`, extend `scripts/check-recipe.py` with the new kind's bounds while keeping the old kind's checks, then regenerate all three PNGs and the receipt from one clean engine commit. Event Horizon previews come from `cargo run --release -p ascii-render --example event_horizon_preview -- --out <dir> --scene <scene> --layout wide|portrait --step 600` (the scene picks the v1 or v2 model); the receipt records each engine PNG's SHA-256 and size and the decoded `scanline_sha256`, and the committed PNG may only be that file with its IDAT stream losslessly re-deflated at zlib level 9.
@@ -74,9 +77,27 @@ Every path inside a recipe and packed `.asciiwall` ZIP must strictly obey:
 ## 6. Fonts, Locked Assets (`assets.lock.json`), and Private Paths
 
 - **Fonts:** Use approved built-in engine fonts by default. Setting `settings.font.face` to `package-font` requires an inventoried redistributable font file (`<= 16 MiB`) and its full license file in `licenses/` (respecting OFL reserved font names if modified). Never reference creator-local paths or scan system fonts.
-- **Fetched media (`assets.lock.json`):** Every externally fetched source asset must declare an approved immutable HTTPS origin, exact `sha256`, maximum `size` ceiling, immutable version, and license ledger reference. Mutable `"latest"` URLs, `file://` URIs, URL userinfo, private/local network targets, and creator-local absolute paths are rejected.
+- **Fetched media (`assets.lock.json`, `LIB-004`):** original procedural recipes check their sources in and lock nothing (`{"lock_version": 1, "fetched": []}`). Large original media lives in immutable versioned release storage (one `sources-<slug>-<n>` release tag per reviewed source set under `https://github.com/Astraive/asciiwall-library/releases/download/`), never in Git history. Each fetched input is one closed record:
+
+  ```json
+  {"path": "assets/aurora.png", "url": "https://github.com/Astraive/asciiwall-library/releases/download/sources-aurora-1/aurora.png",
+   "version": "sources-aurora-1", "sha256": "<64 hex>", "size": 123456, "max_bytes": 131072,
+   "media_type": "image/png", "license_ref": "assets/aurora.png"}
+  ```
+
+  `scripts/resolve-assets.py` accepts only approved source origins (`schemas/approved-origins.json`), an immutable `version` that appears in the URL path, `size <= max_bytes <= 1 GiB`, at most `64` inputs and `256 MiB` in total (the reviewed source-size policy beneath the hard format ceilings), and a complete rights-ledger record whose digest equals the lock, checked **before** any byte is fetched. Mutable `latest` or branch URLs, query strings, `file:` and `http:` URLs, userinfo, IP literals, local host names and dependency-install or script keys are rejected. During a build it follows at most three redirects, each to an approved storage origin, aborts as soon as a declared or streamed length exceeds `max_bytes` or the deadline passes, deletes temporary files on any failure or cancellation, revalidates cache hits against the locked digest and size, and copies only verified bytes into the build staging directory, never into `wallpapers/`.
 
 ## 7. Required Metadata, Presets, Capabilities, and Acceptance Examples
+
+### Recipe Metadata (`recipe.json`, `AST-037`)
+
+`recipe.json` is the closed authoring contract for presets, preview parameters and resource evidence. It is library metadata, never part of the published manifest:
+
+- `presets[]`: each preset has an `id`, a `role` (`quality` for the single default, `alternate`, `low-power` or `reduced-motion`, never a generic quality label), the `scene` it uses (`scene.json` or a committed `presets/*.json`), concrete portable `settings` (registered visual setting keys with scalar values; privacy, network, autostart, output and permission keys are refused), declared `capabilities` (a subset of the manifest's, never required), a static `fallback` PNG and `validated_by: engine-receipt.json`, which must hold a passing engine validation for that scene. The quality preset's settings equal the manifest defaults; the low-power preset uses `presets/low-power.json` at `playback.fps` `1..10`; the reduced-motion preset uses `presets/reduced-motion.json` with the manifest's static fallback.
+- `previews[]`: the reproducible bake parameters of every receipt preview: layout, scene, columns, rows, step, simulation rate and seed, with network and optional feeds off. They must equal the receipt and the scene's seed.
+- `featured_candidate`: featured candidates need wide and portrait previews and restrained defaults (`playback.fps <= 30`), and no preset may require a global observer capability.
+- `resource_observations`: either `{"status": "unmeasured", "reason": ...}` or real measurements from a named reference machine (machine, OS build, CPU, GPU and driver, engine commit, preset, layout and grid, FPS, CPU, memory, GPU, idle redraw, time and procedure). Budgets are never recorded as observations.
+
 
 Per `AST-037` and [Starter wallpaper catalog](https://github.com/Astraive/asciiwall/blob/main/docs/library/starter-wallpaper-catalog.md), every curated recipe requires:
 

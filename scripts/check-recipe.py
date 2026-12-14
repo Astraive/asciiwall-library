@@ -550,7 +550,7 @@ PRESET_KEYS = {"id", "role", "scene", "settings", "capabilities", "fallback", "v
 PREVIEW_KEYS = {"path", "layout", "scene", "columns", "rows", "step", "simulation_hz", "seed", "network", "optional_feeds"}
 MEASUREMENT_KEYS = {
     "machine", "os_build", "cpu", "gpu", "gpu_driver", "engine_commit", "preset", "layout", "columns", "rows",
-    "fps", "cpu_percent", "memory_mib", "gpu_percent", "idle_redraw", "measured_at", "command",
+    "fps", "cpu_percent", "memory_mib", "gpu_percent", "idle_redraw", "measured_at", "procedure",
 }
 LOW_POWER_MAX_FPS = 10
 FEATURED_MAX_FPS = 30
