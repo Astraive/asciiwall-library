@@ -346,6 +346,9 @@ def check_foundation_contracts(errors: list[str]) -> list[str]:
     records, gate_errors = load_script("check-gate-signoff.py").signoff_errors()
     errors.extend(f"gate sign-off: {error}" for error in gate_errors)
     notes.append(f"{len(records)} gate record(s)")
+    compat_errors, compat_notes = load_script("check-compatibility.py").check()
+    errors.extend(f"compatibility matrix: {error}" for error in compat_errors)
+    notes.extend(compat_notes)
     return notes
 
 

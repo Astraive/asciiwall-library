@@ -5,8 +5,12 @@
 //! `ascii_library::verify_catalog` are held to one byte-exact answer. Input is a JSON file of cases;
 //! output is one JSON array of results on stdout. Nothing here touches the network or the disk
 //! beyond reading the input file.
+//!
+//! Input with `"mode": "compatibility"` or `"mode": "registry"` is handled by [`compat`] (LIB-005).
 
 use std::{env, fs, process::ExitCode};
+
+mod compat;
 
 use ascii_library::{Envelope, Freshness, TrustStore, verify_catalog};
 use ed25519_dalek::{Signer, SigningKey};
@@ -89,6 +93,19 @@ fn main() -> ExitCode {
         return ExitCode::from(2);
     };
     let input: Value = serde_json::from_slice(&fs::read(path).expect("read cases")).expect("cases JSON");
+    match input.get("mode").and_then(Value::as_str) {
+        Some("registry") => {
+            println!("{}", serde_json::to_string(&compat::registry()).expect("registry"));
+            return ExitCode::SUCCESS;
+        }
+        Some("compatibility") => {
+            let results: Vec<Value> =
+                input["cases"].as_array().expect("cases").iter().map(compat::run_case).collect();
+            println!("{}", serde_json::to_string(&results).expect("results"));
+            return ExitCode::SUCCESS;
+        }
+        _ => {}
+    }
     let keys: Vec<(String, [u8; 32], [u8; 32])> = input["keys"]
         .as_array()
         .expect("keys")

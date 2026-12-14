@@ -33,7 +33,8 @@ ROOT = Path(__file__).resolve().parents[1]
 HARNESS = ROOT / "tests" / "app-conformance"
 FIXTURES = ROOT / "tests" / "catalog-fixtures"
 LOCK = ROOT / "schemas" / "engine-schema-lock.json"
-COMPILED_PATHS = ("crates/ascii-library", "crates/ascii-package", "crates/ascii-core", "Cargo.lock", "rust-toolchain.toml")
+COMPILED_PATHS = ("crates/ascii-library", "crates/ascii-package", "crates/ascii-core", "crates/ascii-scene",
+                  "crates/ascii-program", "Cargo.lock", "rust-toolchain.toml")
 PAD_THRESHOLD = 1 << 20
 
 
@@ -51,16 +52,18 @@ def _git(checkout: Path, *args: str) -> str:
     return done.stdout
 
 
-def check_checkout(checkout: Path) -> str:
+def check_checkout(checkout: Path, allowed: dict[str, str] | None = None) -> str:
+    """The checkout must sit at the reviewed pin, or (``allowed``: commit -> pin name, used by the
+    compatibility replay) at any engine pin named in ``schemas/compatibility-matrix.json``."""
     lock = json.loads(LOCK.read_text(encoding="utf-8"))
     pinned = lock["engine"]["commit"]
     head = _git(checkout, "rev-parse", "HEAD").strip()
-    if head != pinned:
+    if head not in (allowed or {pinned: "reviewed"}):
         raise ConformanceError("E-PIN-MISMATCH", f"engine checkout is at {head[:12]}, the reviewed pin is {pinned[:12]}")
     dirty = _git(checkout, "status", "--porcelain", "--", *COMPILED_PATHS).strip()
     if dirty:
         raise ConformanceError("E-PIN-DIRTY", f"engine checkout has local changes in compiled paths: {dirty[:200]}")
-    return pinned
+    return head
 
 
 def _load(name: str):
@@ -134,16 +137,41 @@ def _load_script(filename: str):
     return module
 
 
+def engine_version(checkout: Path) -> str:
+    """The workspace package version of an engine checkout (``[workspace.package] version``)."""
+    in_section = False
+    for line in (checkout / "Cargo.toml").read_text(encoding="utf-8").splitlines():
+        stripped = line.strip()
+        if stripped.startswith("["):
+            in_section = stripped == "[workspace.package]"
+        elif in_section and stripped.startswith("version"):
+            return stripped.split("=", 1)[1].strip().strip('"')
+    raise ConformanceError("E-HARNESS-BUILD", "engine checkout has no [workspace.package] version")
+
+
+def harness_features(checkout: Path) -> list[str]:
+    """Optional engine APIs the harness may use at this commit (absent on older pins)."""
+    features = []
+    if (checkout / "crates" / "ascii-scene" / "src" / "host_profile.rs").is_file():
+        features.append("engine-host-profile")
+    if (checkout / "crates" / "ascii-program").is_dir():
+        features.append("scene-program")
+    return features
+
+
 def build_harness(checkout: Path, work: Path) -> Path:
+    work = work.resolve()
     project = work / "project"
     if project.exists():
         shutil.rmtree(project)
     (project / "src").mkdir(parents=True)
-    shutil.copyfile(HARNESS / "src" / "main.rs", project / "src" / "main.rs")
+    for source in sorted((HARNESS / "src").glob("*.rs")):
+        shutil.copyfile(source, project / "src" / source.name)
     shutil.copyfile(checkout / "Cargo.lock", project / "Cargo.lock")
     if (checkout / "rust-toolchain.toml").is_file():
         shutil.copyfile(checkout / "rust-toolchain.toml", project / "rust-toolchain.toml")
-    library = (checkout / "crates" / "ascii-library").resolve().as_posix()
+    crates = (checkout / "crates").resolve()
+    features = harness_features(checkout)
     (project / "Cargo.toml").write_text(
         "[package]\n"
         'name = "asciiwall-library-app-conformance"\n'
@@ -151,24 +179,42 @@ def build_harness(checkout: Path, work: Path) -> Path:
         'edition = "2024"\n'
         "publish = false\n\n"
         "[dependencies]\n"
-        f'ascii-library = {{ path = "{library}" }}\n'
+        f'ascii-library = {{ path = "{(crates / "ascii-library").as_posix()}" }}\n'
+        f'ascii-package = {{ path = "{(crates / "ascii-package").as_posix()}" }}\n'
+        f'ascii-scene = {{ path = "{(crates / "ascii-scene").as_posix()}", optional = true }}\n'
         'base64 = "=0.22.1"\n'
         'ed25519-dalek = { version = "=2.2.0", default-features = false, features = ["std"] }\n'
         'serde_json = "=1.0.149"\n\n'
+        "[features]\n"
+        'engine-host-profile = ["dep:ascii-scene"]\n'
+        "scene-program = []\n\n"
         "[workspace]\n",
         encoding="utf-8",
     )
     env = dict(os.environ)
     env["CARGO_TARGET_DIR"] = str(work / "target")
+    env["ASCIIWALL_ENGINE_VERSION"] = engine_version(checkout)
     env.setdefault("CARGO_BUILD_JOBS", "4")
-    done = subprocess.run(["cargo", "build", "--release", "--offline", "--quiet"], cwd=project, env=env,
-                          capture_output=True, text=True, timeout=3600)
+    command = ["cargo", "build", "--release", "--offline", "--quiet"]
+    if features:
+        command += ["--features", ",".join(features)]
+    done = subprocess.run(command, cwd=project, env=env, capture_output=True, text=True, timeout=3600)
     if done.returncode != 0:
         raise ConformanceError("E-HARNESS-BUILD", done.stderr.strip()[-2000:])
     binary = work / "target" / "release" / ("asciiwall-library-app-conformance" + (".exe" if os.name == "nt" else ""))
     if not binary.is_file():
         raise ConformanceError("E-HARNESS-BUILD", f"harness binary missing at {binary}")
     return binary
+
+
+def run_harness(binary: Path, work: Path, payload: dict[str, Any], name: str = "cases.json") -> Any:
+    """Feeds one JSON payload to the harness and returns its parsed stdout."""
+    path = work / name
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    done = subprocess.run([str(binary), str(path)], capture_output=True, text=True, timeout=600)
+    if done.returncode != 0:
+        raise ConformanceError("E-HARNESS-RUN", done.stderr.strip()[-2000:])
+    return json.loads(done.stdout)
 
 
 def compare(results: list[dict[str, Any]], cases: list[dict[str, Any]], expected: list[dict[str, Any]]) -> list[str]:
@@ -186,13 +232,62 @@ def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def compatibility_run(checkout: Path, work: Path) -> tuple[str, dict[str, Any], list[str]]:
+    """LIB-005: the pin's registry must equal the matrix record, and every corpus case for that
+    pin must get the library's answer from ``ascii_package::evaluate_compatibility``."""
+    compat = _load_script("check-compatibility.py")
+    matrix = compat.load_matrix()
+    pins = {pin["commit"]: pin["name"] for pin in matrix["pins"]}
+    commit = check_checkout(checkout, pins)
+    pin = next(p for p in matrix["pins"] if p["commit"] == commit)
+    work.mkdir(parents=True, exist_ok=True)
+    binary = build_harness(checkout, work)
+    failures: list[str] = []
+    registry = run_harness(binary, work, {"mode": "registry"}, "registry.json")
+    if registry != pin["registry"]:
+        for key in sorted(set(registry) | set(pin["registry"])):
+            if registry.get(key) != pin["registry"].get(key):
+                failures.append(f"registry/{pin['name']}: {key} recorded {pin['registry'].get(key)!r}, engine reports {registry.get(key)!r}")
+    payload, expected = compat.harness_payload(matrix, compat.strict_load(compat.CASES_PATH), pin["name"])
+    results = run_harness(binary, work, payload, "compatibility.json")
+    failures += compare(results, payload["cases"], expected)
+    summary = {"pin": pin["name"], "commit": commit, "cases": len(payload["cases"]),
+               "results_sha256": hashlib.sha256(json.dumps(results, sort_keys=True).encode()).hexdigest()}
+    return commit, summary, failures
+
+
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--engine-checkout", type=Path, required=True, help="Astraive/asciiwall checkout at the pinned commit")
     parser.add_argument("--work-dir", type=Path, default=ROOT / "target" / "app-conformance",
                         help="scratch directory for the harness build (default: target/app-conformance)")
     parser.add_argument("--receipt", type=Path, help="write a JSON evidence record of the run")
+    parser.add_argument("--compatibility", action="store_true",
+                        help="LIB-005: check the pin's registry and replay the compatibility corpus (any matrix pin)")
     args = parser.parse_args(argv)
+    if args.compatibility:
+        try:
+            commit, summary, failures = compatibility_run(args.engine_checkout, args.work_dir)
+        except ConformanceError as exc:
+            print(f"FAIL {exc}", file=sys.stderr)
+            return 1
+        for failure in failures:
+            print(f"MISMATCH {failure}", file=sys.stderr)
+        if args.receipt:
+            receipt = {"receipt_version": 1, "kind": "library-app-compatibility-conformance",
+                       "engine": {"repository": "Astraive/asciiwall", "commit": commit, "crate": "ascii-package",
+                                  "entry_point": "ascii_package::evaluate_compatibility"},
+                       "inputs": {path: _sha256(ROOT / path) for path in (
+                           "schemas/compatibility-matrix.json", "tests/catalog-fixtures/compatibility/cases.json",
+                           "tests/app-conformance/src/compat.rs")},
+                       **summary, "mismatches": failures, "result": "pass" if not failures else "fail"}
+            args.receipt.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+        if failures:
+            print(f"FAIL: {len(failures)} compatibility mismatch(es) at {commit[:12]}.", file=sys.stderr)
+            return 1
+        print(f"PASS: ascii_package::evaluate_compatibility at {commit[:12]} ({summary['pin']}) agrees with "
+              f"{summary['cases']} library case evaluation(s) and the recorded registry.")
+        return 0
     try:
         commit = check_checkout(args.engine_checkout)
         harness_input, expected = collect_cases()
