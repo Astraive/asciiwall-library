@@ -1,0 +1,134 @@
+{
+  "note": "Frozen offline search fixture: fictional entries on a .invalid host, validated with the structural policy only; not release assets.",
+  "queries": [
+    {
+      "name": "low-power scene with a permissive license",
+      "filters": {
+        "collection": "low-power",
+        "source_kinds": [
+          "scene"
+        ],
+        "licenses": [
+          "CC0-1.0",
+          "MIT"
+        ]
+      },
+      "expect": [
+        "org.asciiwall.fixture.aurora-lines@1.2.0"
+      ]
+    },
+    {
+      "name": "low-power CC0",
+      "filters": {
+        "collection": "low-power",
+        "licenses": [
+          "CC0-1.0"
+        ]
+      },
+      "expect": [
+        "org.asciiwall.fixture.aurora-lines@1.2.0",
+        "org.asciiwall.fixture.paper-grain@1.1.0",
+        "org.asciiwall.fixture.still-night@2.0.0"
+      ]
+    },
+    {
+      "name": "reactive tag",
+      "filters": {
+        "tags": [
+          "reactive"
+        ]
+      },
+      "expect": [
+        "org.asciiwall.fixture.desktop-ripples@1.0.0",
+        "org.asciiwall.fixture.window-wake@0.9.0"
+      ]
+    },
+    {
+      "name": "reactive without required capabilities",
+      "filters": {
+        "tags": [
+          "reactive"
+        ],
+        "no_required_capabilities": true
+      },
+      "expect": [
+        "org.asciiwall.fixture.desktop-ripples@1.0.0"
+      ]
+    },
+    {
+      "name": "compatible with engine 0.1.0",
+      "filters": {
+        "engine_version": "0.1.0"
+      },
+      "expect": [
+        "org.asciiwall.fixture.aurora-lines@1.2.0",
+        "org.asciiwall.fixture.desktop-ripples@1.0.0",
+        "org.asciiwall.fixture.ink-loop@1.0.0",
+        "org.asciiwall.fixture.paper-grain@1.1.0",
+        "org.asciiwall.fixture.still-night@1.0.0",
+        "org.asciiwall.fixture.still-night@2.0.0"
+      ]
+    },
+    {
+      "name": "text search",
+      "filters": {
+        "text": [
+          "night sky"
+        ]
+      },
+      "expect": [
+        "org.asciiwall.fixture.still-night@1.0.0",
+        "org.asciiwall.fixture.still-night@2.0.0"
+      ]
+    },
+    {
+      "name": "attribution licenses",
+      "filters": {
+        "licenses": [
+          "CC-BY-4.0",
+          "CC-BY-SA-4.0"
+        ]
+      },
+      "expect": [
+        "org.asciiwall.fixture.desktop-ripples@1.0.0",
+        "org.asciiwall.fixture.ink-loop@1.0.0"
+      ]
+    },
+    {
+      "name": "author",
+      "filters": {
+        "authors": [
+          "second fixture author"
+        ]
+      },
+      "expect": [
+        "org.asciiwall.fixture.ink-loop@1.0.0"
+      ]
+    },
+    {
+      "name": "scene feature",
+      "filters": {
+        "features": [
+          "scene-v1"
+        ]
+      },
+      "expect": [
+        "org.asciiwall.fixture.aurora-lines@1.2.0",
+        "org.asciiwall.fixture.desktop-ripples@1.0.0",
+        "org.asciiwall.fixture.window-wake@0.9.0"
+      ]
+    },
+    {
+      "name": "minimal collection images",
+      "filters": {
+        "collection": "minimal",
+        "source_kinds": [
+          "image"
+        ]
+      },
+      "expect": [
+        "org.asciiwall.fixture.still-night@2.0.0"
+      ]
+    }
+  ]
+}

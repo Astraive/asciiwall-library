@@ -1,0 +1,37 @@
+{
+  "catalog_version": "1.0",
+  "catalog_id": "org.asciiwall.fixture.distribution",
+  "sequence": 1,
+  "published_at": "2026-12-15T00:00:00Z",
+  "expires_at": "2027-03-15T00:00:00Z",
+  "entries": [
+    {
+      "id": "org.asciiwall.fixture.kit-sample",
+      "version": "1.0.0",
+      "name": "Kit Sample",
+      "summary": "Distribution target fixture.",
+      "source_kind": "image",
+      "license": "CC0-1.0",
+      "authors": [
+        "AsciiWall contributors"
+      ],
+      "tags": [
+        "fixture"
+      ],
+      "engine_min_version": "0.1.0",
+      "features_required": [],
+      "capabilities_required": [],
+      "capabilities_optional": [],
+      "package": {
+        "url": "https://github.com/Astraive/asciiwall-library/releases/download/library-2026.12.15/kit-sample-1.0.0.asciiwall",
+        "sha256": "1b3ebd56ca5b42ec386ae117d0bc5888cd32662ed2fb34395172cc581c9ed38c",
+        "size": 4096
+      },
+      "preview": {
+        "url": "https://github.com/Astraive/asciiwall-library/releases/download/library-2026.12.15/kit-sample-1.0.0-preview.png",
+        "sha256": "f2f6f9d445ec47dd0b5190390cdfe26c51a1da4f10161f031cdae44a91fdcbee",
+        "size": 4096
+      }
+    }
+  ]
+}

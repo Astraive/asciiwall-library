@@ -1,0 +1,25 @@
+{
+  "collection_version": 1,
+  "id": "low-power",
+  "kind": "low-power",
+  "name": "Low Power",
+  "summary": "Wallpapers that stay quiet on battery.",
+  "featured_limit": 2,
+  "members": [
+    {
+      "id": "org.asciiwall.fixture.aurora-lines",
+      "version": "1.2.0",
+      "featured": true
+    },
+    {
+      "id": "org.asciiwall.fixture.paper-grain",
+      "version": "1.1.0",
+      "featured": false
+    },
+    {
+      "id": "org.asciiwall.fixture.still-night",
+      "version": "2.0.0",
+      "featured": true
+    }
+  ]
+}

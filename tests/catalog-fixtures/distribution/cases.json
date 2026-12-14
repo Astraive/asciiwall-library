@@ -1,0 +1,60 @@
+{
+  "note": "Remote catalog distribution targets: only approved immutable HTTPS release URLs are accepted; local, relative, insecure and unapproved targets reject.",
+  "cases": [
+    {
+      "name": "approved versioned release asset",
+      "url": "https://github.com/Astraive/asciiwall-library/releases/download/library-2026.12.15/kit-sample-1.0.0.asciiwall",
+      "code": null
+    },
+    {
+      "name": "local file URL",
+      "url": "file:///C:/kit/packages/kit-sample-1.0.0.asciiwall",
+      "code": "schema_violation"
+    },
+    {
+      "name": "relative kit path",
+      "url": "packages/kit-sample-1.0.0.asciiwall",
+      "code": "schema_violation"
+    },
+    {
+      "name": "UNC share",
+      "url": "\\\\nas\\kit\\kit-sample-1.0.0.asciiwall",
+      "code": "schema_violation"
+    },
+    {
+      "name": "plain http",
+      "url": "http://github.com/Astraive/asciiwall-library/releases/download/library-2026.12.15/kit-sample-1.0.0.asciiwall",
+      "code": "schema_violation"
+    },
+    {
+      "name": "loopback mirror",
+      "url": "https://127.0.0.1/kit-sample-1.0.0.asciiwall",
+      "code": "private_address"
+    },
+    {
+      "name": "mutable latest path",
+      "url": "https://github.com/Astraive/asciiwall-library/releases/latest/download/kit-sample-1.0.0.asciiwall",
+      "code": "unapproved_origin"
+    },
+    {
+      "name": "unapproved mirror",
+      "url": "https://downloads.example.org/kit-sample-1.0.0.asciiwall",
+      "code": "unapproved_origin"
+    },
+    {
+      "name": "storage redirect host",
+      "url": "https://release-assets.githubusercontent.com/kit-sample-1.0.0.asciiwall",
+      "code": "unapproved_origin"
+    },
+    {
+      "name": "query string",
+      "url": "https://github.com/Astraive/asciiwall-library/releases/download/library-2026.12.15/kit-sample-1.0.0.asciiwall?raw=1",
+      "code": "unapproved_origin"
+    },
+    {
+      "name": "dot segment",
+      "url": "https://github.com/Astraive/asciiwall-library/releases/download/library-2026.12.15/../x.asciiwall",
+      "code": "unapproved_origin"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "collection_version": 1,
+  "id": "low-power",
+  "kind": "low-power",
+  "name": "Low Power",
+  "summary": "Wallpapers that ship a low-power preset (at most 10 FPS) for battery and quiet desktops.",
+  "featured_limit": 3,
+  "members": [
+    {
+      "id": "org.asciiwall.library.event-horizon",
+      "version": "2.0.0",
+      "featured": false
+    }
+  ]
+}

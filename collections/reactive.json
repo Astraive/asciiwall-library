@@ -1,0 +1,9 @@
+{
+  "collection_version": 1,
+  "id": "reactive",
+  "kind": "reactive",
+  "name": "Reactive",
+  "summary": "Wallpapers that respond to pointer or window feeds when the user allows them and run cleanly when denied. No reviewed recipe qualifies yet.",
+  "featured_limit": 3,
+  "members": []
+}

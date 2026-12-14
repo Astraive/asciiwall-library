@@ -1,0 +1,20 @@
+{
+  "collection_version": 1,
+  "id": "minimal",
+  "kind": "minimal",
+  "name": "Minimal",
+  "summary": "Calm, sparse wallpapers.",
+  "featured_limit": 2,
+  "members": [
+    {
+      "id": "org.asciiwall.fixture.paper-grain",
+      "version": "1.1.0",
+      "featured": true
+    },
+    {
+      "id": "org.asciiwall.fixture.still-night",
+      "version": "2.0.0",
+      "featured": false
+    }
+  ]
+}

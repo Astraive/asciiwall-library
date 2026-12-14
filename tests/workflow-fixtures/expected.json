@@ -1,0 +1,24 @@
+{
+  "note": "LQA-001 workflow regression fixtures: each untrusted-execution pattern must be refused by scripts/check-repository.py as if the file were under .github/workflows/.",
+  "cases": {
+    "safe-pr.yml": [],
+    "pull-request-target-head-checkout.yml": [
+      "pull_request_target is forbidden",
+      "checking out the PR head by ref is forbidden"
+    ],
+    "pr-with-release-secrets.yml": [
+      "secrets.RELEASE_TOKEN is not available to pull-request workflows",
+      "'secrets: inherit' is forbidden",
+      "deployment environments (and their secrets) are forbidden",
+      "actions/checkout must set persist-credentials: false",
+      "pass untrusted GitHub event fields via env:"
+    ],
+    "workflow-run-artifact.yml": [
+      "workflow_run is forbidden",
+      "write-all workflow permissions are forbidden",
+      "workflow jobs must define timeout-minutes",
+      "must be pinned to a 40-hex commit SHA",
+      "actions/checkout must set persist-credentials: false"
+    ]
+  }
+}

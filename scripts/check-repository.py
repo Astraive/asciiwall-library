@@ -258,6 +258,37 @@ def check_yaml_and_workflow(relative: str, text: str, errors: list[str]) -> None
             errors.append(f"{relative}: {forbidden_perm}: write is not permitted in unprivileged CI workflows")
     if not re.search(r"(?m)^\s*timeout-minutes\s*:", uncommented):
         errors.append(f"{relative}: workflow jobs must define timeout-minutes")
+    # LQA-001: untrusted contribution code never meets release privileges.
+    if re.search(r"(?m)^\s*workflow_run\s*:", uncommented):
+        errors.append(f"{relative}: workflow_run is forbidden: a privileged follow-up must not consume untrusted PR artifacts")
+    pr_triggered = re.search(r"(?m)^\s*(?:-\s*)?pull_request\b", uncommented) is not None
+    if pr_triggered:
+        for match in re.finditer(r"secrets\.([A-Za-z_][A-Za-z0-9_]*)", uncommented):
+            if match.group(1) != "GITHUB_TOKEN":
+                errors.append(f"{relative}: secrets.{match.group(1)} is not available to pull-request workflows; "
+                              "signing material and release tokens live only in the protected release workflow")
+        if re.search(r"secrets\s*:\s*inherit", uncommented):
+            errors.append(f"{relative}: 'secrets: inherit' is forbidden in pull-request workflows")
+        if re.search(r"(?m)^\s*environment\s*:", uncommented):
+            errors.append(f"{relative}: deployment environments (and their secrets) are forbidden in pull-request workflows")
+    if re.search(r"github\.event\.pull_request\.head\.(?:sha|ref)|github\.head_ref", uncommented) and re.search(
+            r"(?m)^\s*ref\s*:\s*\$\{\{[^}]*(?:pull_request\.head|head_ref)", uncommented):
+        errors.append(f"{relative}: checking out the PR head by ref is forbidden; use the default pull_request merge ref")
+    for index, line in enumerate(stripped_lines):
+        checkout = re.match(r"^(\s*)(-\s*)?uses\s*:\s*actions/checkout@", line)
+        if not checkout:
+            continue
+        step_indent = len(checkout.group(1)) + (len(checkout.group(2)) if checkout.group(2) else 0)
+        block = []
+        for follow in stripped_lines[index + 1:]:
+            if not follow.strip():
+                continue
+            indent = len(follow) - len(follow.lstrip(" "))
+            if indent < step_indent or (indent <= step_indent and follow.lstrip().startswith("- ")):
+                break
+            block.append(follow)
+        if not re.search(r"persist-credentials\s*:\s*false\b", "\n".join(block)):
+            errors.append(f"{relative}:{index + 1}: actions/checkout must set persist-credentials: false")
 
     in_run = False
     run_indent = 0
@@ -321,12 +352,15 @@ def check_foundation_contracts(errors: list[str]) -> list[str]:
 def check_art_gate_fail_closed(files: list[Path], errors: list[str]) -> list[str]:
     """Rejects art/package/catalog inputs, except draft recipes verified by check-recipe.py.
 
-    Returns the draft recipe directories admitted. Archives, collections, catalogs and packages
-    stay fail-closed until the L1 pipeline exists.
+    Returns the draft recipe directories admitted. Collection descriptors are admitted only when
+    check-collections.py resolves every member to a receipt-verified recipe. Archives, catalogs and
+    packages are release outputs built by the trusted workflow and are never committed.
     """
     recipes, recipe_errors = load_recipe_checker().recipe_errors()
     errors.extend(f"draft recipe gate: {error}" for error in recipe_errors)
     admitted = tuple(f"{recipe}/" for recipe in recipes)
+    _, collection_errors = load_script("check-collections.py").collection_findings()
+    errors.extend(f"collection gate: {finding}" for finding in collection_errors)
     art_inputs: list[str] = []
     for path in files:
         rel = path.relative_to(ROOT)
@@ -334,6 +368,8 @@ def check_art_gate_fail_closed(files: list[Path], errors: list[str]) -> list[str
             art_inputs.append(rel.as_posix())
         elif rel.as_posix() in ART_DIR_NOTES:
             continue
+        elif len(rel.parts) == 2 and rel.parts[0] == "collections" and rel.suffix == ".json":
+            continue  # validated (or reported) by the collection gate above
         elif rel.parts[0] in ART_INPUT_DIRS and not rel.as_posix().startswith(admitted):
             if not (rel.parts[0] == "wallpapers" and recipe_errors):
                 art_inputs.append(rel.as_posix())

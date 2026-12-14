@@ -63,8 +63,8 @@ Per [Format specification](https://github.com/Astraive/asciiwall/blob/main/docs/
 
 ## 4. Privilege Separation and Subprocess Isolation (`LQA-001`)
 
-- Untrusted contributor PR workflows run **without** signing keys, release tokens, or write credentials, and must **never** use `pull_request_target` with untrusted PR checkouts.
-- Pinned `asciiwall package pack`, `package validate`, and `bake` subprocesses run inside bounded CPU, memory, and wall-clock limits with playback networking disabled.
+- Untrusted contributor PR workflows run **without** signing keys, release tokens, or write credentials, and must **never** use `pull_request_target` with untrusted PR checkouts. `scripts/check-repository.py` refuses `pull_request_target`, `workflow_run`, `secrets.*` other than `GITHUB_TOKEN`, `secrets: inherit` and deployment environments in pull-request workflows, PR-head checkouts by ref, checkouts that persist credentials, write permissions, unpinned actions and event fields inlined into `run:`. The regression fixtures in `tests/workflow-fixtures/` pin each rule.
+- Pinned `asciiwall package pack`, `package validate`, and `bake` subprocesses run inside bounded CPU, memory, and wall-clock limits with playback networking disabled. `scripts/bounded-run.py` is the only way library tools start another program. It uses no shell and enforces a wall-clock timeout and a combined output cap. On Windows it starts the child suspended inside a Job Object with process and job memory limits, an active-process cap and kill-on-close. On POSIX it applies `RLIMIT_AS` and `RLIMIT_CPU` and runs the child in its own session. When a limit trips, the whole process tree is killed, and callers write only to temporary paths that they delete on failure (`tests/test_bounded_run.py`).
 - A failed thumbnail or decoder timeout is a hard build failure — never inspect or decode untrusted media inside the CI controller process.
 - Trusted publishing runs only from protected, reviewed commits and re-verifies exact artifact SHA-256 digests and provenance independently before signing.
 

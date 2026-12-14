@@ -1,5 +1,3 @@
 # Catalog
 
-This directory is reserved for the static catalog (`catalog.json`) and its detached Ed25519 signature envelope (`catalog.sig`). Both are **generated artifacts**: only the trusted release workflow produces them, from built package receipts (`CAT-003`, `CAT-005`, `LREL-001`). Contributors never write them by hand.
-
-**Status: blocked.** `scripts/check-repository.py` admits only this README. Any catalog or signature file fails closed until the catalog tooling and signing custody exist. See [docs/repository-layout.md](../docs/repository-layout.md) and [docs/release-process.md](../docs/release-process.md).
+This directory names where the static catalog lives. `catalog.json`, its detached Ed25519 signature envelope `catalog.sig` and the `catalog-receipt.json` provenance record are **generated release assets**. `scripts/build-catalog.py` produces them from built package receipts in the trusted release workflow (`CAT-003`, `CAT-005`, `LREL-001`), and they are published only as immutable release assets. Contributors never write them by hand, and they are never committed: `scripts/check-repository.py` admits only this README here. See [docs/release-process.md](../docs/release-process.md) and [docs/distribution-policy.md](../docs/distribution-policy.md).

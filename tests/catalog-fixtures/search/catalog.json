@@ -1,0 +1,227 @@
+{
+  "catalog_version": "1.0",
+  "catalog_id": "org.asciiwall.fixture.search",
+  "sequence": 1,
+  "published_at": "2026-12-01T00:00:00Z",
+  "expires_at": "2027-03-01T00:00:00Z",
+  "entries": [
+    {
+      "id": "org.asciiwall.fixture.aurora-lines",
+      "version": "1.2.0",
+      "name": "Aurora Lines",
+      "summary": "Slow procedural ribbons of colored ASCII light.",
+      "source_kind": "scene",
+      "license": "CC0-1.0",
+      "authors": [
+        "Fixture Author"
+      ],
+      "tags": [
+        "ambient",
+        "procedural",
+        "color"
+      ],
+      "engine_min_version": "0.1.0",
+      "features_required": [
+        "scene-v1"
+      ],
+      "capabilities_required": [],
+      "capabilities_optional": [],
+      "package": {
+        "url": "https://fixtures.asciiwall.invalid/search/aurora-lines-1.2.0.asciiwall",
+        "sha256": "871c73da3111241fd309148f97f76d31727498c251d71207dd9d708fd738e940",
+        "size": 65536
+      },
+      "preview": {
+        "url": "https://fixtures.asciiwall.invalid/search/aurora-lines-1.2.0.png",
+        "sha256": "cae5ea268f848d7fb0cc8a3bc042aba42b585eb644f4fff5e7317103d6978fb5",
+        "size": 4096
+      }
+    },
+    {
+      "id": "org.asciiwall.fixture.desktop-ripples",
+      "version": "1.0.0",
+      "name": "Desktop Ripples",
+      "summary": "Ordinary waves that ripple further where you click when pointer feeds are allowed.",
+      "source_kind": "scene",
+      "license": "CC-BY-4.0",
+      "authors": [
+        "Fixture Author"
+      ],
+      "tags": [
+        "reactive",
+        "water"
+      ],
+      "engine_min_version": "0.1.0",
+      "features_required": [
+        "scene-v1"
+      ],
+      "capabilities_required": [],
+      "capabilities_optional": [
+        "pointer-buttons",
+        "pointer-position"
+      ],
+      "package": {
+        "url": "https://fixtures.asciiwall.invalid/search/desktop-ripples-1.0.0.asciiwall",
+        "sha256": "cc1aeb815fc05c490d9e996c858a72c716d0cfdd5983d84534d698ef7e17b95e",
+        "size": 65536
+      },
+      "preview": {
+        "url": "https://fixtures.asciiwall.invalid/search/desktop-ripples-1.0.0.png",
+        "sha256": "92b1344f11723c0e93ddf301f8e0e69cedc6b04cee7e264ebe195cd6ef2e49f9",
+        "size": 4096
+      }
+    },
+    {
+      "id": "org.asciiwall.fixture.ink-loop",
+      "version": "1.0.0",
+      "name": "Ink Loop",
+      "summary": "A rendered ink-wash loop baked to video.",
+      "source_kind": "rendered-video",
+      "license": "CC-BY-SA-4.0",
+      "authors": [
+        "Second Fixture Author"
+      ],
+      "tags": [
+        "ink",
+        "loop"
+      ],
+      "engine_min_version": "0.1.0",
+      "features_required": [],
+      "capabilities_required": [],
+      "capabilities_optional": [],
+      "package": {
+        "url": "https://fixtures.asciiwall.invalid/search/ink-loop-1.0.0.asciiwall",
+        "sha256": "2d5de6928b64386003ba2f8a646d75a7289826f5549aacc331292587acd66322",
+        "size": 65536
+      },
+      "preview": {
+        "url": "https://fixtures.asciiwall.invalid/search/ink-loop-1.0.0.png",
+        "sha256": "6acc4f16c91d60364618afec48c6d0021e0428d609353aa9b6b52d79997031a3",
+        "size": 4096
+      }
+    },
+    {
+      "id": "org.asciiwall.fixture.paper-grain",
+      "version": "1.1.0",
+      "name": "Paper Grain",
+      "summary": "A quiet ASCII paper texture clip.",
+      "source_kind": "ascii-clip",
+      "license": "CC0-1.0",
+      "authors": [
+        "Fixture Author"
+      ],
+      "tags": [
+        "minimal",
+        "texture",
+        "low-power"
+      ],
+      "engine_min_version": "0.1.0",
+      "features_required": [],
+      "capabilities_required": [],
+      "capabilities_optional": [],
+      "package": {
+        "url": "https://fixtures.asciiwall.invalid/search/paper-grain-1.1.0.asciiwall",
+        "sha256": "15bf86f9986c80ddfd7720c6221abe35ca583d32a63a99d41ee140c116f00a5d",
+        "size": 65536
+      },
+      "preview": {
+        "url": "https://fixtures.asciiwall.invalid/search/paper-grain-1.1.0.png",
+        "sha256": "74ba182769bb80e1c6736e86869477af17a26ff8b246878cbf93e77096d122b0",
+        "size": 4096
+      }
+    },
+    {
+      "id": "org.asciiwall.fixture.still-night",
+      "version": "1.0.0",
+      "name": "Still Night",
+      "summary": "A static night sky that never redraws when unchanged.",
+      "source_kind": "image",
+      "license": "CC0-1.0",
+      "authors": [
+        "Fixture Author"
+      ],
+      "tags": [
+        "minimal",
+        "night",
+        "low-power"
+      ],
+      "engine_min_version": "0.1.0",
+      "features_required": [],
+      "capabilities_required": [],
+      "capabilities_optional": [],
+      "package": {
+        "url": "https://fixtures.asciiwall.invalid/search/still-night-1.0.0.asciiwall",
+        "sha256": "f282d1f3ce3dde49472c5e1f406441c97e8814ea714a5a0d03f58a9d2a604030",
+        "size": 65536
+      },
+      "preview": {
+        "url": "https://fixtures.asciiwall.invalid/search/still-night-1.0.0.png",
+        "sha256": "0f28fe9f6f872afe0fc33b0a2c11ddb7a5c6db9698b047c42316b38d32d48d65",
+        "size": 4096
+      }
+    },
+    {
+      "id": "org.asciiwall.fixture.still-night",
+      "version": "2.0.0",
+      "name": "Still Night",
+      "summary": "A static night sky that never redraws when unchanged, with a wider horizon.",
+      "source_kind": "image",
+      "license": "CC0-1.0",
+      "authors": [
+        "Fixture Author"
+      ],
+      "tags": [
+        "minimal",
+        "night",
+        "low-power"
+      ],
+      "engine_min_version": "0.1.0",
+      "features_required": [],
+      "capabilities_required": [],
+      "capabilities_optional": [],
+      "package": {
+        "url": "https://fixtures.asciiwall.invalid/search/still-night-2.0.0.asciiwall",
+        "sha256": "bed678fcd8e8f0e91eeeb863ac8bd0ddd42a4a49927a263f65b5a19ca7ad52e6",
+        "size": 65536
+      },
+      "preview": {
+        "url": "https://fixtures.asciiwall.invalid/search/still-night-2.0.0.png",
+        "sha256": "c6814ca4ad01d1f5323ab9fff41f8001e62e16395371c659177d28322612be93",
+        "size": 4096
+      }
+    },
+    {
+      "id": "org.asciiwall.fixture.window-wake",
+      "version": "0.9.0",
+      "name": "Window Wake",
+      "summary": "Wakes trail behind moving windows.",
+      "source_kind": "scene",
+      "license": "MIT",
+      "authors": [
+        "Fixture Author"
+      ],
+      "tags": [
+        "reactive",
+        "windows"
+      ],
+      "engine_min_version": "0.2.0",
+      "features_required": [
+        "scene-v1"
+      ],
+      "capabilities_required": [
+        "window-rectangles"
+      ],
+      "capabilities_optional": [],
+      "package": {
+        "url": "https://fixtures.asciiwall.invalid/search/window-wake-0.9.0.asciiwall",
+        "sha256": "194d41ca3ebb4daa6beb4b1e4b1ef398e50c08dd9013051f8ebc9973d61178af",
+        "size": 65536
+      },
+      "preview": {
+        "url": "https://fixtures.asciiwall.invalid/search/window-wake-0.9.0.png",
+        "sha256": "7f726852d975f0c19c79a09065b0a814d07c70a9e3c2e91f939027889eab397b",
+        "size": 4096
+      }
+    }
+  ]
+}

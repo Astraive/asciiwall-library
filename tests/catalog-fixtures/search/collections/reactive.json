@@ -1,0 +1,20 @@
+{
+  "collection_version": 1,
+  "id": "reactive",
+  "kind": "reactive",
+  "name": "Reactive",
+  "summary": "Wallpapers that respond to the desktop when feeds are allowed.",
+  "featured_limit": 2,
+  "members": [
+    {
+      "id": "org.asciiwall.fixture.desktop-ripples",
+      "version": "1.0.0",
+      "featured": true
+    },
+    {
+      "id": "org.asciiwall.fixture.window-wake",
+      "version": "0.9.0",
+      "featured": false
+    }
+  ]
+}
