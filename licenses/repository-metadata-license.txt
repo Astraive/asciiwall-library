@@ -1,0 +1,35 @@
+Repository metadata license for Astraive/asciiwall-library
+
+Scope: this license covers repository metadata authored in Astraive/asciiwall-library,
+namely collection descriptors (collections/), static catalog metadata (catalog/),
+engine schema locks (schemas/), review records (reviews/) and test fixtures (tests/).
+Repository scripts, policies and documentation are covered by the root LICENSE file
+under the same terms.
+
+This license does NOT apply to, and never relicenses, any wallpaper artwork, scene,
+preset, photograph, video, font, audio, preview, thumbnail, fallback image or other
+asset. Every such asset carries its own license, declared per asset in its recipe's
+manifest-source.json and attribution.md with the full license text in that recipe's
+licenses/ directory. See docs/license-policy.md.
+
+MIT License
+
+Copyright (c) 2026 Astraive
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

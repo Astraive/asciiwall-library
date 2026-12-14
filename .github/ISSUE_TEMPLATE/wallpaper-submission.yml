@@ -6,8 +6,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        Read [Package Authoring](https://github.com/Astraive/asciiwall-library/blob/main/docs/package-authoring.md), [Quality Requirements](https://github.com/Astraive/asciiwall-library/blob/main/docs/quality-requirements.md), and [Licensing and Review](https://github.com/Astraive/asciiwall-library/blob/main/docs/licensing-and-review.md) before proposing a curated recipe.
-        - **Current repository status:** `Astraive/asciiwall-library` is in its foundation stage; curated package builds remain blocked until pinned AsciiWall engine tools (`package pack`, `package validate`, `bake`) are available.
+        Read the [Authoring Guide](https://github.com/Astraive/asciiwall-library/blob/main/docs/authoring-guide.md) (intake contract and rejection reasons), [Package Authoring](https://github.com/Astraive/asciiwall-library/blob/main/docs/package-authoring.md), the [License Policy](https://github.com/Astraive/asciiwall-library/blob/main/docs/license-policy.md), [Quality Requirements](https://github.com/Astraive/asciiwall-library/blob/main/docs/quality-requirements.md), and [Licensing and Review](https://github.com/Astraive/asciiwall-library/blob/main/docs/licensing-and-review.md) before proposing a curated recipe.
+        - **Current repository status:** curated recipes enter as receipt-checked draft recipes; packed builds stay blocked until the pinned engine's `package pack`, `package validate` and `bake` are marked `conformant` in `schemas/engine-schema-lock.json`.
         - **Local-only authoring:** You can author private local packages for AsciiWall without submitting them to the curated collection.
         - **No code or private paths:** Hidden build scripts, plugins, shaders, WebAssembly, creator-local paths, undeclared system fonts, and search-engine media are rejected.
   - type: input
@@ -64,6 +64,34 @@ body:
     validations:
       required: true
   - type: textarea
+    id: source
+    attributes:
+      label: Declarative source or permitted media
+      description: Describe the built-in scene nodes used (no scripts, shaders or plugins), or the permitted source media and its rights evidence.
+    validations:
+      required: true
+  - type: textarea
+    id: metadata
+    attributes:
+      label: Strict package metadata
+      description: id, version, name, summary, authors, SPDX license, engine minimum version and required features, tags, as they appear in `manifest-source.json`.
+    validations:
+      required: true
+  - type: textarea
+    id: locked-inputs
+    attributes:
+      label: Reproducible locked inputs
+      description: Contents of `assets.lock.json`. Fetched inputs need an immutable HTTPS origin, exact SHA-256, size ceiling and license reference; draft recipes declare none.
+    validations:
+      required: true
+  - type: textarea
+    id: previews
+    attributes:
+      label: Static previews and engine receipt
+      description: Pinned engine commit, the commands that rendered `preview.png` / `preview-portrait.png` / `fallback.png`, and the `validate_recipe` result recorded in `engine-receipt.json`. Write `Not yet rendered` if pending.
+    validations:
+      required: true
+  - type: textarea
     id: capabilities
     attributes:
       label: Capabilities and unavailable-feed fallback
@@ -101,4 +129,6 @@ body:
         - label: Every source asset, preview, fallback, and font has explicit redistribution permission and is NOT sourced from unattributed web searches or commercial media clips.
           required: true
         - label: This issue contains no secrets, private personal permission proofs (PII), or unredacted host filesystem paths.
+          required: true
+        - label: I understand curated approval is not proof of ownership or a security guarantee, and that private local packages never require this submission.
           required: true

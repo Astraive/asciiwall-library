@@ -1,0 +1,18 @@
+{
+  "case": "uncertain-origin",
+  "description": "Asset of unknown origin claimed as CC0.",
+  "submission": {
+    "asset": "source.png",
+    "role": "source",
+    "origin": "unknown",
+    "license": "CC0-1.0",
+    "evidence": {}
+  },
+  "expected": {
+    "outcome": "clarify",
+    "policy_class": "uncertain",
+    "reasons": [
+      "L-UNCERTAIN"
+    ]
+  }
+}

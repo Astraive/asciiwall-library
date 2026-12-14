@@ -1,0 +1,18 @@
+{
+  "case": "unattributed-stock",
+  "description": "Stock image with no license record.",
+  "submission": {
+    "asset": "source.jpg",
+    "role": "source",
+    "origin": "third-party",
+    "license": "unknown",
+    "source_category": "stock-unattributed",
+    "evidence": {}
+  },
+  "expected": {
+    "outcome": "reject",
+    "reasons": [
+      "L-UNATTRIBUTED-STOCK"
+    ]
+  }
+}

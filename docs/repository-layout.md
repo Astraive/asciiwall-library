@@ -1,0 +1,44 @@
+# Repository Layout and Ownership
+
+This table is the contract for every path in `Astraive/asciiwall-library` (`LIB-001`). Each path has exactly one role:
+
+- **Author input:** written by contributors, reviewed by humans, verified by scripts. Declarative data only.
+- **Generated artifact:** produced by the pinned engine or trusted release tooling, never hand-edited. Large artifacts never enter ordinary Git history.
+- **Policy:** governance, licensing and review rules owned by maintainers.
+- **Upstream engine contract:** owned by `Astraive/asciiwall`. The library pins and verifies reviewed bytes and never forks or re-implements them.
+- **Tooling:** stdlib-only scripts that orchestrate checks. They never implement a shadow runtime or conversion algorithm.
+- **Test fixture:** controlled positive and negative inputs. They are never release assets.
+- **Review record:** evidence and sign-off tied to exact revisions and hashes.
+
+## Path and Ownership Table
+
+| Path | Role | Owner | Validated by | Status |
+| --- | --- | --- | --- | --- |
+| `wallpapers/<slug>/manifest-source.json` | Author input: build-input descriptor. May omit computed `sha256`/`size`. It is **not** a published `manifest.json` | Contributor, reviewed by maintainers | `scripts/check-recipe.py` | Present (draft recipes) |
+| `wallpapers/<slug>/scene.json`, `presets/*.json` | Author input: declarative scene graph and parameter presets | Contributor | `scripts/check-recipe.py`, engine `validate_recipe` at the receipt commit | Present |
+| `wallpapers/<slug>/assets.lock.json` | Author input: digest-pinned fetched inputs. Empty until the `LIB-004` resolver exists | Contributor | `scripts/check-recipe.py` | Present (empty locks only) |
+| `wallpapers/<slug>/attribution.md`, `licenses/*.txt` | Author input: per-asset rights ledger and full license texts | Contributor | `scripts/check-recipe.py`, [license policy](license-policy.md) | Present |
+| `wallpapers/<slug>/preview.png`, `preview-portrait.png`, `fallback.png` | Generated artifact: static renders from the pinned engine (losslessly re-deflated only) | Pinned engine | Receipt scanline hashes in `scripts/check-recipe.py` | Present |
+| `wallpapers/<slug>/engine-receipt.json` | Generated artifact: engine commit, validation report and every file digest | Pinned engine run | `scripts/check-recipe.py` | Present |
+| `collections/*.json` | Author input: curated static collections (`CAT-004`) | Maintainers | Fail-closed gate until `CAT-004` lands | Blocked (only [collections/README.md](../collections/README.md)) |
+| `catalog/catalog.json`, `catalog/catalog.sig` | Generated artifact: signed static catalog, produced on trusted release only | Release tooling (`CAT-003`, `LREL-001`) | Fail-closed gate until `CAT-*` land | Blocked (only [catalog/README.md](../catalog/README.md)) |
+| `packages/`, `*.asciiwall`, `*.ascii-clip` | Generated artifact: built packages, kept in release assets, never Git | Release tooling (`LIB-003`) | Always rejected in Git | Blocked |
+| `schemas/engine-schema-lock.json` | Upstream engine contract pin: engine commit, version, schema digests, executable digests, interface status | Maintainers via reviewed maintenance change | `scripts/verify-engine.py`, `scripts/check-repository.py` | Present (`LIB-002`) |
+| `crates/ascii-package/schemas/*.json` (in `Astraive/asciiwall`) | Upstream engine contract: manifest and scene JSON Schemas | `Astraive/asciiwall` | Digests in the lock | Pinned, not copied |
+| `asciiwall` CLI `package pack`, `package validate`, `bake` (in `Astraive/asciiwall`) | Upstream engine contract: packer, validator and preview baker | `Astraive/asciiwall` | Executable digest and interface status in the lock | Pinned; unavailable to library builds until `conformant` |
+| `licenses/repository-metadata-license.txt` | Policy: license for repository metadata. It never relicenses assets | Maintainers | [license policy](license-policy.md) | Present |
+| `README.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `SUPPORT.md`, `GOVERNANCE.md`, `LICENSE`, `docs/` | Policy and documentation | Maintainers | `scripts/check-repository.py` | Present |
+| `scripts/` | Tooling: stdlib checkers and verifiers | Maintainers | `tests/` unit suite | Present |
+| `tests/catalog-fixtures/` | Test fixture: engine-pin and future catalog fixtures | Maintainers | `tests/test_verify_engine.py` | Present (`engine-pin/`) |
+| `tests/license-fixtures/` | Test fixture: license policy decision cases | Maintainers | `scripts/check-license-policy.py` | Present (`policy/`) |
+| `reviews/gates/<milestone>/signoff.json` | Review record: milestone gate evidence and named reviewer | Named reviewer | `scripts/check-gate-signoff.py` | Present (`L0`, blocked until reviewed) |
+| `.github/workflows/repository-checks.yml`, `security-analysis.yml` | Tooling: **validation** workflows. They run on untrusted pull requests with `contents: read`, no secrets and no `pull_request_target` | Maintainers | `scripts/check-repository.py` workflow policy | Present |
+| `.github/workflows/release*.yml` | Tooling: **release** workflow. Runs only from protected reviewed refs and holds the signing custody | Maintainers (`LREL-001`) | Not created until signing custody exists | Intentionally absent |
+| `.github/ISSUE_TEMPLATE/`, `.github/PULL_REQUEST_TEMPLATE/`, `.github/pull_request_template.md` | Policy: intake templates | Maintainers | `scripts/check-repository.py` YAML/Markdown checks | Present |
+
+## Boundaries the Layout Enforces
+
+- **No engine fork:** engine algorithms, validators, schemas and runtime stay in `Astraive/asciiwall`. The library consumes reviewed releases through `schemas/engine-schema-lock.json` and never vendors engine source or schema copies.
+- **Declarative recipes only:** a fresh tree can host an original procedural recipe with no application source and no executable wallpaper data. `scripts/check-recipe.py` rejects scripts, binaries, shaders, plugins, nested archives, font files, creator-local paths and mixed-case slugs with stable reasons (see the [authoring guide](authoring-guide.md#rejection-reasons)).
+- **Build input versus published manifest:** only `manifest-source.json` may omit computed inventory hashes. The pinned packer alone emits the strict `manifest.json`, so a source descriptor is never distributed as a finished package.
+- **No large binaries or release claims in Git:** foundation evidence is scripts, fixtures, receipts and documentation. Packages, catalogs and signatures appear only from the trusted release pipeline.

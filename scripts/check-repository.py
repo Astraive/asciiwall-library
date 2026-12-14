@@ -29,6 +29,8 @@ FORBIDDEN_FILES = {
     "issue.json",
 }
 ART_INPUT_DIRS = ("wallpapers", "collections", "catalog", "packages")
+# Ownership notes for blocked directories (LIB-001); every other file there still fails closed.
+ART_DIR_NOTES = {"collections/README.md", "catalog/README.md"}
 ART_EXTENSIONS = {".asciiwall", ".ascii-clip"}
 REQUIRED_PIPELINE_PREREQS = (
     ("schemas/engine-schema-lock.json", "LIB-002 / PKG-001 (pinned engine packer & schema digests)"),
@@ -283,11 +285,37 @@ def check_yaml_and_workflow(relative: str, text: str, errors: list[str]) -> None
                 errors.append(f"{relative}:{line_no}: pass untrusted GitHub event fields via env:, never inline in run:")
 
 
-def load_recipe_checker():
-    spec = importlib.util.spec_from_file_location("check_recipe", ROOT / "scripts" / "check-recipe.py")
+def load_script(filename: str):
+    name = filename.removesuffix(".py").replace("-", "_")
+    if name in sys.modules:
+        return sys.modules[name]
+    spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / filename)
     module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
     spec.loader.exec_module(module)
     return module
+
+
+def load_recipe_checker():
+    return load_script("check-recipe.py")
+
+
+def check_foundation_contracts(errors: list[str]) -> list[str]:
+    """Runs the L0 contract checks that need no engine checkout; returns summary notes."""
+    notes: list[str] = []
+    verify_engine = load_script("verify-engine.py")
+    try:
+        lock = verify_engine.load_lock()
+        notes.append(f"engine pin {lock['engine']['commit'][:12]}")
+    except verify_engine.PinError as exc:
+        errors.append(f"schemas/engine-schema-lock.json: {exc}")
+    count, policy_errors = load_script("check-license-policy.py").fixture_errors()
+    errors.extend(f"license policy: {error}" for error in policy_errors)
+    notes.append(f"{count} license policy case(s)")
+    records, gate_errors = load_script("check-gate-signoff.py").signoff_errors()
+    errors.extend(f"gate sign-off: {error}" for error in gate_errors)
+    notes.append(f"{len(records)} gate record(s)")
+    return notes
 
 
 def check_art_gate_fail_closed(files: list[Path], errors: list[str]) -> list[str]:
@@ -304,6 +332,8 @@ def check_art_gate_fail_closed(files: list[Path], errors: list[str]) -> list[str
         rel = path.relative_to(ROOT)
         if path.suffix.lower() in ART_EXTENSIONS:
             art_inputs.append(rel.as_posix())
+        elif rel.as_posix() in ART_DIR_NOTES:
+            continue
         elif rel.parts[0] in ART_INPUT_DIRS and not rel.as_posix().startswith(admitted):
             if not (rel.parts[0] == "wallpapers" and recipe_errors):
                 art_inputs.append(rel.as_posix())
@@ -359,6 +389,7 @@ def main() -> int:
             check_yaml_and_workflow(relative, text, errors)
 
     recipes = check_art_gate_fail_closed(files, errors)
+    notes = check_foundation_contracts(errors)
 
     if errors:
         for error in errors:
@@ -368,7 +399,8 @@ def main() -> int:
 
     print(
         f"PASS: checked {len(markdown_files)} Markdown, {len(yaml_files)} YAML, and {len(json_files)} JSON file(s); "
-        f"{len(recipes)} receipt-verified draft recipe(s); no external backlog artifacts or unvalidated art inputs."
+        f"{len(recipes)} receipt-verified draft recipe(s); {', '.join(notes)}; "
+        "no external backlog artifacts or unvalidated art inputs."
     )
     return 0
 

@@ -35,6 +35,16 @@ jobs:
       - name: Check Markdown, links, fragments, JSON, workflow policy, and fail-closed art gate
         run: python scripts/check-repository.py
 
+      - name: Run draft recipe, engine pin, license policy, and gate sign-off checks
+        run: |
+          python scripts/check-recipe.py
+          python scripts/verify-engine.py
+          python scripts/check-license-policy.py
+          python scripts/check-gate-signoff.py
+
+      - name: Run the stdlib unit test suite
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+
       - name: Parse all YAML configuration, workflow, and issue-form files
         run: |
           ruby -ryaml -e 'Dir.glob(".github/**/*.{yml,yaml}").sort.each { |f| YAML.safe_load(File.read(f, encoding: "UTF-8")); puts "YAML OK: #{f}" }'

@@ -1,0 +1,24 @@
+{
+  "case": "nc-source-approved",
+  "description": "NonCommercial source with an intentional, recorded maintainer approval.",
+  "submission": {
+    "asset": "source.png",
+    "role": "source",
+    "origin": "third-party",
+    "license": "CC-BY-NC-4.0",
+    "evidence": {
+      "origin_url": "https://example.invalid/works/aurora",
+      "rights_holder": "Example Photographer",
+      "attribution_text": "\"Aurora\" by Example Photographer, CC BY 4.0",
+      "license_file": "licenses/cc-by-nc-4.0.txt",
+      "explicit_policy_approval": "maintainer decision"
+    }
+  },
+  "expected": {
+    "outcome": "accept",
+    "policy_class": "nc-nd",
+    "reasons": [
+      "L-NC-ND-APPROVED"
+    ]
+  }
+}

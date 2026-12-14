@@ -1,0 +1,29 @@
+{
+  "case": "ascii-conversion-of-search-image",
+  "description": "Original-looking ASCII render whose source was a search-engine image.",
+  "submission": {
+    "asset": "preview.png",
+    "role": "preview",
+    "origin": "original",
+    "license": "CC0-1.0",
+    "evidence": {
+      "author_declaration": true,
+      "license_file": "licenses/cc0-1.0.txt"
+    },
+    "derived_from": {
+      "asset": "upstream.jpg",
+      "role": "source",
+      "origin": "third-party",
+      "license": "unknown",
+      "source_category": "search-engine",
+      "evidence": {}
+    }
+  },
+  "expected": {
+    "outcome": "reject",
+    "reasons": [
+      "L-CONVERSION-KEEPS-RIGHTS",
+      "L-SEARCH-ENGINE"
+    ]
+  }
+}

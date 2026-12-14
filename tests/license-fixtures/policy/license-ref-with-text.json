@@ -1,0 +1,23 @@
+{
+  "case": "license-ref-with-text",
+  "description": "Custom license with full text granting redistribution, awaiting maintainer approval.",
+  "submission": {
+    "asset": "source.png",
+    "role": "source",
+    "origin": "third-party",
+    "license": "LicenseRef-studio-wallpaper-1",
+    "evidence": {
+      "origin_url": "https://example.invalid/studio",
+      "rights_holder": "Example Studio",
+      "license_file": "licenses/licenseref-studio-wallpaper-1.txt",
+      "custom_license_grants_redistribution": true
+    }
+  },
+  "expected": {
+    "outcome": "review",
+    "policy_class": "license-ref",
+    "reasons": [
+      "L-LICENSE-REF"
+    ]
+  }
+}

@@ -27,7 +27,7 @@ The library backlog defines **78 local planning items** under `LIB-ROADMAP-001` 
 
 ## 3. Target Repository Layout vs. Current Baseline
 
-Today (`L0` foundation under `LIB-001` and `LQA-001`), only root policies, `.editorconfig`, `.gitattributes`, `.gitignore`, `.github/` templates/workflows/Dependabot, `.githooks/` opt-in hooks, standalone `scripts/` checkers, and these `docs/` planning guides exist.
+Today (`L0` foundation), the repository holds root policies, `.github/` templates/workflows/Dependabot, `.githooks/` opt-in hooks, standalone `scripts/` checkers and verifiers, `schemas/engine-schema-lock.json`, `licenses/repository-metadata-license.txt`, `tests/` fixtures and unit suite, `reviews/gates/L0/`, receipt-checked draft recipes under `wallpapers/`, ownership notes in `collections/` and `catalog/`, and these `docs/` guides. [docs/repository-layout.md](repository-layout.md) is the authoritative path and ownership table.
 
 Once upstream engine dependencies land and `L0`–`L1` tooling is built, the repository grows toward the target structure specified in [The asciiwall-library repository](https://github.com/Astraive/asciiwall/blob/main/docs/library/repository-structure.md):
 

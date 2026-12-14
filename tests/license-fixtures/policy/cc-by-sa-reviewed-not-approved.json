@@ -1,0 +1,24 @@
+{
+  "case": "cc-by-sa-reviewed-not-approved",
+  "description": "Share-alike source with a completed share-alike review but no maintainer approval.",
+  "submission": {
+    "asset": "source.png",
+    "role": "source",
+    "origin": "third-party",
+    "license": "CC-BY-SA-4.0",
+    "evidence": {
+      "origin_url": "https://example.invalid/works/aurora",
+      "rights_holder": "Example Photographer",
+      "attribution_text": "\"Aurora\" by Example Photographer, CC BY 4.0",
+      "license_file": "licenses/cc-by-sa-4.0.txt",
+      "share_alike_review": true
+    }
+  },
+  "expected": {
+    "outcome": "review",
+    "policy_class": "cc-by-sa",
+    "reasons": [
+      "L-CC-BY-SA"
+    ]
+  }
+}

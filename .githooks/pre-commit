@@ -18,6 +18,7 @@ if [ -z "$PYTHON_BIN" ]; then
 fi
 
 "$PYTHON_BIN" "$REPO_ROOT/scripts/check-repository.py"
+"$PYTHON_BIN" -m unittest discover -s "$REPO_ROOT/tests" -p "test_*.py"
 
 if ! command -v pwsh >/dev/null 2>&1; then
     echo "ERROR: PowerShell 7 (pwsh) is required to run scripts/check-powershell.ps1." >&2

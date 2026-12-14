@@ -1,0 +1,24 @@
+{
+  "case": "branded-video-authorized",
+  "description": "Branded media with a claimed written authorization; only a maintainer can verify it.",
+  "submission": {
+    "asset": "source.webm",
+    "role": "source",
+    "origin": "third-party",
+    "license": "LicenseRef-studio-grant",
+    "source_category": "branded-media",
+    "evidence": {
+      "origin_url": "https://example.invalid/film/press-kit",
+      "rights_holder": "Example Studio",
+      "license_file": "licenses/licenseref-studio-grant.txt",
+      "authorization": "private grant bound to the asset SHA-256"
+    }
+  },
+  "expected": {
+    "outcome": "review",
+    "policy_class": "branded-media",
+    "reasons": [
+      "L-BRANDED-AUTHORIZED"
+    ]
+  }
+}

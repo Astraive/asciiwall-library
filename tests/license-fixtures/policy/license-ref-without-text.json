@@ -1,0 +1,22 @@
+{
+  "case": "license-ref-without-text",
+  "description": "Custom license identifier with no license text.",
+  "submission": {
+    "asset": "source.png",
+    "role": "source",
+    "origin": "third-party",
+    "license": "LicenseRef-studio-wallpaper-1",
+    "evidence": {
+      "origin_url": "https://example.invalid/studio",
+      "rights_holder": "Example Studio"
+    }
+  },
+  "expected": {
+    "outcome": "clarify",
+    "policy_class": "license-ref",
+    "missing_evidence": [
+      "license_file",
+      "custom_license_grants_redistribution"
+    ]
+  }
+}

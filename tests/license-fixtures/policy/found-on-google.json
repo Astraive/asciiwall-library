@@ -1,0 +1,23 @@
+{
+  "case": "found-on-google",
+  "description": "Image whose only stated origin is an image search result.",
+  "submission": {
+    "asset": "source.png",
+    "role": "source",
+    "origin": "third-party",
+    "license": "CC-BY-4.0",
+    "evidence": {
+      "origin_url": "https://www.google.com/search?tbm=isch&q=aurora",
+      "rights_holder": "Example Photographer",
+      "attribution_text": "\"Aurora\" by Example Photographer, CC BY 4.0",
+      "license_file": "licenses/cc-by-4.0.txt"
+    }
+  },
+  "expected": {
+    "outcome": "reject",
+    "policy_class": "search-engine",
+    "reasons": [
+      "L-SEARCH-ENGINE"
+    ]
+  }
+}

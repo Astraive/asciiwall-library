@@ -1,0 +1,21 @@
+{
+  "case": "cc0-photo",
+  "description": "Third-party CC0 photograph with origin and dedication text.",
+  "submission": {
+    "asset": "source.png",
+    "role": "source",
+    "origin": "third-party",
+    "license": "CC0-1.0",
+    "evidence": {
+      "origin_url": "https://example.invalid/cc0/lake",
+      "license_file": "licenses/cc0-1.0.txt"
+    }
+  },
+  "expected": {
+    "outcome": "accept",
+    "policy_class": "cc0",
+    "reasons": [
+      "L-CC0"
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "case": "asset-license-inherit",
+  "description": "Asset whose license field says it inherits the repository license.",
+  "submission": {
+    "asset": "fallback.png",
+    "role": "fallback",
+    "origin": "original",
+    "license": "inherit",
+    "evidence": {
+      "author_declaration": true
+    }
+  },
+  "expected": {
+    "outcome": "reject",
+    "reasons": [
+      "L-SILENT-RELICENSE"
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "case": "font-ofl",
+  "description": "Embedded SIL OFL font; needs the font redistribution review.",
+  "submission": {
+    "asset": "fonts/mono.ttf",
+    "role": "font",
+    "origin": "third-party",
+    "license": "OFL-1.1",
+    "evidence": {
+      "origin_url": "https://example.invalid/fonts/mono",
+      "rights_holder": "Example Foundry",
+      "license_file": "licenses/ofl-1.1.txt"
+    }
+  },
+  "expected": {
+    "outcome": "review",
+    "policy_class": "not-in-policy",
+    "reasons": [
+      "L-FONT-REVIEW"
+    ]
+  }
+}

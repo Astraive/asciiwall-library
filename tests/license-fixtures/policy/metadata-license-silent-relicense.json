@@ -1,0 +1,21 @@
+{
+  "case": "metadata-license-silent-relicense",
+  "description": "Third-party image that claims to inherit the repository's MIT license.",
+  "submission": {
+    "asset": "source.png",
+    "role": "source",
+    "origin": "third-party",
+    "license": "MIT",
+    "license_source": "repository",
+    "evidence": {
+      "origin_url": "https://example.invalid/works/aurora"
+    }
+  },
+  "expected": {
+    "outcome": "reject",
+    "policy_class": "silent-relicense",
+    "reasons": [
+      "L-SILENT-RELICENSE"
+    ]
+  }
+}

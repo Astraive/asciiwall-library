@@ -2,7 +2,7 @@
 
 This directory contains lightweight, read-only local Git hooks for `Astraive/asciiwall-library`:
 
-- `pre-commit` — runs `python scripts/check-repository.py` and `pwsh -NoProfile -File scripts/check-powershell.ps1`.
+- `pre-commit` — runs `python scripts/check-repository.py`, the stdlib unit suite (`python -m unittest discover -s tests -p "test_*.py"`), and `pwsh -NoProfile -File scripts/check-powershell.ps1`.
 - `commit-msg` — runs `python scripts/check-conventions.py --message-file <path>` to enforce Conventional Commits with a stable ticket ID (`type(scope): subject [TICKET-ID]`) and reject `Co-authored-by:` trailers case-insensitively.
 
 ## Guarantees

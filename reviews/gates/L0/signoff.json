@@ -1,0 +1,135 @@
+{
+  "gate": "LQA-L0",
+  "milestone": "L0 — Library Foundation",
+  "status": "blocked",
+  "status_reason": "Awaiting a named reviewer to open each blocker's evidence, trace it to the exact merged candidate revision and approve. Evidence was exercised by the implementing change; no reviewer has signed.",
+  "candidate_revision": null,
+  "reviewer": null,
+  "environment": {
+    "os": "Windows 11 (10.0.26300), x86_64",
+    "python": "3.12.10",
+    "engine": "Astraive/asciiwall 4ab448608423ba2f4a3e281c950f6f1c6847ba69, Rust 1.100.0",
+    "unsupported": "macOS and Linux evidence deferred by maintainer decision; CI runs ubuntu-latest checks only"
+  },
+  "blockers": [
+    {
+      "ticket": "LIB-001",
+      "issue": 10,
+      "status": "evidence-complete",
+      "reason": null,
+      "owner": "@NeerajCodz",
+      "evidence": [
+        {
+          "kind": "pull-request",
+          "ref": "Astraive/asciiwall-library#88"
+        },
+        {
+          "kind": "file",
+          "ref": "docs/repository-layout.md"
+        },
+        {
+          "kind": "command",
+          "ref": "python -m unittest tests.test_repository_gate tests.test_check_recipe",
+          "result": "pass"
+        },
+        {
+          "kind": "command",
+          "ref": "python scripts/check-repository.py",
+          "result": "pass"
+        }
+      ]
+    },
+    {
+      "ticket": "LIB-002",
+      "issue": 17,
+      "status": "evidence-complete",
+      "reason": null,
+      "owner": "@NeerajCodz",
+      "evidence": [
+        {
+          "kind": "pull-request",
+          "ref": "Astraive/asciiwall-library#88"
+        },
+        {
+          "kind": "file",
+          "ref": "schemas/engine-schema-lock.json"
+        },
+        {
+          "kind": "file",
+          "ref": "scripts/verify-engine.py"
+        },
+        {
+          "kind": "command",
+          "ref": "python scripts/verify-engine.py --engine-checkout ../asciiwall",
+          "result": "pass"
+        },
+        {
+          "kind": "command",
+          "ref": "python -m unittest tests.test_verify_engine",
+          "result": "pass"
+        }
+      ]
+    },
+    {
+      "ticket": "LLEG-001",
+      "issue": 12,
+      "status": "evidence-complete",
+      "reason": null,
+      "owner": "@NeerajCodz",
+      "evidence": [
+        {
+          "kind": "pull-request",
+          "ref": "Astraive/asciiwall-library#88"
+        },
+        {
+          "kind": "file",
+          "ref": "docs/license-policy.md"
+        },
+        {
+          "kind": "file",
+          "ref": "licenses/repository-metadata-license.txt"
+        },
+        {
+          "kind": "command",
+          "ref": "python scripts/check-license-policy.py",
+          "result": "pass"
+        },
+        {
+          "kind": "command",
+          "ref": "python -m unittest tests.test_license_policy",
+          "result": "pass"
+        }
+      ]
+    },
+    {
+      "ticket": "LCOM-001",
+      "issue": 11,
+      "status": "evidence-complete",
+      "reason": null,
+      "owner": "@NeerajCodz",
+      "evidence": [
+        {
+          "kind": "pull-request",
+          "ref": "Astraive/asciiwall-library#88"
+        },
+        {
+          "kind": "file",
+          "ref": "docs/authoring-guide.md"
+        },
+        {
+          "kind": "file",
+          "ref": ".github/PULL_REQUEST_TEMPLATE/art.md"
+        },
+        {
+          "kind": "file",
+          "ref": ".github/ISSUE_TEMPLATE/wallpaper-submission.yml"
+        },
+        {
+          "kind": "command",
+          "ref": "python -m unittest discover -s tests -p \"test_*.py\"",
+          "result": "pass"
+        }
+      ]
+    }
+  ]
+}

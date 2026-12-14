@@ -1,0 +1,22 @@
+{
+  "case": "cc-by-missing-attribution",
+  "description": "CC BY photograph with no attribution text or rights holder.",
+  "submission": {
+    "asset": "source.png",
+    "role": "source",
+    "origin": "third-party",
+    "license": "CC-BY-4.0",
+    "evidence": {
+      "origin_url": "https://example.invalid/works/aurora",
+      "license_file": "licenses/cc-by-4.0.txt"
+    }
+  },
+  "expected": {
+    "outcome": "clarify",
+    "policy_class": "cc-by",
+    "missing_evidence": [
+      "rights_holder",
+      "attribution_text"
+    ]
+  }
+}

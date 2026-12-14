@@ -1,6 +1,6 @@
 # AsciiWall Community Wallpaper Library (`Astraive/asciiwall-library`)
 
-**Repository status: foundation baseline only.** This repository currently establishes governance, contributor policies, issue and pull request workflows, local read-only validation scripts, and library engineering documentation. **No generated wallpaper packages (`.asciiwall`), published media assets, embedded fonts, static catalogs (`catalog.json`), detached signatures (`catalog.sig`), or release artifacts exist yet.**
+**Repository status: L0 foundation.** This repository establishes governance, contributor and reviewer intake contracts, an executable license policy, a reviewed engine pin with a fail-closed verifier, receipt-checked draft recipes, local read-only validation scripts with a unit suite, and library engineering documentation. **No generated wallpaper packages (`.asciiwall`), published media assets, embedded fonts, static catalogs (`catalog.json`), detached signatures (`catalog.sig`), or release artifacts exist yet.**
 
 `Astraive/asciiwall-library` is the companion community wallpaper recipe and static catalog repository for [AsciiWall](https://github.com/Astraive/asciiwall). It does not fork the Rust conversion engine or ship an independent runtime backend.
 
@@ -36,12 +36,18 @@ Those 36 rows are **design briefs only**, not published wallpapers, downloaded m
 - `.editorconfig`, `.gitattributes`, `.gitignore` — cross-platform LF/UTF-8 formatting and defensive ignore rules
 - `.github/` — issue forms, default & art PR templates, `CODEOWNERS`, release notes config, weekly Actions Dependabot, and least-privileged SHA-pinned CI workflows
 - `.githooks/` — opt-in local `pre-commit` and `commit-msg` hooks plus `.githooks/install.ps1`
-- `scripts/` — standalone stdlib validation checkers (`check-repository.py`, `check-conventions.py`, `check-powershell.ps1`)
-- `docs/` — independent library planning, authoring, quality, licensing/moderation, and release documentation
+- `scripts/` — standalone stdlib checkers: `check-repository.py`, `check-recipe.py` (draft recipes and intake rejection codes), `verify-engine.py` (reviewed engine pin), `check-license-policy.py` (license decision table), `check-gate-signoff.py` (milestone gate records), `check-conventions.py`, `check-powershell.ps1`
+- `schemas/engine-schema-lock.json` — the reviewed `Astraive/asciiwall` engine pin: source commit, version, schema digests, executable digests and packer interface status (`LIB-002`)
+- `licenses/repository-metadata-license.txt` — the metadata license, which never relicenses assets (`LLEG-001`)
+- `tests/` — stdlib unit suite plus `catalog-fixtures/engine-pin/` and `license-fixtures/policy/`
+- `reviews/gates/L0/signoff.json` — the `LQA-L0` gate evidence record (blocked until a named reviewer signs)
+- `collections/`, `catalog/` — ownership notes only; every other file there fails closed
+- `wallpapers/<slug>/` — receipt-checked draft recipes (currently `event-horizon`)
+- `docs/` — independent library planning, layout and ownership, authoring and intake, license policy, quality, licensing/moderation, and release documentation
 
 ### Planned Structure (Blocked Pending Pinned Engine and Reviewed Assets)
 
-Once upstream `Astraive/asciiwall` delivers reviewed schema/packer binaries (`PKG-001`, `CLI-001`, `PKG-010`) and `L0`/`L1` prerequisites (`LIB-002`, `LIB-003`, `LIB-004`, `LLEG-002`, `CAT-001`..`CAT-005`), the repository will host `schemas/engine-schema-lock.json`, `wallpapers/<slug>/`, `collections/`, `tests/`, build/catalog scripts, and static release outputs outside ordinary Git history. New art/package inputs added before those validation gates exist **fail closed** in CI rather than passing unvalidated; the only exception is a draft recipe under `wallpapers/<slug>/` that matches an engine receipt (see [quality requirements](docs/quality-requirements.md#draft-recipe-intake-ast-039)), currently `wallpapers/event-horizon/`.
+Once the pinned engine's `package pack`, `package validate` and `bake` pass library conformance and the `L1` prerequisites land (`LIB-003`, `LIB-004`, `LLEG-002`, `CAT-001`..`CAT-005`), the repository will host collection descriptors, build/catalog scripts, and static release outputs outside ordinary Git history. The full path and ownership contract is [docs/repository-layout.md](docs/repository-layout.md). New art/package inputs added before those validation gates exist **fail closed** in CI rather than passing unvalidated; the only exception is a draft recipe under `wallpapers/<slug>/` that matches an engine receipt (see [quality requirements](docs/quality-requirements.md#draft-recipe-intake-ast-039)), currently `wallpapers/event-horizon/`.
 
 ## Local Documentation (`docs/`)
 
@@ -49,6 +55,9 @@ Once upstream `Astraive/asciiwall` delivers reviewed schema/packer binaries (`PK
 | --- | --- |
 | [docs/development-plan.md](docs/development-plan.md) | Ownership boundaries, `L0`–`L4` workstreams, cross-repo blockers, and external backlog layout |
 | [docs/roadmap.md](docs/roadmap.md) | Milestones `L0`–`L4`, gates `LQA-L0`–`LQA-L4`, and the 36 recipe-brief dispositions |
+| [docs/repository-layout.md](docs/repository-layout.md) | Path and ownership table: author input, generated artifacts, policies, upstream engine contracts |
+| [docs/authoring-guide.md](docs/authoring-guide.md) | Contributor and reviewer intake: local-only path, local flow, required evidence, rejection codes, routing |
+| [docs/license-policy.md](docs/license-policy.md) | Rights layers and the compatible-license decision table with fixtures |
 | [docs/package-authoring.md](docs/package-authoring.md) | Recipe layout, build inputs vs. strict manifests, portable paths, and presets |
 | [docs/quality-requirements.md](docs/quality-requirements.md) | Current CI checks, fail-closed missing-engine rules, hard budgets, and hardware evidence |
 | [docs/licensing-and-review.md](docs/licensing-and-review.md) | Separate rights layers, asset ledgers, human curation, moderation, and takedowns |
@@ -78,6 +87,8 @@ Run these standalone checks locally from the `asciiwall-library` root:
 
 ```sh
 python scripts/check-repository.py
+python -m unittest discover -s tests -p "test_*.py"
+python scripts/verify-engine.py --engine-checkout ../asciiwall
 python scripts/check-conventions.py --title "docs(library): document repository foundation [LIB-001]"
 pwsh -NoProfile -File scripts/check-powershell.ps1
 ```

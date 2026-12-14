@@ -1,0 +1,23 @@
+{
+  "case": "original-missing-license-file",
+  "description": "Original scene without its full license text.",
+  "submission": {
+    "asset": "scene.json",
+    "role": "scene",
+    "origin": "original",
+    "license": "MIT",
+    "evidence": {
+      "author_declaration": true
+    }
+  },
+  "expected": {
+    "outcome": "clarify",
+    "policy_class": "original",
+    "reasons": [
+      "L-MISSING-EVIDENCE"
+    ],
+    "missing_evidence": [
+      "license_file"
+    ]
+  }
+}
