@@ -203,6 +203,20 @@ class RepositoryLockTests(unittest.TestCase):
         self.assertEqual({entry["id"] for entry in lock["schemas"]},
                          {"manifest-1.0", "scene-1.0", "scene-1.1", "scene-1.2"})
 
+    def test_cli_verifies_committed_lock_structure(self) -> None:
+        env = {key: value for key, value in os.environ.items() if not key.startswith("ASCIIWALL_")}
+        result = subprocess.run([sys.executable, str(ROOT / "scripts" / "verify-engine.py")], capture_output=True,
+                                text=True, timeout=60, check=False, env=env)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("PASS: engine pin", result.stdout)
+
+    def test_library_builds_cannot_use_unconformed_interfaces(self) -> None:
+        lock = verify_engine.load_lock()
+        for entry in lock["interfaces"]:
+            if entry["status"] != "conformant":
+                with self.assertRaises(PinError):
+                    verify_engine.require_interfaces(lock, [entry["command"]])
+
 
 if __name__ == "__main__":
     unittest.main()
