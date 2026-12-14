@@ -256,6 +256,30 @@ def compatibility_run(checkout: Path, work: Path) -> tuple[str, dict[str, Any], 
     return commit, summary, failures
 
 
+def rotation_run(checkout: Path, work: Path, cases_path: Path) -> tuple[str, dict[str, Any], list[str]]:
+    """LREL-003: replay a stateful trust-root drill through ``TrustRoot::load_pinned``,
+    ``TrustRoot::verify_rotation`` and ``verify_catalog_with_root``; each case's ``app`` (or
+    ``expect``) result and expected freshness must match."""
+    commit = check_checkout(checkout)
+    cases = json.loads(cases_path.read_text(encoding="utf-8"))
+    work.mkdir(parents=True, exist_ok=True)
+    binary = build_harness(checkout, work)
+    results = run_harness(binary, work, {"mode": "rotation", "cases": cases["cases"]}, "rotation.json")
+    failures: list[str] = []
+    if len(results) != len(cases["cases"]):
+        failures.append(f"harness returned {len(results)} result(s) for {len(cases['cases'])} case(s)")
+    for case, got in zip(cases["cases"], results):
+        want = case.get("app", case["expect"])
+        if got.get("result") != want:
+            failures.append(f"{case['name']}: expected {want}, application gave {got.get('result')}")
+        elif case.get("freshness") and got.get("freshness") != case["freshness"]:
+            failures.append(f"{case['name']}: freshness expected {case['freshness']}, application gave {got.get('freshness')}")
+    summary = {"cases": len(cases["cases"]), "accepted": sum(1 for r in results if r.get("result") == "accept"),
+               "cases_sha256": _sha256(cases_path),
+               "results_sha256": hashlib.sha256(json.dumps(results, sort_keys=True).encode()).hexdigest()}
+    return commit, summary, failures
+
+
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--engine-checkout", type=Path, required=True, help="Astraive/asciiwall checkout at the pinned commit")
@@ -264,7 +288,31 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--receipt", type=Path, help="write a JSON evidence record of the run")
     parser.add_argument("--compatibility", action="store_true",
                         help="LIB-005: check the pin's registry and replay the compatibility corpus (any matrix pin)")
+    parser.add_argument("--rotation", type=Path, metavar="CASES",
+                        help="LREL-003: replay a trust-root drill case file through ascii_library::trust_root")
     args = parser.parse_args(argv)
+    if args.rotation:
+        try:
+            commit, summary, failures = rotation_run(args.engine_checkout, args.work_dir, args.rotation)
+        except ConformanceError as exc:
+            print(f"FAIL {exc}", file=sys.stderr)
+            return 1
+        for failure in failures:
+            print(f"MISMATCH {failure}", file=sys.stderr)
+        if args.receipt:
+            receipt = {"receipt_version": 1, "kind": "library-app-rotation-conformance",
+                       "engine": {"repository": "Astraive/asciiwall", "commit": commit, "crate": "ascii-library",
+                                  "entry_points": ["TrustRoot::load_pinned", "TrustRoot::verify_rotation",
+                                                   "verify_catalog_with_root"]},
+                       "inputs": {path: _sha256(ROOT / path) for path in (
+                           "scripts/trust-root.py", "tests/app-conformance/src/rotation.rs")},
+                       **summary, "mismatches": failures, "result": "pass" if not failures else "fail"}
+            args.receipt.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8", newline="\n")
+        if failures:
+            print(f"FAIL: {len(failures)} rotation mismatch(es) at {commit[:12]}.", file=sys.stderr)
+            return 1
+        print(f"PASS: ascii_library::trust_root at {commit[:12]} agrees with {summary['cases']} drill case(s).")
+        return 0
     if args.compatibility:
         try:
             commit, summary, failures = compatibility_run(args.engine_checkout, args.work_dir)

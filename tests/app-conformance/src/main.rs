@@ -6,11 +6,13 @@
 //! output is one JSON array of results on stdout. Nothing here touches the network or the disk
 //! beyond reading the input file.
 //!
-//! Input with `"mode": "compatibility"` or `"mode": "registry"` is handled by [`compat`] (LIB-005).
+//! Input with `"mode": "compatibility"` or `"mode": "registry"` is handled by [`compat`] (LIB-005);
+//! `"mode": "rotation"` replays a trust-root drill through [`rotation`] (LREL-003).
 
 use std::{env, fs, process::ExitCode};
 
 mod compat;
+mod rotation;
 
 use ascii_library::{Envelope, Freshness, TrustStore, verify_catalog};
 use ed25519_dalek::{Signer, SigningKey};
@@ -96,6 +98,10 @@ fn main() -> ExitCode {
     match input.get("mode").and_then(Value::as_str) {
         Some("registry") => {
             println!("{}", serde_json::to_string(&compat::registry()).expect("registry"));
+            return ExitCode::SUCCESS;
+        }
+        Some("rotation") => {
+            println!("{}", serde_json::to_string(&rotation::run(&input)).expect("results"));
             return ExitCode::SUCCESS;
         }
         Some("compatibility") => {

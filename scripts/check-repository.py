@@ -349,6 +349,13 @@ def check_foundation_contracts(errors: list[str]) -> list[str]:
     compat_errors, compat_notes = load_script("check-compatibility.py").check()
     errors.extend(f"compatibility matrix: {error}" for error in compat_errors)
     notes.extend(compat_notes)
+    trust_root = load_script("trust-root.py")
+    rotation = json.loads((ROOT / "tests" / "catalog-fixtures" / "rotation" / "cases.json").read_text(encoding="utf-8"))
+    errors.extend(f"rotation drill corpus: {problem}" for problem in trust_root.check_cases(rotation))
+    drill = json.loads((ROOT / "reviews" / "security" / "key-drill-2026-12-15.json").read_text(encoding="utf-8"))
+    if drill.get("result") != "pass" or drill["drill"]["result"] != "pass" or drill["application_replay"]["result"] != "pass":
+        errors.append("reviews/security/key-drill-2026-12-15.json: the recorded key drill must pass")
+    notes.append(f"{len(rotation['cases'])} trust-root drill case(s)")
     moderation_errors, moderation_notes = load_script("check-moderation.py").check()
     errors.extend(f"moderation records: {error}" for error in moderation_errors)
     notes.extend(moderation_notes)
