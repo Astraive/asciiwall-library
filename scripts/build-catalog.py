@@ -249,7 +249,7 @@ def check_sequence(ledger: dict, catalog_id: str, sequence: int, published_at: s
 
 
 def build_catalog(release: Path, *, tag: str, catalog_id: str, sequence: int, published_at: str, expires_at: str,
-                  ledger: dict | None = None) -> tuple[bytes, dict]:
+                  ledger: dict | None = None, advisories: list[dict] | None = None) -> tuple[bytes, dict]:
     """``build_catalog(validated_artifacts)``: canonical catalog bytes plus the catalog provenance receipt."""
     lock = load_script("verify-engine.py").load_lock()
     require(bool(RELEASE_TAG.fullmatch(tag)), "E-RELEASE", "release_tag", "tag must look like library-YYYY.MM.DD[-N]")
@@ -280,6 +280,16 @@ def build_catalog(release: Path, *, tag: str, catalog_id: str, sequence: int, pu
         receipt_refs.append({"path": where, "sha256": hashlib.sha256(raw).hexdigest(), "package": key[0],
                              "version": receipt["package"]["version"], "artifact_sha256": receipt["artifact"]["sha256"],
                              "source_revision": receipt["source"]["revision"]})
+    # LCOM-003: hash-specific advisories (withdrawn or de-recommended archives) never enter a new catalog.
+    moderated = []
+    advised = {(a["package"]["id"], a["package"]["version"], a["package"]["sha256"]): a for a in advisories or []}
+    for key in sorted(entries):
+        advisory = advised.get((key[0], entries[key]["version"], entries[key]["package"]["sha256"]))
+        if advisory is not None:
+            moderated.append({"id": key[0], "version": entries[key]["version"], "sha256": entries[key]["package"]["sha256"],
+                              "advisory": advisory["id"], "action": advisory["action"]})
+            del entries[key]
+    require(bool(entries), "E-MISSING", "receipts", "every validated artifact is under an advisory: nothing to publish")
     ordered = sorted(entries.values(), key=lambda e: (e["id"], validate_catalog.semver_precedence(e["version"])))
     document = {"catalog_version": "1.0", "catalog_id": catalog_id, "sequence": sequence, "published_at": published_at,
                 "expires_at": expires_at, "entries": ordered}
@@ -301,6 +311,7 @@ def build_catalog(release: Path, *, tag: str, catalog_id: str, sequence: int, pu
         "catalog_schema_sha256": hashlib.sha256((ROOT / "schemas" / "catalog.schema.json").read_bytes()).hexdigest(),
         "approved_origins_sha256": hashlib.sha256((ROOT / "schemas" / "approved-origins.json").read_bytes()).hexdigest(),
         "artifact_receipts": receipt_refs,
+        "moderated": moderated,
         "validation": {"validator": "scripts/validate-catalog.py", "policy": "curated", "result": "pass"},
     }
     return raw, receipt
@@ -357,6 +368,8 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--ledger", type=Path)
     build.add_argument("--record", action="store_true", help="append the release to the ledger (trusted job)")
     build.add_argument("--out", type=Path, help="output directory (default: --release)")
+    build.add_argument("--advisories", type=Path, help="hash-specific advisories to exclude (LCOM-003; default: advisories/)",
+                       default=ROOT / "advisories")
     verify = commands.add_parser("verify")
     verify.add_argument("--catalog", type=Path, required=True)
     verify.add_argument("--release", type=Path, required=True)
@@ -368,9 +381,14 @@ def main(argv: list[str] | None = None) -> int:
             print(f"PASS: catalog valid; {checked} artifact file(s) match their signed entries")
             return 0
         ledger = load_ledger(args.ledger)
+        moderation = load_script("check-moderation.py")
+        logins, problems = moderation.maintainers_errors(moderation.strict_load(moderation.MAINTAINERS_PATH))
+        advisories, advisory_problems = moderation.load_advisories(args.advisories, logins)
+        if problems or advisory_problems:
+            raise CatalogError("E-MODERATION", "advisories", "; ".join((problems + advisory_problems)[:3]))
         raw, receipt = build_catalog(args.release, tag=args.release_tag, catalog_id=args.catalog_id,
                                      sequence=args.sequence, published_at=args.published_at,
-                                     expires_at=args.expires_at, ledger=ledger)
+                                     expires_at=args.expires_at, ledger=ledger, advisories=advisories)
         out = args.out or args.release
         out.mkdir(parents=True, exist_ok=True)
         (out / "catalog.json").write_bytes(raw)
