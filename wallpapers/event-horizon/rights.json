@@ -110,7 +110,7 @@
     },
     {
       "path": "fallback.png",
-      "sha256": "1ed6983d4370642d13354fe14f879f3e8f054b3f7511ff0b6869eca02de167b5",
+      "sha256": "c3f8a1e12a6c116cce60ce45caa90124a696867654efbb0c66a6c94b832bda0e",
       "role": "fallback",
       "origin": "original",
       "author": "AsciiWall contributors",

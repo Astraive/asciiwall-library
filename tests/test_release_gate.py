@@ -14,7 +14,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-from _support import ROOT, load_script
+from _support import EVENT_HORIZON_VERSION, ROOT, load_script
 from test_build_catalog import CLEAN_SOURCE, RELEASE, built_release
 
 build_catalog = load_script("build-catalog.py")
@@ -144,13 +144,13 @@ class TrustedVerifyTests(unittest.TestCase):
     def test_the_built_release_set_verifies_and_lists_every_publishable_file(self) -> None:
         files = release_gate.verify(self.release, COMMIT)
         self.assertEqual(files, sorted(p.relative_to(self.release).as_posix() for p in self.release.rglob("*") if p.is_file()))
-        self.assertIn("packages/event-horizon-2.0.0.asciiwall", files)
+        self.assertIn(f"packages/event-horizon-{EVENT_HORIZON_VERSION}.asciiwall", files)
         self.assertIn("catalog/catalog.json", files)
         self.assertEqual(release_gate.main(["verify", "--release", str(self.release), "--commit", COMMIT]), 0)
 
     def test_a_forged_package_preview_or_attribution_byte_is_refused(self) -> None:
-        for name in ("packages/event-horizon-2.0.0.asciiwall", "previews/event-horizon-2.0.0-preview.png",
-                     "attribution/event-horizon-2.0.0.txt"):
+        for name in (f"packages/event-horizon-{EVENT_HORIZON_VERSION}.asciiwall", f"previews/event-horizon-{EVENT_HORIZON_VERSION}-preview.png",
+                     f"attribution/event-horizon-{EVENT_HORIZON_VERSION}.txt"):
             with self.subTest(file=name):
                 path = self.release / name
                 original = path.read_bytes()
@@ -159,7 +159,7 @@ class TrustedVerifyTests(unittest.TestCase):
                 path.write_bytes(original)
 
     def test_a_forged_receipt_or_catalog_is_refused(self) -> None:
-        receipt = self.release / "receipts" / "event-horizon-2.0.0.json"
+        receipt = self.release / "receipts" / f"event-horizon-{EVENT_HORIZON_VERSION}.json"
         original = receipt.read_bytes()
         receipt.write_bytes(original.replace(b'"builds": 2', b'"builds": 2 '))
         self.assertIn("not the receipt the catalog was built from", self.refused())

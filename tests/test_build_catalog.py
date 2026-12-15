@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-from _support import ROOT, load_script
+from _support import EVENT_HORIZON_VERSION, ROOT, load_script
 from test_build_release import EVENT_HORIZON, ScriptedEngine, image_fixture
 
 build_library = load_script("build-library.py")
@@ -43,7 +43,7 @@ class CatalogCase(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.tmp, True)
         self.release = self.tmp / "release"
         shutil.copytree(self.shared / "release", self.release)
-        self.receipt_path = self.release / "receipts" / "event-horizon-2.0.0.json"
+        self.receipt_path = self.release / "receipts" / f"event-horizon-{EVENT_HORIZON_VERSION}.json"
 
     def build(self, **override: object) -> tuple[bytes, dict]:
         options = dict(RELEASE, **override)
@@ -69,15 +69,15 @@ class CatalogBuildTests(CatalogCase):
         result = validate_catalog.validate_bytes(raw, policy="curated")
         self.assertTrue(result.ok, result.diagnostics)
         [entry] = result.catalog["entries"]
-        package = self.release / "packages" / "event-horizon-2.0.0.asciiwall"
-        preview = self.release / "previews" / "event-horizon-2.0.0-preview.png"
+        package = self.release / "packages" / f"event-horizon-{EVENT_HORIZON_VERSION}.asciiwall"
+        preview = self.release / "previews" / f"event-horizon-{EVENT_HORIZON_VERSION}-preview.png"
         self.assertEqual((entry["package"]["sha256"], entry["package"]["size"]), build_catalog.file_digest(package, "p"))
         self.assertEqual((entry["preview"]["sha256"], entry["preview"]["size"]), build_catalog.file_digest(preview, "p"))
         self.assertEqual(entry["package"]["url"],
                          "https://github.com/Astraive/asciiwall-library/releases/download/library-2026.12.15/"
-                         "event-horizon-2.0.0.asciiwall")
+                         f"event-horizon-{EVENT_HORIZON_VERSION}.asciiwall")
         self.assertEqual((entry["id"], entry["version"], entry["source_kind"]),
-                         ("org.asciiwall.library.event-horizon", "2.0.0", "scene"))
+                         ("org.asciiwall.library.event-horizon", EVENT_HORIZON_VERSION, "scene"))
         self.assertEqual(entry["features_required"], ["scene-v1", "scene-event-horizon-v2"])
         self.assertEqual(receipt["catalog"]["entries"], 1)
         self.assertEqual(receipt["catalog"]["sequence_status"], "new")
@@ -95,25 +95,25 @@ class CatalogBuildTests(CatalogCase):
                          "signature_invalid")
 
     def test_changed_package_or_preview_bytes_invalidate_the_build(self) -> None:
-        for name in ("packages/event-horizon-2.0.0.asciiwall", "previews/event-horizon-2.0.0-preview.png",
-                     "previews/event-horizon-2.0.0-fallback.png"):
+        for name in (f"packages/event-horizon-{EVENT_HORIZON_VERSION}.asciiwall", f"previews/event-horizon-{EVENT_HORIZON_VERSION}-preview.png",
+                     f"previews/event-horizon-{EVENT_HORIZON_VERSION}-fallback.png"):
             with self.subTest(file=name):
                 path = self.release / name
                 original = path.read_bytes()
                 path.write_bytes(original[:-1] + bytes([original[-1] ^ 1]))
                 self.assertEqual(self.refused(), "E-TAMPERED")
                 path.write_bytes(original)
-        (self.release / "packages" / "event-horizon-2.0.0.asciiwall").unlink()
+        (self.release / "packages" / f"event-horizon-{EVENT_HORIZON_VERSION}.asciiwall").unlink()
         self.assertEqual(self.refused(), "E-MISSING")
 
     def test_duplicate_and_conflicting_receipts_block_publication(self) -> None:
         shutil.copy(self.receipt_path, self.release / "receipts" / "event-horizon-copy.json")
         self.assertEqual(self.refused(), "E-DUPLICATE")
         conflict = json.loads(self.receipt_path.read_text(encoding="utf-8"))
-        package = self.release / "packages" / "event-horizon-2.0.0.asciiwall"
-        other = self.release / "packages" / "event-horizon-2.0.0-rebuilt.asciiwall"
+        package = self.release / "packages" / f"event-horizon-{EVENT_HORIZON_VERSION}.asciiwall"
+        other = self.release / "packages" / f"event-horizon-{EVENT_HORIZON_VERSION}-rebuilt.asciiwall"
         other.write_bytes(package.read_bytes() + b"\0")
-        conflict["artifact"] = {"path": "packages/event-horizon-2.0.0-rebuilt.asciiwall",
+        conflict["artifact"] = {"path": f"packages/event-horizon-{EVENT_HORIZON_VERSION}-rebuilt.asciiwall",
                                 "sha256": build_catalog.file_digest(other, "o")[0], "size": other.stat().st_size}
         (self.release / "receipts" / "event-horizon-copy.json").write_text(json.dumps(conflict), encoding="utf-8")
         self.assertEqual(self.refused(), "E-CONFLICT")
@@ -199,7 +199,7 @@ class TrustedBoundaryTests(CatalogCase):
         (self.release / "catalog-receipt.json").write_text(json.dumps(receipt), encoding="utf-8")
         self.assertEqual(build_catalog.verify_release(self.release / "catalog.json", self.release,
                                                       self.release / "catalog-receipt.json"), 2)
-        preview = self.release / "previews" / "event-horizon-2.0.0-preview.png"
+        preview = self.release / "previews" / f"event-horizon-{EVENT_HORIZON_VERSION}-preview.png"
         preview.write_bytes(preview.read_bytes() + b"forged")
         with self.assertRaises(CatalogError) as caught:
             build_catalog.verify_release(self.release / "catalog.json", self.release)
