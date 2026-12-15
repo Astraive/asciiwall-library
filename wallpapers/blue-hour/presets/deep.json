@@ -1,0 +1,44 @@
+{
+  "scene_version": "1.0",
+  "seed": 808,
+  "nodes": [
+    {
+      "id": "dusk",
+      "kind": "solid",
+      "params": {
+        "color": "#0b1430ff"
+      }
+    },
+    {
+      "id": "haze",
+      "kind": "noise-field",
+      "params": {
+        "scale": 60.0,
+        "speed": 0.06,
+        "color": "#6f8cc4ff"
+      }
+    },
+    {
+      "id": "duo",
+      "kind": "composite",
+      "params": {
+        "mode": "over",
+        "opacity": 1
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "dusk",
+      "to": "duo",
+      "slot": 0
+    },
+    {
+      "from": "haze",
+      "to": "duo",
+      "slot": 1
+    }
+  ],
+  "output": "duo",
+  "controls": []
+}
