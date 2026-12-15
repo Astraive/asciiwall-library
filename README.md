@@ -61,6 +61,7 @@ Once the pinned engine's `package pack`, `package validate` and `bake` pass libr
 | [docs/package-authoring.md](docs/package-authoring.md) | Recipe layout, build inputs vs. strict manifests, portable paths, and presets |
 | [docs/quality-requirements.md](docs/quality-requirements.md) | Current CI checks, fail-closed missing-engine rules, hard budgets, and hardware evidence |
 | [docs/licensing-and-review.md](docs/licensing-and-review.md) | Separate rights layers, asset ledgers, human curation, moderation, and takedowns |
+| [docs/ci-and-release.md](docs/ci-and-release.md) | Secretless pull-request CI, bounded builds, source-kind matrix, adversarial fixtures and the environment-gated trusted release (`LQA-001`) |
 | [docs/release-process.md](docs/release-process.md) | Immutable releases, static catalog schema, Ed25519 signature profile, and key custody |
 | [docs/catalog-format.md](docs/catalog-format.md) | Closed draft catalog schema, bounded semantic validation, curated origin policy, application conformance, collections and offline search (`CAT-001`, `CAT-002`, `CAT-004`) |
 | [docs/distribution-policy.md](docs/distribution-policy.md) | Static release hosting, consent display metadata, download rules and the v1 offline kit (`LREL-002`) |

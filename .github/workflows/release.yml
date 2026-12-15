@@ -1,0 +1,199 @@
+name: Trusted library release
+
+# LQA-001 / LREL-001: the only workflow that may write. A maintainer dispatches it on main; it never
+# runs for pull requests and never consumes artifacts from another run. Three jobs, least privilege:
+#
+# 1. preflight (read-only): refuses unless this run is the protected main head, the
+#    `library-release` environment exists with required reviewers and a branch policy, the tag is
+#    new and the catalog inputs are well formed.
+# 2. build (read-only): rebuilds the pinned engine from source and requires the reviewed digest,
+#    then builds every curated recipe and the catalog from this protected checkout.
+# 3. publish (environment `library-release`, approval required): re-verifies every receipt, artifact
+#    and catalog byte, records build provenance through GitHub's OIDC attestations (no stored
+#    secret) and creates a DRAFT release. The catalog signature is applied offline by the signing
+#    custodian (LREL-001/LREL-003) before a maintainer publishes the draft; no signing key exists
+#    in CI. See docs/ci-and-release.md.
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release tag, library-YYYY.MM.DD[-N]"
+        required: true
+        type: string
+      sequence:
+        description: "Catalog sequence (greater than every published sequence)"
+        required: true
+        type: string
+      published_at:
+        description: "Catalog published_at (UTC, e.g. 2027-01-04T00:00:00Z)"
+        required: true
+        type: string
+      expires_at:
+        description: "Catalog expires_at (UTC, at most 400 days after published_at)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: library-release
+  cancel-in-progress: false
+
+env:
+  RELEASE_ENVIRONMENT: library-release
+  CATALOG_ID: org.asciiwall.library.curated
+
+jobs:
+  preflight:
+    name: Release preflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the protected commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Refuse unprotected, stale or duplicate releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          SEQUENCE: ${{ inputs.sequence }}
+          PUBLISHED_AT: ${{ inputs.published_at }}
+          EXPIRES_AT: ${{ inputs.expires_at }}
+        run: >-
+          python scripts/release-gate.py preflight --environment "$RELEASE_ENVIRONMENT"
+          --release-tag "$RELEASE_TAG" --sequence "$SEQUENCE"
+          --published-at "$PUBLISHED_AT" --expires-at "$EXPIRES_AT"
+
+  build:
+    name: Reviewed engine release build
+    needs: preflight
+    runs-on: windows-2025
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    env:
+      CARGO_TERM_COLOR: never
+      CARGO_BUILD_JOBS: "4"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Check out the protected commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: library
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Read the reviewed engine pin
+        id: pin
+        working-directory: library
+        shell: pwsh
+        run: python scripts/ci-engine.py pin >> $env:GITHUB_OUTPUT
+
+      - name: Check out the pinned engine source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Astraive/asciiwall
+          ref: ${{ steps.pin.outputs.commit }}
+          path: engine
+          persist-credentials: false
+
+      - name: Install the pinned toolchain
+        shell: pwsh
+        env:
+          TOOLCHAIN: ${{ steps.pin.outputs.toolchain }}
+        run: rustup toolchain install $env:TOOLCHAIN --profile minimal --no-self-update
+
+      - name: Rebuild the engine and require the reviewed digest
+        id: engine
+        working-directory: library
+        shell: pwsh
+        run: python scripts/ci-engine.py build --require-reviewed --engine-checkout ../engine --target-dir "$env:RUNNER_TEMP/engine-target" >> $env:GITHUB_OUTPUT
+
+      - name: Build every curated recipe and the catalog
+        working-directory: library
+        shell: pwsh
+        env:
+          ENGINE_BIN: ${{ steps.engine.outputs.binary }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          SEQUENCE: ${{ inputs.sequence }}
+          PUBLISHED_AT: ${{ inputs.published_at }}
+          EXPIRES_AT: ${{ inputs.expires_at }}
+        run: |
+          $recipes = Get-ChildItem wallpapers -Directory | Where-Object { Test-Path (Join-Path $_.FullName 'manifest-source.json') } | ForEach-Object { $_.FullName }
+          python scripts/build-library.py build @recipes --engine-bin $env:ENGINE_BIN --out "$env:RUNNER_TEMP/release"
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          python scripts/build-catalog.py build --release "$env:RUNNER_TEMP/release" --release-tag $env:RELEASE_TAG --catalog-id $env:CATALOG_ID --sequence $env:SEQUENCE --published-at $env:PUBLISHED_AT --expires-at $env:EXPIRES_AT --out "$env:RUNNER_TEMP/release/catalog"
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          python scripts/release-gate.py verify --release "$env:RUNNER_TEMP/release" --commit $env:GITHUB_SHA
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - name: Hand the release set to the publish job of this run
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: library-release-set
+          path: ${{ runner.temp }}/release
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    name: Publish draft release
+    needs: [preflight, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: library-release
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - name: Check out the protected commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Download this run's release set
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: library-release-set
+          path: release
+
+      - name: Re-verify every receipt, artifact and catalog byte
+        run: python scripts/release-gate.py verify --release release --commit "$GITHUB_SHA" > release-files.txt
+
+      - name: Record build provenance (OIDC, no stored secret)
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            release/packages/*.asciiwall
+            release/catalog/catalog.json
+
+      - name: Create the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          mapfile -t files < <(sed 's#^#release/#' release-files.txt)
+          gh release create "$RELEASE_TAG" --draft --target "$GITHUB_SHA" --title "$RELEASE_TAG" \
+            --notes "Draft library release built from $GITHUB_SHA. The catalog signature (catalog.sig) is added by the signing custodian before publication (docs/ci-and-release.md)." \
+            "${files[@]}"

@@ -17,6 +17,7 @@ import tempfile
 import unittest
 import zipfile
 
+import _media
 from _support import ROOT, load_script
 from test_rights_ledger import CC_BY_TEXT
 
@@ -33,37 +34,45 @@ def sha(data: bytes) -> str:
 
 
 def image_fixture(root: Path, *, name: str = "horizon-still", license_id: str = "CC0-1.0",
-                  manifest_patch: dict | None = None) -> Path:
-    """An image-source recipe whose pixels are an engine render of Event Horizon (no third-party art)."""
+                  manifest_patch: dict | None = None, still: tuple[str, bytes, str] | None = None,
+                  scene: dict | None = None, extra_assets: tuple[tuple[str, bytes, str], ...] = ()) -> Path:
+    """An image-media recipe whose pixels are an engine render of Event Horizon (no third-party art).
+
+    ``still`` is ``(path, bytes, media_type)`` of the image (default: the committed engine PNG). With
+    ``scene`` the recipe is a scene source whose graph references the still through ``image-source``."""
+    still_path, still_bytes, still_type = still or ("assets/still.png", STILL, "image/png")
     recipe = root / name
     (recipe / "assets").mkdir(parents=True)
     (recipe / "licenses").mkdir()
     license_file, license_text = (("licenses/cc0-1.0.txt", CC0_TEXT) if license_id == "CC0-1.0"
                                   else ("licenses/cc-by-4.0.txt", CC_BY_TEXT.encode()))
-    (recipe / license_file).write_bytes(license_text)
-    (recipe / "assets" / "still.png").write_bytes(STILL)
-    (recipe / "preview.png").write_bytes(STILL)
     credit = f"Horizon Still by AsciiWall contributors ({license_id})"
+    files = [(still_path, still_bytes, still_type, "source"),
+             ("preview.png", STILL, "image/png", "preview"), *((p, b, t, "source") for p, b, t in extra_assets)]
+    if scene is not None:
+        files.insert(0, ("scene.json", (json.dumps(scene, indent=2) + "\n").encode(), "application/json", "scene"))
+    (recipe / license_file).write_bytes(license_text)
+    for path, data, _, _ in files:
+        (recipe / path).parent.mkdir(parents=True, exist_ok=True)
+        (recipe / path).write_bytes(data)
     manifest = {
         "format": "asciiwall", "format_version": "1.0", "id": f"org.asciiwall.library.{name}", "version": "1.0.0",
         "name": "Horizon Still", "summary": "A still frame of the Event Horizon scene rendered by the pinned engine.",
         "authors": [{"name": "AsciiWall contributors"}], "license": license_id, "license_files": [license_file],
-        "engine": {"min_version": "0.1.0", "features_required": []},
-        "source": {"kind": "image", "path": "assets/still.png"},
-        "assets": [
-            {"path": "assets/still.png", "media_type": "image/png", "license": license_id, "attribution": credit},
-            {"path": "preview.png", "media_type": "image/png", "license": license_id, "attribution": credit},
-            {"path": license_file, "media_type": "text/plain", "license": license_id},
-        ],
+        "engine": {"min_version": "0.1.0", "features_required": ["scene-v1", "image-v1"] if scene else []},
+        "source": {"kind": "scene", "path": "scene.json"} if scene else {"kind": "image", "path": still_path},
+        "assets": [*({"path": path, "media_type": media_type, "license": license_id, "attribution": credit}
+                     for path, _, media_type, _ in files),
+                   {"path": license_file, "media_type": "text/plain", "license": license_id}],
         "settings": {"grid.columns": 160}, "capabilities": {"required": [], "optional": []}, "tags": ["still"],
         "preview": {"path": "preview.png"}, "fallback": {"kind": "image", "path": "preview.png"},
     }
     manifest.update(manifest_patch or {})
     (recipe / "manifest-source.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     (recipe / "assets.lock.json").write_text('{"lock_version": 1, "fetched": []}', encoding="utf-8")
+    listed = ", ".join(f"`{path}`" for path, _, _, _ in files)
     (recipe / "attribution.md").write_text(
-        f"# Horizon Still\n\n`assets/still.png`, `preview.png`: {credit}.\n\n`{license_file}`: license text.\n",
-        encoding="utf-8")
+        f"# Horizon Still\n\n{listed}: {credit}.\n\n`{license_file}`: license text.\n", encoding="utf-8")
 
     def record(path: str, data: bytes, role: str) -> dict:
         return {"path": path, "sha256": sha(data), "role": role, "origin": "original", "author": "AsciiWall contributors",
@@ -78,10 +87,20 @@ def image_fixture(root: Path, *, name: str = "horizon-still", license_id: str = 
                                 "rights_holder": "Creative Commons"},
                    "modifications": "None", "redistribution": "Verbatim copies may be shared",
                    "attribution_text": "Creative Commons legal code"}
-    ledger = {"ledger_version": 1, "assets": [record("assets/still.png", STILL, "source"),
-                                              record("preview.png", STILL, "preview"), text_record]}
+    ledger = {"ledger_version": 1, "assets": [*(record(path, data, role) for path, data, _, role in files), text_record]}
     (recipe / "rights.json").write_text(json.dumps(ledger, indent=2), encoding="utf-8")
     return recipe
+
+
+def jpeg_still() -> tuple[str, bytes, str]:
+    """The engine render re-encoded as a baseline JPEG (deterministic, standard library only)."""
+    width, height, rgb = _media.engine_still_rgb(320, 180)
+    return "assets/still.jpg", _media.encode_jpeg(width, height, rgb, quality=90, restart_interval=8), "image/jpeg"
+
+
+def image_scene(path: str) -> dict:
+    return {"scene_version": "1.0", "seed": 7, "nodes": [{"id": "still", "kind": "image-source", "params": {"path": path}}],
+            "edges": [], "output": "still", "controls": []}
 
 
 class ScriptedEngine(build_library.Engine):
@@ -248,6 +267,100 @@ class ReleaseBuildTests(ReleaseCase):
         self.assertFalse((EVENT_HORIZON / "dist").exists())
 
 
+class MediaSourceKindTests(ReleaseCase):
+    """LIB-003: every buildable image media source kind, and truthful refusal of the blocked ones."""
+
+    def build_twice(self, recipes: list[Path]) -> list[dict]:
+        first = build_library.build_release(recipes, self.tmp / "a", ScriptedEngine(), allow_fixture=True)
+        second = build_library.build_release(recipes, self.tmp / "b", ScriptedEngine(), allow_fixture=True)
+        self.assertEqual(first, second)
+        for receipt in first:
+            self.assertEqual((self.tmp / "a" / receipt["artifact"]["path"]).read_bytes(),
+                             (self.tmp / "b" / receipt["artifact"]["path"]).read_bytes())
+            self.assertEqual((self.tmp / "a" / "receipts" / f"{Path(receipt['artifact']['path']).stem}.json").read_bytes(),
+                             (self.tmp / "b" / "receipts" / f"{Path(receipt['artifact']['path']).stem}.json").read_bytes())
+        return first
+
+    def test_png_jpeg_and_scene_image_media_pack_reproducibly_with_media_receipts(self) -> None:
+        png = image_fixture(self.tmp / "src", name="still-png")
+        jpeg = image_fixture(self.tmp / "src", name="still-jpeg", still=jpeg_still())
+        scene = image_fixture(self.tmp / "src", name="still-scene", still=jpeg_still(), scene=image_scene("assets/still.jpg"))
+        receipts = self.build_twice([png, jpeg, scene])
+        by_name = {r["package"]["id"].rsplit(".", 1)[-1]: r for r in receipts}
+        self.assertEqual({name: r["package"]["source_kind"] for name, r in by_name.items()},
+                         {"still-png": "image", "still-jpeg": "image", "still-scene": "scene"})
+        media = {name: r["validation"]["media"] for name, r in by_name.items()}
+        self.assertEqual(media["still-png"]["source_media_type"], "image/png")
+        self.assertEqual(media["still-jpeg"]["source_media_type"], "image/jpeg")
+        self.assertEqual(media["still-scene"]["source_media_type"], "application/json")
+        still = {item["path"]: item for item in media["still-jpeg"]["images"]}["assets/still.jpg"]
+        self.assertEqual((still["format"], still["width"], still["height"], still["components"], still["progressive"],
+                          still["frames"]), ("jpeg", 320, 180, 3, False, 1))
+        png_still = {item["path"]: item for item in media["still-png"]["images"]}["assets/still.png"]
+        self.assertEqual((png_still["format"], png_still["width"], png_still["height"]), ("png", 1600, 896))
+        self.assertEqual(media["still-scene"]["scene_media"],
+                         [{"node": "still", "kind": "image-source", "path": "assets/still.jpg", "media_type": "image/jpeg"}])
+
+    def test_blocked_source_kinds_are_refused_before_the_engine_runs(self) -> None:
+        cases = {
+            "video": ("assets/clip.webm", b"\x1a\x45\xdf\xa3" + bytes(64), "video/webm"),
+            "rendered-video": ("assets/clip.webm", b"\x1a\x45\xdf\xa3" + bytes(64), "video/webm"),
+            "ascii-clip": ("assets/clip.ascii-clip", b"ASCIICL1" + bytes(64), "application/vnd.asciiwall.ascii-clip"),
+        }
+        for kind, still in cases.items():
+            with self.subTest(kind=kind):
+                recipe = image_fixture(self.tmp / kind, still=still)
+                manifest = json.loads((recipe / "manifest-source.json").read_text(encoding="utf-8"))
+                manifest["source"]["kind"] = kind
+                (recipe / "manifest-source.json").write_text(json.dumps(manifest), encoding="utf-8")
+                engine = ScriptedEngine()
+                with self.assertRaises(BuildRefused) as caught:
+                    build_library.build_release([recipe], self.tmp / f"out-{kind}", engine, allow_fixture=True)
+                codes = {finding.code for finding in caught.exception.findings}
+                self.assertEqual(codes, {"E-SOURCE-BLOCKED", "E-MEDIA-BLOCKED"})
+                self.assertIn("FFmpeg" if "video" in kind else "bake", str(caught.exception))
+                self.assertEqual(engine.calls, [])
+                self.assertFalse(any((self.tmp / f"out-{kind}").rglob("*.asciiwall")))
+        scene = image_fixture(self.tmp / "video-node", scene={**image_scene("assets/still.png"), "nodes": [
+            {"id": "still", "kind": "video-source", "params": {"path": "assets/still.png"}}]})
+        engine = ScriptedEngine()
+        self.assertEqual(self.refused([scene], engine, allow_fixture=True), ["E-SOURCE-BLOCKED"])
+        self.assertEqual(engine.calls, [])
+
+    def test_kinds_command_reports_the_truthful_matrix(self) -> None:
+        matrix = build_library.source_kind_matrix(verify_engine.load_lock())
+        kinds = matrix["source_kinds"]
+        self.assertEqual({kind: entry["status"] for kind, entry in kinds.items()},
+                         {"scene": "buildable", "image": "buildable", "video": "blocked", "rendered-video": "blocked",
+                          "ascii-clip": "blocked"})
+        self.assertEqual(kinds["image"]["media_types"], ["image/png", "image/jpeg"])
+        self.assertEqual(matrix["interfaces"]["bake"], "implemented")
+
+    def test_source_media_must_suit_its_kind(self) -> None:
+        recipe = image_fixture(self.tmp, manifest_patch={"source": {"kind": "image", "path": "licenses/cc0-1.0.txt"}})
+        self.assertIn("E-MEDIA-TYPE", self.refused([recipe], ScriptedEngine(), allow_fixture=True))
+        scene = image_fixture(self.tmp / "scene", scene=image_scene("licenses/cc0-1.0.txt"))
+        self.assertEqual(self.refused([scene], ScriptedEngine(), allow_fixture=True), ["E-SCENE-MEDIA"])
+        dangling = image_fixture(self.tmp / "dangling", scene=image_scene("assets/missing.png"))
+        self.assertEqual(self.refused([dangling], ScriptedEngine(), allow_fixture=True), ["E-SCENE-MEDIA"])
+
+    def test_mislabelled_or_disguised_media_never_reaches_the_engine(self) -> None:
+        _, jpeg_bytes, _ = jpeg_still()
+        cases = {
+            "jpeg-as-png": (("assets/still.png", jpeg_bytes, "image/png"), "E-MEDIA-TYPE"),
+            "png-as-jpeg": (("assets/still.jpg", STILL, "image/jpeg"), "E-MEDIA-TYPE"),
+            "wrong-extension": (("assets/still.jpg", STILL, "image/png"), "E-MEDIA-TYPE"),
+            "executable": (("assets/still.png", b"MZ\x90\x00" + bytes(256), "image/png"), "E-MEDIA-FORBIDDEN"),
+            "nested-archive": (("assets/still.png", b"PK\x03\x04" + bytes(256), "image/png"), "E-MEDIA-FORBIDDEN"),
+        }
+        for name, (still, code) in cases.items():
+            with self.subTest(case=name):
+                engine = ScriptedEngine()
+                recipe = image_fixture(self.tmp / name, still=still)
+                self.assertIn(code, self.refused([recipe], engine, allow_fixture=True))
+                self.assertEqual(engine.calls, [])
+
+
 class EngineIdentityTests(unittest.TestCase):
     def setUp(self) -> None:
         self.tmp = Path(tempfile.mkdtemp(prefix="lib-engine-"))
@@ -269,6 +382,15 @@ class EngineIdentityTests(unittest.TestCase):
             build_library.Engine(fake, verify_engine.load_lock(path), "x86_64-pc-windows-msvc")
         self.assertIn("E-EXECUTABLE-TAMPERED", str(caught.exception))
 
+    def test_source_build_identity_needs_a_clean_checkout_at_the_pinned_commit(self) -> None:
+        tmp = Path(tempfile.mkdtemp(prefix="lib-source-build-"))
+        self.addCleanup(shutil.rmtree, tmp, True)
+        binary = tmp / "asciiwall.exe"
+        binary.write_bytes(b"MZ not started")
+        with self.assertRaises(BuildRefused) as caught:
+            build_library.open_engine(binary, ROOT / "schemas" / "engine-schema-lock.json", tmp)
+        self.assertEqual([f.code for f in caught.exception.findings], ["E-ENGINE"])
+
     def test_closed_gate_blocks_before_identity(self) -> None:
         lock = json.loads((ROOT / "schemas" / "engine-schema-lock.json").read_text(encoding="utf-8"))
         for entry in lock["interfaces"]:
@@ -283,7 +405,9 @@ class EngineIdentityTests(unittest.TestCase):
 @unittest.skipUnless(os.environ.get("LIBRARY_ENGINE_BIN"), "set LIBRARY_ENGINE_BIN to the reviewed engine executable")
 class RealEngineTests(ReleaseCase):
     def engine(self) -> build_library.Engine:
-        return build_library.open_engine(Path(os.environ["LIBRARY_ENGINE_BIN"]), ROOT / "schemas" / "engine-schema-lock.json")
+        source = os.environ.get("LIBRARY_ENGINE_SOURCE")  # CI source-build identity (never publishable)
+        return build_library.open_engine(Path(os.environ["LIBRARY_ENGINE_BIN"]), ROOT / "schemas" / "engine-schema-lock.json",
+                                         Path(source) if source else None)
 
     def test_scene_and_image_sources_pack_reproducibly_and_validate(self) -> None:
         image = image_fixture(self.tmp / "src")
@@ -296,14 +420,47 @@ class RealEngineTests(ReleaseCase):
             self.assertEqual((self.tmp / "a" / receipt["artifact"]["path"]).read_bytes(),
                              (self.tmp / "b" / receipt["artifact"]["path"]).read_bytes())
 
-    def test_real_engine_refuses_a_media_type_lie(self) -> None:
+    def test_every_buildable_image_media_kind_packs_reproducibly_through_the_real_engine(self) -> None:
+        recipes = [image_fixture(self.tmp / "src", name="still-png"),
+                   image_fixture(self.tmp / "src", name="still-jpeg", still=jpeg_still()),
+                   image_fixture(self.tmp / "src", name="still-scene", still=jpeg_still(),
+                                 scene=image_scene("assets/still.jpg"))]
+        first = build_library.build_release(recipes, self.tmp / "a", self.engine(), allow_fixture=True)
+        second = build_library.build_release(recipes, self.tmp / "b", self.engine(), allow_fixture=True)
+        self.assertEqual(first, second)
+        self.assertEqual([(r["package"]["source_kind"], r["validation"]["media"]["source_media_type"]) for r in first],
+                         [("image", "image/png"), ("image", "image/jpeg"), ("scene", "application/json")])
+        for receipt in first:
+            self.assertTrue(receipt["validation"]["engine_validate"]["valid"])
+            self.assertFalse(receipt["validation"]["engine_validate"]["network"])
+            for name in (receipt["artifact"]["path"], f"receipts/{Path(receipt['artifact']['path']).stem}.json"):
+                self.assertEqual((self.tmp / "a" / name).read_bytes(), (self.tmp / "b" / name).read_bytes(), name)
+
+    def test_receipts_record_the_engine_identity(self) -> None:
+        [receipt] = build_library.build_release([EVENT_HORIZON], self.tmp / "out", self.engine())
+        expected = "source-build" if os.environ.get("LIBRARY_ENGINE_SOURCE") else "reviewed-digest"
+        self.assertEqual(receipt["engine"]["identity"], expected)
+        self.assertEqual(receipt["engine"]["executable_sha256"],
+                         hashlib.sha256(Path(os.environ["LIBRARY_ENGINE_BIN"]).read_bytes()).hexdigest())
+
+    def test_media_type_lies_are_refused_by_the_library_and_by_the_engine(self) -> None:
         recipe = image_fixture(self.tmp / "lie")
         manifest = json.loads((recipe / "manifest-source.json").read_text(encoding="utf-8"))
         manifest["source"]["kind"] = "video"
         manifest["assets"][0]["media_type"] = "video/webm"
         (recipe / "manifest-source.json").write_text(json.dumps(manifest), encoding="utf-8")
-        self.assertEqual(self.refused([recipe], self.engine(), allow_fixture=True), ["E-ENGINE-RUN"])
-
+        # The library refuses first, without starting the engine ...
+        self.assertEqual(sorted(self.refused([recipe], self.engine(), allow_fixture=True)),
+                         ["E-MEDIA-BLOCKED", "E-SOURCE-BLOCKED"])
+        # ... and the pinned packer, given the same lie directly, refuses on its own.
+        source = self.tmp / "lie-source"
+        shutil.copytree(recipe, source, ignore=shutil.ignore_patterns("rights.json", "attribution.md", "assets.lock.json"))
+        (source / "manifest.source.json").write_bytes(build_library.translate_descriptor(manifest))
+        (source / "manifest-source.json").unlink()
+        with self.assertRaises(BuildRefused) as caught:
+            self.engine().pack(source, self.tmp / "lie.asciiwall")
+        self.assertEqual([f.code for f in caught.exception.findings], ["E-ENGINE-RUN"])
+        self.assertFalse((self.tmp / "lie.asciiwall").exists())
 
 if __name__ == "__main__":
     unittest.main()
