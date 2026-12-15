@@ -1,0 +1,154 @@
+{
+  "receipt_version": 1,
+  "kind": "draft-recipe-engine-validation",
+  "note": "Draft recipe evidence only: not a packed, signed or published package. Generated from the recorded engine commit; regenerate after any engine scene change.",
+  "engine": {
+    "repository": "Astraive/asciiwall",
+    "commit": "01c4030c05307b6c32e24431ea5a683930d6a72e",
+    "generator": "draft-v1 graph: builtin.noise-field",
+    "scene_version": "1.0",
+    "feature": "scene-v1",
+    "validator": "cargo run -p ascii-package --example validate_recipe -- wallpapers/mist-field"
+  },
+  "validation": {
+    "result": "pass",
+    "report": [
+      "PASS org.asciiwall.library.mist-field 1.0.0",
+      "scene_version 1.0",
+      "graph_order mist",
+      "features declared=scene-v1 implied=scene-v1"
+    ],
+    "features_declared": [
+      "scene-v1"
+    ],
+    "features_implied": [
+      "scene-v1"
+    ],
+    "presets": {
+      "presets/low-power.json": [
+        "PASS org.asciiwall.library.mist-field 1.0.0",
+        "scene_version 1.0",
+        "graph_order mist",
+        "features declared=scene-v1 implied=scene-v1"
+      ],
+      "presets/reduced-motion.json": [
+        "PASS org.asciiwall.library.mist-field 1.0.0",
+        "scene_version 1.0",
+        "graph_order mist",
+        "features declared=scene-v1 implied=scene-v1"
+      ]
+    }
+  },
+  "previews": [
+    {
+      "path": "preview.png",
+      "scene": "scene.json",
+      "layout": "wide",
+      "columns": 200,
+      "rows": 56,
+      "step": 2400,
+      "simulation_hz": 60,
+      "width": 1600,
+      "height": 896,
+      "engine_png_sha256": "6e89fdb0f73ee3937b67a641a4684c28fd6093239b4252ef59e16d56acfeb30f",
+      "engine_png_size": 5753099,
+      "scanline_sha256": "691227a9bbc182d4402044f7e0861c5e1876f04a4497832c9e67115bcf7a0631",
+      "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
+      "command": "cargo run --release -p ascii-render --example scene_preview -- --out <dir> --scene wallpapers/mist-field/scene.json --layout wide --step 2400"
+    },
+    {
+      "path": "preview-portrait.png",
+      "scene": "scene.json",
+      "layout": "portrait",
+      "columns": 68,
+      "rows": 120,
+      "step": 2400,
+      "simulation_hz": 60,
+      "width": 544,
+      "height": 1920,
+      "engine_png_sha256": "d74c368c11f9e0509f97f12acf5c9a8fd952d3247e32ef18daf3141cfd7c35b2",
+      "engine_png_size": 4192838,
+      "scanline_sha256": "ff943f800fdc1adfe5870dff2696bb5c5caa4c2912b7eaa1d05d6ed9c570fb12",
+      "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
+      "command": "cargo run --release -p ascii-render --example scene_preview -- --out <dir> --scene wallpapers/mist-field/scene.json --layout portrait --step 2400"
+    },
+    {
+      "path": "fallback.png",
+      "scene": "scene.json",
+      "layout": "wide",
+      "columns": 200,
+      "rows": 56,
+      "step": 3600,
+      "simulation_hz": 60,
+      "width": 1600,
+      "height": 896,
+      "engine_png_sha256": "00e4fc1a2053c29e4a9b52cc670975c4303db3ed65ba457d842381e582cf5d09",
+      "engine_png_size": 5753099,
+      "scanline_sha256": "daf1dfeb70006c7cf9b88e5e78a20bd8bedeb44ff18fd9b5d16739ce6cd9f385",
+      "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
+      "command": "cargo run --release -p ascii-render --example scene_preview -- --out <dir> --scene wallpapers/mist-field/scene.json --layout wide --step 3600"
+    }
+  ],
+  "files": [
+    {
+      "path": "assets.lock.json",
+      "sha256": "d9bda3d04b1b46fa950b26dc89d427957588f74db4b180aecd7022c5288d1a56",
+      "size": 41
+    },
+    {
+      "path": "attribution.md",
+      "sha256": "b9f7e5b55b27c2f574af3c85d74006b78f49e2a65b176d790c3da5292284a014",
+      "size": 3983
+    },
+    {
+      "path": "fallback.png",
+      "sha256": "c8ada67dbd5509316ec0659fc2bd26c4da1dcef9eff41422eccb9de906a9b90e",
+      "size": 112486
+    },
+    {
+      "path": "licenses/cc0-1.0.txt",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "size": 7048
+    },
+    {
+      "path": "manifest-source.json",
+      "sha256": "e61bee76b851143b78e94d52b0cc43d09d9d11bf90d0870b35ca8002b85514fc",
+      "size": 1925
+    },
+    {
+      "path": "presets/low-power.json",
+      "sha256": "943e663fb81b53f569482de9ed251384ae1d266640de3b0b28b6f3565245ace8",
+      "size": 278
+    },
+    {
+      "path": "presets/reduced-motion.json",
+      "sha256": "2472e803b72122ae2cbfb5f0cff346c7365b37991c170ef3088638e77903b8f5",
+      "size": 277
+    },
+    {
+      "path": "preview-portrait.png",
+      "sha256": "43dfafb405c60542bddad8661aa8d2aef68affea40159c8371d61eecfe66e44f",
+      "size": 106229
+    },
+    {
+      "path": "preview.png",
+      "sha256": "f8ba58985b1fbdde7d7ca06f58e914677041044eefed8c5201131e3610202a46",
+      "size": 106004
+    },
+    {
+      "path": "recipe.json",
+      "sha256": "f7c5a6aeb69f157682e4ad8158beab5e06a92fedbe067f4a556a6016bcdae824",
+      "size": 5668
+    },
+    {
+      "path": "rights.json",
+      "sha256": "eb4f157544a347ab606664c9a474a502ddc21a6594e87c57007c60921e1a6bba",
+      "size": 4289
+    },
+    {
+      "path": "scene.json",
+      "sha256": "24a993d00f1c4fac93d32ab34a1fad55a3ce33b6da1db34cd315bec56a766bdd",
+      "size": 277
+    }
+  ]
+}
