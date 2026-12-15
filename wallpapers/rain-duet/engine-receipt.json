@@ -1,0 +1,165 @@
+{
+  "receipt_version": 1,
+  "kind": "draft-recipe-engine-validation",
+  "note": "Draft recipe evidence only: not a packed, signed or published package. Generated from the recorded engine commit; regenerate after any engine scene change.",
+  "engine": {
+    "repository": "Astraive/asciiwall",
+    "commit": "01c4030c05307b6c32e24431ea5a683930d6a72e",
+    "generator": "draft-v1 graph: builtin.matrix-rain",
+    "scene_version": "1.0",
+    "feature": "scene-v1",
+    "validator": "cargo run -p ascii-package --example validate_recipe -- wallpapers/rain-duet"
+  },
+  "validation": {
+    "result": "pass",
+    "report": [
+      "PASS org.asciiwall.library.rain-duet 1.0.0",
+      "scene_version 1.0",
+      "graph_order rain-far,rain-near,duet,fade",
+      "features declared=scene-v1 implied=scene-v1"
+    ],
+    "features_declared": [
+      "scene-v1"
+    ],
+    "features_implied": [
+      "scene-v1"
+    ],
+    "presets": {
+      "presets/calm.json": [
+        "PASS org.asciiwall.library.rain-duet 1.0.0",
+        "scene_version 1.0",
+        "graph_order rain-far,rain-near,duet,fade",
+        "features declared=scene-v1 implied=scene-v1"
+      ],
+      "presets/low-power.json": [
+        "PASS org.asciiwall.library.rain-duet 1.0.0",
+        "scene_version 1.0",
+        "graph_order rain-far,rain-near,duet",
+        "features declared=scene-v1 implied=scene-v1"
+      ],
+      "presets/reduced-motion.json": [
+        "PASS org.asciiwall.library.rain-duet 1.0.0",
+        "scene_version 1.0",
+        "graph_order rain-far,rain-near,duet",
+        "features declared=scene-v1 implied=scene-v1"
+      ]
+    }
+  },
+  "previews": [
+    {
+      "path": "preview.png",
+      "scene": "scene.json",
+      "layout": "wide",
+      "columns": 200,
+      "rows": 56,
+      "step": 2400,
+      "simulation_hz": 60,
+      "width": 1600,
+      "height": 896,
+      "engine_png_sha256": "103d4e007a93d98ae4723d18d89ff42b424c9ed9e68ebe8ba3b17f97857906c2",
+      "engine_png_size": 5753099,
+      "scanline_sha256": "a9193cf3e61a42b2ae5720ca53437f3ad7798c1691229a3237b197a2cabc9b27",
+      "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
+      "command": "cargo run --release -p ascii-render --example scene_preview -- --out <dir> --scene wallpapers/rain-duet/scene.json --layout wide --step 2400"
+    },
+    {
+      "path": "preview-portrait.png",
+      "scene": "scene.json",
+      "layout": "portrait",
+      "columns": 68,
+      "rows": 120,
+      "step": 2400,
+      "simulation_hz": 60,
+      "width": 544,
+      "height": 1920,
+      "engine_png_sha256": "1e6e4f66e760178152bbe86f61179bd9c9c8a01d80cdfb135ad38d507b55cbc6",
+      "engine_png_size": 4192838,
+      "scanline_sha256": "653ce508dc5d826ef5bd35ab30f0e6801e380195db04257d5a7a1a157a592a0f",
+      "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
+      "command": "cargo run --release -p ascii-render --example scene_preview -- --out <dir> --scene wallpapers/rain-duet/scene.json --layout portrait --step 2400"
+    },
+    {
+      "path": "fallback.png",
+      "scene": "scene.json",
+      "layout": "wide",
+      "columns": 200,
+      "rows": 56,
+      "step": 3600,
+      "simulation_hz": 60,
+      "width": 1600,
+      "height": 896,
+      "engine_png_sha256": "7a1896eb7f451180132d10655dd2828b67050646781804008eebda8d72ef4cb8",
+      "engine_png_size": 5753099,
+      "scanline_sha256": "b33505013e6182c640c2a81d08bd642e3fc2234df9f9edf5d79e78970633e785",
+      "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
+      "command": "cargo run --release -p ascii-render --example scene_preview -- --out <dir> --scene wallpapers/rain-duet/scene.json --layout wide --step 3600"
+    }
+  ],
+  "files": [
+    {
+      "path": "assets.lock.json",
+      "sha256": "d9bda3d04b1b46fa950b26dc89d427957588f74db4b180aecd7022c5288d1a56",
+      "size": 41
+    },
+    {
+      "path": "attribution.md",
+      "sha256": "119f03784bd583513c2f07e86c8abaec0878267db830f4cd8700e6359caf190f",
+      "size": 4594
+    },
+    {
+      "path": "fallback.png",
+      "sha256": "b4af411dfd49793dfbe48279eeb7ca1594f7aa0259df63df9da62c2e0bc496b8",
+      "size": 75488
+    },
+    {
+      "path": "licenses/cc0-1.0.txt",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "size": 7048
+    },
+    {
+      "path": "manifest-source.json",
+      "sha256": "f54e7f762c3ce6d2b379b9c622024ffafe80ed24db015f90900a509ddd29c0ae",
+      "size": 1939
+    },
+    {
+      "path": "presets/calm.json",
+      "sha256": "94399888d545e0d4a8112d9f0a7de627dd13b3b6e6f7debfd47cfa4c46e2d7ea",
+      "size": 968
+    },
+    {
+      "path": "presets/low-power.json",
+      "sha256": "04bc48906121cf3dbe5b40075e81036db86199649190b5de86b8793a4db8d203",
+      "size": 791
+    },
+    {
+      "path": "presets/reduced-motion.json",
+      "sha256": "cef561468ba587b64f58775a5bd6bc240ec2bd72c89264211ec98fa8bdbc9688",
+      "size": 790
+    },
+    {
+      "path": "preview-portrait.png",
+      "sha256": "ba2e88aed68c26f3888285d6a5109cf8fc81f48880bf49cc032731dbdae8bafa",
+      "size": 42649
+    },
+    {
+      "path": "preview.png",
+      "sha256": "c63c238be0ae06c0d2e2d7f6b368668dffe019f857f8e73df95d451ee41b51df",
+      "size": 63454
+    },
+    {
+      "path": "recipe.json",
+      "sha256": "4b689ffa05b1bd55dcc8f43edb3798d9b6a9c31cb77649b1da9672ea983accdb",
+      "size": 2717
+    },
+    {
+      "path": "rights.json",
+      "sha256": "3c32b5997fbd16b81d2ab23508410b05036fccbb386f60fb42af8dbbe39c2aff",
+      "size": 4841
+    },
+    {
+      "path": "scene.json",
+      "sha256": "0108d26b5dc3d369a9c47549e4652fbedeccdd39cc7ec05bbd616b8bbbb054ad",
+      "size": 965
+    }
+  ]
+}

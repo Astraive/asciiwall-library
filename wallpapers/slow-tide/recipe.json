@@ -1,0 +1,106 @@
+{
+  "recipe_version": 1,
+  "featured_candidate": true,
+  "presets": [
+    {
+      "id": "default",
+      "role": "quality",
+      "scene": "scene.json",
+      "settings": {
+        "grid.columns": 200,
+        "playback.fps": 10,
+        "scene.seed": 3407,
+        "scene.simulation-hz": 30,
+        "effects.trails.enabled": false,
+        "effects.bloom.enabled": false
+      },
+      "capabilities": {
+        "required": [],
+        "optional": []
+      },
+      "fallback": "fallback.png",
+      "validated_by": "engine-receipt.json"
+    },
+    {
+      "id": "low-power",
+      "role": "low-power",
+      "scene": "presets/low-power.json",
+      "settings": {
+        "grid.columns": 100,
+        "playback.fps": 10,
+        "scene.seed": 3407,
+        "scene.simulation-hz": 15,
+        "effects.trails.enabled": false,
+        "effects.bloom.enabled": false
+      },
+      "capabilities": {
+        "required": [],
+        "optional": []
+      },
+      "fallback": "fallback.png",
+      "validated_by": "engine-receipt.json"
+    },
+    {
+      "id": "reduced-motion",
+      "role": "reduced-motion",
+      "scene": "presets/reduced-motion.json",
+      "settings": {
+        "grid.columns": 200,
+        "playback.fps": 1,
+        "scene.seed": 3407,
+        "scene.simulation-hz": 15,
+        "effects.trails.enabled": false,
+        "effects.bloom.enabled": false,
+        "scene.background-motion": false
+      },
+      "capabilities": {
+        "required": [],
+        "optional": []
+      },
+      "fallback": "fallback.png",
+      "validated_by": "engine-receipt.json"
+    }
+  ],
+  "previews": [
+    {
+      "path": "preview.png",
+      "layout": "wide",
+      "scene": "scene.json",
+      "columns": 200,
+      "rows": 56,
+      "step": 2400,
+      "simulation_hz": 60,
+      "seed": 3407,
+      "network": false,
+      "optional_feeds": false
+    },
+    {
+      "path": "preview-portrait.png",
+      "layout": "portrait",
+      "scene": "scene.json",
+      "columns": 68,
+      "rows": 120,
+      "step": 2400,
+      "simulation_hz": 60,
+      "seed": 3407,
+      "network": false,
+      "optional_feeds": false
+    },
+    {
+      "path": "fallback.png",
+      "layout": "wide",
+      "scene": "scene.json",
+      "columns": 200,
+      "rows": 56,
+      "step": 3600,
+      "simulation_hz": 60,
+      "seed": 3407,
+      "network": false,
+      "optional_feeds": false
+    }
+  ],
+  "resource_observations": {
+    "status": "unmeasured",
+    "reason": "Not yet measured on a named reference machine (scripts/measure-recipe.py, LQA-002)."
+  }
+}
