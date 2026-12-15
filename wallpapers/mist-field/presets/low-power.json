@@ -1,0 +1,18 @@
+{
+  "scene_version": "1.0",
+  "seed": 5503,
+  "nodes": [
+    {
+      "id": "mist",
+      "kind": "noise-field",
+      "params": {
+        "scale": 10.0,
+        "speed": 0.15,
+        "color": "#8790a3ff"
+      }
+    }
+  ],
+  "edges": [],
+  "output": "mist",
+  "controls": []
+}
