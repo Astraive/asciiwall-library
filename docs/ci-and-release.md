@@ -117,7 +117,7 @@ gh api repos/Astraive/asciiwall-library/environments/library-release --jq '.prot
 
 ### Reproducing the engine pin
 
-The reviewed executable is recorded in `schemas/engine-schema-lock.json`: `x86_64-pc-windows-msvc`, SHA-256 `be08ccb6…357a`, 16,079,360 bytes. It comes from engine commit `4ab44860` built with toolchain `1.100.0`. To reproduce it locally from a clean checkout at that commit:
+The reviewed executable is recorded in `schemas/engine-schema-lock.json`: `x86_64-pc-windows-msvc`, SHA-256 `72fcb748…d3da`, 17,391,616 bytes. It comes from engine commit `01c4030c` built with toolchain `1.100.0`. To reproduce it locally from a clean checkout at that commit:
 
 ```sh
 python scripts/build-engine.py --engine-checkout <asciiwall checkout at the pinned commit> --target-dir <private dir> --check

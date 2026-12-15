@@ -1,0 +1,472 @@
+{
+  "evidence_version": 1,
+  "kind": "key-management-drill",
+  "ticket": "LREL-003",
+  "date": "2026-12-15",
+  "environment": "Windows 11 (10.0.26300) x86_64, Python 3.12, isolated scratch directories; nonproduction namespace only",
+  "procedure": [
+    "python scripts/trust-root.py drill --work <scratch>/work --local-root <scratch>/local --receipt <scratch>/receipt.json --cases <scratch>/cases.json",
+    "python scripts/trust-root.py check-cases <scratch>/cases.json",
+    "python scripts/app-conformance.py --engine-checkout <asciiwall at 01c4030c> --rotation <scratch>/cases.json --receipt <scratch>/app-rotation-receipt.json"
+  ],
+  "key_material": "Fresh random nonproduction Ed25519 seeds generated in memory; custodian share files were written to the scratch custody folders, used for the restore and deleted at the end of the run; only public keys appear below.",
+  "drill": {
+    "drill_receipt_version": 1,
+    "ticket": "LREL-003",
+    "namespace": "org.asciiwall.nonproduction.key-drill",
+    "deterministic_keys": false,
+    "keys": {
+      "drill-root-1": {
+        "role": "root",
+        "public_key": "IYlwgVg2BaCZICLJTzFLNHhYVXRG0dYlCpkd+snLxm8="
+      },
+      "drill-root-2": {
+        "role": "root",
+        "public_key": "2NIeGSj6tsK/56hcKZB3+ECAR3KZ1yW5dhJSalp6ieU="
+      },
+      "drill-root-3": {
+        "role": "root",
+        "public_key": "HggFnPMn7Okm1R7WaD8OuucmNWicJtGwFiYlHRmClTo="
+      },
+      "drill-root-4": {
+        "role": "root",
+        "public_key": "dPoMlgqiN3JopMcKTokAsa/Ohak8BdgKd9tWl+GsjaA="
+      },
+      "drill-catalog-a": {
+        "role": "catalog",
+        "public_key": "6Pu7M7g9+tJcyuuuc/31zYRL+l7b4Sr43bLUx7fOGOs="
+      },
+      "drill-catalog-b": {
+        "role": "catalog",
+        "public_key": "hLSH1SkYZY3EiwagDxvIldLgenf1qZAFgs1kE3Op0Q4="
+      },
+      "drill-catalog-d": {
+        "role": "catalog",
+        "public_key": "/nkKiXMFDvFoqb/XFLzflD1uNNMidsO+vBmWQ6lVsL8="
+      },
+      "drill-attacker-c": {
+        "role": "attacker",
+        "public_key": "qK39qL7EWYRM5G2lW+Gh0kPbjXPyb1WX/EU0GUOipe0="
+      },
+      "drill-stranger-root": {
+        "role": "attacker",
+        "public_key": "1FLgBzunx8L4K0Am71gOq7Kp7gDEr3NNc8EQLWMQOMQ="
+      }
+    },
+    "steps": [
+      {
+        "step": 1,
+        "name": "pin-root-v1-in-app-release",
+        "op": "load_pinned",
+        "expect": "accept",
+        "result": "accept",
+        "ok": true,
+        "root_version": 1,
+        "root_sha256": "1af31ce6930e9fb6f4893c210c57f4c2569e2ac6b355348a5e9d37b2889bafd1"
+      },
+      {
+        "step": 2,
+        "name": "pinned-root-under-one-signature-refused",
+        "op": "load_pinned",
+        "expect": "threshold_not_met",
+        "result": "threshold_not_met",
+        "ok": true
+      },
+      {
+        "step": 3,
+        "name": "pinned-root-other-namespace-refused",
+        "op": "load_pinned",
+        "expect": "namespace_mismatch",
+        "result": "namespace_mismatch",
+        "ok": true
+      },
+      {
+        "step": 4,
+        "name": "pin-root-v1-in-app-release",
+        "op": "load_pinned",
+        "expect": "accept",
+        "result": "accept",
+        "ok": true,
+        "root_version": 1,
+        "root_sha256": "1af31ce6930e9fb6f4893c210c57f4c2569e2ac6b355348a5e9d37b2889bafd1"
+      },
+      {
+        "step": 5,
+        "name": "catalog-seq-1-signed-by-a",
+        "op": "catalog",
+        "expect": "accept",
+        "result": "accept",
+        "ok": true,
+        "catalog_id": "org.asciiwall.nonproduction.key-drill.curated",
+        "sequence": 1,
+        "sha256": "c88402452a8b3f074b3773fcd448b03945a10af1c283d847977d46f5e48c7d38",
+        "freshness": "fresh",
+        "key_id": "drill-catalog-a",
+        "root_version": 1
+      },
+      {
+        "step": 6,
+        "name": "restore-root-1-from-one-share-refused",
+        "op": "restore",
+        "expect": "backup_insufficient",
+        "result": "backup_insufficient",
+        "ok": true,
+        "custodians": [
+          "custodian-3"
+        ]
+      },
+      {
+        "step": 7,
+        "name": "restore-root-1-from-tampered-share-refused",
+        "op": "restore",
+        "expect": "backup_mismatch",
+        "result": "backup_mismatch",
+        "ok": true,
+        "custodians": [
+          "custodian-1",
+          "custodian-3"
+        ]
+      },
+      {
+        "step": 8,
+        "name": "restore-root-1-from-two-shares",
+        "op": "restore",
+        "expect": "accept",
+        "result": "accept",
+        "ok": true,
+        "custodians": [
+          "custodian-1",
+          "custodian-3"
+        ],
+        "public_key": "IYlwgVg2BaCZICLJTzFLNHhYVXRG0dYlCpkd+snLxm8="
+      },
+      {
+        "step": 9,
+        "name": "rollover-root-v2-adds-catalog-key-b",
+        "op": "rotate",
+        "expect": "accept",
+        "result": "accept",
+        "ok": true,
+        "root_version": 2,
+        "root_sha256": "501be7572f4ccba2333992d7c082572cf5604b6412fe4b49f55413999157c92c",
+        "signed_by": [
+          "drill-root-1",
+          "drill-root-2"
+        ]
+      },
+      {
+        "step": 10,
+        "name": "catalog-seq-2-signed-by-b",
+        "op": "catalog",
+        "expect": "accept",
+        "result": "accept",
+        "ok": true,
+        "catalog_id": "org.asciiwall.nonproduction.key-drill.curated",
+        "sequence": 2,
+        "sha256": "e5ec4db253d465cf3a3214def9c46ab237934c8edf2a9e1ca2491ab767cba38c",
+        "freshness": "fresh",
+        "key_id": "drill-catalog-b",
+        "root_version": 2
+      },
+      {
+        "step": 11,
+        "name": "self-signed-new-catalog-key-refused",
+        "op": "rotate",
+        "expect": "wrong_key_role",
+        "result": "wrong_key_role",
+        "ok": true,
+        "signed_by": [
+          "drill-attacker-c"
+        ]
+      },
+      {
+        "step": 12,
+        "name": "catalog-key-approving-a-root-refused",
+        "op": "rotate",
+        "expect": "wrong_key_role",
+        "result": "wrong_key_role",
+        "ok": true,
+        "signed_by": [
+          "drill-catalog-b"
+        ]
+      },
+      {
+        "step": 13,
+        "name": "single-root-key-below-threshold-refused",
+        "op": "rotate",
+        "expect": "threshold_not_met",
+        "result": "threshold_not_met",
+        "ok": true,
+        "signed_by": [
+          "drill-root-2"
+        ]
+      },
+      {
+        "step": 14,
+        "name": "new-root-keys-approving-themselves-refused",
+        "op": "rotate",
+        "expect": "threshold_not_met",
+        "result": "threshold_not_met",
+        "ok": true,
+        "signed_by": [
+          "drill-stranger-root",
+          "drill-attacker-c"
+        ]
+      },
+      {
+        "step": 15,
+        "name": "root-version-skip-refused",
+        "op": "rotate",
+        "expect": "root_version_not_sequential",
+        "result": "root_version_not_sequential",
+        "ok": true,
+        "signed_by": [
+          "drill-root-1",
+          "drill-root-2"
+        ]
+      },
+      {
+        "step": 16,
+        "name": "catalog-signed-by-unlisted-key-refused",
+        "op": "catalog",
+        "expect": "unknown_key",
+        "result": "unknown_key",
+        "ok": true,
+        "key_id": "drill-attacker-c"
+      },
+      {
+        "step": 17,
+        "name": "catalog-carrying-its-own-key-refused",
+        "op": "catalog",
+        "expect": "unknown_field",
+        "result": "unknown_field",
+        "ok": true,
+        "key_id": "drill-catalog-b"
+      },
+      {
+        "step": 18,
+        "name": "root-key-signing-a-catalog-refused",
+        "op": "catalog",
+        "expect": "wrong_key_role",
+        "result": "wrong_key_role",
+        "ok": true,
+        "key_id": "drill-root-2"
+      },
+      {
+        "step": 19,
+        "name": "compromise-root-v3-revokes-catalog-key-a",
+        "op": "rotate",
+        "expect": "accept",
+        "result": "accept",
+        "ok": true,
+        "root_version": 3,
+        "root_sha256": "8bf8a253b81d82f29c531d3ecf97044180e10ee7adcbb71d7b4451a28b838fb3",
+        "signed_by": [
+          "drill-root-2",
+          "drill-root-3"
+        ]
+      },
+      {
+        "step": 20,
+        "name": "catalog-signed-by-revoked-a-refused",
+        "op": "catalog",
+        "expect": "revoked_key",
+        "result": "revoked_key",
+        "ok": true,
+        "key_id": "drill-catalog-a"
+      },
+      {
+        "step": 21,
+        "name": "catalog-seq-3-signed-by-b",
+        "op": "catalog",
+        "expect": "accept",
+        "result": "accept",
+        "ok": true,
+        "catalog_id": "org.asciiwall.nonproduction.key-drill.curated",
+        "sequence": 3,
+        "sha256": "ef5f56a8c80940e218cea9b40231c839f06892ecbb2b3220b8c0cf9d7834fd72",
+        "freshness": "fresh",
+        "key_id": "drill-catalog-b",
+        "root_version": 3
+      },
+      {
+        "step": 22,
+        "name": "replayed-seq-2-rollback-refused",
+        "op": "catalog",
+        "expect": "rollback",
+        "result": "rollback",
+        "ok": true,
+        "key_id": "drill-catalog-b"
+      },
+      {
+        "step": 23,
+        "name": "other-bytes-at-seq-3-refused",
+        "op": "catalog",
+        "expect": "sequence_reuse",
+        "result": "sequence_reuse",
+        "ok": true,
+        "key_id": "drill-catalog-b"
+      },
+      {
+        "step": 24,
+        "name": "catalog-valid-for-more-than-31-days-refused",
+        "op": "catalog",
+        "expect": "lifetime_too_long",
+        "result": "lifetime_too_long",
+        "ok": true,
+        "key_id": "drill-catalog-b"
+      },
+      {
+        "step": 25,
+        "name": "expired-catalog-browsable-but-not-installable",
+        "op": "catalog",
+        "expect": "accept",
+        "result": "accept",
+        "ok": true,
+        "catalog_id": "org.asciiwall.nonproduction.key-drill.curated",
+        "sequence": 3,
+        "sha256": "ef5f56a8c80940e218cea9b40231c839f06892ecbb2b3220b8c0cf9d7834fd72",
+        "freshness": "expired",
+        "key_id": "drill-catalog-b",
+        "root_version": 3
+      },
+      {
+        "step": 26,
+        "name": "fresh-seq-4-recovers-installs",
+        "op": "catalog",
+        "expect": "accept",
+        "result": "accept",
+        "ok": true,
+        "catalog_id": "org.asciiwall.nonproduction.key-drill.curated",
+        "sequence": 4,
+        "sha256": "37540949df6164805230c6156d2e65eb8009ae70e11cf4930ea5c9c9c9dd25a2",
+        "freshness": "fresh",
+        "key_id": "drill-catalog-b",
+        "root_version": 3
+      },
+      {
+        "step": 27,
+        "name": "catalog-on-expired-root-refused",
+        "op": "catalog",
+        "expect": "root_expired",
+        "result": "root_expired",
+        "ok": true,
+        "key_id": "drill-catalog-b"
+      },
+      {
+        "step": 28,
+        "name": "emergency-root-v4-signed-by-revoked-root-1-refused",
+        "op": "rotate",
+        "expect": "threshold_not_met",
+        "result": "threshold_not_met",
+        "ok": true,
+        "signed_by": [
+          "drill-root-1",
+          "drill-root-2"
+        ]
+      },
+      {
+        "step": 29,
+        "name": "emergency-root-v4-from-expired-v3",
+        "op": "rotate",
+        "expect": "accept",
+        "result": "accept",
+        "ok": true,
+        "root_version": 4,
+        "root_sha256": "367b378155fd1929bdc9056e895588cfffcd8518f35e12892fba31331e2b2f07",
+        "signed_by": [
+          "drill-root-2",
+          "drill-root-3",
+          "drill-root-4"
+        ]
+      },
+      {
+        "step": 30,
+        "name": "old-catalog-id-refused-after-emergency",
+        "op": "catalog",
+        "expect": "unauthorized_catalog",
+        "result": "unauthorized_catalog",
+        "ok": true,
+        "key_id": "drill-catalog-d"
+      },
+      {
+        "step": 31,
+        "name": "catalog-signed-by-revoked-b-refused",
+        "op": "catalog",
+        "expect": "revoked_key",
+        "result": "revoked_key",
+        "ok": true,
+        "key_id": "drill-catalog-b"
+      },
+      {
+        "step": 32,
+        "name": "emergency-catalog-seq-1-signed-by-d",
+        "op": "catalog",
+        "expect": "accept",
+        "result": "accept",
+        "ok": true,
+        "catalog_id": "org.asciiwall.nonproduction.key-drill.emergency-1",
+        "sequence": 1,
+        "sha256": "bd4ccbfaffdd3c46409091008631c01947e61242f61b5b9e779a3f9b1525358a",
+        "freshness": "fresh",
+        "key_id": "drill-catalog-d",
+        "root_version": 4
+      },
+      {
+        "step": 33,
+        "name": "executable-download-refused",
+        "op": "catalog",
+        "expect": "executable_url",
+        "result": "executable_url",
+        "ok": true,
+        "key_id": "drill-catalog-d"
+      },
+      {
+        "step": 34,
+        "name": "local-artwork-untouched",
+        "op": "snapshot",
+        "expect": "accept",
+        "result": "accept",
+        "ok": true,
+        "files": 1,
+        "sha256": "069815a56c1bc93f966fb5215850e2b5da4d9ebe9390a1247b0b06e9cdb417aa"
+      }
+    ],
+    "final_state": {
+      "org.asciiwall.nonproduction.key-drill.curated": {
+        "sequence": 4,
+        "sha256": "37540949df6164805230c6156d2e65eb8009ae70e11cf4930ea5c9c9c9dd25a2"
+      },
+      "org.asciiwall.nonproduction.key-drill.emergency-1": {
+        "sequence": 1,
+        "sha256": "bd4ccbfaffdd3c46409091008631c01947e61242f61b5b9e779a3f9b1525358a"
+      }
+    },
+    "result": "pass"
+  },
+  "application_replay": {
+    "receipt_version": 1,
+    "kind": "library-app-rotation-conformance",
+    "engine": {
+      "repository": "Astraive/asciiwall",
+      "commit": "01c4030c05307b6c32e24431ea5a683930d6a72e",
+      "crate": "ascii-library",
+      "entry_points": [
+        "TrustRoot::load_pinned",
+        "TrustRoot::verify_rotation",
+        "verify_catalog_with_root"
+      ]
+    },
+    "inputs": {
+      "scripts/trust-root.py": "294673f583041bd2834fa38574b09d1f6ca08f7fe26e4ef98c6d90ab53d1cb67",
+      "tests/app-conformance/src/rotation.rs": "5c545603d598821f68a181b5fa07302632b21ecfb7c2336e1c61acb6472ef43e"
+    },
+    "cases": 30,
+    "accepted": 11,
+    "cases_sha256": "3bf20f9d759df55158e58683a60c15361342eb2be37b8a46309ae0bdddbe8262",
+    "results_sha256": "578f0555c27c9519e4aa4bd4cc26485ff047c229b4fcfab74813181f2312446f",
+    "mismatches": [],
+    "result": "pass"
+  },
+  "result": "pass"
+}
