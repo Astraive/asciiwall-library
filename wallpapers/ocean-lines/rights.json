@@ -1,0 +1,128 @@
+{
+  "ledger_version": 1,
+  "assets": [
+    {
+      "path": "scene.json",
+      "sha256": "5d601cf6e5b9b246f84f532aeec2121fcab1aea18239409931f9687025607d46",
+      "role": "scene",
+      "origin": "original",
+      "author": "AsciiWall contributors",
+      "license": "CC0-1.0",
+      "evidence": {
+        "author_declaration": true,
+        "license_file": "licenses/cc0-1.0.txt"
+      },
+      "modifications": "None",
+      "redistribution": "Unrestricted (CC0-1.0 public domain dedication)",
+      "attribution_text": "Ocean Lines scene by AsciiWall contributors (CC0-1.0)"
+    },
+    {
+      "path": "presets/tide.json",
+      "sha256": "db35a7391b55c4797a1f6774c64e9374395947d33ef515b1998c0faeb4057fda",
+      "role": "preset",
+      "origin": "original",
+      "author": "AsciiWall contributors",
+      "license": "CC0-1.0",
+      "evidence": {
+        "author_declaration": true,
+        "license_file": "licenses/cc0-1.0.txt"
+      },
+      "modifications": "None",
+      "redistribution": "Unrestricted (CC0-1.0 public domain dedication)",
+      "attribution_text": "Ocean Lines tide preset by AsciiWall contributors (CC0-1.0)"
+    },
+    {
+      "path": "presets/low-power.json",
+      "sha256": "6cf2be7d0d4478dbef7e6263648a01c925bc203b81b5db1c99b2bf1cda1d93d8",
+      "role": "preset",
+      "origin": "original",
+      "author": "AsciiWall contributors",
+      "license": "CC0-1.0",
+      "evidence": {
+        "author_declaration": true,
+        "license_file": "licenses/cc0-1.0.txt"
+      },
+      "modifications": "None",
+      "redistribution": "Unrestricted (CC0-1.0 public domain dedication)",
+      "attribution_text": "Ocean Lines low-power preset by AsciiWall contributors (CC0-1.0)"
+    },
+    {
+      "path": "presets/reduced-motion.json",
+      "sha256": "c6d45f17d78f1927e920411d864201b470b36c40b796bc9f28dfb9a6e199ccad",
+      "role": "preset",
+      "origin": "original",
+      "author": "AsciiWall contributors",
+      "license": "CC0-1.0",
+      "evidence": {
+        "author_declaration": true,
+        "license_file": "licenses/cc0-1.0.txt"
+      },
+      "modifications": "None",
+      "redistribution": "Unrestricted (CC0-1.0 public domain dedication)",
+      "attribution_text": "Ocean Lines reduced-motion preset by AsciiWall contributors (CC0-1.0)"
+    },
+    {
+      "path": "preview.png",
+      "sha256": "91b2110c1237d50053e5fdb1c520a1e976e75163bef6a13c2219148157b7bb43",
+      "role": "preview",
+      "origin": "original",
+      "author": "AsciiWall contributors",
+      "license": "CC0-1.0",
+      "evidence": {
+        "author_declaration": true,
+        "license_file": "licenses/cc0-1.0.txt"
+      },
+      "modifications": "None after rendering",
+      "redistribution": "Unrestricted (CC0-1.0 public domain dedication)",
+      "attribution_text": "Ocean Lines wide preview rendered by the pinned AsciiWall engine from scene.json (CC0-1.0)",
+      "derived_from": "scene.json"
+    },
+    {
+      "path": "preview-portrait.png",
+      "sha256": "e238866e3845ed06770c72b67de1e0e9010f487ccaa2f5512c132dd183046009",
+      "role": "preview",
+      "origin": "original",
+      "author": "AsciiWall contributors",
+      "license": "CC0-1.0",
+      "evidence": {
+        "author_declaration": true,
+        "license_file": "licenses/cc0-1.0.txt"
+      },
+      "modifications": "None after rendering",
+      "redistribution": "Unrestricted (CC0-1.0 public domain dedication)",
+      "attribution_text": "Ocean Lines portrait preview rendered by the pinned AsciiWall engine from scene.json (CC0-1.0)",
+      "derived_from": "scene.json"
+    },
+    {
+      "path": "fallback.png",
+      "sha256": "e470457f6365721586a706029b11132c04c7361ad9efd14d63461380408a9c43",
+      "role": "fallback",
+      "origin": "original",
+      "author": "AsciiWall contributors",
+      "license": "CC0-1.0",
+      "evidence": {
+        "author_declaration": true,
+        "license_file": "licenses/cc0-1.0.txt"
+      },
+      "modifications": "None after rendering",
+      "redistribution": "Unrestricted (CC0-1.0 public domain dedication)",
+      "attribution_text": "Ocean Lines static fallback frame rendered by the pinned AsciiWall engine from scene.json (CC0-1.0)",
+      "derived_from": "scene.json"
+    },
+    {
+      "path": "licenses/cc0-1.0.txt",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "role": "license-text",
+      "origin": "third-party",
+      "author": "Creative Commons",
+      "license": "CC0-1.0",
+      "evidence": {
+        "origin_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt",
+        "rights_holder": "Creative Commons"
+      },
+      "modifications": "None",
+      "redistribution": "Verbatim copies of the legal code may be shared",
+      "attribution_text": "Creative Commons CC0 1.0 Universal legal code"
+    }
+  ]
+}

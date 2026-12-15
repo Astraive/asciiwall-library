@@ -1,0 +1,116 @@
+{
+  "recipe_version": 1,
+  "featured_candidate": false,
+  "presets": [
+    {
+      "id": "default",
+      "role": "quality",
+      "scene": "scene.json",
+      "settings": {
+        "grid.columns": 240,
+        "playback.fps": 30,
+        "scene.seed": 1601,
+        "scene.simulation-hz": 60
+      },
+      "capabilities": {
+        "required": [],
+        "optional": []
+      },
+      "fallback": "fallback.png",
+      "validated_by": "engine-receipt.json"
+    },
+    {
+      "id": "tide",
+      "role": "alternate",
+      "scene": "presets/tide.json",
+      "settings": {
+        "grid.columns": 240,
+        "playback.fps": 24,
+        "scene.seed": 1601,
+        "scene.simulation-hz": 60
+      },
+      "capabilities": {
+        "required": [],
+        "optional": []
+      },
+      "fallback": "fallback.png",
+      "validated_by": "engine-receipt.json"
+    },
+    {
+      "id": "low-power",
+      "role": "low-power",
+      "scene": "presets/low-power.json",
+      "settings": {
+        "grid.columns": 120,
+        "playback.fps": 10,
+        "scene.seed": 1601,
+        "scene.simulation-hz": 30
+      },
+      "capabilities": {
+        "required": [],
+        "optional": []
+      },
+      "fallback": "fallback.png",
+      "validated_by": "engine-receipt.json"
+    },
+    {
+      "id": "reduced-motion",
+      "role": "reduced-motion",
+      "scene": "presets/reduced-motion.json",
+      "settings": {
+        "grid.columns": 240,
+        "playback.fps": 1,
+        "scene.seed": 1601,
+        "scene.simulation-hz": 15
+      },
+      "capabilities": {
+        "required": [],
+        "optional": []
+      },
+      "fallback": "fallback.png",
+      "validated_by": "engine-receipt.json"
+    }
+  ],
+  "previews": [
+    {
+      "path": "preview.png",
+      "layout": "wide",
+      "scene": "scene.json",
+      "columns": 200,
+      "rows": 56,
+      "step": 2400,
+      "simulation_hz": 60,
+      "seed": 1601,
+      "network": false,
+      "optional_feeds": false
+    },
+    {
+      "path": "preview-portrait.png",
+      "layout": "portrait",
+      "scene": "scene.json",
+      "columns": 68,
+      "rows": 120,
+      "step": 2400,
+      "simulation_hz": 60,
+      "seed": 1601,
+      "network": false,
+      "optional_feeds": false
+    },
+    {
+      "path": "fallback.png",
+      "layout": "wide",
+      "scene": "scene.json",
+      "columns": 200,
+      "rows": 56,
+      "step": 3600,
+      "simulation_hz": 60,
+      "seed": 1601,
+      "network": false,
+      "optional_feeds": false
+    }
+  ],
+  "resource_observations": {
+    "status": "unmeasured",
+    "reason": "Awaiting scripts/measure-recipe.py on the named reference machine astraive-ref-win-01."
+  }
+}

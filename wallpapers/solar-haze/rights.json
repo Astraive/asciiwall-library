@@ -1,0 +1,128 @@
+{
+  "ledger_version": 1,
+  "assets": [
+    {
+      "path": "scene.json",
+      "sha256": "e99e0064529aa0ad05e11c014780aaf412d6c538d5d5f25fcbb23202c97629a0",
+      "role": "scene",
+      "origin": "original",
+      "author": "AsciiWall contributors",
+      "license": "CC0-1.0",
+      "evidence": {
+        "author_declaration": true,
+        "license_file": "licenses/cc0-1.0.txt"
+      },
+      "modifications": "None",
+      "redistribution": "Unrestricted (CC0-1.0 public domain dedication)",
+      "attribution_text": "Solar Haze scene by AsciiWall contributors (CC0-1.0)"
+    },
+    {
+      "path": "presets/dusk.json",
+      "sha256": "8d8435057e01d739874ddbc754c5a0dc7ee04af1df0c1e6b422777db5ec19c42",
+      "role": "preset",
+      "origin": "original",
+      "author": "AsciiWall contributors",
+      "license": "CC0-1.0",
+      "evidence": {
+        "author_declaration": true,
+        "license_file": "licenses/cc0-1.0.txt"
+      },
+      "modifications": "None",
+      "redistribution": "Unrestricted (CC0-1.0 public domain dedication)",
+      "attribution_text": "Solar Haze dusk preset by AsciiWall contributors (CC0-1.0)"
+    },
+    {
+      "path": "presets/low-power.json",
+      "sha256": "595a3593acaac6eed2d671f01f7161e7e230ba75b1568d24592466b20e896bd2",
+      "role": "preset",
+      "origin": "original",
+      "author": "AsciiWall contributors",
+      "license": "CC0-1.0",
+      "evidence": {
+        "author_declaration": true,
+        "license_file": "licenses/cc0-1.0.txt"
+      },
+      "modifications": "None",
+      "redistribution": "Unrestricted (CC0-1.0 public domain dedication)",
+      "attribution_text": "Solar Haze low-power preset by AsciiWall contributors (CC0-1.0)"
+    },
+    {
+      "path": "presets/reduced-motion.json",
+      "sha256": "916f3f1e8b6a50bdaf544d5edb835e019c5d7a1da73efa0202235854217b284f",
+      "role": "preset",
+      "origin": "original",
+      "author": "AsciiWall contributors",
+      "license": "CC0-1.0",
+      "evidence": {
+        "author_declaration": true,
+        "license_file": "licenses/cc0-1.0.txt"
+      },
+      "modifications": "None",
+      "redistribution": "Unrestricted (CC0-1.0 public domain dedication)",
+      "attribution_text": "Solar Haze reduced-motion preset by AsciiWall contributors (CC0-1.0)"
+    },
+    {
+      "path": "preview.png",
+      "sha256": "bab2e924842ee617b86e437fe253d4e74348c9662cbee5365f05ae5348cfb8f5",
+      "role": "preview",
+      "origin": "original",
+      "author": "AsciiWall contributors",
+      "license": "CC0-1.0",
+      "evidence": {
+        "author_declaration": true,
+        "license_file": "licenses/cc0-1.0.txt"
+      },
+      "modifications": "None after rendering",
+      "redistribution": "Unrestricted (CC0-1.0 public domain dedication)",
+      "attribution_text": "Solar Haze wide preview rendered by the pinned AsciiWall engine from scene.json (CC0-1.0)",
+      "derived_from": "scene.json"
+    },
+    {
+      "path": "preview-portrait.png",
+      "sha256": "872d26afd2f54f428b82c546e3bd9236f8d61fd62710e87cab42475a0bb4e1f6",
+      "role": "preview",
+      "origin": "original",
+      "author": "AsciiWall contributors",
+      "license": "CC0-1.0",
+      "evidence": {
+        "author_declaration": true,
+        "license_file": "licenses/cc0-1.0.txt"
+      },
+      "modifications": "None after rendering",
+      "redistribution": "Unrestricted (CC0-1.0 public domain dedication)",
+      "attribution_text": "Solar Haze portrait preview rendered by the pinned AsciiWall engine from scene.json (CC0-1.0)",
+      "derived_from": "scene.json"
+    },
+    {
+      "path": "fallback.png",
+      "sha256": "8408f0399646a8ef038e9f3a51fefdd6077e694905b23d7243401abbc60f2e38",
+      "role": "fallback",
+      "origin": "original",
+      "author": "AsciiWall contributors",
+      "license": "CC0-1.0",
+      "evidence": {
+        "author_declaration": true,
+        "license_file": "licenses/cc0-1.0.txt"
+      },
+      "modifications": "None after rendering",
+      "redistribution": "Unrestricted (CC0-1.0 public domain dedication)",
+      "attribution_text": "Solar Haze static fallback frame rendered by the pinned AsciiWall engine from scene.json (CC0-1.0)",
+      "derived_from": "scene.json"
+    },
+    {
+      "path": "licenses/cc0-1.0.txt",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "role": "license-text",
+      "origin": "third-party",
+      "author": "Creative Commons",
+      "license": "CC0-1.0",
+      "evidence": {
+        "origin_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt",
+        "rights_holder": "Creative Commons"
+      },
+      "modifications": "None",
+      "redistribution": "Verbatim copies of the legal code may be shared",
+      "attribution_text": "Creative Commons CC0 1.0 Universal legal code"
+    }
+  ]
+}

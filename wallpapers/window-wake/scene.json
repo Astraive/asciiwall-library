@@ -1,0 +1,32 @@
+{
+  "scene_version": "1.0",
+  "seed": 1301,
+  "nodes": [
+    {
+      "id": "field",
+      "kind": "noise-field",
+      "params": {
+        "scale": 2.4,
+        "speed": 0.35,
+        "color": "#7cc8b4ff"
+      }
+    },
+    {
+      "id": "wake",
+      "kind": "window-avoid",
+      "params": {
+        "margin_cells": 3,
+        "strength": 1.5
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "field",
+      "to": "wake",
+      "slot": 0
+    }
+  ],
+  "output": "wake",
+  "controls": []
+}

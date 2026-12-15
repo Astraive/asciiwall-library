@@ -1,0 +1,165 @@
+{
+  "receipt_version": 1,
+  "kind": "draft-recipe-engine-validation",
+  "note": "Draft recipe evidence only: not a packed, signed or published package. Generated from the recorded engine commit; regenerate after any engine scene change.",
+  "engine": {
+    "repository": "Astraive/asciiwall",
+    "commit": "01c4030c05307b6c32e24431ea5a683930d6a72e",
+    "generator": "draft-v1 graph: builtin.waves",
+    "scene_version": "1.0",
+    "feature": "scene-v1",
+    "validator": "cargo run -p ascii-package --example validate_recipe -- wallpapers/ocean-lines"
+  },
+  "validation": {
+    "result": "pass",
+    "report": [
+      "PASS org.asciiwall.library.ocean-lines 1.0.0",
+      "scene_version 1.0",
+      "graph_order current,swell,blend",
+      "features declared=scene-v1 implied=scene-v1"
+    ],
+    "features_declared": [
+      "scene-v1"
+    ],
+    "features_implied": [
+      "scene-v1"
+    ],
+    "presets": {
+      "presets/low-power.json": [
+        "PASS org.asciiwall.library.ocean-lines 1.0.0",
+        "scene_version 1.0",
+        "graph_order current,swell,blend",
+        "features declared=scene-v1 implied=scene-v1"
+      ],
+      "presets/reduced-motion.json": [
+        "PASS org.asciiwall.library.ocean-lines 1.0.0",
+        "scene_version 1.0",
+        "graph_order current,swell,blend",
+        "features declared=scene-v1 implied=scene-v1"
+      ],
+      "presets/tide.json": [
+        "PASS org.asciiwall.library.ocean-lines 1.0.0",
+        "scene_version 1.0",
+        "graph_order current,swell,blend",
+        "features declared=scene-v1 implied=scene-v1"
+      ]
+    }
+  },
+  "previews": [
+    {
+      "path": "preview.png",
+      "scene": "scene.json",
+      "layout": "wide",
+      "columns": 200,
+      "rows": 56,
+      "step": 2400,
+      "simulation_hz": 60,
+      "width": 1600,
+      "height": 896,
+      "engine_png_sha256": "8f49f7a73c681a18eb1393fdc879f5bd93e228db33e953120965a3255ac64221",
+      "engine_png_size": 5753099,
+      "scanline_sha256": "f18368ec928fb9f59189b0c53c0694331cb4db24473e44105885fbbd82d276d1",
+      "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
+      "command": "cargo run --release -p ascii-render --example scene_preview -- --out <dir> --scene wallpapers/ocean-lines/scene.json --layout wide --step 2400"
+    },
+    {
+      "path": "preview-portrait.png",
+      "scene": "scene.json",
+      "layout": "portrait",
+      "columns": 68,
+      "rows": 120,
+      "step": 2400,
+      "simulation_hz": 60,
+      "width": 544,
+      "height": 1920,
+      "engine_png_sha256": "a6ab63096295035e453d41b2e3527ead68881c384709f25bd1d7c669ee9fcba3",
+      "engine_png_size": 4192838,
+      "scanline_sha256": "f82d4f0437a132e07a2770c33a56de08b02dcfb1926aafd4356894096eeffc09",
+      "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
+      "command": "cargo run --release -p ascii-render --example scene_preview -- --out <dir> --scene wallpapers/ocean-lines/scene.json --layout portrait --step 2400"
+    },
+    {
+      "path": "fallback.png",
+      "scene": "scene.json",
+      "layout": "wide",
+      "columns": 200,
+      "rows": 56,
+      "step": 3600,
+      "simulation_hz": 60,
+      "width": 1600,
+      "height": 896,
+      "engine_png_sha256": "ac0094cbe1f55087173f38e46cc3a4bb222ccdad291e0dcc4ca1804e328bd598",
+      "engine_png_size": 5753099,
+      "scanline_sha256": "8127e12a0d977c3a4050897a26de690d688cb888ca34e726ee12da8f9fb8a28c",
+      "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
+      "command": "cargo run --release -p ascii-render --example scene_preview -- --out <dir> --scene wallpapers/ocean-lines/scene.json --layout wide --step 3600"
+    }
+  ],
+  "files": [
+    {
+      "path": "assets.lock.json",
+      "sha256": "d9bda3d04b1b46fa950b26dc89d427957588f74db4b180aecd7022c5288d1a56",
+      "size": 41
+    },
+    {
+      "path": "attribution.md",
+      "sha256": "243288d7cdf9301c70721e9e9d331e054460b13d0d7f6d7c810d4c38be35726f",
+      "size": 3922
+    },
+    {
+      "path": "fallback.png",
+      "sha256": "e470457f6365721586a706029b11132c04c7361ad9efd14d63461380408a9c43",
+      "size": 112339
+    },
+    {
+      "path": "licenses/cc0-1.0.txt",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "size": 7048
+    },
+    {
+      "path": "manifest-source.json",
+      "sha256": "12262381ac8efc1389c0d7ab92866309d2669b06f3b25251fd70e682d9a10dce",
+      "size": 1923
+    },
+    {
+      "path": "presets/low-power.json",
+      "sha256": "6cf2be7d0d4478dbef7e6263648a01c925bc203b81b5db1c99b2bf1cda1d93d8",
+      "size": 772
+    },
+    {
+      "path": "presets/reduced-motion.json",
+      "sha256": "c6d45f17d78f1927e920411d864201b470b36c40b796bc9f28dfb9a6e199ccad",
+      "size": 772
+    },
+    {
+      "path": "presets/tide.json",
+      "sha256": "db35a7391b55c4797a1f6774c64e9374395947d33ef515b1998c0faeb4057fda",
+      "size": 773
+    },
+    {
+      "path": "preview-portrait.png",
+      "sha256": "e238866e3845ed06770c72b67de1e0e9010f487ccaa2f5512c132dd183046009",
+      "size": 115110
+    },
+    {
+      "path": "preview.png",
+      "sha256": "91b2110c1237d50053e5fdb1c520a1e976e75163bef6a13c2219148157b7bb43",
+      "size": 112239
+    },
+    {
+      "path": "recipe.json",
+      "sha256": "a97832f34c664c4e711664cfbc7d628ed774c20fd377dacb8e477b3a8495ecc1",
+      "size": 2679
+    },
+    {
+      "path": "rights.json",
+      "sha256": "f49a816aff4f7bff639fa699d637de14012ed29a2fd8ee6a75519038c5b7f8b1",
+      "size": 4840
+    },
+    {
+      "path": "scene.json",
+      "sha256": "5d601cf6e5b9b246f84f532aeec2121fcab1aea18239409931f9687025607d46",
+      "size": 772
+    }
+  ]
+}

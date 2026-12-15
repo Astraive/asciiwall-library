@@ -1,0 +1,18 @@
+{
+  "scene_version": "1.0",
+  "seed": 1401,
+  "nodes": [
+    {
+      "id": "cube",
+      "kind": "cube-wireframe",
+      "params": {
+        "speed": 0.15,
+        "scale": 0.35,
+        "color": "#d8d8d8ff"
+      }
+    }
+  ],
+  "edges": [],
+  "output": "cube",
+  "controls": []
+}
