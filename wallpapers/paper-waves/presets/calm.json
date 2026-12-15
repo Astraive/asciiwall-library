@@ -1,0 +1,45 @@
+{
+  "scene_version": "1.0",
+  "seed": 707,
+  "nodes": [
+    {
+      "id": "paper",
+      "kind": "solid",
+      "params": {
+        "color": "#f1ebdfff"
+      }
+    },
+    {
+      "id": "waves",
+      "kind": "waves",
+      "params": {
+        "amplitude": 10.0,
+        "frequency": 2.0,
+        "speed": 0.1,
+        "color": "#3a4556ff"
+      }
+    },
+    {
+      "id": "ink",
+      "kind": "composite",
+      "params": {
+        "mode": "over",
+        "opacity": 1
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "paper",
+      "to": "ink",
+      "slot": 0
+    },
+    {
+      "from": "waves",
+      "to": "ink",
+      "slot": 1
+    }
+  ],
+  "output": "ink",
+  "controls": []
+}
