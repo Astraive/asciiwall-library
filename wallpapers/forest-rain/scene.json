@@ -1,0 +1,57 @@
+{
+  "scene_version": "1.0",
+  "seed": 1010,
+  "nodes": [
+    {
+      "id": "canopy",
+      "kind": "solid",
+      "params": {
+        "color": "#06140cff"
+      }
+    },
+    {
+      "id": "rain",
+      "kind": "matrix-rain",
+      "params": {
+        "density": 0.35,
+        "speed": 3.5,
+        "trail_cells": 48,
+        "color": "#4fbf6aff"
+      }
+    },
+    {
+      "id": "fade",
+      "kind": "trails",
+      "params": {
+        "decay": 0.75
+      }
+    },
+    {
+      "id": "forest",
+      "kind": "composite",
+      "params": {
+        "mode": "over",
+        "opacity": 1
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "canopy",
+      "to": "forest",
+      "slot": 0
+    },
+    {
+      "from": "rain",
+      "to": "fade",
+      "slot": 0
+    },
+    {
+      "from": "fade",
+      "to": "forest",
+      "slot": 1
+    }
+  ],
+  "output": "forest",
+  "controls": []
+}
