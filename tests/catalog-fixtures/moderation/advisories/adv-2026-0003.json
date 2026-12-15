@@ -1,0 +1,21 @@
+{
+  "advisory_version": 1,
+  "id": "ADV-2026-0003",
+  "recorded_at": "2026-12-15",
+  "package": {
+    "id": "org.asciiwall.fixture.signal-noise",
+    "version": "2.0.0",
+    "sha256": "578850a4247fb465cc2676da71cbe1fd9d08d5f01d785ff88e67edabe80e35c8"
+  },
+  "classification": "compromised",
+  "action": "withdraw",
+  "severity": "critical",
+  "reason": "The 2.0.0 archive with this exact SHA-256 was published from an unreviewed build and contains an undeclared entry; it is withdrawn from future catalogs.",
+  "maintainer": "@NeerajCodz",
+  "reported_via": "security",
+  "compatibility": [],
+  "user_guidance": "Review whether you installed this exact hash and, if so, stop using it. The app will not act on your files without your choice.",
+  "offline_limitation": "Installed copies keep working and are not revoked; an offline client learns of this advisory only at its next authenticated catalog refresh.",
+  "local_files": "untouched",
+  "effective_sequence": null
+}

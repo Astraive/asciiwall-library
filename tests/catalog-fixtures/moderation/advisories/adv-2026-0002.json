@@ -1,0 +1,21 @@
+{
+  "advisory_version": 1,
+  "id": "ADV-2026-0002",
+  "recorded_at": "2026-12-15",
+  "package": {
+    "id": "org.asciiwall.fixture.quiet-grid",
+    "version": "1.0.0",
+    "sha256": "229e1afa728b6b90da0c0b3cd9e55970d2c488c72807dc7fd90c7b3719b6a1fc"
+  },
+  "classification": "quality",
+  "action": "de-recommend",
+  "severity": null,
+  "reason": "Curators found the 1.0.0 contrast too low for comfortable reading of desktop icons; 1.1.0 fixes it. This is an aesthetic decision, not a security finding.",
+  "maintainer": "@NeerajCodz",
+  "reported_via": "quality",
+  "compatibility": [],
+  "user_guidance": "Version 1.1.0 stays recommended. Your installed 1.0.0 keeps working and you may switch when you like.",
+  "offline_limitation": "Installed copies keep working and are not revoked; an offline client learns of this advisory only at its next authenticated catalog refresh.",
+  "local_files": "untouched",
+  "effective_sequence": null
+}

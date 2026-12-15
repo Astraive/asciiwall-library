@@ -1,0 +1,745 @@
+{
+  "description": "LIB-005 compatibility corpus. Each case patches the base closed manifest (keys are /-separated paths; null removes) and names a scene; expect maps <pin>/<profile> to the states the engine must report. scripts/check-compatibility.py checks the library evaluator and scripts/app-conformance.py --compatibility replays every case through ascii_package::evaluate_compatibility at each pin.",
+  "base": {
+    "manifest": {
+      "format": "asciiwall",
+      "format_version": "1.0",
+      "id": "org.asciiwall.library.compat-fixture",
+      "version": "1.0.0",
+      "name": "Compatibility Fixture",
+      "summary": "A controlled compatibility fixture; never a release asset.",
+      "authors": [
+        {
+          "name": "AsciiWall contributors"
+        }
+      ],
+      "license": "CC0-1.0",
+      "license_files": [
+        "licenses/cc0-1.0.txt"
+      ],
+      "engine": {
+        "min_version": "0.1.0",
+        "features_required": []
+      },
+      "source": {
+        "kind": "scene",
+        "path": "scene.json"
+      },
+      "assets": [
+        {
+          "path": "scene.json",
+          "media_type": "application/json",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "size": 4096,
+          "license": "CC0-1.0"
+        },
+        {
+          "path": "fallback.png",
+          "media_type": "image/png",
+          "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "size": 65536,
+          "license": "CC0-1.0"
+        },
+        {
+          "path": "licenses/cc0-1.0.txt",
+          "media_type": "text/plain",
+          "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "size": 7048,
+          "license": "CC0-1.0"
+        }
+      ],
+      "settings": {
+        "grid.columns": 160
+      },
+      "capabilities": {
+        "required": [],
+        "optional": []
+      },
+      "tags": [
+        "fixture"
+      ],
+      "fallback": {
+        "kind": "image",
+        "path": "fallback.png"
+      }
+    },
+    "scenes": {
+      "base": {
+        "scene_version": "1.0",
+        "seed": 7,
+        "nodes": [
+          {
+            "id": "bg",
+            "kind": "solid",
+            "params": {
+              "color": "#101820ff"
+            }
+          }
+        ],
+        "edges": [],
+        "output": "bg",
+        "controls": []
+      },
+      "scene-1.4": {
+        "scene_version": "1.4",
+        "seed": 7,
+        "nodes": [
+          {
+            "id": "bg",
+            "kind": "solid",
+            "params": {
+              "color": "#101820ff"
+            }
+          }
+        ],
+        "edges": [],
+        "output": "bg",
+        "controls": []
+      },
+      "scene-1.9": {
+        "scene_version": "1.9",
+        "seed": 7,
+        "nodes": [
+          {
+            "id": "bg",
+            "kind": "solid",
+            "params": {
+              "color": "#101820ff"
+            }
+          }
+        ],
+        "edges": [],
+        "output": "bg",
+        "controls": []
+      },
+      "event-horizon-v2": {
+        "scene_version": "1.2",
+        "seed": 4128,
+        "nodes": [
+          {
+            "id": "hole",
+            "kind": "event-horizon-v2",
+            "params": {
+              "speed": 3,
+              "inclination": 6,
+              "roll": -4,
+              "spin": "counterclockwise",
+              "horizon": 0.2,
+              "disk_inner": 6,
+              "disk_outer": 20,
+              "temperature": 5200,
+              "beaming": 0.8,
+              "exposure": 1,
+              "stars": 0.35,
+              "twinkle": 0.5,
+              "quality": "high"
+            }
+          }
+        ],
+        "edges": [],
+        "output": "hole",
+        "controls": []
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "scene-baseline",
+      "note": "A scene 1.0 package is importable and live on every named pin and profile.",
+      "expect": {
+        "reviewed-0.1.0-01c4030c/conformance-full": {
+          "stored": "valid",
+          "activation": "live",
+          "reasons": [],
+          "scene_valid": true
+        },
+        "reviewed-0.1.0-01c4030c/windows-default": {
+          "stored": "valid",
+          "activation": "live",
+          "reasons": []
+        },
+        "candidate-0.1.0-ec3a265a/windows-default": {
+          "stored": "valid",
+          "activation": "live",
+          "reasons": []
+        },
+        "candidate-0.1.0-ec3a265a/desktop-live": {
+          "stored": "valid",
+          "activation": "live",
+          "reasons": [],
+          "scene_valid": true
+        }
+      }
+    },
+    {
+      "name": "scene-extension-declared",
+      "scene": "event-horizon-v2",
+      "manifest": {
+        "engine/features_required": [
+          "scene-v1",
+          "scene-event-horizon-v2"
+        ]
+      },
+      "note": "Event Horizon v2 needs scene 1.2 and its extension feature; both pins and the live desktop run it.",
+      "expect": {
+        "reviewed-0.1.0-01c4030c/windows-default": {
+          "stored": "valid",
+          "activation": "live",
+          "reasons": []
+        },
+        "candidate-0.1.0-ec3a265a/desktop-live": {
+          "stored": "valid",
+          "activation": "live",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "name": "scene-extension-implied-not-declared",
+      "scene": "event-horizon-v2",
+      "note": "The extension node implies its feature even when the manifest omits it; a host without it reports feature-unknown.",
+      "expect": {
+        "reviewed-0.1.0-01c4030c/windows-default": {
+          "stored": "valid",
+          "activation": "live",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "name": "newer-scene-on-older-pin",
+      "scene": "scene-1.4",
+      "note": "Scene 1.4 is syntactically rejected by the reviewed pin's validator but accepted by the candidate: the package stays importable metadata and is blocked, never activated.",
+      "expect": {
+        "reviewed-0.1.0-01c4030c/conformance-full": {
+          "scene_valid": false,
+          "stored": "valid",
+          "activation": "blocked",
+          "reasons": [
+            "scene-version-unsupported"
+          ]
+        },
+        "candidate-0.1.0-ec3a265a/conformance-full": {
+          "stored": "valid",
+          "activation": "live",
+          "reasons": [],
+          "scene_valid": true
+        },
+        "candidate-0.1.0-ec3a265a/desktop-live": {
+          "stored": "valid",
+          "activation": "live",
+          "reasons": [],
+          "scene_valid": true
+        }
+      }
+    },
+    {
+      "name": "future-scene-everywhere",
+      "scene": "scene-1.9",
+      "note": "A scene version newer than every pin is unsupported everywhere; consented static fallback stays available.",
+      "fallback_validated": true,
+      "expect": {
+        "reviewed-0.1.0-01c4030c/windows-default": {
+          "scene_valid": false,
+          "activation": "blocked",
+          "reasons": [
+            "scene-version-unsupported"
+          ],
+          "fallback": {
+            "not_given": "consent-required",
+            "given": "show-static"
+          }
+        },
+        "candidate-0.1.0-ec3a265a/windows-default": {
+          "scene_valid": false,
+          "activation": "blocked",
+          "reasons": [
+            "scene-version-unsupported"
+          ]
+        }
+      }
+    },
+    {
+      "name": "engine-too-old",
+      "manifest": {
+        "engine/min_version": "0.2.0"
+      },
+      "note": "A package needing a newer application is blocked with engine-too-old.",
+      "expect": {
+        "reviewed-0.1.0-01c4030c/conformance-full": {
+          "stored": "valid",
+          "activation": "blocked",
+          "reasons": [
+            "engine-too-old"
+          ]
+        },
+        "candidate-0.1.0-ec3a265a/desktop-live": {
+          "activation": "blocked",
+          "reasons": [
+            "engine-too-old"
+          ]
+        }
+      }
+    },
+    {
+      "name": "engine-prerelease-below-release",
+      "manifest": {
+        "engine/min_version": "0.1.0-rc.1"
+      },
+      "note": "0.1.0-rc.1 has lower precedence than 0.1.0, so 0.1.0 satisfies it.",
+      "expect": {
+        "reviewed-0.1.0-01c4030c/windows-default": {
+          "stored": "valid",
+          "activation": "live",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "name": "engine-prerelease-of-next-patch",
+      "manifest": {
+        "engine/min_version": "0.1.1-alpha.1"
+      },
+      "note": "0.1.1-alpha.1 is newer than 0.1.0 despite the prerelease tag.",
+      "expect": {
+        "reviewed-0.1.0-01c4030c/windows-default": {
+          "activation": "blocked",
+          "reasons": [
+            "engine-too-old"
+          ]
+        }
+      }
+    },
+    {
+      "name": "engine-build-metadata-ignored",
+      "manifest": {
+        "engine/min_version": "0.1.0+build.7"
+      },
+      "note": "Build metadata never affects precedence.",
+      "expect": {
+        "reviewed-0.1.0-01c4030c/windows-default": {
+          "stored": "valid",
+          "activation": "live",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "name": "engine-version-invalid",
+      "manifest": {
+        "engine/min_version": "v0.1"
+      },
+      "note": "A malformed engine minimum is its own reason, never a pass.",
+      "expect": {
+        "reviewed-0.1.0-01c4030c/windows-default": {
+          "activation": "blocked",
+          "reasons": [
+            "engine-version-invalid"
+          ]
+        }
+      }
+    },
+    {
+      "name": "unknown-required-feature",
+      "manifest": {
+        "engine/features_required": [
+          "scene-v1",
+          "scene-ascii-fire-v1"
+        ]
+      },
+      "note": "A later-capability feature no pin defines blocks activation on every profile, including the conformance host.",
+      "expect": {
+        "reviewed-0.1.0-01c4030c/conformance-full": {
+          "stored": "valid",
+          "activation": "blocked",
+          "reasons": [
+            "feature-unknown"
+          ]
+        },
+        "candidate-0.1.0-ec3a265a/conformance-full": {
+          "activation": "blocked",
+          "reasons": [
+            "feature-unknown"
+          ]
+        }
+      }
+    },
+    {
+      "name": "image-source",
+      "manifest": {
+        "source": {
+          "kind": "image",
+          "path": "fallback.png"
+        }
+      },
+      "scene": null,
+      "note": "Image packages are live where image decode is built and refused by the scene-only live desktop.",
+      "expect": {
+        "reviewed-0.1.0-01c4030c/windows-default": {
+          "stored": "valid",
+          "activation": "live",
+          "reasons": [],
+          "scene_valid": null
+        },
+        "candidate-0.1.0-ec3a265a/desktop-live": {
+          "activation": "blocked",
+          "reasons": [
+            "feature-unknown",
+            "codec-disabled"
+          ]
+        }
+      }
+    },
+    {
+      "name": "video-codec-disabled",
+      "manifest": {
+        "source": {
+          "kind": "video",
+          "path": "assets/loop.webm"
+        }
+      },
+      "scene": null,
+      "fallback_validated": true,
+      "note": "The default build has no video decoder: syntactically valid, importable, blocked with codec-disabled; the static fallback needs explicit consent.",
+      "expect": {
+        "reviewed-0.1.0-01c4030c/conformance-full": {
+          "stored": "valid",
+          "activation": "live",
+          "reasons": []
+        },
+        "reviewed-0.1.0-01c4030c/windows-default": {
+          "stored": "valid",
+          "activation": "blocked",
+          "reasons": [
+            "codec-disabled"
+          ],
+          "fallback": {
+            "not_given": "consent-required",
+            "given": "show-static"
+          }
+        },
+        "candidate-0.1.0-ec3a265a/windows-default": {
+          "activation": "blocked",
+          "reasons": [
+            "codec-disabled"
+          ]
+        }
+      }
+    },
+    {
+      "name": "rendered-video-codec-disabled",
+      "manifest": {
+        "source": {
+          "kind": "rendered-video",
+          "path": "assets/loop.webm"
+        }
+      },
+      "scene": null,
+      "note": "Baked video needs the same decoder; without a validated fallback nothing is offered.",
+      "expect": {
+        "reviewed-0.1.0-01c4030c/windows-default": {
+          "activation": "blocked",
+          "reasons": [
+            "codec-disabled"
+          ],
+          "fallback": {
+            "not_given": "not-offered",
+            "given": "not-offered"
+          }
+        }
+      }
+    },
+    {
+      "name": "ascii-clip-no-clip-version",
+      "manifest": {
+        "source": {
+          "kind": "ascii-clip",
+          "path": "assets/loop.ascii-clip"
+        }
+      },
+      "scene": null,
+      "clip_binary_version": "1.0",
+      "note": "The draft defines no clip binary version on either pin: the clip parser is never invoked and static export is unsafe.",
+      "expect": {
+        "reviewed-0.1.0-01c4030c/conformance-full": {
+          "stored": "valid",
+          "activation": "blocked",
+          "reasons": [
+            "clip-version-unsupported"
+          ],
+          "clip_parser_invocable": false,
+          "static_export_safe": false
+        },
+        "candidate-0.1.0-ec3a265a/conformance-full": {
+          "activation": "blocked",
+          "reasons": [
+            "clip-version-unsupported"
+          ],
+          "clip_parser_invocable": false
+        }
+      }
+    },
+    {
+      "name": "newer-package-format",
+      "manifest": {
+        "format_version": "2.0"
+      },
+      "fallback_validated": true,
+      "note": "A newer package format is kept as metadata only: never parsed further, never activated, and its fallback is not offered.",
+      "expect": {
+        "reviewed-0.1.0-01c4030c/conformance-full": {
+          "stored": "metadata-only",
+          "activation": "blocked",
+          "reasons": [
+            "package-format-unsupported"
+          ],
+          "static_export_safe": false,
+          "fallback": {
+            "not_given": "not-offered",
+            "given": "not-offered"
+          }
+        },
+        "candidate-0.1.0-ec3a265a/desktop-live": {
+          "stored": "metadata-only",
+          "activation": "blocked"
+        }
+      }
+    },
+    {
+      "name": "optional-observer-denied",
+      "manifest": {
+        "capabilities": {
+          "required": [],
+          "optional": [
+            "pointer-position"
+          ]
+        }
+      },
+      "note": "A denied optional observer passes through: the base scene stays live and no observation is claimed.",
+      "expect": {
+        "reviewed-0.1.0-01c4030c/windows-observers-denied": {
+          "activation": "live",
+          "reasons": [],
+          "notes": [
+            "optional-effect-pass-through"
+          ]
+        },
+        "reviewed-0.1.0-01c4030c/windows-default": {
+          "activation": "live",
+          "notes": []
+        },
+        "candidate-0.1.0-ec3a265a/desktop-live": {
+          "activation": "live",
+          "notes": [
+            "optional-effect-pass-through"
+          ]
+        }
+      }
+    },
+    {
+      "name": "required-window-feed-denied",
+      "manifest": {
+        "capabilities": {
+          "required": [
+            "window-rectangles"
+          ],
+          "optional": []
+        }
+      },
+      "fallback_validated": true,
+      "note": "A required observer that is denied blocks activation; the limited host previews only missing interaction, not window feeds.",
+      "expect": {
+        "reviewed-0.1.0-01c4030c/windows-observers-denied": {
+          "activation": "blocked",
+          "reasons": [
+            "capability-required-unavailable"
+          ],
+          "fallback": {
+            "not_given": "consent-required",
+            "given": "show-static"
+          }
+        },
+        "reviewed-0.1.0-01c4030c/limited-preview": {
+          "activation": "blocked",
+          "reasons": [
+            "capability-required-unavailable"
+          ]
+        },
+        "reviewed-0.1.0-01c4030c/windows-default": {
+          "stored": "valid",
+          "activation": "live",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "name": "required-interaction-limited-host",
+      "manifest": {
+        "capabilities": {
+          "required": [
+            "pointer-buttons"
+          ],
+          "optional": []
+        }
+      },
+      "note": "Missing required interaction on a limited host is preview-only: never Apply.",
+      "expect": {
+        "reviewed-0.1.0-01c4030c/limited-preview": {
+          "activation": "preview-only",
+          "reasons": [
+            "capability-required-unavailable"
+          ]
+        },
+        "reviewed-0.1.0-01c4030c/windows-observers-denied": {
+          "activation": "blocked"
+        }
+      }
+    },
+    {
+      "name": "package-font-unavailable",
+      "manifest": {
+        "settings": {
+          "grid.columns": 160,
+          "font.face": "package-font"
+        }
+      },
+      "note": "A package font needs a host that renders package fonts; otherwise font-unavailable.",
+      "expect": {
+        "reviewed-0.1.0-01c4030c/conformance-full": {
+          "stored": "valid",
+          "activation": "live",
+          "reasons": []
+        },
+        "reviewed-0.1.0-01c4030c/windows-default": {
+          "activation": "blocked",
+          "reasons": [
+            "font-unavailable"
+          ]
+        }
+      }
+    },
+    {
+      "name": "builtin-font-available",
+      "manifest": {
+        "settings": {
+          "grid.columns": 160,
+          "font.face": "builtin-mono"
+        }
+      },
+      "note": "The built-in monospace face is available on the Windows build but not advertised by the live desktop profile.",
+      "expect": {
+        "reviewed-0.1.0-01c4030c/windows-default": {
+          "stored": "valid",
+          "activation": "live",
+          "reasons": []
+        },
+        "candidate-0.1.0-ec3a265a/desktop-live": {
+          "activation": "blocked",
+          "reasons": [
+            "font-unavailable"
+          ]
+        }
+      }
+    },
+    {
+      "name": "asset-budget-exceeded",
+      "manifest": {
+        "assets": [
+          {
+            "path": "scene.json",
+            "media_type": "application/json",
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "size": 3000000000,
+            "license": "CC0-1.0"
+          }
+        ]
+      },
+      "note": "Declared assets above the expanded-size ceiling block activation.",
+      "expect": {
+        "reviewed-0.1.0-01c4030c/conformance-full": {
+          "stored": "valid",
+          "activation": "blocked",
+          "reasons": [
+            "budget-exceeded"
+          ]
+        }
+      }
+    },
+    {
+      "name": "grid-request-capped",
+      "manifest": {
+        "settings": {
+          "grid.columns": 4096
+        }
+      },
+      "note": "A grid request above the host ceiling is capped, not refused; the stored request is unchanged.",
+      "expect": {
+        "reviewed-0.1.0-01c4030c/windows-default": {
+          "activation": "live",
+          "notes": [
+            "setting-capped"
+          ]
+        },
+        "candidate-0.1.0-ec3a265a/desktop-live": {
+          "activation": "live",
+          "notes": [
+            "setting-capped"
+          ]
+        }
+      }
+    },
+    {
+      "name": "fallback-unvalidated-not-offered",
+      "manifest": {
+        "engine/min_version": "0.2.0"
+      },
+      "fallback_validated": false,
+      "note": "A fallback that was not validated as an image is never offered, even with consent.",
+      "expect": {
+        "reviewed-0.1.0-01c4030c/windows-default": {
+          "activation": "blocked",
+          "fallback": {
+            "not_given": "not-offered",
+            "given": "not-offered"
+          }
+        }
+      }
+    },
+    {
+      "name": "many-reasons-ordered",
+      "manifest": {
+        "engine/min_version": "9.0.0",
+        "format_version": "1.7",
+        "source": {
+          "kind": "video",
+          "path": "assets/loop.webm"
+        },
+        "capabilities": {
+          "required": [
+            "window-state"
+          ],
+          "optional": [
+            "local-clock"
+          ]
+        }
+      },
+      "scene": null,
+      "note": "Every applicable reason is reported in the algorithm's order.",
+      "expect": {
+        "reviewed-0.1.0-01c4030c/windows-observers-denied": {
+          "stored": "metadata-only",
+          "activation": "blocked",
+          "reasons": [
+            "engine-too-old",
+            "package-format-unsupported",
+            "codec-disabled",
+            "capability-required-unavailable"
+          ],
+          "notes": [
+            "optional-effect-pass-through"
+          ]
+        }
+      }
+    }
+  ]
+}

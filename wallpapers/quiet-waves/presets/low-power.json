@@ -1,0 +1,19 @@
+{
+  "scene_version": "1.0",
+  "seed": 2207,
+  "nodes": [
+    {
+      "id": "waves",
+      "kind": "waves",
+      "params": {
+        "amplitude": 10.0,
+        "frequency": 2.0,
+        "speed": 0.1,
+        "color": "#5d6775ff"
+      }
+    }
+  ],
+  "edges": [],
+  "output": "waves",
+  "controls": []
+}
