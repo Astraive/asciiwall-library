@@ -471,7 +471,10 @@ def check_l2_curation(errors: list[str]) -> list[str]:
     errors.extend(f"review records: {error}" for error in review_errors)
     duplicate_errors, flags = load_script("check-duplicates.py").duplicate_findings(ROOT)
     errors.extend(f"duplicates: {error}" for error in duplicate_errors)
-    return [f"{count} review record(s) ({len(pending)} pending a human reviewer)",
+    budgeted, budget_errors = load_script("check-budgets.py").budget_findings(ROOT)
+    errors.extend(f"budgets: {error}" for error in budget_errors)
+    return [f"{budgeted} recipe(s) within budget",
+            f"{count} review record(s) ({len(pending)} pending a human reviewer)",
             f"{len(flags)} near-duplicate flag(s) for curation"]
 
 
