@@ -1,0 +1,176 @@
+{
+  "receipt_version": 1,
+  "kind": "draft-recipe-engine-validation",
+  "note": "Draft recipe evidence only: not a packed, signed or published package. Generated from the recorded engine commit; regenerate after any engine scene change.",
+  "engine": {
+    "repository": "Astraive/asciiwall",
+    "commit": "01c4030c05307b6c32e24431ea5a683930d6a72e",
+    "generator": "draft-v1 graph: builtin.cube-wireframe",
+    "scene_version": "1.0",
+    "feature": "scene-v1",
+    "validator": "cargo run -p ascii-package --example validate_recipe -- wallpapers/wireframe-cube"
+  },
+  "validation": {
+    "result": "pass",
+    "report": [
+      "PASS org.asciiwall.library.wireframe-cube 1.0.0",
+      "scene_version 1.0",
+      "graph_order cube",
+      "features declared=scene-v1 implied=scene-v1"
+    ],
+    "features_declared": [
+      "scene-v1"
+    ],
+    "features_implied": [
+      "scene-v1"
+    ],
+    "presets": {
+      "presets/compact.json": [
+        "PASS org.asciiwall.library.wireframe-cube 1.0.0",
+        "scene_version 1.0",
+        "graph_order cube",
+        "features declared=scene-v1 implied=scene-v1"
+      ],
+      "presets/large.json": [
+        "PASS org.asciiwall.library.wireframe-cube 1.0.0",
+        "scene_version 1.0",
+        "graph_order cube",
+        "features declared=scene-v1 implied=scene-v1"
+      ],
+      "presets/low-power.json": [
+        "PASS org.asciiwall.library.wireframe-cube 1.0.0",
+        "scene_version 1.0",
+        "graph_order cube",
+        "features declared=scene-v1 implied=scene-v1"
+      ],
+      "presets/reduced-motion.json": [
+        "PASS org.asciiwall.library.wireframe-cube 1.0.0",
+        "scene_version 1.0",
+        "graph_order cube",
+        "features declared=scene-v1 implied=scene-v1"
+      ]
+    }
+  },
+  "previews": [
+    {
+      "path": "preview.png",
+      "scene": "scene.json",
+      "layout": "wide",
+      "columns": 200,
+      "rows": 56,
+      "step": 2475,
+      "simulation_hz": 60,
+      "width": 1600,
+      "height": 896,
+      "engine_png_sha256": "d98d53822e584da3195af5454b0a5ad3f8a070b4ee9e1abeb7728f3c1123431c",
+      "engine_png_size": 5753099,
+      "scanline_sha256": "76265f936cd339299de6eaf28192ab560f7f692a3ae4fadf0b6f802e2ceec562",
+      "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
+      "command": "cargo run --release -p ascii-render --example scene_preview -- --out <dir> --scene wallpapers/wireframe-cube/scene.json --layout wide --step 2475"
+    },
+    {
+      "path": "preview-portrait.png",
+      "scene": "scene.json",
+      "layout": "portrait",
+      "columns": 68,
+      "rows": 120,
+      "step": 2475,
+      "simulation_hz": 60,
+      "width": 544,
+      "height": 1920,
+      "engine_png_sha256": "79286b1cdc5c67253319cc47d6ca539b0ea455e8287512e919e19ba15cd073c3",
+      "engine_png_size": 4192838,
+      "scanline_sha256": "48de43f0461dd1ec1df8a1c07032e26c0e2a8c82c897400c6a11a69aa2af41b2",
+      "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
+      "command": "cargo run --release -p ascii-render --example scene_preview -- --out <dir> --scene wallpapers/wireframe-cube/scene.json --layout portrait --step 2475"
+    },
+    {
+      "path": "fallback.png",
+      "scene": "scene.json",
+      "layout": "wide",
+      "columns": 200,
+      "rows": 56,
+      "step": 3550,
+      "simulation_hz": 60,
+      "width": 1600,
+      "height": 896,
+      "engine_png_sha256": "79c9c48e38a62fa00ece9b823d5ded71b9a41863a26def90ef6980ca9f8c42df",
+      "engine_png_size": 5753099,
+      "scanline_sha256": "9eabaad56f8510ec2c8e3758deead62486a46283dce16e471ba36e62ab894c13",
+      "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
+      "command": "cargo run --release -p ascii-render --example scene_preview -- --out <dir> --scene wallpapers/wireframe-cube/scene.json --layout wide --step 3550"
+    }
+  ],
+  "files": [
+    {
+      "path": "assets.lock.json",
+      "sha256": "d9bda3d04b1b46fa950b26dc89d427957588f74db4b180aecd7022c5288d1a56",
+      "size": 41
+    },
+    {
+      "path": "attribution.md",
+      "sha256": "f65f96dbadadfdac0ee561cab7f28ada90ece13fd2450f91bf7e7cdca55117d8",
+      "size": 4752
+    },
+    {
+      "path": "fallback.png",
+      "sha256": "4b41cf67a4d2c9e2793f380726acd682c4b80548d2f4ca250c5b3118452eacda",
+      "size": 15830
+    },
+    {
+      "path": "licenses/cc0-1.0.txt",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "size": 7048
+    },
+    {
+      "path": "manifest-source.json",
+      "sha256": "493daa2db12fd2facefad86be9a532bf9f86808618c4b9529a9e9d614bb91868",
+      "size": 1952
+    },
+    {
+      "path": "presets/compact.json",
+      "sha256": "e6a072f60599ab7e18f976696da5848f115abbe71fab190eea858dd519182929",
+      "size": 280
+    },
+    {
+      "path": "presets/large.json",
+      "sha256": "a65f740111dd1b330531792369df8d62d55ebda11dfaee94e9397c6de80b2343",
+      "size": 280
+    },
+    {
+      "path": "presets/low-power.json",
+      "sha256": "ebfda2a4ea79e08c86978bf8e807d9ebfc23824c82aef21200bc9261acdf0862",
+      "size": 280
+    },
+    {
+      "path": "presets/reduced-motion.json",
+      "sha256": "96aaa261e4e9c8aa547646e777a742707f62be70d23f3d86df4f8e4288f8933d",
+      "size": 280
+    },
+    {
+      "path": "preview-portrait.png",
+      "sha256": "bf394fbc97cdb927de68ef13fe9916fbdc014985c2108c862ae53769dad5c72c",
+      "size": 11885
+    },
+    {
+      "path": "preview.png",
+      "sha256": "a3209dab947898376767723427abd3e92768a66f56b925709f5a0a0d7f7b4d4f",
+      "size": 15998
+    },
+    {
+      "path": "recipe.json",
+      "sha256": "73e6d8a17a02b6a6bcd582b5ead3c29f7fa513a78af23cc5d81c9f1f81b72d6c",
+      "size": 8687
+    },
+    {
+      "path": "rights.json",
+      "sha256": "47a53ada3821964be9bf8895f42815375dbffe49a33b88620c5122e2a9f21308",
+      "size": 5447
+    },
+    {
+      "path": "scene.json",
+      "sha256": "8444ca5b0889008c146d01564f2ef0e97607ad97274fa4c2318004b00ac59073",
+      "size": 280
+    }
+  ]
+}
