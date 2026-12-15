@@ -30,7 +30,7 @@ The full contract (host selection, size policy, consent display metadata, downlo
 
 ## 3. Immutable Release Pipeline (`LREL-001`, Planned `L1`–`L3`)
 
-The worker and verification steps are implemented as library tooling; the protected release workflow and signing custody (`LREL-001`, `LREL-003`) are not:
+The worker and verification steps are implemented as library tooling. The dispatch-only release workflow behind the protected `library-release` environment is described in [CI and trusted release](ci-and-release.md#4-trusted-release); offline catalog signing custody (`LREL-001`, `LREL-003`) is not automated. The local equivalent is:
 
 ```sh
 python scripts/build-engine.py --engine-checkout <asciiwall at the pinned commit> --check  # reproduce the reviewed packer

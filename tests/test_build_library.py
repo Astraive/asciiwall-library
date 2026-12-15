@@ -157,11 +157,8 @@ class PlanTests(unittest.TestCase):
 
     def test_budget_is_enforced_on_file_count(self) -> None:
         desc = base_descriptor()
-        desc["assets"] = [{"path": f"f{index}.txt", "media_type": "text/plain", "license": "CC0-1.0"}
-                          for index in range(build_library.MAX_FILES + 1)]
-        desc["source"]["path"] = "f0.txt"
-        desc["preview"]["path"] = "f0.txt"
-        desc["fallback"]["path"] = "f0.txt"
+        desc["assets"] += [{"path": f"f{index}.txt", "media_type": "text/plain", "license": "CC0-1.0"}
+                           for index in range(build_library.MAX_FILES + 1)]
         recipe = make_recipe(self.tmp, desc)
         self.assertIn("E-BUDGET", codes_of(build_library.build_plan, recipe))
 

@@ -146,6 +146,18 @@ class CatalogBuildTests(CatalogCase):
                                         published_at=RELEASE["published_at"], expires_at=RELEASE["expires_at"])
         self.assertEqual(caught.exception.code, "E-NOT-PUBLISHABLE")
 
+    def test_source_build_engine_receipts_never_enter_a_catalog(self) -> None:
+        engine = ScriptedEngine()
+        engine.identity_kind = "source-build"  # an engine compiled in CI whose bytes are not the reviewed digest
+        with mock.patch.object(build_library, "git_source", lambda recipe: dict(CLEAN_SOURCE)):
+            [receipt] = build_library.build_release([EVENT_HORIZON], self.tmp / "ci-release", engine)
+        self.assertEqual(receipt["engine"]["identity"], "source-build")
+        with self.assertRaises(CatalogError) as caught:
+            build_catalog.build_catalog(self.tmp / "ci-release", tag=RELEASE["tag"], catalog_id=RELEASE["catalog_id"],
+                                        sequence=1, published_at=RELEASE["published_at"], expires_at=RELEASE["expires_at"])
+        self.assertEqual(caught.exception.code, "E-PIN")
+        self.assertEqual(json.loads(self.receipt_path.read_text(encoding="utf-8"))["engine"]["identity"], "reviewed-digest")
+
     def test_release_inputs_are_checked(self) -> None:
         self.assertEqual(self.refused(tag="latest"), "E-RELEASE")
         self.assertEqual(self.refused(expires_at="2026-12-14T00:00:00Z"), "E-TIME")
