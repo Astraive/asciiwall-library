@@ -5,14 +5,15 @@ name: Trusted library release
 #
 # 1. preflight (read-only): refuses unless this run is the protected main head, the
 #    `library-release` environment exists with required reviewers and a branch policy, the tag is
-#    new and the catalog inputs are well formed.
+#    new, the catalog inputs are well formed (lifetime at most 31 days) and a production catalog key
+#    is pinned in schemas/catalog-signing-keys.json.
 # 2. build (read-only): rebuilds the pinned engine from source and requires the reviewed digest,
 #    then builds every curated recipe and the catalog from this protected checkout.
 # 3. publish (environment `library-release`, approval required): re-verifies every receipt, artifact
-#    and catalog byte, records build provenance through GitHub's OIDC attestations (no stored
-#    secret) and creates a DRAFT release. The catalog signature is applied offline by the signing
-#    custodian (LREL-001/LREL-003) before a maintainer publishes the draft; no signing key exists
-#    in CI. See docs/ci-and-release.md.
+#    and catalog byte, stages the publication (approved reviews only), signs the exact catalog bytes
+#    with the catalog key that exists only as this environment's secret, records build provenance
+#    through GitHub's OIDC attestations, uploads everything to a draft release, compares GitHub's
+#    server-side digests and only then publishes the release. See docs/release-runbook.md.
 
 on:
   workflow_dispatch:
@@ -30,7 +31,7 @@ on:
         required: true
         type: string
       expires_at:
-        description: "Catalog expires_at (UTC, at most 400 days after published_at)"
+        description: "Catalog expires_at (UTC, at most 31 days after published_at)"
         required: true
         type: string
 
@@ -74,6 +75,9 @@ jobs:
           python scripts/release-gate.py preflight --environment "$RELEASE_ENVIRONMENT"
           --release-tag "$RELEASE_TAG" --sequence "$SEQUENCE"
           --published-at "$PUBLISHED_AT" --expires-at "$EXPIRES_AT"
+
+      - name: Refuse while no production catalog key is pinned
+        run: python scripts/publish-library.py check-trust --trust schemas/catalog-signing-keys.json
 
   build:
     name: Reviewed engine release build
@@ -152,7 +156,7 @@ jobs:
           retention-days: 1
 
   publish:
-    name: Publish draft release
+    name: Sign and publish the reviewed release
     needs: [preflight, build]
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -179,21 +183,28 @@ jobs:
           path: release
 
       - name: Re-verify every receipt, artifact and catalog byte
-        run: python scripts/release-gate.py verify --release release --commit "$GITHUB_SHA" > release-files.txt
+        run: python scripts/release-gate.py verify --release release --commit "$GITHUB_SHA"
+
+      - name: Stage the reviewed publication
+        run: python scripts/publish-library.py stage --release release --commit "$GITHUB_SHA" --out publication
+
+      - name: Sign the exact catalog bytes inside the protected environment
+        env:
+          LIBRARY_CATALOG_SIGNING_KEY: ${{ secrets.LIBRARY_CATALOG_SIGNING_KEY }}
+        run: >-
+          python scripts/publish-library.py sign --publication publication
+          --trust schemas/catalog-signing-keys.json --key-env LIBRARY_CATALOG_SIGNING_KEY
 
       - name: Record build provenance (OIDC, no stored secret)
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: |
-            release/packages/*.asciiwall
-            release/catalog/catalog.json
+            publication/*.asciiwall
+            publication/catalog.json
 
-      - name: Create the draft release
+      - name: Upload, verify server-side digests, then publish the release
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ inputs.release_tag }}
-        run: |
-          mapfile -t files < <(sed 's#^#release/#' release-files.txt)
-          gh release create "$RELEASE_TAG" --draft --target "$GITHUB_SHA" --title "$RELEASE_TAG" \
-            --notes "Draft library release built from $GITHUB_SHA. The catalog signature (catalog.sig) is added by the signing custodian before publication (docs/ci-and-release.md)." \
-            "${files[@]}"
+        run: >-
+          python scripts/publish-library.py publish --publication publication
+          --store "github:$GITHUB_REPOSITORY" --trust schemas/catalog-signing-keys.json

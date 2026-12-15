@@ -1,0 +1,942 @@
+{
+  "evidence_version": 1,
+  "ticket": "LQA-004",
+  "evidence": true,
+  "result": "partial",
+  "result_reason": "source kinds ascii-clip, rendered-video, video are blocked on this host and engine pin",
+  "library": {
+    "repository": "Astraive/asciiwall-library",
+    "revision": "515a0af80095b8a70826f45f44f3e8c30f1ba7b2",
+    "clean": true
+  },
+  "engine": {
+    "repository": "Astraive/asciiwall",
+    "commit": "01c4030c05307b6c32e24431ea5a683930d6a72e",
+    "version": "0.1.0",
+    "toolchain": "1.100.0",
+    "executable_sha256": "72fcb74804e10512bdd54c0bcfc67ba3b478e1e6403cae0cdf083d6e6b40d3da",
+    "executable_size": 17391616,
+    "identity": "reviewed-digest",
+    "lock_sha256": "fe3a6f6c56e0ceabeef8c6e2bf01db21ccb0fa2ece0e561298c9b87368690480"
+  },
+  "host": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "python": "3.12.10",
+    "system": "Windows"
+  },
+  "platforms": {
+    "windows": "exercised",
+    "macos": "deferred by user decision; not exercised, not a pass",
+    "linux": "deferred by user decision; not exercised, not a pass"
+  },
+  "source_kinds": {
+    "scene": {
+      "status": "pass",
+      "packages": [
+        {
+          "id": "org.asciiwall.library.amber-terminal",
+          "version": "1.0.0",
+          "sha256": "a44d4e0a7268665ccdc43baad9ec099babcff182f99852bc03cc4c625c054d4b",
+          "curated": true
+        },
+        {
+          "id": "org.asciiwall.library.blue-hour",
+          "version": "1.0.0",
+          "sha256": "50e980e41fb695c6359d04eb482083901e9dc9b8ae9241dec7053531017ee1c1",
+          "curated": true
+        },
+        {
+          "id": "org.asciiwall.library.constellation-drift",
+          "version": "1.0.0",
+          "sha256": "bc67bfc285c0448b5a9b2c177b482f06869cc965921395327b0e5bb1dc4c9578",
+          "curated": true
+        },
+        {
+          "id": "org.asciiwall.library.deep-starfield",
+          "version": "1.0.0",
+          "sha256": "6b83d2f2874c83e2de2fd9d080661a7b5e3a17042f38d95b5028e284a1f947db",
+          "curated": true
+        },
+        {
+          "id": "org.asciiwall.library.desktop-ripples",
+          "version": "1.0.0",
+          "sha256": "03616c67ffc592942827e5348ea01096bbcfd4fdea1d37dd1114f7a7ddf521e9",
+          "curated": true
+        },
+        {
+          "id": "org.asciiwall.library.event-horizon",
+          "version": "2.0.1",
+          "sha256": "9a234ff7fc2ee93b8bc729931a0710e67d7e8de7547dcc5a74146dd43770fef1",
+          "curated": true
+        },
+        {
+          "id": "org.asciiwall.library.forest-rain",
+          "version": "1.0.0",
+          "sha256": "ce15d577d67b58d1dceac0af07745f0dc882b5348cb465875c163c0db8651039",
+          "curated": true
+        },
+        {
+          "id": "org.asciiwall.library.magnetic-stars",
+          "version": "1.0.0",
+          "sha256": "3a1205107943bad8a709847c32f3ecdf0fba68528b30c9421c4134f3d85c410f",
+          "curated": true
+        },
+        {
+          "id": "org.asciiwall.library.matrix-rain",
+          "version": "1.0.0",
+          "sha256": "cb49d5228a1da37c8008f1436da0f78eeeb11b3b9ff74849eec08cbc6bfeec76",
+          "curated": true
+        },
+        {
+          "id": "org.asciiwall.library.mist-field",
+          "version": "1.0.0",
+          "sha256": "bbe8a356793223e18bd22c2c362c0715337fde364c59303c99479592b779f281",
+          "curated": true
+        },
+        {
+          "id": "org.asciiwall.library.monochrome-orbit",
+          "version": "1.0.0",
+          "sha256": "2b0373cb78efd6856a11137ac351a26654747a352f56cebb7a10bb6daca14722",
+          "curated": true
+        },
+        {
+          "id": "org.asciiwall.library.ocean-lines",
+          "version": "1.0.0",
+          "sha256": "8459ad65f139bb33f51d731782aac80ef7bb35d56972850903b84130d81d577a",
+          "curated": true
+        },
+        {
+          "id": "org.asciiwall.library.paper-cube",
+          "version": "1.0.0",
+          "sha256": "2e9d3329d58cd028460effd9062f38937be08dbfdba31e4a43100dbd2912ebf5",
+          "curated": true
+        },
+        {
+          "id": "org.asciiwall.library.paper-waves",
+          "version": "1.0.0",
+          "sha256": "b2f9e8998733b8867a363267d268d7cdbb58e200f4aef67f7a72e66f17e39f51",
+          "curated": true
+        },
+        {
+          "id": "org.asciiwall.library.quiet-waves",
+          "version": "1.0.0",
+          "sha256": "401296b9afe9e0db006982b1638d2eb60fab6788152ff2c13cca8894b53efce5",
+          "curated": true
+        },
+        {
+          "id": "org.asciiwall.library.rain-duet",
+          "version": "1.0.0",
+          "sha256": "44760cb632c8ee551007d769ae1e12d80392fd84612ac6a490a7eaf239fafcd0",
+          "curated": true
+        },
+        {
+          "id": "org.asciiwall.library.slow-tide",
+          "version": "1.0.0",
+          "sha256": "3e3a5e7c227a7abb2b350cc17660756359af3dd77a47a4099371516571cd6b02",
+          "curated": true
+        },
+        {
+          "id": "org.asciiwall.library.solar-haze",
+          "version": "1.0.0",
+          "sha256": "5a13344e4fae4f4202034208cde782c93a5aa3181997b725810eac93fb7ddd94",
+          "curated": true
+        },
+        {
+          "id": "org.asciiwall.library.still-night",
+          "version": "1.0.0",
+          "sha256": "c3198d0e6b097f6482806f98a1ef7f06a9f639c62b603743b3faacc992318434",
+          "curated": true
+        },
+        {
+          "id": "org.asciiwall.library.window-wake",
+          "version": "1.0.0",
+          "sha256": "fc7a0c039759bf4424ada5ed079e9782686028f1adcec9661c817c11344939a5",
+          "curated": true
+        },
+        {
+          "id": "org.asciiwall.library.wireframe-cube",
+          "version": "1.0.0",
+          "sha256": "85cf470e909898bfd85bc8cc96bd4779788721cbf0514944936623a39e359b71",
+          "curated": true
+        },
+        {
+          "id": "org.asciiwall.library.conformance-still-scene",
+          "version": "1.0.0",
+          "sha256": "4a5116ed381d178d44a10aaf3f7018d00a462fe33a037677d95314f504b20fcc",
+          "curated": false
+        }
+      ],
+      "image_source_scene": [
+        "org.asciiwall.library.conformance-still-scene"
+      ]
+    },
+    "image": {
+      "status": "pass",
+      "packages": [
+        {
+          "id": "org.asciiwall.library.conformance-still",
+          "version": "1.0.0",
+          "sha256": "273375b1c2b0c4efd3c33d33c76d508d65a63dd922b63e6cb7217ffa319e5452",
+          "curated": false
+        }
+      ]
+    },
+    "video": {
+      "status": "blocked",
+      "library": [
+        {
+          "code": "E-MEDIA-BLOCKED",
+          "detail": "video/webm needs the restricted FFmpeg video worker, which library builds do not have (the pinned engine also refuses to validate WebM without it)"
+        },
+        {
+          "code": "E-SOURCE-BLOCKED",
+          "detail": "video: video sources (video/webm) need the restricted FFmpeg video worker to decode, inspect and preview them; library builds have no FFmpeg and the pinned engine refuses to validate WebM without that worker"
+        }
+      ],
+      "engine_probe": {
+        "command": "asciiwall bake --format video --duration 1s --fps 5 wallpapers/quiet-waves/scene.json",
+        "status": "error",
+        "code": "cli.capability-unavailable",
+        "message": "no video encoder in this build writes .webm output; supported encoders: gif, apng",
+        "produced_output": false
+      },
+      "reason": "the pinned engine cannot produce or decode this source kind on this host"
+    },
+    "ascii-clip": {
+      "status": "blocked",
+      "library": [
+        {
+          "code": "E-MEDIA-BLOCKED",
+          "detail": "ascii-clip media must come from a conformant engine 'bake', and the pinned engine has no conformant ascii-clip writer"
+        },
+        {
+          "code": "E-SOURCE-BLOCKED",
+          "detail": "ascii-clip: ascii-clip sources must be written by 'bake --format ascii-clip'; the pinned engine has no conformant ascii-clip writer ('bake' is not conformant in the lock, LQA-002)"
+        }
+      ],
+      "engine_probe": {
+        "command": "asciiwall bake --format ascii-clip --duration 1s --fps 5 wallpapers/quiet-waves/scene.json",
+        "status": "error",
+        "code": "cli.capability-unavailable",
+        "message": "no built-in font is available; select a local font with --font",
+        "produced_output": false
+      },
+      "reason": "the pinned engine cannot produce or decode this source kind on this host"
+    },
+    "rendered-video": {
+      "status": "blocked",
+      "library": [
+        {
+          "code": "E-MEDIA-BLOCKED",
+          "detail": "video/webm needs the restricted FFmpeg video worker, which library builds do not have (the pinned engine also refuses to validate WebM without it)"
+        },
+        {
+          "code": "E-SOURCE-BLOCKED",
+          "detail": "rendered-video: rendered-video sources are WebM written by 'bake --format video'; the pinned engine has no video encoder (VID-012/VID-013), 'bake' is not conformant in the lock and FFmpeg is not available to library builds"
+        }
+      ],
+      "engine_probe": {
+        "command": "asciiwall bake --format video --duration 1s --fps 5 wallpapers/quiet-waves/scene.json",
+        "status": "error",
+        "code": "cli.capability-unavailable",
+        "message": "no video encoder in this build writes .webm output; supported encoders: gif, apng",
+        "produced_output": false
+      },
+      "reason": "the pinned engine cannot produce or decode this source kind on this host"
+    }
+  },
+  "determinism": {
+    "curated": {
+      "runs": 2,
+      "packs_per_run": 2,
+      "files": 126,
+      "identical": true,
+      "differing": [],
+      "set_sha256": "a32c62f04a78e6d6bee604983af9c75a3b453368aaf9dcab0896dee6387e7b21"
+    },
+    "fixtures": {
+      "runs": 2,
+      "packs_per_run": 2,
+      "files": 8,
+      "identical": true,
+      "differing": [],
+      "set_sha256": "1deadabbc2e16825e639013a18756da9fda64f67ecfca7d0a4cadde440522331"
+    }
+  },
+  "clean_import": {
+    "offline_kit_files": 63,
+    "kit_sums_sha256": "c1017100c7721b76419a0653b51d87516962c213068a8ccd69aeae363a80609e",
+    "network": "--offline on every engine run; package validate reports network false",
+    "imports": 23,
+    "compatibility": "the CLI importer stores compatibility as not evaluated; activation-time feature and codec decisions are the LIB-005 matrix",
+    "packages": [
+      {
+        "id": "org.asciiwall.library.amber-terminal",
+        "version": "1.0.0",
+        "source_kind": "scene",
+        "sha256": "a44d4e0a7268665ccdc43baad9ec099babcff182f99852bc03cc4c625c054d4b",
+        "size": 76049,
+        "installed_files": 6,
+        "font_face": "builtin (default)",
+        "active": false,
+        "result": "pass",
+        "problems": []
+      },
+      {
+        "id": "org.asciiwall.library.blue-hour",
+        "version": "1.0.0",
+        "source_kind": "scene",
+        "sha256": "50e980e41fb695c6359d04eb482083901e9dc9b8ae9241dec7053531017ee1c1",
+        "size": 188056,
+        "installed_files": 6,
+        "font_face": "builtin (default)",
+        "active": false,
+        "result": "pass",
+        "problems": []
+      },
+      {
+        "id": "org.asciiwall.library.constellation-drift",
+        "version": "1.0.0",
+        "source_kind": "scene",
+        "sha256": "bc67bfc285c0448b5a9b2c177b482f06869cc965921395327b0e5bb1dc4c9578",
+        "size": 69050,
+        "installed_files": 6,
+        "font_face": "builtin (default)",
+        "active": false,
+        "result": "pass",
+        "problems": []
+      },
+      {
+        "id": "org.asciiwall.library.deep-starfield",
+        "version": "1.0.0",
+        "source_kind": "scene",
+        "sha256": "6b83d2f2874c83e2de2fd9d080661a7b5e3a17042f38d95b5028e284a1f947db",
+        "size": 172313,
+        "installed_files": 6,
+        "font_face": "builtin (default)",
+        "active": false,
+        "result": "pass",
+        "problems": []
+      },
+      {
+        "id": "org.asciiwall.library.desktop-ripples",
+        "version": "1.0.0",
+        "source_kind": "scene",
+        "sha256": "03616c67ffc592942827e5348ea01096bbcfd4fdea1d37dd1114f7a7ddf521e9",
+        "size": 255244,
+        "installed_files": 6,
+        "font_face": "builtin (default)",
+        "active": false,
+        "result": "pass",
+        "problems": []
+      },
+      {
+        "id": "org.asciiwall.library.event-horizon",
+        "version": "2.0.1",
+        "source_kind": "scene",
+        "sha256": "9a234ff7fc2ee93b8bc729931a0710e67d7e8de7547dcc5a74146dd43770fef1",
+        "size": 363197,
+        "installed_files": 6,
+        "font_face": "builtin (default)",
+        "active": false,
+        "result": "pass",
+        "problems": []
+      },
+      {
+        "id": "org.asciiwall.library.forest-rain",
+        "version": "1.0.0",
+        "source_kind": "scene",
+        "sha256": "ce15d577d67b58d1dceac0af07745f0dc882b5348cb465875c163c0db8651039",
+        "size": 201047,
+        "installed_files": 6,
+        "font_face": "builtin (default)",
+        "active": false,
+        "result": "pass",
+        "problems": []
+      },
+      {
+        "id": "org.asciiwall.library.magnetic-stars",
+        "version": "1.0.0",
+        "source_kind": "scene",
+        "sha256": "3a1205107943bad8a709847c32f3ecdf0fba68528b30c9421c4134f3d85c410f",
+        "size": 175366,
+        "installed_files": 6,
+        "font_face": "builtin (default)",
+        "active": false,
+        "result": "pass",
+        "problems": []
+      },
+      {
+        "id": "org.asciiwall.library.matrix-rain",
+        "version": "1.0.0",
+        "source_kind": "scene",
+        "sha256": "cb49d5228a1da37c8008f1436da0f78eeeb11b3b9ff74849eec08cbc6bfeec76",
+        "size": 176272,
+        "installed_files": 6,
+        "font_face": "builtin (default)",
+        "active": false,
+        "result": "pass",
+        "problems": []
+      },
+      {
+        "id": "org.asciiwall.library.mist-field",
+        "version": "1.0.0",
+        "source_kind": "scene",
+        "sha256": "bbe8a356793223e18bd22c2c362c0715337fde364c59303c99479592b779f281",
+        "size": 335144,
+        "installed_files": 6,
+        "font_face": "builtin (default)",
+        "active": false,
+        "result": "pass",
+        "problems": []
+      },
+      {
+        "id": "org.asciiwall.library.monochrome-orbit",
+        "version": "1.0.0",
+        "source_kind": "scene",
+        "sha256": "2b0373cb78efd6856a11137ac351a26654747a352f56cebb7a10bb6daca14722",
+        "size": 60129,
+        "installed_files": 6,
+        "font_face": "builtin (default)",
+        "active": false,
+        "result": "pass",
+        "problems": []
+      },
+      {
+        "id": "org.asciiwall.library.ocean-lines",
+        "version": "1.0.0",
+        "source_kind": "scene",
+        "sha256": "8459ad65f139bb33f51d731782aac80ef7bb35d56972850903b84130d81d577a",
+        "size": 355818,
+        "installed_files": 6,
+        "font_face": "builtin (default)",
+        "active": false,
+        "result": "pass",
+        "problems": []
+      },
+      {
+        "id": "org.asciiwall.library.paper-cube",
+        "version": "1.0.0",
+        "source_kind": "scene",
+        "sha256": "2e9d3329d58cd028460effd9062f38937be08dbfdba31e4a43100dbd2912ebf5",
+        "size": 58784,
+        "installed_files": 6,
+        "font_face": "builtin (default)",
+        "active": false,
+        "result": "pass",
+        "problems": []
+      },
+      {
+        "id": "org.asciiwall.library.paper-waves",
+        "version": "1.0.0",
+        "source_kind": "scene",
+        "sha256": "b2f9e8998733b8867a363267d268d7cdbb58e200f4aef67f7a72e66f17e39f51",
+        "size": 312223,
+        "installed_files": 6,
+        "font_face": "builtin (default)",
+        "active": false,
+        "result": "pass",
+        "problems": []
+      },
+      {
+        "id": "org.asciiwall.library.quiet-waves",
+        "version": "1.0.0",
+        "source_kind": "scene",
+        "sha256": "401296b9afe9e0db006982b1638d2eb60fab6788152ff2c13cca8894b53efce5",
+        "size": 247001,
+        "installed_files": 6,
+        "font_face": "builtin (default)",
+        "active": false,
+        "result": "pass",
+        "problems": []
+      },
+      {
+        "id": "org.asciiwall.library.rain-duet",
+        "version": "1.0.0",
+        "source_kind": "scene",
+        "sha256": "44760cb632c8ee551007d769ae1e12d80392fd84612ac6a490a7eaf239fafcd0",
+        "size": 192715,
+        "installed_files": 6,
+        "font_face": "builtin (default)",
+        "active": false,
+        "result": "pass",
+        "problems": []
+      },
+      {
+        "id": "org.asciiwall.library.slow-tide",
+        "version": "1.0.0",
+        "source_kind": "scene",
+        "sha256": "3e3a5e7c227a7abb2b350cc17660756359af3dd77a47a4099371516571cd6b02",
+        "size": 294025,
+        "installed_files": 6,
+        "font_face": "builtin (default)",
+        "active": false,
+        "result": "pass",
+        "problems": []
+      },
+      {
+        "id": "org.asciiwall.library.solar-haze",
+        "version": "1.0.0",
+        "source_kind": "scene",
+        "sha256": "5a13344e4fae4f4202034208cde782c93a5aa3181997b725810eac93fb7ddd94",
+        "size": 529110,
+        "installed_files": 6,
+        "font_face": "builtin (default)",
+        "active": false,
+        "result": "pass",
+        "problems": []
+      },
+      {
+        "id": "org.asciiwall.library.still-night",
+        "version": "1.0.0",
+        "source_kind": "scene",
+        "sha256": "c3198d0e6b097f6482806f98a1ef7f06a9f639c62b603743b3faacc992318434",
+        "size": 144217,
+        "installed_files": 6,
+        "font_face": "builtin (default)",
+        "active": false,
+        "result": "pass",
+        "problems": []
+      },
+      {
+        "id": "org.asciiwall.library.window-wake",
+        "version": "1.0.0",
+        "source_kind": "scene",
+        "sha256": "fc7a0c039759bf4424ada5ed079e9782686028f1adcec9661c817c11344939a5",
+        "size": 501104,
+        "installed_files": 6,
+        "font_face": "builtin (default)",
+        "active": false,
+        "result": "pass",
+        "problems": []
+      },
+      {
+        "id": "org.asciiwall.library.wireframe-cube",
+        "version": "1.0.0",
+        "source_kind": "scene",
+        "sha256": "85cf470e909898bfd85bc8cc96bd4779788721cbf0514944936623a39e359b71",
+        "size": 56565,
+        "installed_files": 6,
+        "font_face": "builtin (default)",
+        "active": false,
+        "result": "pass",
+        "problems": []
+      },
+      {
+        "id": "org.asciiwall.library.conformance-still",
+        "version": "1.0.0",
+        "source_kind": "image",
+        "sha256": "273375b1c2b0c4efd3c33d33c76d508d65a63dd922b63e6cb7217ffa319e5452",
+        "size": 157263,
+        "installed_files": 4,
+        "font_face": "builtin (default)",
+        "active": false,
+        "result": "pass",
+        "problems": []
+      },
+      {
+        "id": "org.asciiwall.library.conformance-still-scene",
+        "version": "1.0.0",
+        "source_kind": "scene",
+        "sha256": "4a5116ed381d178d44a10aaf3f7018d00a462fe33a037677d95314f504b20fcc",
+        "size": 157953,
+        "installed_files": 5,
+        "font_face": "builtin (default)",
+        "active": false,
+        "result": "pass",
+        "problems": []
+      }
+    ]
+  },
+  "malformed_corpus": {
+    "corpus_sha256": "23701e523db41349dee4567dd5102bc781177a8b5b96fa7e624fac68922e9012",
+    "base": "quiet-waves-1.0.0.asciiwall",
+    "cases": [
+      {
+        "case": "traversal",
+        "sha256": "1a19bc3fc13e511287301a4160a833be36e2668990d8993c2ff020cbf0f5046a",
+        "size": 247100,
+        "expected": {
+          "validate": "archive.invalid_path",
+          "import": "archive.invalid_path"
+        },
+        "observed": {
+          "validate": "archive.invalid_path",
+          "import": "archive.invalid_path",
+          "import_message": "archive.invalid_path at ../evil.txt: path.dot_component",
+          "installed": 0
+        },
+        "result": "pass"
+      },
+      {
+        "case": "absolute-path",
+        "sha256": "3e3d66042ded1869c885f5a4734f781eeddc45cd453aa8bc8798cdb826854f79",
+        "size": 247094,
+        "expected": {
+          "validate": "archive.invalid_path",
+          "import": "archive.invalid_path"
+        },
+        "observed": {
+          "validate": "archive.invalid_path",
+          "import": "archive.invalid_path",
+          "import_message": "archive.invalid_path at /abs.txt: path.absolute",
+          "installed": 0
+        },
+        "result": "pass"
+      },
+      {
+        "case": "drive-prefix",
+        "sha256": "f326a9c295ef385e4732651aa6134d622cdd5d500d032801cb82dcb89078be1c",
+        "size": 247094,
+        "expected": {
+          "validate": "archive.invalid_path",
+          "import": "archive.invalid_path"
+        },
+        "observed": {
+          "validate": "archive.invalid_path",
+          "import": "archive.invalid_path",
+          "import_message": "archive.invalid_path at C:/x.txt: path.colon",
+          "installed": 0
+        },
+        "result": "pass"
+      },
+      {
+        "case": "backslash-separator",
+        "sha256": "77ff7db9a3891c1c3672de86c3ea4e29b32e577ffcca3dc67ee2e3d19d45fd2c",
+        "size": 247106,
+        "expected": {
+          "validate": "package.inventory-mismatch",
+          "import": "package.inventory-mismatch"
+        },
+        "observed": {
+          "validate": "package.inventory-mismatch",
+          "import": "package.inventory-mismatch",
+          "import_message": "$.assets: inventory contains undeclared files",
+          "installed": 0
+        },
+        "result": "pass"
+      },
+      {
+        "case": "reserved-device-con",
+        "sha256": "aee73e4f46fa81c720c9865644ded4583ad3e488dc5ae62726199c7e02fe76b2",
+        "size": 247292,
+        "expected": {
+          "validate": "archive.invalid_path",
+          "import": "archive.invalid_path"
+        },
+        "observed": {
+          "validate": "archive.invalid_path",
+          "import": "archive.invalid_path",
+          "import_message": "archive.invalid_path at con.txt: path.reserved_name",
+          "installed": 0
+        },
+        "result": "pass"
+      },
+      {
+        "case": "reserved-device-aux",
+        "sha256": "6ebd4ce45560c79821d3ae69b65c2ac88081f674f4f7a30149940a6b4ef25029",
+        "size": 247292,
+        "expected": {
+          "validate": "archive.invalid_path",
+          "import": "archive.invalid_path"
+        },
+        "observed": {
+          "validate": "archive.invalid_path",
+          "import": "archive.invalid_path",
+          "import_message": "archive.invalid_path at aux.png: path.reserved_name",
+          "installed": 0
+        },
+        "result": "pass"
+      },
+      {
+        "case": "trailing-dot",
+        "sha256": "b7d33441349e7a09fbaefb0060a537bf56f680b4a9a8164d06f90f5bc610c6ab",
+        "size": 247301,
+        "expected": {
+          "validate": "archive.invalid_path",
+          "import": "archive.invalid_path"
+        },
+        "observed": {
+          "validate": "archive.invalid_path",
+          "import": "archive.invalid_path",
+          "import_message": "archive.invalid_path at notes.txt.: path.trailing_dot_or_space",
+          "installed": 0
+        },
+        "result": "pass"
+      },
+      {
+        "case": "alternate-data-stream",
+        "sha256": "8b7d8604f4a40668ad0e4a365ce8a2181b72a5679564b9b372345a7c6e407268",
+        "size": 247319,
+        "expected": {
+          "validate": "archive.invalid_path",
+          "import": "archive.invalid_path"
+        },
+        "observed": {
+          "validate": "archive.invalid_path",
+          "import": "archive.invalid_path",
+          "import_message": "archive.invalid_path at notes.txt:stream: path.colon",
+          "installed": 0
+        },
+        "result": "pass"
+      },
+      {
+        "case": "uppercase-name",
+        "sha256": "acb2cf22a7b8104799d5ca270cabb76b2f97bddf968721e3d28a9906986e4974",
+        "size": 247298,
+        "expected": {
+          "validate": "archive.invalid_path",
+          "import": "archive.invalid_path"
+        },
+        "observed": {
+          "validate": "archive.invalid_path",
+          "import": "archive.invalid_path",
+          "import_message": "archive.invalid_path at Notes.txt: path.invalid_character",
+          "installed": 0
+        },
+        "result": "pass"
+      },
+      {
+        "case": "case-collision",
+        "sha256": "38fe6efd5fc1f52ff79e9ada53be6a9af1d390e319bf0e1fe94044d6647fdfb0",
+        "size": 247571,
+        "expected": {
+          "validate": "archive.case_collision",
+          "import": "archive.case_collision"
+        },
+        "observed": {
+          "validate": "archive.case_collision",
+          "import": "archive.case_collision",
+          "import_message": "archive.case_collision at A.TXT: colliding record names",
+          "installed": 0
+        },
+        "result": "pass"
+      },
+      {
+        "case": "duplicate-entry",
+        "sha256": "c95f54895c0e1ef15fdf67140a6b05a85fc64f25d8af2fca0b7e684caf97c2f3",
+        "size": 249551,
+        "expected": {
+          "validate": "archive.duplicate_entry",
+          "import": "archive.duplicate_entry"
+        },
+        "observed": {
+          "validate": "archive.duplicate_entry",
+          "import": "archive.duplicate_entry",
+          "import_message": "archive.duplicate_entry at manifest.json: colliding record names",
+          "installed": 0
+        },
+        "result": "pass"
+      },
+      {
+        "case": "undeclared-entry",
+        "sha256": "b96c137a8f7b34d383dbbc55fcaead55cad7ac79ee33ec648b1486708876b7ce",
+        "size": 247096,
+        "expected": {
+          "validate": "package.inventory-mismatch",
+          "import": "package.inventory-mismatch"
+        },
+        "observed": {
+          "validate": "package.inventory-mismatch",
+          "import": "package.inventory-mismatch",
+          "import_message": "$.assets: inventory contains undeclared files",
+          "installed": 0
+        },
+        "result": "pass"
+      },
+      {
+        "case": "digest-mismatch",
+        "sha256": "11651b455cc2045547c2f78103f192759a5856223bf458b4a04ad2019b049624",
+        "size": 247001,
+        "expected": {
+          "validate": "package.inventory-mismatch",
+          "import": "package.inventory-mismatch"
+        },
+        "observed": {
+          "validate": "package.inventory-mismatch",
+          "import": "package.inventory-mismatch",
+          "import_message": "$.assets[4]: declared asset size or digest differs from inventory",
+          "installed": 0
+        },
+        "result": "pass"
+      },
+      {
+        "case": "truncated-archive",
+        "sha256": "4881a5541e678102c51cbf363b17e942ba94d7ac1ceff9c8a8da8ef47ae85ca4",
+        "size": 123500,
+        "expected": {
+          "validate": "archive.not_zip",
+          "import": "archive.not_zip"
+        },
+        "observed": {
+          "validate": "archive.not_zip",
+          "import": "archive.not_zip",
+          "import_message": "archive.not_zip at $: no end-of-central-directory record at the end of the archive (comments and trailing bytes are not allowed)",
+          "installed": 0
+        },
+        "result": "pass"
+      },
+      {
+        "case": "not-a-zip",
+        "sha256": "e27e6bf4db240d4d8fca638d02558117e510b0b87c2cdba132bf9b0b3a6480ed",
+        "size": 140,
+        "expected": {
+          "validate": "archive.not_zip",
+          "import": "archive.not_zip"
+        },
+        "observed": {
+          "validate": "archive.not_zip",
+          "import": "archive.not_zip",
+          "import_message": "archive.not_zip at $: no end-of-central-directory record at the end of the archive (comments and trailing bytes are not allowed)",
+          "installed": 0
+        },
+        "result": "pass"
+      },
+      {
+        "case": "missing-manifest",
+        "sha256": "1ad06707ff0124911cbb5c9375e346b82a18ed01c65af19314243b5623565c77",
+        "size": 244451,
+        "expected": {
+          "validate": "archive.missing_manifest",
+          "import": "archive.missing_manifest"
+        },
+        "observed": {
+          "validate": "archive.missing_manifest",
+          "import": "archive.missing_manifest",
+          "import_message": "archive.missing_manifest at $: no root manifest.json",
+          "installed": 0
+        },
+        "result": "pass"
+      },
+      {
+        "case": "future-format",
+        "sha256": "06d786439864d9bab0d61fd2fcd9836cd020f34779717ab11ea060d743031f83",
+        "size": 247001,
+        "expected": {
+          "validate": "package.unsupported-format",
+          "import": "package.unsupported-format"
+        },
+        "observed": {
+          "validate": "package.unsupported-format",
+          "import": "package.unsupported-format",
+          "import_message": "$.format_version: only format version 1.0 is supported",
+          "installed": 0
+        },
+        "result": "pass"
+      },
+      {
+        "case": "video-codec-unavailable",
+        "sha256": "9fee04c7345ca17beaf647d9a4092942c7b7507d7c4103736124b730866cdfb8",
+        "size": 247361,
+        "expected": {
+          "validate": "ok",
+          "import": "import.resources"
+        },
+        "observed": {
+          "validate": "ok",
+          "import": "import.resources",
+          "import_message": "import.resources at $.assets[5]: codec-unavailable. A packaged file failed validation; the package was not installed.",
+          "installed": 0
+        },
+        "result": "pass"
+      },
+      {
+        "case": "rendered-video-codec-unavailable",
+        "sha256": "589bb2e94107c61af331db726d56f608d7b3a8d9ac34669c32fedec09dd51743",
+        "size": 247370,
+        "expected": {
+          "validate": "ok",
+          "import": "import.resources"
+        },
+        "observed": {
+          "validate": "ok",
+          "import": "import.resources",
+          "import_message": "import.resources at $.assets[5]: codec-unavailable. A packaged file failed validation; the package was not installed.",
+          "installed": 0
+        },
+        "result": "pass"
+      },
+      {
+        "case": "unknown-feature",
+        "sha256": "4f066e5e4bf8f1ce152d11e8c9fa46321262ea725371ae0d1538e818c27be614",
+        "size": 247022,
+        "expected": {
+          "validate": "ok",
+          "import": "ok-unevaluated"
+        },
+        "observed": {
+          "validate": "ok",
+          "import": "ok-unevaluated",
+          "import_message": "",
+          "installed": 1
+        },
+        "result": "pass"
+      },
+      {
+        "case": "future-engine",
+        "sha256": "93a4cb4c8ad85c89414811ff31b208ed6eceee28efb06002f6a6004a2b6b1113",
+        "size": 247002,
+        "expected": {
+          "validate": "ok",
+          "import": "ok-unevaluated"
+        },
+        "observed": {
+          "validate": "ok",
+          "import": "ok-unevaluated",
+          "import_message": "",
+          "installed": 1
+        },
+        "result": "pass"
+      },
+      {
+        "case": "deflate-control",
+        "sha256": "986ba426a4b146d928ba650dd49abb1f71422e97ad16d056a8b3991d7278b946",
+        "size": 124402,
+        "expected": {
+          "validate": "ok",
+          "import": "ok-unevaluated"
+        },
+        "observed": {
+          "validate": "ok",
+          "import": "ok-unevaluated",
+          "import_message": "",
+          "installed": 1
+        },
+        "result": "pass"
+      }
+    ]
+  },
+  "signed_catalog": {
+    "catalog_sha256": "0a819873cb3a9199ed729bbc8ad990550e3b7864364c6723ddab7f7c5f68722b",
+    "size": 26823,
+    "entries": 21,
+    "signature_sha256": "c60ac5d2a5622b8447c880c1f775e371fa91162607339655bfa9453bab6cb6ea",
+    "key_id": "org.asciiwall.library.test-catalog-1",
+    "key_status": "nonproduction",
+    "verified": true,
+    "release_files_reverified": 42,
+    "one_byte_change": "signature_invalid",
+    "result": "pass"
+  },
+  "fixtures": {
+    "image_still_origin": "wallpapers/quiet-waves/fallback.png",
+    "files": {
+      "conformance-still/assets/still.png": "d9a2116db0bd17419afe7ccf7c4bdb75687137d01d42557f2282aaf7527be5aa",
+      "conformance-still/assets.lock.json": "8346acba192e0e327d64cc8283861c9072e4da8019e7f0538da506a9f60ca11c",
+      "conformance-still/attribution.md": "7b81ccac2eaadd752031c603e2bebcbba44d70f294cbe517675d10bc125d8ddd",
+      "conformance-still/licenses/cc0-1.0.txt": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "conformance-still/manifest-source.json": "af68a8222f473b8c2c82f1e073e4fbe8a26591c37845ed1693d30a65ea4a32d5",
+      "conformance-still/preview.png": "f5e2ee4d4a4433b9936a92a8558140ffa56d3c69e2db90e83694ec71902b471f",
+      "conformance-still/rights.json": "7bb4d76a8841bb0344191cd77c3d836d0fe478dcf30023400985c20474629e05",
+      "conformance-still-scene/assets/still.png": "d9a2116db0bd17419afe7ccf7c4bdb75687137d01d42557f2282aaf7527be5aa",
+      "conformance-still-scene/assets.lock.json": "8346acba192e0e327d64cc8283861c9072e4da8019e7f0538da506a9f60ca11c",
+      "conformance-still-scene/attribution.md": "24dec9a2055c68fbff4354d86c82f5f62f358c3edde4070df37d00e4a12f871f",
+      "conformance-still-scene/licenses/cc0-1.0.txt": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "conformance-still-scene/manifest-source.json": "3579afe14f4dedfec79d2d1e2fd25094ced35b752e89ba3eb365559ca9f75ee4",
+      "conformance-still-scene/preview.png": "f5e2ee4d4a4433b9936a92a8558140ffa56d3c69e2db90e83694ec71902b471f",
+      "conformance-still-scene/rights.json": "a27e08b903d3b528c7a8192a3aa6ed21f92c12798205093363a029f4b27a9c6c",
+      "conformance-still-scene/scene.json": "482b10149344d389182b1846ff7b189fef1d3cab43e47f1e0a747243b2929307"
+    }
+  }
+}

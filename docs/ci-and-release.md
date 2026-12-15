@@ -90,10 +90,12 @@ Every case must refuse the set within the deadline. The engine must not start un
    - Hands the release set only to the publish job of the same run.
 3. **Publish** (environment `library-release`; `contents`, `id-token` and `attestations: write`). This job waits for a required reviewer to approve, then:
    - runs `release-gate.py verify` again, without trusting the build job's status. The check re-validates every ArtifactReceipt against the lock, requires each receipt's library revision to equal the protected commit, re-hashes every package, preview and attribution file, re-verifies the catalog against its receipt, and refuses any file that no receipt accounts for;
-   - records build provenance with GitHub OIDC attestations, which need no stored secret;
-   - creates a **draft** release.
+   - stages the publication with `publish-library.py stage`, which publishes only packages with an approved human review bound to the exact built recipe;
+   - signs the exact catalog bytes with the catalog key, which exists only as this environment's secret, and verifies the signature against `schemas/catalog-signing-keys.json`;
+   - records build provenance with GitHub OIDC attestations;
+   - uploads everything to a draft release, compares GitHub's server-side digests, and only then publishes the release.
 
-No signing key exists in CI. The signing custodian signs the exact `catalog.json` bytes offline (`LREL-001`, `LREL-003`, [signing profile](signing-profile.md)) and attaches `catalog.sig`. A maintainer then publishes the draft. Packages and catalogs are immutable: a correction is a new package version and a higher catalog sequence ([release process](release-process.md#3-immutable-release-pipeline-lrel-001-planned-l1l3)).
+Preflight also runs `publish-library.py check-trust`, so the workflow stops before building anything while no production catalog key is pinned. That is the state today: production keys are a maintainer decision. Packages and catalogs are immutable: a correction is a new package version and a higher catalog sequence. The full flow, its rehearsal with the nonproduction test key, and the maintainer prerequisites are in the [release runbook](release-runbook.md).
 
 ### Maintainer setup (one-time, repository admin)
 
@@ -102,7 +104,7 @@ A pull request cannot configure environments. Until a maintainer completes these
 1. **Settings → Environments → New environment**. Name it `library-release`.
 2. Under **Required reviewers**, add at least one maintainer and enable **Prevent self-review**.
 3. Under **Deployment branches and tags**, choose **Protected branches only**, or a custom policy that allows only `main`.
-4. Add no environment secrets. The workflow uses only the job's `GITHUB_TOKEN` and OIDC.
+4. Add exactly one environment secret, `LIBRARY_CATALOG_SIGNING_KEY` (the production catalog key seed, [release runbook](release-runbook.md#5-maintainer-decisions-before-the-first-production-release)), once the key custody decision is made. Nothing else: the workflow otherwise uses only the job's `GITHUB_TOKEN` and OIDC.
 5. Keep `main` protected. Preflight refuses an unprotected `main`.
 
 The same setup with the GitHub CLI (replace `<reviewer-user-id>` with the numeric user ID from `gh api users/<login> --jq .id`):

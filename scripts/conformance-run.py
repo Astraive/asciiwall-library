@@ -573,8 +573,9 @@ def check_record(record: dict) -> list[str]:
     if record["result"] != "pass" and not record["result_reason"]:
         problems.append("a non-pass result needs a reason")
     for name in ("macos", "linux"):
-        if "pass" in str(record["platforms"].get(name, "")).split():
-            problems.append(f"{name} cannot be reported as a pass from this run")
+        if not str(record["platforms"].get(name, "")).startswith(("deferred", "blocked", "unsupported")):
+            problems.append(f"{name} was not exercised by this run; it must be recorded as deferred, blocked or "
+                            "unsupported, never as a pass")
     return problems
 
 

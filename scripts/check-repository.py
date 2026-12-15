@@ -482,7 +482,7 @@ def check_foundation_contracts(errors: list[str]) -> list[str]:
 
 
 def check_l3_release_evidence(errors: list[str]) -> list[str]:
-    """L3 evidence records (LQA-004): a committed record must satisfy its honesty rules."""
+    """L3 evidence records (LQA-004, LREL-001): a committed record must satisfy its honesty rules."""
     notes: list[str] = []
     record = ROOT / "reviews" / "gates" / "L3" / "conformance-windows.json"
     if record.is_file():
@@ -496,6 +496,16 @@ def check_l3_release_evidence(errors: list[str]) -> list[str]:
         kinds = document.get("source_kinds") or {}
         notes.append(f"LQA-004 conformance {document.get('result')} "
                      f"({sum(1 for k in kinds.values() if k.get('status') == 'pass')}/{len(kinds)} source kinds)")
+    rehearsal = ROOT / "reviews" / "gates" / "L3" / "release-rehearsal.json"
+    if rehearsal.is_file():
+        try:
+            document = json.loads(rehearsal.read_text(encoding="utf-8"))
+        except ValueError as exc:
+            errors.append(f"{rehearsal.relative_to(ROOT).as_posix()}: invalid JSON ({exc})")
+            return notes
+        problems = load_script("publish-library.py").check_rehearsal(document)
+        errors.extend(f"release rehearsal: {problem}" for problem in problems)
+        notes.append(f"LREL-001 rehearsal {document.get('result')} ({len(document.get('cases', []))} cases)")
     return notes
 
 
