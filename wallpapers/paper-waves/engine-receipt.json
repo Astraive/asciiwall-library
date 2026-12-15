@@ -56,9 +56,9 @@
       "simulation_hz": 60,
       "width": 1600,
       "height": 896,
-      "engine_png_sha256": "9e0bc2ada4e3edbb6c15088ed297a47660f6d775c8e6639640269c28fce2738e",
+      "engine_png_sha256": "bb3cd995d61efc142922f9305f559695b23fbc3285c1d872b6bb5c96b307dc67",
       "engine_png_size": 5753099,
-      "scanline_sha256": "0a9d06742d01e44308f8d264b8191c672e500ec4dd9c4fca4e3e0d0c8af935f3",
+      "scanline_sha256": "cfc3016c1970e0b152e1f5f28cab2d39791fae0caec0496bc753a7332e1b71e7",
       "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
       "command": "cargo run --release -p ascii-render --example scene_preview -- --out <dir> --scene wallpapers/paper-waves/scene.json --layout wide --step 2400"
     },
@@ -72,9 +72,9 @@
       "simulation_hz": 60,
       "width": 544,
       "height": 1920,
-      "engine_png_sha256": "261d03081fdd91c001e1dad7bad2a658a41fc1fc9c5fca85302c133127ff1bb0",
+      "engine_png_sha256": "20aba69be5b07f785008feb349eaa36125b275273c65c82d8ab0855d07ac099c",
       "engine_png_size": 4192838,
-      "scanline_sha256": "bb260dca1701567b54132a6533299f7acd4bdcb20c406fa898595a0080863279",
+      "scanline_sha256": "030c471db71d5c3a402589159ce1599bc87f69cf38da9781ab37c844e53109e0",
       "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
       "command": "cargo run --release -p ascii-render --example scene_preview -- --out <dir> --scene wallpapers/paper-waves/scene.json --layout portrait --step 2400"
     },
@@ -88,9 +88,9 @@
       "simulation_hz": 60,
       "width": 1600,
       "height": 896,
-      "engine_png_sha256": "2d07775ffb5155a745e46bff643c3172f6bb49603ab6cb2379924bc5577aacd5",
+      "engine_png_sha256": "06bba221e62379bd336595006b74cc71c8451345b25e463808f2726987c6311c",
       "engine_png_size": 5753099,
-      "scanline_sha256": "8344fbc21f949d8cbed1270b0d5e8f29f5a23e62b6538e842cf8180d677c0023",
+      "scanline_sha256": "689cf2cc8d4d3cc3d651a46a6d298fcf7f620264f60884a0324b9bb953826b77",
       "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
       "command": "cargo run --release -p ascii-render --example scene_preview -- --out <dir> --scene wallpapers/paper-waves/scene.json --layout wide --step 3600"
     }
@@ -108,8 +108,8 @@
     },
     {
       "path": "fallback.png",
-      "sha256": "7b4f6877a07be341a57728eb0507d7bb23052f9f109d7b8a0b26ced65363aefb",
-      "size": 97229
+      "sha256": "00911b84dc82a6033c1ed5c2cb6a9abff639ea99eead6d639742da6e550c2eb8",
+      "size": 98348
     },
     {
       "path": "licenses/cc0-1.0.txt",
@@ -128,8 +128,8 @@
     },
     {
       "path": "presets/low-power.json",
-      "sha256": "0255a338937d43d94908cce253d543a2ae16d2b89e8676c361cc281acfdfce62",
-      "size": 686
+      "sha256": "511b709d68c243ed73c7efafe2e588b67d1c71c7aa956b9bc5fa6481460f1d8a",
+      "size": 687
     },
     {
       "path": "presets/reduced-motion.json",
@@ -138,28 +138,28 @@
     },
     {
       "path": "preview-portrait.png",
-      "sha256": "70e1cbf1f1746966db04997ad35aba2eb9d0b23473eb2ebb29ab428704a0b18d",
-      "size": 106186
+      "sha256": "bce85fc5bdf091cb67682a5ce0d68213dbf8a4729dd45caaac180b1f0f8fe000",
+      "size": 104164
     },
     {
       "path": "preview.png",
-      "sha256": "faf017d445cba8e9721989ee43c85430527cecb557b5a747f08bfc7d0bfc0f20",
-      "size": 98910
+      "sha256": "49db1f2933c060ecc66e491b1cb3e1cecdd3eeaebebb078cecc2c5aacfab4453",
+      "size": 98889
     },
     {
       "path": "recipe.json",
-      "sha256": "850fd31de9ea0dfa9c32b6cf5b48322bda7e5cdde7ffc516bb59e0bdddc92e97",
-      "size": 2674
+      "sha256": "49f2270b81ed37c07878f718f776cc1438595b83da7a3c15b7ce75a6fd432bf7",
+      "size": 7218
     },
     {
       "path": "rights.json",
-      "sha256": "dbdd69c41ccc63f3e2da1694b371eb61be6952e8ffaa1fac786a22d3130e273e",
+      "sha256": "79a24c1a0523f29dd7c94f51d2435f801d5a39027574de5decd0961d48639f10",
       "size": 4855
     },
     {
       "path": "scene.json",
-      "sha256": "0255a338937d43d94908cce253d543a2ae16d2b89e8676c361cc281acfdfce62",
-      "size": 686
+      "sha256": "511b709d68c243ed73c7efafe2e588b67d1c71c7aa956b9bc5fa6481460f1d8a",
+      "size": 687
     }
   ]
 }
