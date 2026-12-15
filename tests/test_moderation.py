@@ -32,7 +32,7 @@ class RecordTests(unittest.TestCase):
     def test_committed_records_pass(self) -> None:
         errors, notes = moderation.check()
         self.assertEqual(errors, [])
-        self.assertIn("1 curated candidate record(s)", notes[0])
+        self.assertIn("2 curated candidate record(s)", notes[0])
 
     def test_tabletop_advisories_are_valid_and_distinct(self) -> None:
         loaded = advisories()
@@ -81,13 +81,22 @@ class RecordTests(unittest.TestCase):
         tmp = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, tmp, True)
         (tmp / "receipts").mkdir()
-        cand = maintainers()["candidates"][0]
-        receipt = {"package": {"id": cand["package_id"], "version": cand["version"]}, "artifact": {"sha256": "0" * 64}}
-        (tmp / "receipts" / "r.json").write_text(json.dumps(receipt), encoding="utf-8")
-        self.assertTrue(moderation.verify_candidates(maintainers(), tmp))
-        receipt["artifact"]["sha256"] = cand["package_sha256"]
-        (tmp / "receipts" / "r.json").write_text(json.dumps(receipt), encoding="utf-8")
+        candidates = maintainers()["candidates"]
+        receipts = [{"package": {"id": c["package_id"], "version": c["version"]}, "artifact": {"sha256": "0" * 64}} for c in candidates]
+
+        def write() -> None:
+            for index, receipt in enumerate(receipts):
+                (tmp / "receipts" / f"r{index}.json").write_text(json.dumps(receipt), encoding="utf-8")
+
+        write()
+        self.assertEqual(len(moderation.verify_candidates(maintainers(), tmp)), len(candidates))
+        for receipt, cand in zip(receipts, candidates):
+            receipt["artifact"]["sha256"] = cand["package_sha256"]
+        write()
         self.assertEqual(moderation.verify_candidates(maintainers(), tmp), [])
+        receipts[1]["artifact"]["sha256"] = "0" * 64
+        write()
+        self.assertEqual(len(moderation.verify_candidates(maintainers(), tmp)), 1)
 
 
 class NextCatalogTests(unittest.TestCase):

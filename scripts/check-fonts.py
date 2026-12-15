@@ -21,7 +21,8 @@ An approved font yields its required notices (copyright line, license file) and 
 without the font. ``generate`` writes the original fixture fonts (minimal TrueType files authored
 here, CC0-1.0); ``engine`` packs and validates the approved and blocked fixtures with the pinned
 engine to show the engine accepts the embedded font, refuses ``package-font`` without a font, and
-that the fallback archive carries no font file.
+that the fallback archive carries no font file. The engine packs font bytes without parsing them,
+so a truncated font is accepted by the engine and blocked only by this library review.
 
 Commands::
 
@@ -386,7 +387,12 @@ def engine_evidence(engine_bin: Path, work: Path) -> dict:
     manifest["assets"].append({"path": "fonts/broken.ttf", "media_type": "font/ttf", "license": "CC0-1.0"})
     manifest["settings"]["font.face"] = PACKAGE_FACE
     outcome = pack(source, manifest, "truncated-font")
-    results.append({"case": "truncated-font", **outcome, "ok": outcome["engine"] == "refused"})
+    # The engine packs font bytes without parsing them, so the library review is the only gate:
+    # it must block the truncated file (L-FONT-MALFORMED) before any package is built.
+    gate = review_font({"path": "fonts/broken.ttf", "sha256": hashlib.sha256(good[:200]).hexdigest(), "license": "CC0-1.0",
+                        "license_file": "licenses/cc0-1.0.txt"}, source)
+    results.append({"case": "truncated-font", **outcome, "library_review": gate["decision"], "library_codes": gate["codes"],
+                    "ok": gate["decision"] == "blocked" and "L-FONT-MALFORMED" in gate["codes"]})
     return {"font_engine_receipt_version": 1, "ticket": "LLEG-003", "engine": engine.identity,
             "cases_sha256": hashlib.sha256((FIXTURES / "cases.json").read_bytes()).hexdigest(),
             "results": results, "result": "pass" if all(r["ok"] for r in results) else "fail"}

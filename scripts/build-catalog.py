@@ -148,6 +148,8 @@ def check_receipt_shape(receipt: Any, where: str, lock: dict) -> None:
     pinned = {entry["target"]: entry["sha256"] for entry in lock["executables"]}
     require(pinned.get(engine.get("target")) == engine.get("executable_sha256"), "E-PIN", where,
             "built by an engine executable the lock does not pin")
+    require(engine.get("identity", "reviewed-digest") == "reviewed-digest", "E-PIN", where,
+            f"engine identity {engine.get('identity')!r}: only the reviewed executable digest is publishable")
     require(receipt["schemas"] == [{"id": e["id"], "sha256": e["sha256"]} for e in lock["schemas"]], "E-PIN", where,
             "schema pins differ from the reviewed lock")
     source = receipt["source"]

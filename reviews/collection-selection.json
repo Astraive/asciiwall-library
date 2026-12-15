@@ -1,0 +1,38 @@
+{
+  "selection_version": 1,
+  "collections": {
+    "low-power": {
+      "diversity_rationale": "No member is featured: no recipe in this collection has an approved human review yet (docs/review-policy.md).",
+      "featured": [],
+      "excluded": [
+        {
+          "id": "org.asciiwall.library.event-horizon",
+          "version": "2.0.0",
+          "reason": "Awaiting an approved human review of this exact version; draft recipes are not featured."
+        },
+        {
+          "id": "org.asciiwall.library.matrix-rain",
+          "version": "1.0.0",
+          "reason": "Awaiting an approved human review of this exact version; draft recipes are not featured."
+        }
+      ]
+    },
+    "minimal": {
+      "diversity_rationale": "No member is featured: no recipe in this collection has an approved human review yet (docs/review-policy.md).",
+      "featured": [],
+      "excluded": []
+    },
+    "reactive": {
+      "diversity_rationale": "No member is featured: no recipe in this collection has an approved human review yet (docs/review-policy.md).",
+      "featured": [],
+      "excluded": [
+        {
+          "id": "org.asciiwall.library.matrix-rain",
+          "version": "1.0.0",
+          "reason": "Awaiting an approved human review of this exact version; draft recipes are not featured."
+        }
+      ]
+    }
+  },
+  "variant_exceptions": []
+}

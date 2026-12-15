@@ -1,0 +1,316 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:asciiwall:schema:review-record:1",
+  "$comment": "Human curation, accessibility and permission review record (LCOM-002), one per package version at reviews/<slug>/<version>.json. This schema proves shape only; scripts/check-reviews.py adds the binding, reviewer and approval rules (docs/review-policy.md). Automated checks never fill a result here.",
+  "title": "AsciiWall library review record 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "review_version",
+    "package",
+    "source",
+    "status",
+    "status_reason",
+    "reviewer",
+    "reviewed_at",
+    "environment",
+    "curation",
+    "accessibility",
+    "permissions",
+    "layouts",
+    "playback",
+    "rights",
+    "variants",
+    "recipe_cases"
+  ],
+  "properties": {
+    "review_version": {
+      "const": 1
+    },
+    "package": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)+$"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "engine_receipt_sha256",
+        "engine_commit"
+      ],
+      "properties": {
+        "engine_receipt_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "engine_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "pending",
+        "approved",
+        "changes-requested",
+        "blocked"
+      ]
+    },
+    "status_reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewer": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^@[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$"
+        }
+      ]
+    },
+    "reviewed_at": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+        }
+      ]
+    },
+    "environment": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "os",
+            "hardware",
+            "host",
+            "app_build",
+            "limitations"
+          ],
+          "properties": {
+            "os": {
+              "type": "string"
+            },
+            "hardware": {
+              "type": "string"
+            },
+            "host": {
+              "type": "string"
+            },
+            "app_build": {
+              "type": "string"
+            },
+            "limitations": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "curation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "visual_quality",
+        "legibility",
+        "default_motion",
+        "attribution_plausibility",
+        "original_origin"
+      ],
+      "properties": {
+        "visual_quality": {
+          "$ref": "#/$defs/observation"
+        },
+        "legibility": {
+          "$ref": "#/$defs/observation"
+        },
+        "default_motion": {
+          "$ref": "#/$defs/observation"
+        },
+        "attribution_plausibility": {
+          "$ref": "#/$defs/observation"
+        },
+        "original_origin": {
+          "$ref": "#/$defs/observation"
+        }
+      }
+    },
+    "accessibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reduced_motion",
+        "low_power",
+        "no_flash"
+      ],
+      "properties": {
+        "reduced_motion": {
+          "$ref": "#/$defs/observation"
+        },
+        "low_power": {
+          "$ref": "#/$defs/observation"
+        },
+        "no_flash": {
+          "$ref": "#/$defs/observation"
+        }
+      }
+    },
+    "permissions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "optional_permission_explanation",
+        "observer_denied",
+        "network_off"
+      ],
+      "properties": {
+        "optional_permission_explanation": {
+          "$ref": "#/$defs/observation"
+        },
+        "observer_denied": {
+          "$ref": "#/$defs/observation"
+        },
+        "network_off": {
+          "$ref": "#/$defs/observation"
+        }
+      }
+    },
+    "layouts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "wide",
+        "portrait"
+      ],
+      "properties": {
+        "wide": {
+          "$ref": "#/$defs/observation"
+        },
+        "portrait": {
+          "$ref": "#/$defs/observation"
+        }
+      }
+    },
+    "playback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "apply_stop"
+      ],
+      "properties": {
+        "apply_stop": {
+          "$ref": "#/$defs/observation"
+        }
+      }
+    },
+    "variants": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "diversity"
+      ],
+      "properties": {
+        "diversity": {
+          "$ref": "#/$defs/observation"
+        }
+      }
+    },
+    "rights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision",
+        "notes"
+      ],
+      "properties": {
+        "decision": {
+          "enum": [
+            "pending",
+            "accepted",
+            "escalated"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "recipe_cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "case",
+          "result",
+          "notes"
+        ],
+        "properties": {
+          "case": {
+            "type": "string",
+            "minLength": 1
+          },
+          "result": {
+            "$ref": "#/$defs/result"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "result": {
+      "enum": [
+        "pending",
+        "pass",
+        "fail",
+        "unsupported",
+        "not-applicable"
+      ]
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "result",
+        "notes"
+      ],
+      "properties": {
+        "result": {
+          "$ref": "#/$defs/result"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

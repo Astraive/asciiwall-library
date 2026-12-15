@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Reproducible library package builds through the pinned engine (LIB-003).
 
-Three commands, all fail-closed:
+Four commands, all fail-closed:
 
 ``plan RECIPE_DIR [--lock PATH] [--out FILE]``
     Strictly parses the build-input descriptor ``manifest-source.json`` (never a published
@@ -14,11 +14,21 @@ Three commands, all fail-closed:
     Exits 0 only when the reviewed engine lock marks ``package pack`` and ``package validate`` as
     ``conformant``. The lock is the only authority; nothing on the command line overrides it.
 
+``kinds [--lock PATH]``
+    Prints which source kinds and media types can be built and, for each blocked one, why. ``scene``
+    and ``image`` (``image/png``, ``image/jpeg``, also as scene ``image-source`` media) are buildable;
+    ``video``, ``rendered-video`` and ``ascii-clip`` are refused (``E-SOURCE-BLOCKED``) because the
+    library has no FFmpeg video worker and the pinned engine has no conformant ``bake`` writer, and
+    original engine-generated media of those kinds cannot be produced or inspected.
+
 ``build RECIPE_DIR... --engine-bin EXE --out DIR [--cache DIR] [--fixture] [--lock PATH]``
     For each recipe: the curation gate (``check-recipe.py`` for ``wallpapers/``; fixtures only with
     ``--fixture``, receipts marked non-publishable), resolution of locked inputs
     (``resolve-assets.py``), the source plan, a staging directory holding exactly the planned files
-    plus the translated ``manifest.source.json``, two ``asciiwall package pack`` runs whose archives
+    plus the translated ``manifest.source.json``, an independent inspection of every media file in an
+    isolated decoder worker (``inspect-media.py --batch`` under ``bounded-run.py``: magic, extension,
+    PNG/JPEG structure and the engine's pixel budgets; a hang, memory blow-up or output flood kills
+    the worker and refuses the recipe), scene media references, two ``asciiwall package pack`` runs whose archives
     must be byte-identical, ``asciiwall package validate``, and an independent inspection of the
     archive (inventory, digests, closed manifest, preserved credits, no creator path, private
     setting or self-digest). The engine executable is verified against the lock's digest before it
@@ -65,6 +75,29 @@ LICENSE_REF = re.compile(r"^LicenseRef-[A-Za-z0-9.-]{1,60}$")
 SAFE_REL = re.compile(r"^[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*$")
 COMMIT = re.compile(r"^[0-9a-f]{40}$")
 CREATOR_PATH = re.compile(r"^(?:[A-Za-z]:[\\/]|\\\\|/(?:home|Users|root|tmp|var|etc|mnt|opt|private)/)")
+
+# Source kinds the library can build today, with the media types each source may carry. Every
+# media file is inspected independently before the engine runs (scripts/inspect-media.py).
+SOURCE_KINDS = {
+    "scene": ("application/json",),
+    "image": ("image/png", "image/jpeg"),
+}
+# Source kinds that are refused, with the reason. The library publishes only original,
+# engine-generated media, and it never packs media it cannot inspect.
+BLOCKED_SOURCE_KINDS = {
+    "video": "video sources (video/webm) need the restricted FFmpeg video worker to decode, inspect and "
+             "preview them; library builds have no FFmpeg and the pinned engine refuses to validate WebM "
+             "without that worker",
+    "rendered-video": "rendered-video sources are WebM written by 'bake --format video'; the pinned engine has no "
+                      "video encoder (VID-012/VID-013), 'bake' is not conformant in the lock and FFmpeg is not "
+                      "available to library builds",
+    "ascii-clip": "ascii-clip sources must be written by 'bake --format ascii-clip'; the pinned engine has no "
+                  "conformant ascii-clip writer ('bake' is not conformant in the lock, LQA-002)",
+}
+# Scene nodes that reference media, with the media types they may reference.
+SCENE_MEDIA_NODES = {"image-source": ("image/png", "image/jpeg")}
+BLOCKED_SCENE_NODES = {"video-source": BLOCKED_SOURCE_KINDS["video"]}
+MAX_SCENE_BYTES = 1024 * 1024
 
 
 class Finding(tuple):
@@ -197,6 +230,41 @@ def check_descriptor(desc: object, findings: list[Finding]) -> None:
             findings.append(Finding("E-SCHEMA", f"{where}.{role}", "must reference a path"))
         elif entry["path"] not in asset_paths:
             findings.append(Finding("E-SCHEMA", f"{where}.{role}", f"path {entry['path']!r} must also be a declared asset"))
+    check_media_policy(desc, findings)
+
+
+def check_media_policy(desc: dict, findings: list[Finding]) -> None:
+    """Source kind and declared media types, before any byte is read: blocked kinds and uninspectable
+    media are refused, the source's media type must suit its kind and every extension must match."""
+    media = _load_script("inspect-media.py")
+    where = "manifest-source"
+    types = {asset["path"]: asset.get("media_type") for asset in desc["assets"]
+             if isinstance(asset, dict) and isinstance(asset.get("path"), str)}
+    for index, asset in enumerate(desc["assets"]):
+        if not isinstance(asset, dict) or not isinstance(asset.get("media_type"), str) or not isinstance(asset.get("path"), str):
+            continue
+        at = f"{where}.assets[{index}]"
+        media_type = asset["media_type"]
+        if media_type in media.UNINSPECTABLE:
+            findings.append(Finding("E-MEDIA-BLOCKED", at, media.UNINSPECTABLE[media_type]))
+        elif media_type not in media.MEDIA_EXTENSIONS:
+            findings.append(Finding("E-MEDIA-TYPE", at, f"media type {media_type!r} is not permitted by package policy"))
+        elif asset["path"].rsplit(".", 1)[-1] not in media.MEDIA_EXTENSIONS[media_type]:
+            findings.append(Finding("E-MEDIA-TYPE", at, f"extension does not match {media_type}"))
+    source = desc.get("source")
+    kind = source.get("kind") if isinstance(source, dict) else None
+    if kind in BLOCKED_SOURCE_KINDS:
+        findings.append(Finding("E-SOURCE-BLOCKED", f"{where}.source", f"{kind}: {BLOCKED_SOURCE_KINDS[kind]}"))
+    elif kind not in SOURCE_KINDS:
+        findings.append(Finding("E-SCHEMA", f"{where}.source.kind", f"unknown source kind {kind!r}"))
+    elif isinstance(source.get("path"), str) and source["path"] in types:
+        if types[source["path"]] not in SOURCE_KINDS[kind]:
+            findings.append(Finding("E-MEDIA-TYPE", f"{where}.source",
+                                    f"a {kind} source must be {' or '.join(SOURCE_KINDS[kind])}, not {types[source['path']]!r}"))
+    for role in ("preview", "fallback"):
+        entry = desc.get(role)
+        if isinstance(entry, dict) and types.get(entry.get("path")) not in (None, "image/png", "image/jpeg"):
+            findings.append(Finding("E-MEDIA-TYPE", f"{where}.{role}", "previews and fallbacks must be still images"))
 
 
 def declared_paths(desc: dict) -> list[str]:
@@ -300,6 +368,10 @@ WALLPAPERS = ROOT / "wallpapers"
 ENGINE_TIMEOUT_SECONDS = 600
 ENGINE_OUTPUT_LIMIT = 1024 * 1024
 ENGINE_MEMORY_LIMIT = 2 * 1024 * 1024 * 1024
+# The media decoder never runs in the build controller: it is an isolated, bounded worker.
+MEDIA_TIMEOUT_SECONDS = 300
+MEDIA_OUTPUT_LIMIT = 4 * 1024 * 1024
+MEDIA_MEMORY_LIMIT = 1024 * 1024 * 1024
 MAX_ARCHIVE_BYTES = MAX_PACKAGE_BYTES + 16 * 1024 * 1024
 MAX_MANIFEST_BYTES = 1024 * 1024
 PREVIEW_ROLES = (("preview", "preview.png"), ("preview-portrait", "preview-portrait.png"), ("fallback", "fallback.png"))
@@ -331,7 +403,15 @@ def sha256_file(path: Path) -> tuple[str, int]:
 
 
 class Engine:
-    """The pinned packer, verified by digest before its first start; every run is bounded."""
+    """The pinned packer, verified by digest before its first start; every run is bounded.
+
+    ``identity_kind`` is ``reviewed-digest`` when the executable equals the lock's reviewed digest, the
+    only identity whose receipts can enter a catalog. :meth:`source_built` accepts ``source-build``: an
+    executable compiled in the same isolated CI job from a clean checkout at the pinned commit whose
+    bytes differ from the reviewed build only through the host linker. Its receipts record the actual
+    digest and identity, and ``build-catalog.py`` refuses them (``E-PIN``)."""
+
+    identity_kind = "reviewed-digest"
 
     def __init__(self, binary: Path, lock: dict, target: str) -> None:
         verify_engine = _load_script("verify-engine.py")
@@ -341,12 +421,30 @@ class Engine:
             raise BuildRefused([Finding("E-ENGINE", binary.name, str(exc))]) from exc
         self.binary, self.lock, self.target = binary, lock, target
 
+    @classmethod
+    def source_built(cls, binary: Path, lock: dict, target: str, checkout: Path) -> "Engine":
+        build_engine = _load_script("build-engine.py")
+        try:
+            build_engine.check_checkout(lock, checkout)
+        except (build_engine.BuildError, build_engine.verify_engine.PinError) as exc:
+            raise BuildRefused([Finding("E-ENGINE", checkout.name, str(exc))]) from exc
+        if binary.is_symlink() or not binary.is_file():
+            raise BuildRefused([Finding("E-ENGINE", binary.name, "engine executable is not a regular file")])
+        engine = cls.__new__(cls)
+        digest, size = sha256_file(binary)
+        engine.identity = {"target": target, "binary": binary.name, "sha256": digest, "size": size}
+        engine.binary, engine.lock, engine.target = binary, lock, target
+        engine.identity_kind = "source-build"
+        return engine
+
+    def command(self, args: tuple[str, ...]) -> list[str]:
+        return [str(self.binary), "--json", "--no-color", *args]
+
     def run(self, *args: str) -> dict:
         bounded = _load_script("bounded-run.py")
-        env = {name: os.environ[name] for name in ("SYSTEMROOT", "WINDIR", "PATH", "TEMP", "TMP") if name in os.environ}
         try:
-            result = bounded.run([str(self.binary), "--json", "--no-color", *args], timeout=ENGINE_TIMEOUT_SECONDS,
-                                 max_output=ENGINE_OUTPUT_LIMIT, max_memory=ENGINE_MEMORY_LIMIT, env=env)
+            result = bounded.run(self.command(args), timeout=ENGINE_TIMEOUT_SECONDS,
+                                 max_output=ENGINE_OUTPUT_LIMIT, max_memory=ENGINE_MEMORY_LIMIT, env=child_env())
         except bounded.BoundedError as exc:
             raise BuildRefused([Finding("E-ENGINE-RUN", " ".join(args[:2]), str(exc))]) from exc
         try:
@@ -363,6 +461,47 @@ class Engine:
 
     def validate(self, archive: Path) -> dict:
         return self.run("package", "validate", str(archive))
+
+
+def child_env() -> dict[str, str]:
+    """The only environment a bounded child sees: enough to start, nothing a contribution could steer."""
+    return {name: os.environ[name] for name in ("SYSTEMROOT", "WINDIR", "PATH", "TEMP", "TMP") if name in os.environ}
+
+
+def media_inspector() -> list[str]:
+    """The isolated decoder worker: this interpreter in isolated mode (no site, no user paths, no
+    ``PYTHON*`` variables) running ``inspect-media.py --batch``."""
+    return [sys.executable, "-I", "-S", str(ROOT / "scripts" / "inspect-media.py"), "--batch"]
+
+
+def inspect_media_isolated(files: list[tuple[str, str, Path]], where: str) -> list[dict]:
+    """Decodes ``(name, media_type, path)`` files in one bounded worker (wall-clock, memory and output
+    ceilings; the whole process tree is killed on any breach). A breach, crash or malformed reply is a
+    refusal of the whole recipe (``E-MEDIA-TIMEOUT``/``-MEMORY``/``-OUTPUT``/``-WORKER``); it is never
+    retried in-process. Returns one result per file, in order."""
+    if not files:
+        return []
+    bounded = _load_script("bounded-run.py")
+    request = json.dumps({"files": [{"name": name, "media_type": media_type, "path": str(path)}
+                                    for name, media_type, path in files]}).encode("utf-8")
+    try:
+        result = bounded.run(media_inspector(), timeout=MEDIA_TIMEOUT_SECONDS, max_output=MEDIA_OUTPUT_LIMIT,
+                             max_memory=MEDIA_MEMORY_LIMIT, env=child_env(), stdin=request)
+    except bounded.BoundedError as exc:
+        code = {"E-TIMEOUT": "E-MEDIA-TIMEOUT", "E-MEMORY": "E-MEDIA-MEMORY", "E-OUTPUT": "E-MEDIA-OUTPUT"}.get(
+            exc.code, "E-MEDIA-WORKER")
+        raise BuildRefused([Finding(code, where, f"isolated media inspection was terminated: {exc}")]) from exc
+    try:
+        reply = json.loads(result.stdout.decode("utf-8")) if result.returncode == 0 else None
+    except (UnicodeError, ValueError):
+        reply = None
+    results = reply.get("results") if isinstance(reply, dict) else None
+    if (not isinstance(results, list) or len(results) != len(files)
+            or any(not isinstance(item, dict) or item.get("name") != name for item, (name, _, _) in zip(results, files))):
+        detail = result.stderr.decode("utf-8", "replace").strip()[-400:]
+        raise BuildRefused([Finding("E-MEDIA-WORKER", where, f"media worker exited {result.returncode} without a "
+                                    f"complete reply{': ' + detail if detail else ''}")])
+    return results
 
 
 def git_source(recipe: Path) -> dict[str, object]:
@@ -536,11 +675,97 @@ def inspect_archive(archive: Path, plan: dict, desc: dict, recipe: Path) -> dict
             "private_settings": 0, "self_digest": False}
 
 
-def png_size(path: Path) -> tuple[int, int]:
-    head = path.read_bytes()[:24]
-    if head[:8] != b"\x89PNG\r\n\x1a\n" or head[12:16] != b"IHDR":
-        raise BuildRefused([Finding("E-PREVIEW", path.name, "static preview is not a PNG")])
-    return int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big")
+def inspect_inputs(recipe: Path, plan: dict, desc: dict, resolved: dict[str, Path]) -> dict[str, object]:
+    """Independent, bounded inspection of every planned file before the engine is started: magic and
+    extension agree with the declared media type, every PNG and JPEG is structurally decoded under the
+    engine's pixel and canvas budgets, and scene media nodes reference declared still images. The
+    decoding happens in an isolated bounded worker, which must report the planned digest of every
+    file it inspected."""
+    types = {asset["path"]: asset["media_type"] for asset in desc["assets"]}
+    findings: list[Finding] = []
+    images: list[dict[str, object]] = []
+    contents: dict[str, bytes] = {}
+    requested: list[tuple[str, str, Path]] = []
+    for entry in plan["files"]:
+        rel = entry["path"]
+        origin = recipe / rel if (recipe / rel).is_file() else resolved[rel]
+        data = read_regular_file(origin, MAX_FILE_BYTES, f"file {rel}")
+        if hashlib.sha256(data).hexdigest() != entry["sha256"]:
+            findings.append(Finding("E-STAGING", rel, "file changed between planning and inspection"))
+            continue
+        requested.append((rel, types.get(rel, "text/plain"), origin))
+        if rel == desc["source"]["path"]:
+            contents[rel] = data
+    if findings:
+        raise BuildRefused(findings)
+    planned = {entry["path"]: (entry["sha256"], entry["size"]) for entry in plan["files"]}
+    for result in inspect_media_isolated(requested, desc["id"]):
+        rel = result["name"]
+        error = result.get("error")
+        if isinstance(error, dict):
+            findings.append(Finding(str(error.get("code")), rel, str(error.get("message"))))
+        elif (result.get("sha256"), result.get("size")) != planned[rel]:
+            findings.append(Finding("E-STAGING", rel, "the media worker inspected bytes other than the planned file"))
+        elif result.get("report") is not None:
+            images.append({"path": rel, "media_type": types[rel], **result["report"]})
+    if findings:
+        raise BuildRefused(findings)
+    kind = desc["source"]["kind"]
+    scene_media: list[dict[str, str]] = []
+    if kind == "scene":
+        scene_media = check_scene_media(contents[desc["source"]["path"]], types)
+    return {"source_kind": kind, "source_media_type": types[desc["source"]["path"]],
+            "images": sorted(images, key=lambda item: item["path"]), "scene_media": scene_media}
+
+
+def check_scene_media(raw: bytes, types: dict[str, str]) -> list[dict[str, str]]:
+    """Every media node in the scene graph names a declared asset of a buildable media type."""
+    if len(raw) > MAX_SCENE_BYTES:
+        raise BuildRefused([Finding("E-BUDGET", "scene", f"scene exceeds {MAX_SCENE_BYTES} bytes")])
+    scene = strict_json(raw, "scene")
+    nodes = scene.get("nodes") if isinstance(scene, dict) else None
+    if not isinstance(nodes, list):
+        raise BuildRefused([Finding("E-SCENE-MEDIA", "scene", "scene must hold a nodes list")])
+    findings: list[Finding] = []
+    references: list[dict[str, str]] = []
+    for index, node in enumerate(nodes):
+        if not isinstance(node, dict):
+            continue
+        kind, at = node.get("kind"), f"scene.nodes[{index}]"
+        if kind in BLOCKED_SCENE_NODES:
+            findings.append(Finding("E-SOURCE-BLOCKED", at, f"{kind}: {BLOCKED_SCENE_NODES[kind]}"))
+        elif kind in SCENE_MEDIA_NODES:
+            path = (node.get("params") or {}).get("path") if isinstance(node.get("params"), dict) else None
+            if not isinstance(path, str) or path not in types:
+                findings.append(Finding("E-SCENE-MEDIA", at, f"{kind} must reference a declared asset"))
+            elif types[path] not in SCENE_MEDIA_NODES[kind]:
+                findings.append(Finding("E-SCENE-MEDIA", at, f"{kind} cannot reference {types[path]}"))
+            else:
+                references.append({"node": str(node.get("id")), "kind": kind, "path": path, "media_type": types[path]})
+    if findings:
+        raise BuildRefused(findings)
+    return sorted(references, key=lambda item: (item["node"], item["path"]))
+
+
+def inspect_preview(path: Path, role: str, recipe: Path) -> tuple[int, int]:
+    """A static preview is a still PNG that decodes under the budgets and, for curated recipes, has
+    exactly the dimensions the engine render receipt recorded. A failed preview fails the set."""
+    try:
+        [result] = inspect_media_isolated([(path.name, "image/png", path)], role)
+    except BuildRefused as exc:
+        raise BuildRefused([Finding("E-PREVIEW", role, f"static preview failed inspection: {exc}")]) from exc
+    error, report = result.get("error"), result.get("report")
+    if isinstance(error, dict) or not isinstance(report, dict):
+        detail = f"[{error.get('code')}] {error.get('message')}" if isinstance(error, dict) else "no image report"
+        raise BuildRefused([Finding("E-PREVIEW", role, f"static preview failed inspection: {detail}")])
+    receipt_path = recipe / "engine-receipt.json"
+    if receipt_path.is_file():
+        receipt = strict_json(read_regular_file(receipt_path, MAX_DESCRIPTOR_BYTES, receipt_path.name), receipt_path.name)
+        recorded = [item for item in (receipt.get("previews") or []) if isinstance(item, dict) and item.get("path") == path.name]
+        if recorded and (recorded[0].get("width"), recorded[0].get("height")) != (report["width"], report["height"]):
+            raise BuildRefused([Finding("E-PREVIEW", role, f"{report['width']}x{report['height']} differs from the engine "
+                                        f"render receipt's {recorded[0].get('width')}x{recorded[0].get('height')}")])
+    return report["width"], report["height"]
 
 
 def schema_pins(lock: dict, desc: dict) -> list[dict[str, str]]:
@@ -555,6 +780,7 @@ def build_one(recipe: Path, engine: Engine, work: Path, cache: Path, allow_fixtu
     scratch = work / ".scratch" / f"{slug}-{desc['version'] if isinstance(desc, dict) else 'unknown'}"
     resolved, resolution = resolve_inputs(recipe, scratch / "resolved", cache)
     plan = build_plan(recipe, resolved)
+    media = inspect_inputs(recipe, plan, desc, resolved)
     source = scratch / "source"
     stage_source(recipe, plan, desc, resolved, source)
     stem = f"{slug}-{desc['version']}"
@@ -582,7 +808,7 @@ def build_one(recipe: Path, engine: Engine, work: Path, cache: Path, allow_fixtu
         rel = f"previews/{stem}-{role}.png"
         (work / "previews").mkdir(parents=True, exist_ok=True)
         shutil.copyfile(path, work / rel)
-        width, height = png_size(work / rel)
+        width, height = inspect_preview(work / rel, role, recipe)
         digest, size = sha256_file(work / rel)
         previews.append({"role": role, "path": rel, "sha256": digest, "size": size, "width": width, "height": height})
     if not any(item["role"] == "preview" for item in previews):
@@ -607,7 +833,8 @@ def build_one(recipe: Path, engine: Engine, work: Path, cache: Path, allow_fixtu
         "engine": {"repository": lock["engine"]["repository"], "commit": lock["engine"]["commit"],
                    "version": lock["engine"]["version"], "toolchain": lock["engine"]["toolchain"],
                    "target": engine.target, "executable_sha256": engine.identity["sha256"],
-                   "executable_size": engine.identity["size"], "lock_sha256": lock["_sha256"]},
+                   "executable_size": engine.identity["size"], "identity": engine.identity_kind,
+                   "lock_sha256": lock["_sha256"]},
         "schemas": schema_pins(lock, desc),
         "source": dict(git_source(recipe), descriptor_sha256=plan["descriptor_sha256"], inputs_sha256=inputs),
         "provenance": {"rights_ledger_sha256": optional_digest("rights.json"),
@@ -617,7 +844,7 @@ def build_one(recipe: Path, engine: Engine, work: Path, cache: Path, allow_fixtu
                                            for a in resolution["assets"]]},
         "validation": {"curation": curation, "builds": 2, "deterministic": True,
                        "engine_validate": {key: validation.get(key) for key in ("valid", "network", "entries", "assets")},
-                       "independent": independent},
+                       "independent": independent, "media": media},
     }
     receipt_rel = f"receipts/{stem}.json"
     (work / "receipts").mkdir(parents=True, exist_ok=True)
@@ -650,7 +877,9 @@ def build_release(recipes: list[Path], out: Path, engine: Engine, *, cache: Path
         shutil.rmtree(work, ignore_errors=True)
 
 
-def open_engine(binary: Path, lock_path: Path) -> Engine:
+def open_engine(binary: Path, lock_path: Path, source_checkout: Path | None = None) -> Engine:
+    """The reviewed engine; with ``source_checkout``, an engine built from that clean pinned checkout in
+    this job (``source-build`` identity, never publishable)."""
     verify_engine = _load_script("verify-engine.py")
     try:
         lock = verify_engine.load_lock(lock_path)
@@ -659,6 +888,8 @@ def open_engine(binary: Path, lock_path: Path) -> Engine:
     findings = gate_findings(lock)
     if findings:
         raise BuildRefused(findings)
+    if source_checkout is not None:
+        return Engine.source_built(binary, lock, verify_engine.host_target(), source_checkout)
     return Engine(binary, lock, verify_engine.host_target())
 
 
@@ -691,6 +922,24 @@ def gate_findings(lock: dict[str, object]) -> list[Finding]:
     return findings
 
 
+def source_kind_matrix(lock: dict[str, object]) -> dict[str, object]:
+    """The truthful build capability of every manifest source kind under the reviewed lock."""
+    media = _load_script("inspect-media.py")
+    statuses = {entry.get("command"): entry.get("status") for entry in lock.get("interfaces", []) if isinstance(entry, dict)}
+    packer = "open" if not gate_findings(lock) else "closed"
+    kinds: dict[str, object] = {}
+    for kind, types in SOURCE_KINDS.items():
+        kinds[kind] = {"status": "buildable" if packer == "open" else "blocked", "media_types": list(types)}
+        if packer != "open":
+            kinds[kind]["reason"] = "the pinned packer is not conformant in the lock"
+    for kind, reason in BLOCKED_SOURCE_KINDS.items():
+        kinds[kind] = {"status": "blocked", "reason": reason}
+    return {"packer_gate": packer, "interfaces": dict(sorted(statuses.items())), "source_kinds": kinds,
+            "scene_media_nodes": {**{k: {"status": "buildable", "media_types": list(v)} for k, v in SCENE_MEDIA_NODES.items()},
+                                  **{k: {"status": "blocked", "reason": v} for k, v in BLOCKED_SCENE_NODES.items()}},
+            "uninspectable_media": dict(sorted(media.UNINSPECTABLE.items()))}
+
+
 def format_json(value: object) -> str:
     return json.dumps(value, indent=2, sort_keys=True, ensure_ascii=True) + "\n"
 
@@ -704,6 +953,8 @@ def main(argv: list[str] | None = None) -> int:
     plan.add_argument("--out", type=Path)
     gate = commands.add_parser("gate", help="exit 0 only when the pinned packer is conformant")
     gate.add_argument("--lock", type=Path, default=LOCK_PATH)
+    kinds = commands.add_parser("kinds", help="print which source kinds and media types can be built, and why not")
+    kinds.add_argument("--lock", type=Path, default=LOCK_PATH)
     build = commands.add_parser("build", help="pack, verify and receipt recipes through the pinned engine")
     build.add_argument("recipes", type=Path, nargs="+")
     build.add_argument("--engine-bin", type=Path, required=True, help="the reviewed engine executable")
@@ -719,6 +970,9 @@ def main(argv: list[str] | None = None) -> int:
             for receipt in receipts:
                 print(f"PASS: {receipt['artifact']['path']} sha256={receipt['artifact']['sha256']} "
                       f"size={receipt['artifact']['size']} (two identical packs, engine-valid, independently verified)")
+            return 0
+        if args.command == "kinds":
+            sys.stdout.write(format_json(source_kind_matrix(load_lock(args.lock))))
             return 0
         if args.command == "gate":
             findings = gate_findings(load_lock(args.lock))

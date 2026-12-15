@@ -147,13 +147,13 @@
       "name": "scene-baseline",
       "note": "A scene 1.0 package is importable and live on every named pin and profile.",
       "expect": {
-        "reviewed-0.1.0-4ab44860/conformance-full": {
+        "reviewed-0.1.0-01c4030c/conformance-full": {
           "stored": "valid",
           "activation": "live",
           "reasons": [],
           "scene_valid": true
         },
-        "reviewed-0.1.0-4ab44860/windows-default": {
+        "reviewed-0.1.0-01c4030c/windows-default": {
           "stored": "valid",
           "activation": "live",
           "reasons": []
@@ -182,7 +182,7 @@
       },
       "note": "Event Horizon v2 needs scene 1.2 and its extension feature; both pins and the live desktop run it.",
       "expect": {
-        "reviewed-0.1.0-4ab44860/windows-default": {
+        "reviewed-0.1.0-01c4030c/windows-default": {
           "stored": "valid",
           "activation": "live",
           "reasons": []
@@ -199,7 +199,7 @@
       "scene": "event-horizon-v2",
       "note": "The extension node implies its feature even when the manifest omits it; a host without it reports feature-unknown.",
       "expect": {
-        "reviewed-0.1.0-4ab44860/windows-default": {
+        "reviewed-0.1.0-01c4030c/windows-default": {
           "stored": "valid",
           "activation": "live",
           "reasons": []
@@ -211,7 +211,7 @@
       "scene": "scene-1.4",
       "note": "Scene 1.4 is syntactically rejected by the reviewed pin's validator but accepted by the candidate: the package stays importable metadata and is blocked, never activated.",
       "expect": {
-        "reviewed-0.1.0-4ab44860/conformance-full": {
+        "reviewed-0.1.0-01c4030c/conformance-full": {
           "scene_valid": false,
           "stored": "valid",
           "activation": "blocked",
@@ -239,7 +239,7 @@
       "note": "A scene version newer than every pin is unsupported everywhere; consented static fallback stays available.",
       "fallback_validated": true,
       "expect": {
-        "reviewed-0.1.0-4ab44860/windows-default": {
+        "reviewed-0.1.0-01c4030c/windows-default": {
           "scene_valid": false,
           "activation": "blocked",
           "reasons": [
@@ -266,7 +266,7 @@
       },
       "note": "A package needing a newer application is blocked with engine-too-old.",
       "expect": {
-        "reviewed-0.1.0-4ab44860/conformance-full": {
+        "reviewed-0.1.0-01c4030c/conformance-full": {
           "stored": "valid",
           "activation": "blocked",
           "reasons": [
@@ -288,7 +288,7 @@
       },
       "note": "0.1.0-rc.1 has lower precedence than 0.1.0, so 0.1.0 satisfies it.",
       "expect": {
-        "reviewed-0.1.0-4ab44860/windows-default": {
+        "reviewed-0.1.0-01c4030c/windows-default": {
           "stored": "valid",
           "activation": "live",
           "reasons": []
@@ -302,7 +302,7 @@
       },
       "note": "0.1.1-alpha.1 is newer than 0.1.0 despite the prerelease tag.",
       "expect": {
-        "reviewed-0.1.0-4ab44860/windows-default": {
+        "reviewed-0.1.0-01c4030c/windows-default": {
           "activation": "blocked",
           "reasons": [
             "engine-too-old"
@@ -317,7 +317,7 @@
       },
       "note": "Build metadata never affects precedence.",
       "expect": {
-        "reviewed-0.1.0-4ab44860/windows-default": {
+        "reviewed-0.1.0-01c4030c/windows-default": {
           "stored": "valid",
           "activation": "live",
           "reasons": []
@@ -331,7 +331,7 @@
       },
       "note": "A malformed engine minimum is its own reason, never a pass.",
       "expect": {
-        "reviewed-0.1.0-4ab44860/windows-default": {
+        "reviewed-0.1.0-01c4030c/windows-default": {
           "activation": "blocked",
           "reasons": [
             "engine-version-invalid"
@@ -349,7 +349,7 @@
       },
       "note": "A later-capability feature no pin defines blocks activation on every profile, including the conformance host.",
       "expect": {
-        "reviewed-0.1.0-4ab44860/conformance-full": {
+        "reviewed-0.1.0-01c4030c/conformance-full": {
           "stored": "valid",
           "activation": "blocked",
           "reasons": [
@@ -375,7 +375,7 @@
       "scene": null,
       "note": "Image packages are live where image decode is built and refused by the scene-only live desktop.",
       "expect": {
-        "reviewed-0.1.0-4ab44860/windows-default": {
+        "reviewed-0.1.0-01c4030c/windows-default": {
           "stored": "valid",
           "activation": "live",
           "reasons": [],
@@ -402,12 +402,12 @@
       "fallback_validated": true,
       "note": "The default build has no video decoder: syntactically valid, importable, blocked with codec-disabled; the static fallback needs explicit consent.",
       "expect": {
-        "reviewed-0.1.0-4ab44860/conformance-full": {
+        "reviewed-0.1.0-01c4030c/conformance-full": {
           "stored": "valid",
           "activation": "live",
           "reasons": []
         },
-        "reviewed-0.1.0-4ab44860/windows-default": {
+        "reviewed-0.1.0-01c4030c/windows-default": {
           "stored": "valid",
           "activation": "blocked",
           "reasons": [
@@ -437,7 +437,7 @@
       "scene": null,
       "note": "Baked video needs the same decoder; without a validated fallback nothing is offered.",
       "expect": {
-        "reviewed-0.1.0-4ab44860/windows-default": {
+        "reviewed-0.1.0-01c4030c/windows-default": {
           "activation": "blocked",
           "reasons": [
             "codec-disabled"
@@ -461,7 +461,7 @@
       "clip_binary_version": "1.0",
       "note": "The draft defines no clip binary version on either pin: the clip parser is never invoked and static export is unsafe.",
       "expect": {
-        "reviewed-0.1.0-4ab44860/conformance-full": {
+        "reviewed-0.1.0-01c4030c/conformance-full": {
           "stored": "valid",
           "activation": "blocked",
           "reasons": [
@@ -487,7 +487,7 @@
       "fallback_validated": true,
       "note": "A newer package format is kept as metadata only: never parsed further, never activated, and its fallback is not offered.",
       "expect": {
-        "reviewed-0.1.0-4ab44860/conformance-full": {
+        "reviewed-0.1.0-01c4030c/conformance-full": {
           "stored": "metadata-only",
           "activation": "blocked",
           "reasons": [
@@ -517,14 +517,14 @@
       },
       "note": "A denied optional observer passes through: the base scene stays live and no observation is claimed.",
       "expect": {
-        "reviewed-0.1.0-4ab44860/windows-observers-denied": {
+        "reviewed-0.1.0-01c4030c/windows-observers-denied": {
           "activation": "live",
           "reasons": [],
           "notes": [
             "optional-effect-pass-through"
           ]
         },
-        "reviewed-0.1.0-4ab44860/windows-default": {
+        "reviewed-0.1.0-01c4030c/windows-default": {
           "activation": "live",
           "notes": []
         },
@@ -549,7 +549,7 @@
       "fallback_validated": true,
       "note": "A required observer that is denied blocks activation; the limited host previews only missing interaction, not window feeds.",
       "expect": {
-        "reviewed-0.1.0-4ab44860/windows-observers-denied": {
+        "reviewed-0.1.0-01c4030c/windows-observers-denied": {
           "activation": "blocked",
           "reasons": [
             "capability-required-unavailable"
@@ -559,13 +559,13 @@
             "given": "show-static"
           }
         },
-        "reviewed-0.1.0-4ab44860/limited-preview": {
+        "reviewed-0.1.0-01c4030c/limited-preview": {
           "activation": "blocked",
           "reasons": [
             "capability-required-unavailable"
           ]
         },
-        "reviewed-0.1.0-4ab44860/windows-default": {
+        "reviewed-0.1.0-01c4030c/windows-default": {
           "stored": "valid",
           "activation": "live",
           "reasons": []
@@ -584,13 +584,13 @@
       },
       "note": "Missing required interaction on a limited host is preview-only: never Apply.",
       "expect": {
-        "reviewed-0.1.0-4ab44860/limited-preview": {
+        "reviewed-0.1.0-01c4030c/limited-preview": {
           "activation": "preview-only",
           "reasons": [
             "capability-required-unavailable"
           ]
         },
-        "reviewed-0.1.0-4ab44860/windows-observers-denied": {
+        "reviewed-0.1.0-01c4030c/windows-observers-denied": {
           "activation": "blocked"
         }
       }
@@ -605,12 +605,12 @@
       },
       "note": "A package font needs a host that renders package fonts; otherwise font-unavailable.",
       "expect": {
-        "reviewed-0.1.0-4ab44860/conformance-full": {
+        "reviewed-0.1.0-01c4030c/conformance-full": {
           "stored": "valid",
           "activation": "live",
           "reasons": []
         },
-        "reviewed-0.1.0-4ab44860/windows-default": {
+        "reviewed-0.1.0-01c4030c/windows-default": {
           "activation": "blocked",
           "reasons": [
             "font-unavailable"
@@ -628,7 +628,7 @@
       },
       "note": "The built-in monospace face is available on the Windows build but not advertised by the live desktop profile.",
       "expect": {
-        "reviewed-0.1.0-4ab44860/windows-default": {
+        "reviewed-0.1.0-01c4030c/windows-default": {
           "stored": "valid",
           "activation": "live",
           "reasons": []
@@ -656,7 +656,7 @@
       },
       "note": "Declared assets above the expanded-size ceiling block activation.",
       "expect": {
-        "reviewed-0.1.0-4ab44860/conformance-full": {
+        "reviewed-0.1.0-01c4030c/conformance-full": {
           "stored": "valid",
           "activation": "blocked",
           "reasons": [
@@ -674,7 +674,7 @@
       },
       "note": "A grid request above the host ceiling is capped, not refused; the stored request is unchanged.",
       "expect": {
-        "reviewed-0.1.0-4ab44860/windows-default": {
+        "reviewed-0.1.0-01c4030c/windows-default": {
           "activation": "live",
           "notes": [
             "setting-capped"
@@ -696,7 +696,7 @@
       "fallback_validated": false,
       "note": "A fallback that was not validated as an image is never offered, even with consent.",
       "expect": {
-        "reviewed-0.1.0-4ab44860/windows-default": {
+        "reviewed-0.1.0-01c4030c/windows-default": {
           "activation": "blocked",
           "fallback": {
             "not_given": "not-offered",
@@ -726,7 +726,7 @@
       "scene": null,
       "note": "Every applicable reason is reported in the algorithm's order.",
       "expect": {
-        "reviewed-0.1.0-4ab44860/windows-observers-denied": {
+        "reviewed-0.1.0-01c4030c/windows-observers-denied": {
           "stored": "metadata-only",
           "activation": "blocked",
           "reasons": [

@@ -1,0 +1,46 @@
+{
+  "scene_version": "1.0",
+  "seed": 1101,
+  "nodes": [
+    {
+      "id": "rain",
+      "kind": "matrix-rain",
+      "params": {
+        "density": 0.25,
+        "speed": 2.0,
+        "trail_cells": 14,
+        "color": "#3ddc84ff"
+      }
+    },
+    {
+      "id": "fade",
+      "kind": "trails",
+      "params": {
+        "decay": 0.55
+      }
+    },
+    {
+      "id": "ripple",
+      "kind": "click-ripple",
+      "params": {
+        "radius_cells": 10,
+        "duration_ms": 900,
+        "strength": 1
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "rain",
+      "to": "fade",
+      "slot": 0
+    },
+    {
+      "from": "fade",
+      "to": "ripple",
+      "slot": 0
+    }
+  ],
+  "output": "ripple",
+  "controls": []
+}

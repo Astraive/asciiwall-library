@@ -24,8 +24,8 @@ Every pin records the registry its engine reports about itself (package formats,
 
 | Pin | Status | Commit | Scene versions | Notes |
 | --- | --- | --- | --- | --- |
-| `reviewed-0.1.0-4ab44860` | reviewed (equals [`schemas/engine-schema-lock.json`](../schemas/engine-schema-lock.json)) | `4ab448608423` | `1.0`–`1.2` | Event Horizon v1 and v2 extensions; no scene programs, no live desktop profile. |
-| `candidate-0.1.0-ec3a265a` | candidate (pin-upgrade rehearsal target only; never trusted for builds) | `ec3a265a2463` | `1.0`–`1.4` | Adds responsive layout (`1.3`), scene programs (`1.4`, `scene-program-v1`) and `ascii_scene::engine_host_profile`. |
+| `reviewed-0.1.0-01c4030c` | reviewed (equals [`schemas/engine-schema-lock.json`](../schemas/engine-schema-lock.json)) | `01c4030c0530` | `1.0`–`1.3` | Event Horizon v1 and v2 extensions and responsive layout (`1.3`); no scene programs. Reports `engine_host_profile` for the live desktop. |
+| `candidate-0.1.0-ec3a265a` | candidate (pin-upgrade rehearsal target only; never trusted for builds) | `ec3a265a2463` | `1.0`–`1.4` | Adds scene programs (`1.4`, `scene-program-v1`) on top of the reviewed pin's responsive layout (`1.3`) and `ascii_scene::engine_host_profile`; 17 engine commits newer. |
 
 Profiles on each pin:
 
@@ -33,7 +33,7 @@ Profiles on each pin:
 - `windows-default`: the reviewed default Windows build. `video-ffmpeg` is an opt-in Cargo feature that the lock's reproducible build does not enable, so video decoding is disabled; no host path renders a package font; `builtin-mono` is the built-in face.
 - `windows-observers-denied`: the default build after the user denied every observer feed.
 - `limited-preview`: no pointer or window feeds, with the engine's preview-only mode for missing interaction.
-- `desktop-live` (candidate only): exactly `engine_host_profile(0.1.0, HostSupport::default())`: procedural scenes only, no codecs, no fonts, no feeds.
+- `desktop-live` (both pins): exactly `engine_host_profile(0.1.0, HostSupport::default())`: procedural scenes only, no codecs, no fonts, no feeds.
 
 ## 3. States: Importable, Activatable, Fallback-Only
 
@@ -55,15 +55,26 @@ Generated from `wallpapers/*/manifest-source.json` and their scenes; `check-comp
 
 | Recipe | Version | Engine pin | Host profile | Scene at pin | Importable | Activation | Fallback-only | Reasons | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `event-horizon` | 2.0.0 | `reviewed-0.1.0-4ab44860` | `conformance-full` | scene valid | yes | live | no | - | - |
-| `event-horizon` | 2.0.0 | `reviewed-0.1.0-4ab44860` | `windows-default` | scene valid | yes | live | no | - | - |
-| `event-horizon` | 2.0.0 | `reviewed-0.1.0-4ab44860` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
-| `event-horizon` | 2.0.0 | `reviewed-0.1.0-4ab44860` | `limited-preview` | scene valid | yes | live | no | - | - |
+| `event-horizon` | 2.0.0 | `reviewed-0.1.0-01c4030c` | `conformance-full` | scene valid | yes | live | no | - | - |
+| `event-horizon` | 2.0.0 | `reviewed-0.1.0-01c4030c` | `windows-default` | scene valid | yes | live | no | - | - |
+| `event-horizon` | 2.0.0 | `reviewed-0.1.0-01c4030c` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
+| `event-horizon` | 2.0.0 | `reviewed-0.1.0-01c4030c` | `limited-preview` | scene valid | yes | live | no | - | - |
+| `event-horizon` | 2.0.0 | `reviewed-0.1.0-01c4030c` | `desktop-live` | scene valid | yes | live | no | - | - |
 | `event-horizon` | 2.0.0 | `candidate-0.1.0-ec3a265a` | `conformance-full` | scene valid | yes | live | no | - | - |
 | `event-horizon` | 2.0.0 | `candidate-0.1.0-ec3a265a` | `windows-default` | scene valid | yes | live | no | - | - |
 | `event-horizon` | 2.0.0 | `candidate-0.1.0-ec3a265a` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
 | `event-horizon` | 2.0.0 | `candidate-0.1.0-ec3a265a` | `limited-preview` | scene valid | yes | live | no | - | - |
 | `event-horizon` | 2.0.0 | `candidate-0.1.0-ec3a265a` | `desktop-live` | scene valid | yes | live | no | - | - |
+| `matrix-rain` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `conformance-full` | scene valid | yes | live | no | - | - |
+| `matrix-rain` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-default` | scene valid | yes | live | no | - | - |
+| `matrix-rain` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-observers-denied` | scene valid | yes | live | no | - | `optional-effect-pass-through` |
+| `matrix-rain` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `limited-preview` | scene valid | yes | live | no | - | `optional-effect-pass-through` |
+| `matrix-rain` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `desktop-live` | scene valid | yes | live | no | - | `optional-effect-pass-through` |
+| `matrix-rain` | 1.0.0 | `candidate-0.1.0-ec3a265a` | `conformance-full` | scene valid | yes | live | no | - | - |
+| `matrix-rain` | 1.0.0 | `candidate-0.1.0-ec3a265a` | `windows-default` | scene valid | yes | live | no | - | - |
+| `matrix-rain` | 1.0.0 | `candidate-0.1.0-ec3a265a` | `windows-observers-denied` | scene valid | yes | live | no | - | `optional-effect-pass-through` |
+| `matrix-rain` | 1.0.0 | `candidate-0.1.0-ec3a265a` | `limited-preview` | scene valid | yes | live | no | - | `optional-effect-pass-through` |
+| `matrix-rain` | 1.0.0 | `candidate-0.1.0-ec3a265a` | `desktop-live` | scene valid | yes | live | no | - | `optional-effect-pass-through` |
 
 <!-- compatibility-matrix:end -->
 
@@ -76,7 +87,7 @@ A pin upgrade is a reviewed maintenance change, never contributor-selected. Befo
 3. Rehearse against every curated candidate: build the current release at the reviewed pin, migrate each recipe that the new engine changes to a **new version** (patch for preview or metadata-only changes, minor for parameters or presets, major for a newer scene version or engine feature), build it with the candidate under a rehearsal lock, then run `python scripts/check-compatibility.py rehearse --old <reviewed release> --new <candidate release> --receipt <file>`. The rehearsal fails when any prior archive no longer matches its receipt, a migrated package does not take a strictly newer SemVer version, or an identity conflicts.
 4. Keep old immutable artifacts: earlier versions stay published and installable; new versions coexist with them.
 
-The rehearsal from the reviewed pin `4ab44860` to the candidate `ec3a265a` is recorded in [`reviews/compatibility/pin-upgrade-rehearsal-ec3a265a.json`](../reviews/compatibility/pin-upgrade-rehearsal-ec3a265a.json): `event-horizon` 2.0.0 built at the reviewed pin kept its bytes; 2.0.1 and a scene `1.3` migration to 3.0.0 built with the candidate coexist with it; the reviewed engine refused to pack the scene `1.3` recipe (`package.unsupported-scene-version`) and the matrix reports 3.0.0 as `blocked` (`scene-version-unsupported`) on every reviewed-pin profile and `live` on the candidate; rebuilding the unchanged 2.0.0 recipe with the candidate reproduced the published archive byte for byte, so the identical triple deduplicates.
+The rehearsal from the reviewed pin `01c4030c` to the candidate `ec3a265a` is recorded in [`reviews/compatibility/pin-upgrade-rehearsal-ec3a265a.json`](../reviews/compatibility/pin-upgrade-rehearsal-ec3a265a.json): `event-horizon` 2.0.0 built at the reviewed pin kept its bytes; 2.0.1 and a scene `1.4` migration to 3.0.0 built with the candidate coexist with it; the reviewed engine refused to pack the scene `1.4` recipe (`package.unsupported-scene-version`) and the matrix reports 3.0.0 as `blocked` (`scene-version-unsupported`) on every reviewed-pin profile and `live` on the candidate; rebuilding the unchanged 2.0.0 recipe with the candidate reproduced the published archive byte for byte, so the identical triple deduplicates.
 
 Migration rules:
 

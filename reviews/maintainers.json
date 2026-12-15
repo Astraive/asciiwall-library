@@ -54,7 +54,21 @@
         "AsciiWall contributors"
       ],
       "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
-      "compatibility": "live on 9/9 recorded pin profiles",
+      "compatibility": "live on 10/10 recorded pin profiles",
+      "report_route": "quality"
+    },
+    {
+      "slug": "matrix-rain",
+      "package_id": "org.asciiwall.library.matrix-rain",
+      "version": "1.0.0",
+      "package_sha256": "cb49d5228a1da37c8008f1436da0f78eeeb11b3b9ff74849eec08cbc6bfeec76",
+      "maintainer": "@NeerajCodz",
+      "review_owner": "@NeerajCodz",
+      "authors": [
+        "AsciiWall contributors"
+      ],
+      "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
+      "compatibility": "live on 10/10 recorded pin profiles",
       "report_route": "quality"
     }
   ]

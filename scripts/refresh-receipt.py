@@ -10,11 +10,15 @@ hand:
 2. it runs the engine's own validator (``cargo run --release --locked -p ascii-package --example
    validate_recipe``) on the recipe, and on a scratch copy of the recipe for each preset with that
    preset as its scene; any failure stops the run and writes nothing;
-3. it renders every preview the receipt describes with the engine example for the scene's node kind
-   (``event_horizon_preview`` for ``event-horizon`` and ``event-horizon-v2``) at the recorded
-   layout and step. A committed PNG is kept when its decoded scanlines equal the new render;
-   otherwise the engine PNG is written with its IDAT stream losslessly re-deflated at zlib level 9
-   (``--update-previews`` is required to change pixels);
+3. it renders every preview ``recipe.json`` describes (falling back to the previous receipt's
+   records) with the engine example for the scene: ``event_horizon_preview`` for scenes with an
+   ``event-horizon`` or ``event-horizon-v2`` node, otherwise ``scene_preview``, which executes the
+   whole draft-v1 graph through the engine's compiler, executor and bundled generator sources
+   with no optional feeds. A committed PNG is kept when its decoded scanlines equal the new
+   render; otherwise the engine PNG is written with its IDAT stream losslessly re-deflated at zlib
+   level 9 (``--update-previews`` is required to change pixels, and to write a new recipe's first
+   previews). Renders are staged in a scratch copy first, so a new recipe validates with its
+   previews in place, and ``rights.json`` preview digests follow the written renders;
 4. it records the SHA-256 and size of every other recipe file and writes the receipt.
 
 Nothing here downloads anything; ``cargo`` runs ``--locked`` against the pinned checkout.
@@ -39,7 +43,12 @@ PREVIEW_EXAMPLES = {
     "event-horizon": ("ascii-render", "event_horizon_preview"),
     "event-horizon-v2": ("ascii-render", "event_horizon_preview"),
 }
+# Every other scene renders through the whole-graph example (draft-v1 nodes only).
+GRAPH_PREVIEW = ("ascii-render", "scene_preview")
+GENERATOR_KINDS = ("solid", "matrix-rain", "starfield", "waves", "noise-field", "cube-wireframe")
 RUN_TIMEOUT = 3600
+NOTE = ("Draft recipe evidence only: not a packed, signed or published package. Generated from the recorded "
+        "engine commit; regenerate after any engine scene change.")
 
 
 class RefreshError(Exception):
@@ -88,18 +97,22 @@ def validate_preset(checkout: Path, recipe: Path, preset: str) -> list[str]:
         return validate(checkout, copy)
 
 
-def node_kind(scene: Path) -> str:
+def preview_example(scene: Path) -> tuple[str, str]:
+    """The engine example that renders ``scene``: a dedicated one for its model, else the graph."""
     document = json.loads(scene.read_text(encoding="utf-8"))
     kinds = {node.get("kind") for node in document.get("nodes", [])}
     for kind in sorted(kinds):
         if kind in PREVIEW_EXAMPLES:
-            return kind
-    raise RefreshError(f"{scene}: no engine preview example renders node kinds {sorted(kinds)}")
+            return PREVIEW_EXAMPLES[kind]
+    unknown = kinds - _load("check-recipe.py").SCENE_1_0_KINDS
+    if unknown:
+        raise RefreshError(f"{scene}: no engine preview example renders node kinds {sorted(unknown)}")
+    return GRAPH_PREVIEW
 
 
 def render(checkout: Path, recipe: Path, preview: dict[str, object]) -> bytes:
     scene = recipe / str(preview["scene"])
-    package, example = PREVIEW_EXAMPLES[node_kind(scene)]
+    package, example = preview_example(scene)
     with tempfile.TemporaryDirectory(prefix="asciiwall-preview-") as tmp:
         _cargo(checkout, ["run", "--quiet", "--release", "--locked", "-p", package, "--example", example, "--",
                           "--out", tmp, "--scene", str(scene), "--layout", str(preview["layout"]),
@@ -149,34 +162,106 @@ def scanline_sha256(raw: bytes) -> tuple[int, int, str]:
     return width, height, digest
 
 
+def preview_records(recipe: Path, old: dict[str, object]) -> list[dict[str, object]]:
+    """Bake parameters: ``recipe.json`` previews are authoritative; a recipe without them keeps
+    the previous receipt's records."""
+    meta_path = recipe / "recipe.json"
+    meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.is_file() else {}
+    records = meta.get("previews") if isinstance(meta, dict) else None
+    if not records:
+        records = old.get("previews", [])
+    if not records:
+        raise RefreshError(f"{recipe.name}: recipe.json describes no previews to render")
+    keys = ("path", "scene", "layout", "columns", "rows", "step", "simulation_hz")
+    return [{key: record[key] for key in keys} for record in records]
+
+
+def engine_identity(recipe: Path, old: dict[str, object]) -> dict[str, object]:
+    """Generator, scene version and feature recorded for the scene (kept from an older receipt)."""
+    previous = old.get("engine", {}) if isinstance(old.get("engine"), dict) else {}
+    scene = json.loads((recipe / "scene.json").read_text(encoding="utf-8"))
+    manifest = json.loads((recipe / "manifest-source.json").read_text(encoding="utf-8"))
+    kinds = sorted({node.get("kind") for node in scene.get("nodes", [])} & set(GENERATOR_KINDS))
+    extensions = [f for f in manifest.get("engine", {}).get("features_required", []) if f != "scene-v1"]
+    return {
+        "generator": previous.get("generator") or "draft-v1 graph: " + ", ".join(f"builtin.{k}" for k in kinds),
+        "scene_version": previous.get("scene_version") or scene.get("scene_version"),
+        "feature": previous.get("feature") or (extensions[0] if extensions else "scene-v1"),
+    }
+
+
+def preview_command(example: str, scene_rel: str, record: dict[str, object]) -> str:
+    return (f"cargo run --release -p ascii-render --example {example} -- --out <dir> --scene {scene_rel} "
+            f"--layout {record['layout']} --step {record['step']}")
+
+
+def rights_with_preview_digests(recipe: Path, writes: dict[str, bytes]) -> bytes | None:
+    """``rights.json`` with the digests of newly rendered previews, or None when unchanged.
+
+    A rendered preview's digest is generated evidence, not an author assertion, so only records
+    whose path is a preview written by this run change; every other record stays as authored."""
+    path = recipe / "rights.json"
+    if not writes or not path.is_file():
+        return None
+    ledger = json.loads(path.read_text(encoding="utf-8"))
+    changed = False
+    for record in ledger.get("assets", []) if isinstance(ledger, dict) else []:
+        if isinstance(record, dict) and record.get("path") in writes:
+            digest = _sha256(writes[record["path"]])
+            changed |= record.get("sha256") != digest
+            record["sha256"] = digest
+    return (json.dumps(ledger, indent=2) + "\n").encode("utf-8") if changed else None
+
+
 def refresh(recipe: Path, checkout: Path, update_previews: bool) -> dict[str, object]:
     conformance = _load("app-conformance.py")
     try:
         commit = conformance.check_checkout(checkout)
     except conformance.ConformanceError as exc:
         raise RefreshError(str(exc)) from None
-    old = json.loads((recipe / "engine-receipt.json").read_text(encoding="utf-8"))
+    receipt_path = recipe / "engine-receipt.json"
+    old = json.loads(receipt_path.read_text(encoding="utf-8")) if receipt_path.is_file() else {}
     relative = recipe.resolve().relative_to(ROOT).as_posix()
-    report = validate(checkout, recipe)
-    features_line = next((line for line in report if line.startswith("features ")), "")
-    declared = features_line.split("declared=", 1)[1].split(" ", 1)[0].split(",") if "declared=" in features_line else []
-    implied = features_line.split("implied=", 1)[1].split(",") if "implied=" in features_line else []
-    presets = {}
-    for preset in sorted(p.relative_to(recipe).as_posix() for p in (recipe / "presets").glob("*.json")):
-        presets[preset] = validate_preset(checkout, recipe, preset)
-    previews = []
-    for record in old.get("previews", []):
+    # Render first: a new recipe's manifest names previews that only the engine can produce, so
+    # validation runs on a scratch copy holding the renders. Nothing in the recipe changes until
+    # every render and every validation passed.
+    records = preview_records(recipe, old)
+    renders: list[tuple[dict[str, object], bytes, tuple[int, int, str]]] = []
+    writes: dict[str, bytes] = {}
+    for record in records:
         engine_png = render(checkout, recipe, record)
-        width, height, scanlines = scanline_sha256(engine_png)
+        decoded = scanline_sha256(engine_png)
         target = recipe / str(record["path"])
         committed = target.read_bytes() if target.is_file() else b""
-        keep = bool(committed) and scanline_sha256(committed)[2] == scanlines
-        if not keep:
+        if not (committed and scanline_sha256(committed)[2] == decoded[2]):
             if not update_previews:
                 raise RefreshError(f"{record['path']}: the pinned engine renders different pixels; "
                                    "rerun with --update-previews to commit the new render")
-            target.write_bytes(redeflate(engine_png))
+            writes[str(record["path"])] = redeflate(engine_png)
+        renders.append((record, engine_png, decoded))
+    rights = rights_with_preview_digests(recipe, writes)
+    with tempfile.TemporaryDirectory(prefix="asciiwall-refresh-") as tmp:
+        staged = Path(tmp) / recipe.name
+        shutil.copytree(recipe, staged, ignore=shutil.ignore_patterns("engine-receipt.json"))
+        for name, data in writes.items():
+            (staged / name).write_bytes(data)
+        if rights is not None:
+            (staged / "rights.json").write_bytes(rights)
+        report = validate(checkout, staged)
+        presets = {}
+        for preset in sorted(p.relative_to(staged).as_posix() for p in (staged / "presets").glob("*.json")):
+            presets[preset] = validate_preset(checkout, staged, preset)
+    features_line = next((line for line in report if line.startswith("features ")), "")
+    declared = features_line.split("declared=", 1)[1].split(" ", 1)[0].split(",") if "declared=" in features_line else []
+    implied = features_line.split("implied=", 1)[1].split(",") if "implied=" in features_line else []
+    for name, data in writes.items():
+        (recipe / name).write_bytes(data)
+    if rights is not None:
+        (recipe / "rights.json").write_bytes(rights)
+    previews = []
+    for record, engine_png, (width, height, scanlines) in renders:
         scene_rel = f"{relative}/{record['scene']}"
+        example = preview_example(recipe / str(record["scene"]))[1]
         previews.append({
             "path": record["path"], "scene": record["scene"], "layout": record["layout"],
             "columns": record["columns"], "rows": record["rows"], "step": record["step"],
@@ -184,7 +269,7 @@ def refresh(recipe: Path, checkout: Path, update_previews: bool) -> dict[str, ob
             "engine_png_sha256": _sha256(engine_png), "engine_png_size": len(engine_png),
             "scanline_sha256": scanlines,
             "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
-            "command": f"cargo run --release -p ascii-render --example event_horizon_preview -- --out <dir> --scene {scene_rel} --layout {record['layout']} --step {record['step']}",
+            "command": preview_command(example, scene_rel, record),
         })
     files = []
     for path in sorted(p.relative_to(recipe).as_posix() for p in recipe.rglob("*") if p.is_file()):
@@ -192,16 +277,15 @@ def refresh(recipe: Path, checkout: Path, update_previews: bool) -> dict[str, ob
             continue
         data = (recipe / path).read_bytes()
         files.append({"path": path, "sha256": _sha256(data), "size": len(data)})
+    identity = engine_identity(recipe, old)
     return {
         "receipt_version": 1,
         "kind": "draft-recipe-engine-validation",
-        "note": old.get("note"),
+        "note": old.get("note") or NOTE,
         "engine": {
             "repository": "Astraive/asciiwall",
             "commit": commit,
-            "generator": old.get("engine", {}).get("generator"),
-            "scene_version": old.get("engine", {}).get("scene_version"),
-            "feature": old.get("engine", {}).get("feature"),
+            **identity,
             "validator": f"cargo run -p ascii-package --example validate_recipe -- {relative}",
         },
         "validation": {

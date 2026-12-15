@@ -1,0 +1,20 @@
+{
+  "note": "LQA-001 adversarial CI fixtures, run by tests/test_ci_adversarial.py. Media cases feed real hostile bytes through the isolated decoder worker; worker and engine cases replace the child program with a real hostile process (hang, memory blow-up, output flood, forged reply) under scripts/bounded-run.py. Every case must refuse the whole release set and leave no package, preview, attribution or receipt in the output directory.",
+  "cases": [
+    {"name": "png-bad-crc", "stage": "media", "input": "png-bad-crc", "expect": ["E-MEDIA-MALFORMED"], "engine_runs": false},
+    {"name": "png-truncated", "stage": "media", "input": "png-truncated", "expect": ["E-MEDIA-MALFORMED"], "engine_runs": false},
+    {"name": "png-corrupt-zlib", "stage": "media", "input": "png-corrupt-zlib", "expect": ["E-MEDIA-MALFORMED"], "engine_runs": false},
+    {"name": "jpeg-truncated", "stage": "media", "input": "jpeg-truncated", "expect": ["E-MEDIA-MALFORMED"], "engine_runs": false},
+    {"name": "png-oversize-dimensions", "stage": "media", "input": "png-oversize-dimensions", "expect": ["E-MEDIA-BUDGET"], "engine_runs": false},
+    {"name": "png-zlib-bomb", "stage": "media", "input": "png-zlib-bomb", "expect": ["E-MEDIA-MALFORMED"], "engine_runs": false},
+    {"name": "decoder-timeout", "stage": "worker", "worker": "hang", "expect": ["E-MEDIA-TIMEOUT"], "engine_runs": false},
+    {"name": "decoder-memory", "stage": "worker", "worker": "allocate", "expect": ["E-MEDIA-MEMORY"], "engine_runs": false},
+    {"name": "decoder-output-flood", "stage": "worker", "worker": "flood", "expect": ["E-MEDIA-OUTPUT"], "engine_runs": false},
+    {"name": "decoder-forged-digest", "stage": "worker", "worker": "forge", "expect": ["E-STAGING"], "engine_runs": false},
+    {"name": "decoder-crash", "stage": "worker", "worker": "crash", "expect": ["E-MEDIA-WORKER"], "engine_runs": false},
+    {"name": "thumbnail-timeout", "stage": "preview", "worker": "hang", "expect": ["E-PREVIEW"], "engine_runs": true},
+    {"name": "render-timeout", "stage": "engine", "worker": "hang", "expect": ["E-ENGINE-RUN"], "detail": "E-TIMEOUT", "engine_runs": true},
+    {"name": "render-memory", "stage": "engine", "worker": "allocate", "expect": ["E-ENGINE-RUN"], "detail": "E-MEMORY", "engine_runs": true},
+    {"name": "render-output-flood", "stage": "engine", "worker": "flood", "expect": ["E-ENGINE-RUN"], "detail": "E-OUTPUT", "engine_runs": true}
+  ]
+}

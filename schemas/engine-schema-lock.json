@@ -2,7 +2,7 @@
   "lock_version": 1,
   "engine": {
     "repository": "Astraive/asciiwall",
-    "commit": "4ab448608423ba2f4a3e281c950f6f1c6847ba69",
+    "commit": "01c4030c05307b6c32e24431ea5a683930d6a72e",
     "version": "0.1.0",
     "toolchain": "1.100.0",
     "packer": {
@@ -44,8 +44,8 @@
     {
       "target": "x86_64-pc-windows-msvc",
       "binary": "asciiwall.exe",
-      "sha256": "be08ccb60d1b385ba0a3f4e11fe3282c06360d81ba121d63d9be1671f299357a",
-      "size": 16079360,
+      "sha256": "72fcb74804e10512bdd54c0bcfc67ba3b478e1e6403cae0cdf083d6e6b40d3da",
+      "size": 17391616,
       "build": {
         "command": "python scripts/build-engine.py --engine-checkout <Astraive/asciiwall at the pinned commit> --check (cargo rustc --release --locked -p asciiwall-cli --bin asciiwall -- -C link-arg=/Brepro, with RUSTFLAGS remapping the checkout, target directory, CARGO_HOME and RUSTUP_HOME prefixes)",
         "toolchain": "1.100.0",

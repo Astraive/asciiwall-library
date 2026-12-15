@@ -13,7 +13,7 @@ from _support import ROOT, load_script
 
 compat = load_script("check-compatibility.py")
 build_engine = load_script("build-engine.py")
-REVIEWED = "reviewed-0.1.0-4ab44860"
+REVIEWED = "reviewed-0.1.0-01c4030c"
 CANDIDATE = "candidate-0.1.0-ec3a265a"
 
 
@@ -77,12 +77,12 @@ class MatrixTests(unittest.TestCase):
 
     def test_profiles_cannot_claim_beyond_the_pinned_registry(self) -> None:
         doc = matrix()
-        profile(doc, REVIEWED, "windows-default")["host"]["scene_versions"] = [[1, 3]]
+        profile(doc, REVIEWED, "windows-default")["host"]["scene_versions"] = [[1, 4]]
         profile(doc, REVIEWED, "conformance-full")["host"]["features"].append("scene-program-v1")
         profile(doc, REVIEWED, "limited-preview")["host"]["budgets"]["max_total_asset_bytes"] = 1 << 40
         profile(doc, REVIEWED, "windows-observers-denied")["host"]["clip_binary_versions"] = [[1, 0]]
         errors = compat.matrix_errors(doc, lock())
-        self.assertTrue(any("claims 1.3" in e for e in errors), errors)
+        self.assertTrue(any("claims 1.4" in e for e in errors), errors)
         self.assertTrue(any("'scene-program-v1' is not a feature this engine defines" in e for e in errors), errors)
         self.assertTrue(any("expanded-size ceiling" in e for e in errors), errors)
         self.assertTrue(any("clip_binary_versions: claims 1.0" in e for e in errors), errors)

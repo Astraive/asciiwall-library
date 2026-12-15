@@ -7,7 +7,7 @@
   "procedure": [
     "python scripts/trust-root.py drill --work <scratch>/work --local-root <scratch>/local --receipt <scratch>/receipt.json --cases <scratch>/cases.json",
     "python scripts/trust-root.py check-cases <scratch>/cases.json",
-    "python scripts/app-conformance.py --engine-checkout <asciiwall at 4ab44860> --rotation <scratch>/cases.json --receipt <scratch>/app-rotation-receipt.json"
+    "python scripts/app-conformance.py --engine-checkout <asciiwall at 01c4030c> --rotation <scratch>/cases.json --receipt <scratch>/app-rotation-receipt.json"
   ],
   "key_material": "Fresh random nonproduction Ed25519 seeds generated in memory; custodian share files were written to the scratch custody folders, used for the restore and deleted at the end of the run; only public keys appear below.",
   "drill": {
@@ -449,7 +449,7 @@
     "kind": "library-app-rotation-conformance",
     "engine": {
       "repository": "Astraive/asciiwall",
-      "commit": "4ab448608423ba2f4a3e281c950f6f1c6847ba69",
+      "commit": "01c4030c05307b6c32e24431ea5a683930d6a72e",
       "crate": "ascii-library",
       "entry_points": [
         "TrustRoot::load_pinned",
@@ -463,7 +463,7 @@
     },
     "cases": 30,
     "accepted": 11,
-    "cases_sha256": "8d47abb177948ddfab9bd678caa8fa080224488ae1167ba3624e2d83226da329",
+    "cases_sha256": "3bf20f9d759df55158e58683a60c15361342eb2be37b8a46309ae0bdddbe8262",
     "results_sha256": "578f0555c27c9519e4aa4bd4cc26485ff047c229b4fcfab74813181f2312446f",
     "mismatches": [],
     "result": "pass"

@@ -3,7 +3,13 @@
   "id": "reactive",
   "kind": "reactive",
   "name": "Reactive",
-  "summary": "Wallpapers that respond to pointer or window feeds when the user allows them and run cleanly when denied. No reviewed recipe qualifies yet.",
+  "summary": "Wallpapers that respond to pointer or window feeds when the user allows them and run cleanly when denied.",
   "featured_limit": 3,
-  "members": []
+  "members": [
+    {
+      "id": "org.asciiwall.library.matrix-rain",
+      "version": "1.0.0",
+      "featured": false
+    }
+  ]
 }

@@ -1,0 +1,78 @@
+name: Pinned engine validation
+
+# LQA-001: the untrusted half of the library pipeline. Pull requests (including forks) build the
+# pinned engine from public source and pack, validate and independently inspect every recipe in
+# an isolated, unprivileged job. Nothing here can publish: the token is read-only, no secret or
+# deployment environment is referenced, checkouts drop their credentials and every engine run is
+# bounded by scripts/bounded-run.py. Publishing lives only in release.yml, which rebuilds from a
+# protected commit instead of trusting this job's status or artifacts.
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  engine-build:
+    name: Pinned engine package build
+    runs-on: windows-2025
+    timeout-minutes: 120
+    env:
+      CARGO_TERM_COLOR: never
+      CARGO_BUILD_JOBS: "4"
+      CARGO_NET_RETRY: "3"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Check out library
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: library
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Read the reviewed engine pin
+        id: pin
+        working-directory: library
+        shell: pwsh
+        run: python scripts/ci-engine.py pin >> $env:GITHUB_OUTPUT
+
+      - name: Check out the pinned engine source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Astraive/asciiwall
+          ref: ${{ steps.pin.outputs.commit }}
+          path: engine
+          persist-credentials: false
+
+      - name: Install the pinned toolchain
+        shell: pwsh
+        env:
+          TOOLCHAIN: ${{ steps.pin.outputs.toolchain }}
+        run: rustup toolchain install $env:TOOLCHAIN --profile minimal --no-self-update
+
+      - name: Build the engine reproducibly and compare it with the lock
+        id: engine
+        working-directory: library
+        shell: pwsh
+        run: python scripts/ci-engine.py build --engine-checkout ../engine --target-dir "$env:RUNNER_TEMP/engine-target" >> $env:GITHUB_OUTPUT
+
+      - name: Pack, validate and inspect every recipe through the pinned engine
+        working-directory: library
+        shell: pwsh
+        env:
+          ENGINE_BIN: ${{ steps.engine.outputs.binary }}
+          ENGINE_IDENTITY: ${{ steps.engine.outputs.identity }}
+        run: python scripts/ci-engine.py validate --engine-bin $env:ENGINE_BIN --identity $env:ENGINE_IDENTITY --engine-checkout ../engine --out "$env:RUNNER_TEMP/release"
