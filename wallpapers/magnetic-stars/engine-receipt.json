@@ -1,0 +1,165 @@
+{
+  "receipt_version": 1,
+  "kind": "draft-recipe-engine-validation",
+  "note": "Draft recipe evidence only: not a packed, signed or published package. Generated from the recorded engine commit; regenerate after any engine scene change.",
+  "engine": {
+    "repository": "Astraive/asciiwall",
+    "commit": "01c4030c05307b6c32e24431ea5a683930d6a72e",
+    "generator": "draft-v1 graph: builtin.starfield",
+    "scene_version": "1.0",
+    "feature": "scene-v1",
+    "validator": "cargo run -p ascii-package --example validate_recipe -- wallpapers/magnetic-stars"
+  },
+  "validation": {
+    "result": "pass",
+    "report": [
+      "PASS org.asciiwall.library.magnetic-stars 1.0.0",
+      "scene_version 1.0",
+      "graph_order stars,pull",
+      "features declared=scene-v1 implied=scene-v1"
+    ],
+    "features_declared": [
+      "scene-v1"
+    ],
+    "features_implied": [
+      "scene-v1"
+    ],
+    "presets": {
+      "presets/gentle.json": [
+        "PASS org.asciiwall.library.magnetic-stars 1.0.0",
+        "scene_version 1.0",
+        "graph_order stars,pull",
+        "features declared=scene-v1 implied=scene-v1"
+      ],
+      "presets/low-power.json": [
+        "PASS org.asciiwall.library.magnetic-stars 1.0.0",
+        "scene_version 1.0",
+        "graph_order stars",
+        "features declared=scene-v1 implied=scene-v1"
+      ],
+      "presets/reduced-motion.json": [
+        "PASS org.asciiwall.library.magnetic-stars 1.0.0",
+        "scene_version 1.0",
+        "graph_order stars",
+        "features declared=scene-v1 implied=scene-v1"
+      ]
+    }
+  },
+  "previews": [
+    {
+      "path": "preview.png",
+      "scene": "scene.json",
+      "layout": "wide",
+      "columns": 200,
+      "rows": 56,
+      "step": 2400,
+      "simulation_hz": 60,
+      "width": 1600,
+      "height": 896,
+      "engine_png_sha256": "a436b431150beef0802b4110592a26d713246bddb2e4ea50aafb92d586717c36",
+      "engine_png_size": 5753099,
+      "scanline_sha256": "6e93e46b96ac83616d213eff0f9f863b0e6787ef0da74506ee6864a5cfe936fa",
+      "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
+      "command": "cargo run --release -p ascii-render --example scene_preview -- --out <dir> --scene wallpapers/magnetic-stars/scene.json --layout wide --step 2400"
+    },
+    {
+      "path": "preview-portrait.png",
+      "scene": "scene.json",
+      "layout": "portrait",
+      "columns": 68,
+      "rows": 120,
+      "step": 2400,
+      "simulation_hz": 60,
+      "width": 544,
+      "height": 1920,
+      "engine_png_sha256": "2947fa93cea8d23413d2994037d57b54c6b96132b8141562d1e04ce83ffe45be",
+      "engine_png_size": 4192838,
+      "scanline_sha256": "9ed4d846f823f343a61954ea77ffb882a5919cb332ba9b00bce8c51160eef054",
+      "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
+      "command": "cargo run --release -p ascii-render --example scene_preview -- --out <dir> --scene wallpapers/magnetic-stars/scene.json --layout portrait --step 2400"
+    },
+    {
+      "path": "fallback.png",
+      "scene": "scene.json",
+      "layout": "wide",
+      "columns": 200,
+      "rows": 56,
+      "step": 3600,
+      "simulation_hz": 60,
+      "width": 1600,
+      "height": 896,
+      "engine_png_sha256": "b049e8cd7267751d059ed9c0d61993767378196539fd4989bf6171064a9a35bc",
+      "engine_png_size": 5753099,
+      "scanline_sha256": "063d122d6e72df4c512c72c3ca9776c271c84914e97960e0709fd74802b07896",
+      "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
+      "command": "cargo run --release -p ascii-render --example scene_preview -- --out <dir> --scene wallpapers/magnetic-stars/scene.json --layout wide --step 3600"
+    }
+  ],
+  "files": [
+    {
+      "path": "assets.lock.json",
+      "sha256": "d9bda3d04b1b46fa950b26dc89d427957588f74db4b180aecd7022c5288d1a56",
+      "size": 41
+    },
+    {
+      "path": "attribution.md",
+      "sha256": "bed10cda7588e78b01910db69568a92ac2adec7f3427e4fbf513b62a26e3bc1c",
+      "size": 4160
+    },
+    {
+      "path": "fallback.png",
+      "sha256": "7a4a533509de0ba2f7f592417033dde55085fb7981697c12a012da8d570e0e8d",
+      "size": 53612
+    },
+    {
+      "path": "licenses/cc0-1.0.txt",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "size": 7048
+    },
+    {
+      "path": "manifest-source.json",
+      "sha256": "448690772d49fcc672db215934eab5c28f1f7df52ca5a95f6e20349e47a9aaad",
+      "size": 1966
+    },
+    {
+      "path": "presets/gentle.json",
+      "sha256": "243b6964b678ba3f7051c9d01244060c9b659b0add3984dca4364a9c629d3fbb",
+      "size": 542
+    },
+    {
+      "path": "presets/low-power.json",
+      "sha256": "6c48f2d176cc3866220638fcb95568b131c3ca99226d8efed63ded7f181839a9",
+      "size": 298
+    },
+    {
+      "path": "presets/reduced-motion.json",
+      "sha256": "ebe78b490061b88bc76de4c9973e079c50c7a7f538e3e782456183eb35073d85",
+      "size": 298
+    },
+    {
+      "path": "preview-portrait.png",
+      "sha256": "015a91263953c94261363eeab1a8cb212db475e16c382801542a6948c6666c8a",
+      "size": 58139
+    },
+    {
+      "path": "preview.png",
+      "sha256": "43522bde1ef25f575af7ff1f1dfcd4a7d0393f57104941b51dd24b42adddb126",
+      "size": 52887
+    },
+    {
+      "path": "recipe.json",
+      "sha256": "4f002ca3b51f58b82cedbcbc9839ade5cdb59ba4cf3ff128c4ba259e30e2b439",
+      "size": 7318
+    },
+    {
+      "path": "rights.json",
+      "sha256": "76ae13c89e5ceeae7bec4ed9e6d44b3d4a76ac5a656fe1a0af947365a8836503",
+      "size": 4880
+    },
+    {
+      "path": "scene.json",
+      "sha256": "be015e0b648a677bb2223eaef3b8e8b14afc63345abfa45f38eb208de024fe3c",
+      "size": 542
+    }
+  ]
+}

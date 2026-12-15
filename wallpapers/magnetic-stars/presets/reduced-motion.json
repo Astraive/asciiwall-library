@@ -1,0 +1,19 @@
+{
+  "scene_version": "1.0",
+  "seed": 1111,
+  "nodes": [
+    {
+      "id": "stars",
+      "kind": "starfield",
+      "params": {
+        "count": 900,
+        "speed": 0.0,
+        "depth": 4.0,
+        "color": "#ffd9a8ff"
+      }
+    }
+  ],
+  "edges": [],
+  "output": "stars",
+  "controls": []
+}
