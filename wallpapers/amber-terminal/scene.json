@@ -1,0 +1,32 @@
+{
+  "scene_version": "1.0",
+  "seed": 6607,
+  "nodes": [
+    {
+      "id": "streams",
+      "kind": "matrix-rain",
+      "params": {
+        "density": 0.22,
+        "speed": 2.2,
+        "trail_cells": 12,
+        "color": "#ffb547ff"
+      }
+    },
+    {
+      "id": "fade",
+      "kind": "trails",
+      "params": {
+        "decay": 0.45
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "streams",
+      "to": "fade",
+      "slot": 0
+    }
+  ],
+  "output": "fade",
+  "controls": []
+}
