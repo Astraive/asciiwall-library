@@ -25,7 +25,7 @@ The scene is a draft-v1 graph of built-in nodes (`noise-field`, `trails`) from `
 
 ## Design
 
-Palette: one muted amber (`#e8a25a`) and, in the dusk preset, a deeper copper (`#c9744a`), both below full saturation and brightness so the haze stays a background. Compared with mist-field (a cool, neutral noise field in the same Abstract collection) Solar Haze is warm, uses a broader noise scale, and adds a `trails` node so density changes cross-fade instead of stepping; there is no strobing and nothing flashes.
+Palette: one muted amber (`#e8a25a`) and, in the dusk preset, a deeper copper (`#c9744a`), both below full saturation and brightness so the haze stays a background. Compared with mist-field (a cool grey-blue `#8790a3` noise field at scale 10 in the same Abstract collection) Solar Haze is warm, uses a different noise scale (1.6, and 1.0 in dusk), and adds a `trails` node so density changes cross-fade instead of stepping; compared with window-wake it is warm rather than sea-glass teal and has no window reaction. There is no strobing and nothing flashes.
 
 ## Reduced motion
 
