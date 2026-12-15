@@ -1,0 +1,117 @@
+{
+  "evidence_version": 1,
+  "kind": "moderation-tabletop",
+  "ticket": "LCOM-003",
+  "date": "2026-12-15",
+  "environment": "Windows 11 (10.0.26300) x86_64, Python 3.12",
+  "command": "python scripts/check-moderation.py next-catalog --previous release/catalog.json --advisories tests/catalog-fixtures/moderation/advisories --published-at 2026-12-15T00:00:00Z --expires-at 2027-01-14T00:00:00Z --out out --release release --local-root local",
+  "decisions": [
+    {
+      "advisory": "ADV-2026-0001",
+      "package": {
+        "id": "org.asciiwall.fixture.ember-drift",
+        "version": "1.0.0",
+        "sha256": "e63393036f6333192224ee4d3f189d42eb9160a29fb22c324fa32ee13f7aaaa5"
+      },
+      "classification": "unsupported",
+      "action": "de-recommend",
+      "severity": null,
+      "maintainer": "@NeerajCodz",
+      "reason": "The video source needs a decoder that the default Windows build does not ship, so it is blocked on every recorded default profile.",
+      "compatibility": [
+        "codec-disabled"
+      ],
+      "offline_limitation": "Installed copies keep working and are not revoked; an offline client learns of this advisory only at its next authenticated catalog refresh.",
+      "local_files": "untouched"
+    },
+    {
+      "advisory": "ADV-2026-0002",
+      "package": {
+        "id": "org.asciiwall.fixture.quiet-grid",
+        "version": "1.0.0",
+        "sha256": "229e1afa728b6b90da0c0b3cd9e55970d2c488c72807dc7fd90c7b3719b6a1fc"
+      },
+      "classification": "quality",
+      "action": "de-recommend",
+      "severity": null,
+      "maintainer": "@NeerajCodz",
+      "reason": "Curators found the 1.0.0 contrast too low for comfortable reading of desktop icons; 1.1.0 fixes it. This is an aesthetic decision, not a security finding.",
+      "compatibility": [],
+      "offline_limitation": "Installed copies keep working and are not revoked; an offline client learns of this advisory only at its next authenticated catalog refresh.",
+      "local_files": "untouched"
+    },
+    {
+      "advisory": "ADV-2026-0003",
+      "package": {
+        "id": "org.asciiwall.fixture.signal-noise",
+        "version": "2.0.0",
+        "sha256": "578850a4247fb465cc2676da71cbe1fd9d08d5f01d785ff88e67edabe80e35c8"
+      },
+      "classification": "compromised",
+      "action": "withdraw",
+      "severity": "critical",
+      "maintainer": "@NeerajCodz",
+      "reason": "The 2.0.0 archive with this exact SHA-256 was published from an unreviewed build and contains an undeclared entry; it is withdrawn from future catalogs.",
+      "compatibility": [],
+      "offline_limitation": "Installed copies keep working and are not revoked; an offline client learns of this advisory only at its next authenticated catalog refresh.",
+      "local_files": "untouched"
+    }
+  ],
+  "receipt": {
+    "moderation_receipt_version": 1,
+    "catalog_id": "org.asciiwall.fixture.moderation",
+    "previous": {
+      "sequence": 1,
+      "sha256": "ac0609e5fa4d0d416d1473f079ba80c5553052ca661f94dc68c6b124d697314e",
+      "entries": 5
+    },
+    "next": {
+      "sequence": 2,
+      "sha256": "7997b866da1bf7b36f032f4b34397025bf1cc3d2dca33076ef96ab34bbc43586",
+      "size": 2321,
+      "entries": 2,
+      "published_at": "2026-12-15T00:00:00Z",
+      "expires_at": "2027-01-14T00:00:00Z",
+      "sequence_status": "new"
+    },
+    "removed": [
+      {
+        "id": "org.asciiwall.fixture.ember-drift",
+        "version": "1.0.0",
+        "sha256": "e63393036f6333192224ee4d3f189d42eb9160a29fb22c324fa32ee13f7aaaa5",
+        "advisory": "ADV-2026-0001",
+        "classification": "unsupported",
+        "action": "de-recommend"
+      },
+      {
+        "id": "org.asciiwall.fixture.quiet-grid",
+        "version": "1.0.0",
+        "sha256": "229e1afa728b6b90da0c0b3cd9e55970d2c488c72807dc7fd90c7b3719b6a1fc",
+        "advisory": "ADV-2026-0002",
+        "classification": "quality",
+        "action": "de-recommend"
+      },
+      {
+        "id": "org.asciiwall.fixture.signal-noise",
+        "version": "2.0.0",
+        "sha256": "578850a4247fb465cc2676da71cbe1fd9d08d5f01d785ff88e67edabe80e35c8",
+        "advisory": "ADV-2026-0003",
+        "classification": "compromised",
+        "action": "withdraw"
+      }
+    ],
+    "advisories_not_in_catalog": [],
+    "local_files": "untouched",
+    "unchanged": {
+      "release": {
+        "files": 2,
+        "sha256": "905c7ba7b0fcb511f9c5b91e2edd42f027adc5db0abfd4a4b718354ef653066c"
+      },
+      "local": {
+        "files": 1,
+        "sha256": "ce6fe8732c60ae9de950eefd97b15f811922a217dbe24b66cbd23ee3b1483e69"
+      }
+    }
+  },
+  "result": "pass"
+}
