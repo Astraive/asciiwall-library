@@ -1,0 +1,28 @@
+{
+  "corpus_version": 1,
+  "description": "LQA-004 malformed and incompatible package corpus. scripts/conformance-run.py derives every case from a freshly built curated package (the base), runs the pinned engine's 'package validate' and an offline 'package import' into a fresh data root, and requires the recorded outcome. Windows portable path cases cover reserved device names, trailing dots, alternate data streams, drive prefixes, backslashes and case collisions. Placeholder media in these cases are negative fixtures only.",
+  "cases": [
+    {"case": "traversal", "mutation": {"op": "add-entry", "entry": "../evil.txt"}, "validate": "archive.invalid_path", "import": "archive.invalid_path"},
+    {"case": "absolute-path", "mutation": {"op": "add-entry", "entry": "/abs.txt"}, "validate": "archive.invalid_path", "import": "archive.invalid_path"},
+    {"case": "drive-prefix", "mutation": {"op": "add-entry", "entry": "C:/x.txt"}, "validate": "archive.invalid_path", "import": "archive.invalid_path"},
+    {"case": "backslash-separator", "mutation": {"op": "add-entry", "entry": "licenses\\x.txt"}, "validate": "package.inventory-mismatch", "import": "package.inventory-mismatch"},
+    {"case": "reserved-device-con", "mutation": {"op": "add-declared", "entry": "con.txt"}, "validate": "archive.invalid_path", "import": "archive.invalid_path"},
+    {"case": "reserved-device-aux", "mutation": {"op": "add-declared", "entry": "aux.png"}, "validate": "archive.invalid_path", "import": "archive.invalid_path"},
+    {"case": "trailing-dot", "mutation": {"op": "add-declared", "entry": "notes.txt."}, "validate": "archive.invalid_path", "import": "archive.invalid_path"},
+    {"case": "alternate-data-stream", "mutation": {"op": "add-declared", "entry": "notes.txt:stream"}, "validate": "archive.invalid_path", "import": "archive.invalid_path"},
+    {"case": "uppercase-name", "mutation": {"op": "add-declared", "entry": "Notes.txt"}, "validate": "archive.invalid_path", "import": "archive.invalid_path"},
+    {"case": "case-collision", "mutation": {"op": "case-collision", "entry": "a.txt"}, "validate": "archive.case_collision", "import": "archive.case_collision"},
+    {"case": "duplicate-entry", "mutation": {"op": "duplicate-entry", "entry": "manifest.json"}, "validate": "archive.duplicate_entry", "import": "archive.duplicate_entry"},
+    {"case": "undeclared-entry", "mutation": {"op": "add-entry", "entry": "extra.txt"}, "validate": "package.inventory-mismatch", "import": "package.inventory-mismatch"},
+    {"case": "digest-mismatch", "mutation": {"op": "flip-byte", "entry": "licenses/cc0-1.0.txt"}, "validate": "package.inventory-mismatch", "import": "package.inventory-mismatch"},
+    {"case": "truncated-archive", "mutation": {"op": "truncate"}, "validate": "archive.not_zip", "import": "archive.not_zip"},
+    {"case": "not-a-zip", "mutation": {"op": "not-zip"}, "validate": "archive.not_zip", "import": "archive.not_zip"},
+    {"case": "missing-manifest", "mutation": {"op": "drop-entry", "entry": "manifest.json"}, "validate": "archive.missing_manifest", "import": "archive.missing_manifest"},
+    {"case": "future-format", "mutation": {"op": "manifest", "field": "format_version", "value": "9.0"}, "validate": "package.unsupported-format", "import": "package.unsupported-format"},
+    {"case": "video-codec-unavailable", "mutation": {"op": "video-source", "kind": "video"}, "validate": "ok", "import": "import.resources"},
+    {"case": "rendered-video-codec-unavailable", "mutation": {"op": "video-source", "kind": "rendered-video"}, "validate": "ok", "import": "import.resources"},
+    {"case": "unknown-feature", "mutation": {"op": "manifest", "field": "engine.features_required", "append": "teleport-v9"}, "validate": "ok", "import": "ok-unevaluated"},
+    {"case": "future-engine", "mutation": {"op": "manifest", "field": "engine.min_version", "value": "99.0.0"}, "validate": "ok", "import": "ok-unevaluated"},
+    {"case": "deflate-control", "mutation": {"op": "deflate"}, "validate": "ok", "import": "ok-unevaluated"}
+  ]
+}

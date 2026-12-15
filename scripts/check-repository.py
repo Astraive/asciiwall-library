@@ -477,6 +477,25 @@ def check_foundation_contracts(errors: list[str]) -> list[str]:
     errors.extend(f"font review: {error}" for error in font_errors)
     notes.extend(font_notes)
     notes.extend(check_l2_curation(errors))
+    notes.extend(check_l3_release_evidence(errors))
+    return notes
+
+
+def check_l3_release_evidence(errors: list[str]) -> list[str]:
+    """L3 evidence records (LQA-004): a committed record must satisfy its honesty rules."""
+    notes: list[str] = []
+    record = ROOT / "reviews" / "gates" / "L3" / "conformance-windows.json"
+    if record.is_file():
+        try:
+            document = json.loads(record.read_text(encoding="utf-8"))
+        except ValueError as exc:
+            errors.append(f"{record.relative_to(ROOT).as_posix()}: invalid JSON ({exc})")
+            return notes
+        problems = load_script("conformance-run.py").check_record(document)
+        errors.extend(f"conformance evidence: {problem}" for problem in problems)
+        kinds = document.get("source_kinds") or {}
+        notes.append(f"LQA-004 conformance {document.get('result')} "
+                     f"({sum(1 for k in kinds.values() if k.get('status') == 'pass')}/{len(kinds)} source kinds)")
     return notes
 
 
