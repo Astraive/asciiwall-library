@@ -1,0 +1,19 @@
+{
+  "scene_version": "1.0",
+  "seed": 1101,
+  "nodes": [
+    {
+      "id": "rain",
+      "kind": "matrix-rain",
+      "params": {
+        "density": 0.5,
+        "speed": 0.0,
+        "trail_cells": 18,
+        "color": "#3ddc84ff"
+      }
+    }
+  ],
+  "edges": [],
+  "output": "rain",
+  "controls": []
+}

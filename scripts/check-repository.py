@@ -460,7 +460,22 @@ def check_foundation_contracts(errors: list[str]) -> list[str]:
     records, gate_errors = load_script("check-gate-signoff.py").signoff_errors()
     errors.extend(f"gate sign-off: {error}" for error in gate_errors)
     notes.append(f"{len(records)} gate record(s)")
+    notes.extend(check_l2_curation(errors))
     return notes
+
+
+def check_l2_curation(errors: list[str]) -> list[str]:
+    """L2 recipe curation gates: human review records (LCOM-002), identity and clone checks
+    (LQA-003) and preview/resource budgets (LQA-002). Returns summary notes."""
+    count, review_errors, pending = load_script("check-reviews.py").review_findings()
+    errors.extend(f"review records: {error}" for error in review_errors)
+    duplicate_errors, flags = load_script("check-duplicates.py").duplicate_findings(ROOT)
+    errors.extend(f"duplicates: {error}" for error in duplicate_errors)
+    budgeted, budget_errors = load_script("check-budgets.py").budget_findings(ROOT)
+    errors.extend(f"budgets: {error}" for error in budget_errors)
+    return [f"{budgeted} recipe(s) within budget",
+            f"{count} review record(s) ({len(pending)} pending a human reviewer)",
+            f"{len(flags)} near-duplicate flag(s) for curation"]
 
 
 def check_art_gate_fail_closed(files: list[Path], errors: list[str]) -> list[str]:

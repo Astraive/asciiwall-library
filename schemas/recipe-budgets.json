@@ -1,0 +1,56 @@
+{
+  "budgets_version": 1,
+  "comment": "Reviewed library budgets for draft recipes (LQA-002), each strictly beneath the engine's hard ceilings at the pinned commit. Static budgets are enforced by scripts/check-budgets.py on every repository check; measured budgets apply to resource_observations recorded by scripts/measure-recipe.py on a named reference machine. Budgets are limits, not observations.",
+  "upstream_ceilings": {
+    "archive_bytes": 1073741824,
+    "expanded_bytes": 2147483648,
+    "archive_entries": 4096,
+    "manifest_bytes": 1048576,
+    "scene_bytes": 4194304,
+    "font_bytes": 16777216,
+    "static_preview_bytes": 8388608,
+    "decoded_image_pixels": 64000000,
+    "decoded_image_bytes": 268435456,
+    "json_nesting": 32
+  },
+  "static": {
+    "source_bytes": 8388608,
+    "source_entries": 64,
+    "manifest_bytes": 65536,
+    "scene_bytes": 262144,
+    "json_nesting": 16,
+    "static_preview_bytes": 2097152,
+    "decoded_image_pixels": 4194304,
+    "decoded_image_bytes": 16777216,
+    "archive_bytes": 16777216,
+    "archive_entries": 64,
+    "cell_width_px": 8,
+    "cell_height_px": 16,
+    "graph_nodes": 16,
+    "graph_edges": 32,
+    "graph_generators": 4,
+    "graph_reactions": 2,
+    "starfield_particles": 4000,
+    "preset_cells": 24576,
+    "preset_cell_updates_per_second": 737280,
+    "low_power_max_fps": 10,
+    "reduced_motion_max_fps": 1
+  },
+  "measured": {
+    "quality_cpu_percent": 5.0,
+    "alternate_cpu_percent": 5.0,
+    "low_power_cpu_percent": 1.5,
+    "reduced_motion_cpu_percent": 0.5,
+    "memory_mib": 256
+  },
+  "reference_machines": [
+    {
+      "name": "astraive-ref-win-01",
+      "os": "Windows 11 Home Single Language 10.0.26300 (x86_64)",
+      "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX (14 cores, 20 logical processors)",
+      "gpu": "Intel(R) UHD Graphics + NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "memory_gib": 15.7,
+      "notes": "Maintainer development laptop on AC power. Named reference for L2 headless executor measurements; GPU is not exercised by the headless executor."
+    }
+  ]
+}
