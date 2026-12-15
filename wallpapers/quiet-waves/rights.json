@@ -1,0 +1,113 @@
+{
+  "ledger_version": 1,
+  "assets": [
+    {
+      "path": "scene.json",
+      "sha256": "b401e2c2e28c350a6213959c8c0507f590a37ec65d630f434fc20a9b3ea620dd",
+      "role": "scene",
+      "origin": "original",
+      "author": "AsciiWall contributors",
+      "license": "CC0-1.0",
+      "evidence": {
+        "author_declaration": true,
+        "license_file": "licenses/cc0-1.0.txt"
+      },
+      "modifications": "None",
+      "redistribution": "Unrestricted (CC0-1.0 public domain dedication)",
+      "attribution_text": "Quiet Waves scene by AsciiWall contributors (CC0-1.0)"
+    },
+    {
+      "path": "presets/low-power.json",
+      "sha256": "1b085427dd16f48e08f75c75d3ea7b9b52fb128c8b3bae62d48423b84c5b21ba",
+      "role": "preset",
+      "origin": "original",
+      "author": "AsciiWall contributors",
+      "license": "CC0-1.0",
+      "evidence": {
+        "author_declaration": true,
+        "license_file": "licenses/cc0-1.0.txt"
+      },
+      "modifications": "None",
+      "redistribution": "Unrestricted (CC0-1.0 public domain dedication)",
+      "attribution_text": "Quiet Waves low-power preset by AsciiWall contributors (CC0-1.0)"
+    },
+    {
+      "path": "presets/reduced-motion.json",
+      "sha256": "0853ddb596f30e672b7f52456efe5747d285d04ffdd1a6f23df744adaa97313f",
+      "role": "preset",
+      "origin": "original",
+      "author": "AsciiWall contributors",
+      "license": "CC0-1.0",
+      "evidence": {
+        "author_declaration": true,
+        "license_file": "licenses/cc0-1.0.txt"
+      },
+      "modifications": "None",
+      "redistribution": "Unrestricted (CC0-1.0 public domain dedication)",
+      "attribution_text": "Quiet Waves reduced-motion preset by AsciiWall contributors (CC0-1.0)"
+    },
+    {
+      "path": "preview.png",
+      "sha256": "f5e2ee4d4a4433b9936a92a8558140ffa56d3c69e2db90e83694ec71902b471f",
+      "role": "preview",
+      "origin": "original",
+      "author": "AsciiWall contributors",
+      "license": "CC0-1.0",
+      "evidence": {
+        "author_declaration": true,
+        "license_file": "licenses/cc0-1.0.txt"
+      },
+      "modifications": "None after rendering",
+      "redistribution": "Unrestricted (CC0-1.0 public domain dedication)",
+      "attribution_text": "Quiet Waves wide preview rendered by the pinned AsciiWall engine from scene.json (CC0-1.0)",
+      "derived_from": "scene.json"
+    },
+    {
+      "path": "preview-portrait.png",
+      "sha256": "cfa91c6ac4267798cbb338f14361bf421ece7d574340fc9b18c5e0e39a4fd6c9",
+      "role": "preview",
+      "origin": "original",
+      "author": "AsciiWall contributors",
+      "license": "CC0-1.0",
+      "evidence": {
+        "author_declaration": true,
+        "license_file": "licenses/cc0-1.0.txt"
+      },
+      "modifications": "None after rendering",
+      "redistribution": "Unrestricted (CC0-1.0 public domain dedication)",
+      "attribution_text": "Quiet Waves portrait preview rendered by the pinned AsciiWall engine from scene.json (CC0-1.0)",
+      "derived_from": "scene.json"
+    },
+    {
+      "path": "fallback.png",
+      "sha256": "d9a2116db0bd17419afe7ccf7c4bdb75687137d01d42557f2282aaf7527be5aa",
+      "role": "fallback",
+      "origin": "original",
+      "author": "AsciiWall contributors",
+      "license": "CC0-1.0",
+      "evidence": {
+        "author_declaration": true,
+        "license_file": "licenses/cc0-1.0.txt"
+      },
+      "modifications": "None after rendering",
+      "redistribution": "Unrestricted (CC0-1.0 public domain dedication)",
+      "attribution_text": "Quiet Waves static reduced-motion fallback frame rendered by the pinned AsciiWall engine from scene.json (CC0-1.0)",
+      "derived_from": "scene.json"
+    },
+    {
+      "path": "licenses/cc0-1.0.txt",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "role": "license-text",
+      "origin": "third-party",
+      "author": "Creative Commons",
+      "license": "CC0-1.0",
+      "evidence": {
+        "origin_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt",
+        "rights_holder": "Creative Commons"
+      },
+      "modifications": "None",
+      "redistribution": "Verbatim copies of the legal code may be shared",
+      "attribution_text": "Creative Commons CC0 1.0 Universal legal code"
+    }
+  ]
+}
