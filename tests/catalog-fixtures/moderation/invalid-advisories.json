@@ -1,0 +1,107 @@
+{
+  "description": "LCOM-003 negative advisory cases: each patches a valid tabletop advisory and must fail with the given message.",
+  "cases": [
+    {
+      "name": "compromised-but-de-recommended",
+      "base": "adv-2026-0003.json",
+      "patch": {
+        "action": "de-recommend"
+      },
+      "error": "is handled by 'withdraw'"
+    },
+    {
+      "name": "compromised-without-severity",
+      "base": "adv-2026-0003.json",
+      "patch": {
+        "severity": null
+      },
+      "error": "compromised requires"
+    },
+    {
+      "name": "quality-with-severity",
+      "base": "adv-2026-0002.json",
+      "patch": {
+        "severity": "high"
+      },
+      "error": "quality requires"
+    },
+    {
+      "name": "unsupported-without-reason-codes",
+      "base": "adv-2026-0001.json",
+      "patch": {
+        "compatibility": []
+      },
+      "error": "name the engine reason codes"
+    },
+    {
+      "name": "quality-claims-compatibility",
+      "base": "adv-2026-0002.json",
+      "patch": {
+        "compatibility": [
+          "codec-disabled"
+        ]
+      },
+      "error": "only unsupported packages"
+    },
+    {
+      "name": "instructs-deletion",
+      "base": "adv-2026-0003.json",
+      "patch": {
+        "user_guidance": "Delete the installed wallpaper folder immediately."
+      },
+      "error": "never instructs deleting"
+    },
+    {
+      "name": "instructs-uninstall",
+      "base": "adv-2026-0001.json",
+      "patch": {
+        "user_guidance": "Please uninstall this package from every machine."
+      },
+      "error": "never instructs deleting"
+    },
+    {
+      "name": "promises-instant-revocation",
+      "base": "adv-2026-0003.json",
+      "patch": {
+        "offline_limitation": "The package is revoked instantly on every device."
+      },
+      "error": "next refresh"
+    },
+    {
+      "name": "local-files-removed",
+      "base": "adv-2026-0002.json",
+      "patch": {
+        "local_files": "removed"
+      },
+      "error": "always 'untouched'"
+    },
+    {
+      "name": "not-hash-specific",
+      "base": "adv-2026-0002.json",
+      "patch": {
+        "package": {
+          "id": "org.asciiwall.fixture.quiet-grid",
+          "version": "1.0.0",
+          "sha256": "latest"
+        }
+      },
+      "error": "hash-specific"
+    },
+    {
+      "name": "unknown-maintainer",
+      "base": "adv-2026-0001.json",
+      "patch": {
+        "maintainer": "@someone-else"
+      },
+      "error": "must be a listed maintainer"
+    },
+    {
+      "name": "unknown-classification",
+      "base": "adv-2026-0002.json",
+      "patch": {
+        "classification": "ugly"
+      },
+      "error": "classification: one of"
+    }
+  ]
+}
