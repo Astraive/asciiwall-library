@@ -104,9 +104,21 @@ def check_checkout(lock: dict, checkout: Path) -> None:
         raise BuildError("E-CHECKOUT-DIRTY", "the engine checkout has modified tracked files")
 
 
-def build(checkout: Path, target: str, offline: bool = False, target_dir: Path | None = None) -> Path:
-    lock = verify_engine.load_lock()
-    check_checkout(lock, checkout)
+def check_candidate(checkout: Path) -> str:
+    """A pin-upgrade candidate (LIB-005): any clean commit, never compared with the reviewed lock."""
+    head = verify_engine.git(checkout, "rev-parse", "HEAD", limit=256).decode().strip()
+    status = verify_engine.git(checkout, "status", "--porcelain", "--untracked-files=no", limit=65536)
+    if status.strip():
+        raise BuildError("E-CHECKOUT-DIRTY", "the engine checkout has modified tracked files")
+    return head
+
+
+def build(checkout: Path, target: str, offline: bool = False, target_dir: Path | None = None,
+          candidate: bool = False) -> Path:
+    if candidate:
+        check_candidate(checkout)
+    else:
+        check_checkout(verify_engine.load_lock(), checkout)
     target_dir = (target_dir or checkout / TARGET_SUBDIR).resolve()
     env = {key: value for key, value in os.environ.items() if not key.startswith(("RUSTFLAGS", "CARGO_ENCODED_RUSTFLAGS", "CARGO_BUILD_RUSTFLAGS"))}
     env["CARGO_TARGET_DIR"] = str(target_dir)
@@ -138,15 +150,22 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--target", default=None, help="target triple (default: this host)")
     parser.add_argument("--offline", action="store_true", help="pass --offline to cargo")
     parser.add_argument("--check", action="store_true", help="fail unless the digest equals the lock")
+    parser.add_argument("--candidate", action="store_true",
+                        help="build an unreviewed pin-upgrade candidate at any clean commit (LIB-005 rehearsal); "
+                        "the result is never trusted by build-library.py")
     parser.add_argument("--target-dir", type=Path, help="private cargo target directory (default: "
                         "<checkout>/target/library-repro); its location is remapped and does not affect the bytes")
     args = parser.parse_args(argv)
     target = args.target or verify_engine.host_target()
     try:
-        binary = build(args.engine_checkout, target, args.offline, args.target_dir)
+        if args.candidate and args.check:
+            raise BuildError("E-CANDIDATE", "--candidate builds are unreviewed and cannot be --check'ed against the lock")
+        binary = build(args.engine_checkout, target, args.offline, args.target_dir, candidate=args.candidate)
         sha, size = digest(binary)
         print(f"{target} {binary.name} sha256={sha} size={size}")
         print(f"path: {binary}")
+        if args.candidate:
+            print(f"candidate commit {check_candidate(args.engine_checkout)}: unreviewed, not a pinned engine")
         if args.check:
             entry = verify_engine.verify_executable(verify_engine.load_lock(), binary, target)
             print(f"PASS: matches the reviewed {entry['target']} executable in the lock")
