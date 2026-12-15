@@ -3,7 +3,7 @@
   "assets": [
     {
       "path": "scene.json",
-      "sha256": "121eb70278a89b904c79e71b6f0f48b46a9d2b680b839a809a531f12776735fb",
+      "sha256": "651f502f62a723bcfd754446f176fc04dc8553c3aff9a38b8bc659bf81988cda",
       "role": "scene",
       "origin": "original",
       "author": "AsciiWall contributors",
@@ -18,7 +18,7 @@
     },
     {
       "path": "presets/calm.json",
-      "sha256": "6708e285a9551b57d8069aef6793e22ecda2b409f3e19f67c3988310c18211b6",
+      "sha256": "141248baebe7d360e71635b7f928d87b76eca4a56788b159c1f2078930b8aefe",
       "role": "preset",
       "origin": "original",
       "author": "AsciiWall contributors",
@@ -33,7 +33,7 @@
     },
     {
       "path": "presets/low-power.json",
-      "sha256": "80f01ba06250a4f40761567a94e66a11107367c18c7f94d2b6ee98bff51426a7",
+      "sha256": "caf8126ad29de70d0aa87b8547f7b668dd92102f313d3923c207b341cbbfd71d",
       "role": "preset",
       "origin": "original",
       "author": "AsciiWall contributors",
@@ -95,7 +95,7 @@
     },
     {
       "path": "fallback.png",
-      "sha256": "079cf9b2f7a5a62fcb6f06047bf96f353ec1b99ad8d3d5e1741490bc0e423064",
+      "sha256": "94942db08181707cd44118c834808ac470e5f049bc05a44c9b29366a79832aba",
       "role": "fallback",
       "origin": "original",
       "author": "AsciiWall contributors",
