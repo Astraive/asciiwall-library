@@ -20,6 +20,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Added the L0 foundation contracts (`LIB-001`, `LIB-002`, `LLEG-001`, `LCOM-001`): `docs/repository-layout.md` path/ownership table with `collections/` and `catalog/` ownership notes; `schemas/engine-schema-lock.json` pinning `Astraive/asciiwall` with schema and executable digests, verified by `scripts/verify-engine.py` (git-object reads, override rejection, interface conformance gate, deterministic receipts); `docs/license-policy.md`, `licenses/repository-metadata-license.txt` and `scripts/check-license-policy.py` with decision fixtures; `docs/authoring-guide.md` and stable `R-...` intake rejection codes in `scripts/check-recipe.py`; `scripts/check-gate-signoff.py` with the blocked `reviews/gates/L0/signoff.json`; a stdlib `tests/` unit suite run by CI and the pre-commit hook.
 
+- Added rights dispute and hash-based takedown records (`LLEG-004`): `docs/takedown-process.md`, `schemas/rights-dispute.schema.json`, `docs/moderation-records/`, `scripts/check-rights-disputes.py` (hash-chained audit trail, private-proof scan, append-only history check, tabletop replay), the `--rights-disputes` catalog effect in `check-moderation.py next-catalog` and `build-catalog.py build`, fixtures and `reviews/moderation/rights-tabletop-2026-12-15.json`.
+
 ### Not Yet Implemented or Published
 
 - **No curated wallpaper packages (`.asciiwall`), fonts, static `catalog.json` releases, or `catalog.sig` signatures exist yet.** The `event-horizon` draft recipe is unpacked authoring input, not a published package or catalog entry.

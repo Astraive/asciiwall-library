@@ -1,0 +1,136 @@
+{
+  "dispute_version": 1,
+  "track": "rights",
+  "maintainer": "@NeerajCodz",
+  "local_files": "untouched",
+  "id": "RD-2026-0002",
+  "opened_at": "2026-12-13T08:00:00Z",
+  "intake": "rights-issue-form",
+  "basis": "font-license",
+  "summary": "Quiet Grid 1.0.0 embeds a font whose license does not allow redistribution inside packages. The claim was reviewed and upheld.",
+  "packages": [
+    {
+      "id": "org.asciiwall.fixture.quiet-grid",
+      "version": "1.0.0",
+      "sha256": "229e1afa728b6b90da0c0b3cd9e55970d2c488c72807dc7fd90c7b3719b6a1fc",
+      "assets": [
+        "9adda31ad50175ce014aacadbc49926fbb211eea1d59f0e537315e8d2cdd40fe"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "EV-001",
+      "kind": "license-text",
+      "sha256": "1dddd5b076e1394c8197cf106f3d321d51d6cd1f1060a9729dec347399ab7b7c",
+      "size": 1137,
+      "sealed_at": "2026-12-13T08:30:00Z",
+      "storage": "private-vault",
+      "public_description": "Sealed copy of the font license terms that restrict redistribution."
+    },
+    {
+      "id": "EV-002",
+      "kind": "provenance-record",
+      "sha256": "f0fe21cf4ee3721b464fa2f33ba3b9c16bd59bf91cfccbb95e2b650d36d6ea23",
+      "size": 1274,
+      "sealed_at": "2026-12-13T08:45:00Z",
+      "storage": "private-vault",
+      "public_description": "Sealed provenance record for the embedded font file."
+    }
+  ],
+  "status": "upheld",
+  "audit": [
+    {
+      "seq": 1,
+      "at": "2026-12-13T08:00:00Z",
+      "actor": "@NeerajCodz",
+      "event": "opened",
+      "evidence": [],
+      "detail": "Case opened from the rights issue form with the exact package hash.",
+      "prev": "c2334a1f90216c27c444e9d65a3041269589d72238d8cfff31bc9ef6b956237a",
+      "hash": "cfa08294f7a52ba834d07b0d93cdb97dba4d1970b6e8a3bba8af9057c3870ce4"
+    },
+    {
+      "seq": 2,
+      "at": "2026-12-13T09:00:00Z",
+      "actor": "@NeerajCodz",
+      "event": "evidence-received",
+      "evidence": [
+        "EV-001",
+        "EV-002"
+      ],
+      "detail": "License text and provenance record sealed in the private vault.",
+      "prev": "cfa08294f7a52ba834d07b0d93cdb97dba4d1970b6e8a3bba8af9057c3870ce4",
+      "hash": "88b8f21bff643c4ebe8467a3da6f1ded128a300357bdd344aba08f99f56e5f15"
+    },
+    {
+      "seq": 3,
+      "at": "2026-12-13T09:30:00Z",
+      "actor": "@NeerajCodz",
+      "event": "exclusion-drafted",
+      "evidence": [],
+      "detail": "Future catalog exclusion drafted for the disputed hash.",
+      "prev": "88b8f21bff643c4ebe8467a3da6f1ded128a300357bdd344aba08f99f56e5f15",
+      "hash": "c536d6aaadf0a8adb43a04217ebebd3c8678a577f66fc547dce6a1b06496ebd7"
+    },
+    {
+      "seq": 4,
+      "at": "2026-12-13T10:00:00Z",
+      "actor": "@NeerajCodz",
+      "event": "notice-published",
+      "evidence": [],
+      "detail": "Privacy-safe public notice published.",
+      "prev": "c536d6aaadf0a8adb43a04217ebebd3c8678a577f66fc547dce6a1b06496ebd7",
+      "hash": "2499fd7b07b810ea0d5a9a9a25afab3f5b37e04a97124379404f3c5287ea941a"
+    },
+    {
+      "seq": 5,
+      "at": "2026-12-15T00:00:00Z",
+      "actor": "@NeerajCodz",
+      "event": "catalog-excluded",
+      "evidence": [],
+      "detail": "Catalog sequence 2 omits the disputed hash.",
+      "prev": "2499fd7b07b810ea0d5a9a9a25afab3f5b37e04a97124379404f3c5287ea941a",
+      "hash": "6e53ff626016199138831223af575249bf48f8631be3a3ff6321bc70334aaf6b"
+    },
+    {
+      "seq": 6,
+      "at": "2026-12-15T01:00:00Z",
+      "actor": "@NeerajCodz",
+      "event": "upheld",
+      "evidence": [],
+      "detail": "Review upheld the claim: the font cannot be redistributed in this package.",
+      "prev": "6e53ff626016199138831223af575249bf48f8631be3a3ff6321bc70334aaf6b",
+      "hash": "62191e21d30629f48a213fd0af0eff006e32d1b26c49997565f8273fbc47c080"
+    },
+    {
+      "seq": 7,
+      "at": "2026-12-15T02:00:00Z",
+      "actor": "@NeerajCodz",
+      "event": "replacement-published",
+      "evidence": [],
+      "detail": "Version 1.1.0 ships without the font and is a new identity with new bytes.",
+      "prev": "62191e21d30629f48a213fd0af0eff006e32d1b26c49997565f8273fbc47c080",
+      "hash": "90554ebceb5f319282d8b22e1c56b9405bb61d1c10d291470a33826021fd5697"
+    }
+  ],
+  "notice": {
+    "title": "Quiet Grid 1.0.0 is withdrawn from future catalogs",
+    "state": "published",
+    "body": "Quiet Grid 1.0.0 (hash 229e1afa728b6b90da0c0b3cd9e55970d2c488c72807dc7fd90c7b3719b6a1fc) embedded a font that cannot be redistributed. Quiet Grid 1.1.0 is the replacement version.",
+    "offline_limitation": "Copies already saved on your device keep working and are not changed or removed. An offline client learns of this notice only when it next refreshes the catalog."
+  },
+  "catalog": {
+    "excluded_in_sequence": 2
+  },
+  "resolution": {
+    "decision": "upheld",
+    "decided_at": "2026-12-15T01:00:00Z",
+    "decided_by": "@NeerajCodz",
+    "rationale": "The font license does not permit redistribution inside a package, so 1.0.0 stays out of catalogs. 1.1.0 is a new version.",
+    "replacement": {
+      "id": "org.asciiwall.fixture.quiet-grid",
+      "version": "1.1.0"
+    }
+  }
+}
