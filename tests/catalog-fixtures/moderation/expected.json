@@ -1,0 +1,34 @@
+{
+  "description": "LCOM-003 tabletop: three known hashes classified as unsupported, quality-deprecated and compromised produce catalog sequence 2.",
+  "next_sequence": 2,
+  "kept": [
+    [
+      "org.asciiwall.fixture.glass-rain",
+      "1.2.0"
+    ],
+    [
+      "org.asciiwall.fixture.quiet-grid",
+      "1.1.0"
+    ]
+  ],
+  "removed": [
+    [
+      "org.asciiwall.fixture.ember-drift",
+      "1.0.0",
+      "unsupported",
+      "de-recommend"
+    ],
+    [
+      "org.asciiwall.fixture.quiet-grid",
+      "1.0.0",
+      "quality",
+      "de-recommend"
+    ],
+    [
+      "org.asciiwall.fixture.signal-noise",
+      "2.0.0",
+      "compromised",
+      "withdraw"
+    ]
+  ]
+}
