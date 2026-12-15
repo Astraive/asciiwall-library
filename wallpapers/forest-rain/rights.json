@@ -1,0 +1,128 @@
+{
+  "ledger_version": 1,
+  "assets": [
+    {
+      "path": "scene.json",
+      "sha256": "31573e9a6dfc00a8bf3e7404d07292a91bd25c81937884769e0e1b252521675a",
+      "role": "scene",
+      "origin": "original",
+      "author": "AsciiWall contributors",
+      "license": "CC0-1.0",
+      "evidence": {
+        "author_declaration": true,
+        "license_file": "licenses/cc0-1.0.txt"
+      },
+      "modifications": "None",
+      "redistribution": "Unrestricted (CC0-1.0 public domain dedication)",
+      "attribution_text": "Forest Rain scene by AsciiWall contributors (CC0-1.0)"
+    },
+    {
+      "path": "presets/long-trail.json",
+      "sha256": "4c6141bf4ae306037064aeceb939d391274d48c29669def97118490cbc3a5eef",
+      "role": "preset",
+      "origin": "original",
+      "author": "AsciiWall contributors",
+      "license": "CC0-1.0",
+      "evidence": {
+        "author_declaration": true,
+        "license_file": "licenses/cc0-1.0.txt"
+      },
+      "modifications": "None",
+      "redistribution": "Unrestricted (CC0-1.0 public domain dedication)",
+      "attribution_text": "Forest Rain long-trail preset by AsciiWall contributors (CC0-1.0)"
+    },
+    {
+      "path": "presets/low-power.json",
+      "sha256": "6e69b21cc74c10e3e5762f087ac47fb1b16d0e64385982594fe73d053f6ef0a5",
+      "role": "preset",
+      "origin": "original",
+      "author": "AsciiWall contributors",
+      "license": "CC0-1.0",
+      "evidence": {
+        "author_declaration": true,
+        "license_file": "licenses/cc0-1.0.txt"
+      },
+      "modifications": "None",
+      "redistribution": "Unrestricted (CC0-1.0 public domain dedication)",
+      "attribution_text": "Forest Rain low-power preset by AsciiWall contributors (CC0-1.0)"
+    },
+    {
+      "path": "presets/reduced-motion.json",
+      "sha256": "8d5c3d4afeffbf2a160610e1285da3faadf47e472c43de00ecb40f3cf261d307",
+      "role": "preset",
+      "origin": "original",
+      "author": "AsciiWall contributors",
+      "license": "CC0-1.0",
+      "evidence": {
+        "author_declaration": true,
+        "license_file": "licenses/cc0-1.0.txt"
+      },
+      "modifications": "None",
+      "redistribution": "Unrestricted (CC0-1.0 public domain dedication)",
+      "attribution_text": "Forest Rain reduced-motion preset by AsciiWall contributors (CC0-1.0)"
+    },
+    {
+      "path": "preview.png",
+      "sha256": "135b31529501740b770169d90f60f987afeaaf9208840ded36657a1a19e94e6a",
+      "role": "preview",
+      "origin": "original",
+      "author": "AsciiWall contributors",
+      "license": "CC0-1.0",
+      "evidence": {
+        "author_declaration": true,
+        "license_file": "licenses/cc0-1.0.txt"
+      },
+      "modifications": "None after rendering",
+      "redistribution": "Unrestricted (CC0-1.0 public domain dedication)",
+      "attribution_text": "Forest Rain wide preview rendered by the pinned AsciiWall engine from scene.json (CC0-1.0)",
+      "derived_from": "scene.json"
+    },
+    {
+      "path": "preview-portrait.png",
+      "sha256": "b4d77b803b6c787070d4102e2c1d9cfd227d6c58c4d3a37e7615f70afe724d89",
+      "role": "preview",
+      "origin": "original",
+      "author": "AsciiWall contributors",
+      "license": "CC0-1.0",
+      "evidence": {
+        "author_declaration": true,
+        "license_file": "licenses/cc0-1.0.txt"
+      },
+      "modifications": "None after rendering",
+      "redistribution": "Unrestricted (CC0-1.0 public domain dedication)",
+      "attribution_text": "Forest Rain portrait preview rendered by the pinned AsciiWall engine from scene.json (CC0-1.0)",
+      "derived_from": "scene.json"
+    },
+    {
+      "path": "fallback.png",
+      "sha256": "3df15186bafbb6e845aab7ee54de9cf201c57510e1562a97fefdd63bcd911f4e",
+      "role": "fallback",
+      "origin": "original",
+      "author": "AsciiWall contributors",
+      "license": "CC0-1.0",
+      "evidence": {
+        "author_declaration": true,
+        "license_file": "licenses/cc0-1.0.txt"
+      },
+      "modifications": "None after rendering",
+      "redistribution": "Unrestricted (CC0-1.0 public domain dedication)",
+      "attribution_text": "Forest Rain static reduced-motion fallback frame rendered by the pinned AsciiWall engine from scene.json (CC0-1.0)",
+      "derived_from": "scene.json"
+    },
+    {
+      "path": "licenses/cc0-1.0.txt",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "role": "license-text",
+      "origin": "third-party",
+      "author": "Creative Commons",
+      "license": "CC0-1.0",
+      "evidence": {
+        "origin_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt",
+        "rights_holder": "Creative Commons"
+      },
+      "modifications": "None",
+      "redistribution": "Verbatim copies of the legal code may be shared",
+      "attribution_text": "Creative Commons CC0 1.0 Universal legal code"
+    }
+  ]
+}

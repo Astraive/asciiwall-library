@@ -196,6 +196,20 @@
       "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
       "compatibility": "live on 10/10 recorded pin profiles",
       "report_route": "quality"
+    },
+    {
+      "slug": "forest-rain",
+      "package_id": "org.asciiwall.library.forest-rain",
+      "version": "1.0.0",
+      "package_sha256": "ce15d577d67b58d1dceac0af07745f0dc882b5348cb465875c163c0db8651039",
+      "maintainer": "@NeerajCodz",
+      "review_owner": "@NeerajCodz",
+      "authors": [
+        "AsciiWall contributors"
+      ],
+      "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
+      "compatibility": "live on 10/10 recorded pin profiles",
+      "report_route": "quality"
     }
   ]
 }
