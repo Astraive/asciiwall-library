@@ -32,7 +32,7 @@ class RecordTests(unittest.TestCase):
     def test_committed_records_pass(self) -> None:
         errors, notes = moderation.check()
         self.assertEqual(errors, [])
-        self.assertIn("3 curated candidate record(s)", notes[0])
+        self.assertIn("4 curated candidate record(s)", notes[0])
 
     def test_tabletop_advisories_are_valid_and_distinct(self) -> None:
         loaded = advisories()

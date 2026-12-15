@@ -84,6 +84,20 @@
       "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
       "compatibility": "live on 10/10 recorded pin profiles",
       "report_route": "quality"
+    },
+    {
+      "slug": "blue-hour",
+      "package_id": "org.asciiwall.library.blue-hour",
+      "version": "1.0.0",
+      "package_sha256": "50e980e41fb695c6359d04eb482083901e9dc9b8ae9241dec7053531017ee1c1",
+      "maintainer": "@NeerajCodz",
+      "review_owner": "@NeerajCodz",
+      "authors": [
+        "AsciiWall contributors"
+      ],
+      "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
+      "compatibility": "live on 10/10 recorded pin profiles",
+      "report_route": "quality"
     }
   ]
 }
