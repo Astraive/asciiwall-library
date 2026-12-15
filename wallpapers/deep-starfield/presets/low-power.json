@@ -1,0 +1,34 @@
+{
+  "scene_version": "1.0",
+  "seed": 3301,
+  "nodes": [
+    {
+      "id": "stars",
+      "kind": "starfield",
+      "params": {
+        "count": 400,
+        "speed": 0.8,
+        "depth": 40.0,
+        "color": "#dfe8ffff"
+      }
+    },
+    {
+      "id": "drift",
+      "kind": "pointer-force",
+      "params": {
+        "mode": "repel",
+        "radius_cells": 8.0,
+        "strength": 1.5
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "stars",
+      "to": "drift",
+      "slot": 0
+    }
+  ],
+  "output": "drift",
+  "controls": []
+}

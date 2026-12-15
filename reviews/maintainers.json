@@ -112,6 +112,20 @@
       "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
       "compatibility": "live on 10/10 recorded pin profiles",
       "report_route": "quality"
+    },
+    {
+      "slug": "deep-starfield",
+      "package_id": "org.asciiwall.library.deep-starfield",
+      "version": "1.0.0",
+      "package_sha256": "6b83d2f2874c83e2de2fd9d080661a7b5e3a17042f38d95b5028e284a1f947db",
+      "maintainer": "@NeerajCodz",
+      "review_owner": "@NeerajCodz",
+      "authors": [
+        "AsciiWall contributors"
+      ],
+      "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
+      "compatibility": "live on 10/10 recorded pin profiles",
+      "report_route": "quality"
     }
   ]
 }

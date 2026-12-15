@@ -1,0 +1,99 @@
+{
+  "review_version": 1,
+  "package": {
+    "id": "org.asciiwall.library.deep-starfield",
+    "version": "1.0.0"
+  },
+  "source": {
+    "engine_receipt_sha256": "763e94ccf0b4e9db2e2c1d57c8fedf7c16c65c7c73bddf4c1bc7c81f658218b5",
+    "engine_commit": "01c4030c05307b6c32e24431ea5a683930d6a72e"
+  },
+  "status": "pending",
+  "status_reason": "Awaiting a named human reviewer. Automated recipe, rights and budget checks passed; they are not curation.",
+  "reviewer": null,
+  "reviewed_at": null,
+  "environment": null,
+  "curation": {
+    "visual_quality": {
+      "result": "pending",
+      "notes": ""
+    },
+    "legibility": {
+      "result": "pending",
+      "notes": ""
+    },
+    "default_motion": {
+      "result": "pending",
+      "notes": ""
+    },
+    "attribution_plausibility": {
+      "result": "pending",
+      "notes": ""
+    },
+    "original_origin": {
+      "result": "pending",
+      "notes": ""
+    }
+  },
+  "accessibility": {
+    "reduced_motion": {
+      "result": "pending",
+      "notes": ""
+    },
+    "low_power": {
+      "result": "pending",
+      "notes": ""
+    },
+    "no_flash": {
+      "result": "pending",
+      "notes": ""
+    }
+  },
+  "permissions": {
+    "optional_permission_explanation": {
+      "result": "pending",
+      "notes": ""
+    },
+    "observer_denied": {
+      "result": "pending",
+      "notes": ""
+    },
+    "network_off": {
+      "result": "pending",
+      "notes": ""
+    }
+  },
+  "layouts": {
+    "wide": {
+      "result": "pending",
+      "notes": ""
+    },
+    "portrait": {
+      "result": "pending",
+      "notes": ""
+    }
+  },
+  "playback": {
+    "apply_stop": {
+      "result": "pending",
+      "notes": ""
+    }
+  },
+  "variants": {
+    "diversity": {
+      "result": "pending",
+      "notes": ""
+    }
+  },
+  "rights": {
+    "decision": "pending",
+    "notes": ""
+  },
+  "recipe_cases": [
+    {
+      "case": "Unavailable pointer is neutral; extreme coordinates cannot exceed declared offset or distort portrait framing",
+      "result": "pending",
+      "notes": ""
+    }
+  ]
+}
