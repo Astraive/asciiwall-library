@@ -1,0 +1,176 @@
+{
+  "receipt_version": 1,
+  "kind": "draft-recipe-engine-validation",
+  "note": "Draft recipe evidence only: not a packed, signed or published package. Generated from the recorded engine commit; regenerate after any engine scene change.",
+  "engine": {
+    "repository": "Astraive/asciiwall",
+    "commit": "01c4030c05307b6c32e24431ea5a683930d6a72e",
+    "generator": "draft-v1 graph: builtin.matrix-rain",
+    "scene_version": "1.0",
+    "feature": "scene-v1",
+    "validator": "cargo run -p ascii-package --example validate_recipe -- wallpapers/matrix-rain"
+  },
+  "validation": {
+    "result": "pass",
+    "report": [
+      "PASS org.asciiwall.library.matrix-rain 1.0.0",
+      "scene_version 1.0",
+      "graph_order rain,fade,ripple",
+      "features declared=scene-v1 implied=scene-v1"
+    ],
+    "features_declared": [
+      "scene-v1"
+    ],
+    "features_implied": [
+      "scene-v1"
+    ],
+    "presets": {
+      "presets/calm.json": [
+        "PASS org.asciiwall.library.matrix-rain 1.0.0",
+        "scene_version 1.0",
+        "graph_order rain,fade,ripple",
+        "features declared=scene-v1 implied=scene-v1"
+      ],
+      "presets/intense.json": [
+        "PASS org.asciiwall.library.matrix-rain 1.0.0",
+        "scene_version 1.0",
+        "graph_order rain,fade,ripple",
+        "features declared=scene-v1 implied=scene-v1"
+      ],
+      "presets/low-power.json": [
+        "PASS org.asciiwall.library.matrix-rain 1.0.0",
+        "scene_version 1.0",
+        "graph_order rain,ripple",
+        "features declared=scene-v1 implied=scene-v1"
+      ],
+      "presets/reduced-motion.json": [
+        "PASS org.asciiwall.library.matrix-rain 1.0.0",
+        "scene_version 1.0",
+        "graph_order rain",
+        "features declared=scene-v1 implied=scene-v1"
+      ]
+    }
+  },
+  "previews": [
+    {
+      "path": "preview.png",
+      "scene": "scene.json",
+      "layout": "wide",
+      "columns": 200,
+      "rows": 56,
+      "step": 2400,
+      "simulation_hz": 60,
+      "width": 1600,
+      "height": 896,
+      "engine_png_sha256": "3ca16dfff98bed5e7e3911c21bf3cc3917fe0521306da4f3f5b0e030e4fdee8f",
+      "engine_png_size": 5753099,
+      "scanline_sha256": "48a6b3b184b677dbb108b549c78454f8224d75dd9b9aa599f5d6c640859097fd",
+      "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
+      "command": "cargo run --release -p ascii-render --example scene_preview -- --out <dir> --scene wallpapers/matrix-rain/scene.json --layout wide --step 2400"
+    },
+    {
+      "path": "preview-portrait.png",
+      "scene": "scene.json",
+      "layout": "portrait",
+      "columns": 68,
+      "rows": 120,
+      "step": 2400,
+      "simulation_hz": 60,
+      "width": 544,
+      "height": 1920,
+      "engine_png_sha256": "4289888ec22ac0ae1d29dda73a0b02e58288cd8db4593098f767ef4e6543f015",
+      "engine_png_size": 4192838,
+      "scanline_sha256": "623e013b14703c8e3b6ed9e7c9d3e0ad796bdf1dd81a9e321dada9e491dcc74d",
+      "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
+      "command": "cargo run --release -p ascii-render --example scene_preview -- --out <dir> --scene wallpapers/matrix-rain/scene.json --layout portrait --step 2400"
+    },
+    {
+      "path": "fallback.png",
+      "scene": "scene.json",
+      "layout": "wide",
+      "columns": 200,
+      "rows": 56,
+      "step": 3600,
+      "simulation_hz": 60,
+      "width": 1600,
+      "height": 896,
+      "engine_png_sha256": "160e006ac1d6a0b9aa12087a91b60c3d38b0a8215bcd972ecbb1a1a91d50e34f",
+      "engine_png_size": 5753099,
+      "scanline_sha256": "8b0c58fa433632081a226fe040b46d60dcd0679d8bd5bbd51d19587a4351f253",
+      "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
+      "command": "cargo run --release -p ascii-render --example scene_preview -- --out <dir> --scene wallpapers/matrix-rain/scene.json --layout wide --step 3600"
+    }
+  ],
+  "files": [
+    {
+      "path": "assets.lock.json",
+      "sha256": "d9bda3d04b1b46fa950b26dc89d427957588f74db4b180aecd7022c5288d1a56",
+      "size": 41
+    },
+    {
+      "path": "attribution.md",
+      "sha256": "a56eebeade42513139297773602dde59bf4d9461ef663fca8df59ce5638754f6",
+      "size": 4052
+    },
+    {
+      "path": "fallback.png",
+      "sha256": "00a671c895405acecba713973ce4de5614ddf287f49c78d2a9fec82c64fe4ce4",
+      "size": 59120
+    },
+    {
+      "path": "licenses/cc0-1.0.txt",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "size": 7048
+    },
+    {
+      "path": "manifest-source.json",
+      "sha256": "a4c7414a9ab086d974ea2f9061aa9d7d25d7dd0c1efa4144ed6d1bed95a72918",
+      "size": 2004
+    },
+    {
+      "path": "presets/calm.json",
+      "sha256": "40ebc3721cceb9f0e09ffc2422ed1097febf46d02a5a0807ababa961cea37b72",
+      "size": 728
+    },
+    {
+      "path": "presets/intense.json",
+      "sha256": "d9b4de5df4668580c91472c180636f9fafbc6789f447ed851d4a6f07cd744d00",
+      "size": 728
+    },
+    {
+      "path": "presets/low-power.json",
+      "sha256": "7bcfe05da028d2e9afd35e70e2fb16b3f1d41084fcc68e0def51891adc3ed15c",
+      "size": 551
+    },
+    {
+      "path": "presets/reduced-motion.json",
+      "sha256": "a551ad0cde90127e8096f14134d956a95eb4f93a6d3a5ca74c5d052e0222c04d",
+      "size": 305
+    },
+    {
+      "path": "preview-portrait.png",
+      "sha256": "bb3481b0dd5b4e056effd219931719556c2ea9e1c27b3ff3eb6384a2809c907b",
+      "size": 33638
+    },
+    {
+      "path": "preview.png",
+      "sha256": "06f010d7e195aed056d8645e382ff1aef90fa6e9d831eed822d58616774ea863",
+      "size": 72563
+    },
+    {
+      "path": "recipe.json",
+      "sha256": "0f443838e1e6bf043c192978a2747a3c0ab81cdcdca6909f841a2d48f98bd5f0",
+      "size": 3401
+    },
+    {
+      "path": "rights.json",
+      "sha256": "9a15c17ac2712c7aeac6bc070f8cafe5aac1c7c96538c933cbb7b420d00e91c8",
+      "size": 5421
+    },
+    {
+      "path": "scene.json",
+      "sha256": "1ab4a6ef3949b7903348959548817b141155fa1e474f465cfb975c2422a8a098",
+      "size": 727
+    }
+  ]
+}

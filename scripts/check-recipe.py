@@ -16,7 +16,8 @@ the unshipped pinned packer (LIB-002 / LIB-003 / PKG-010):
   effects, slots 0 and 1 for ``composite``), no cycle, and every node contributing to ``output``;
 * reaction nodes (``pointer-force``, ``click-ripple``, ``window-avoid``) consume only optional
   capabilities the manifest and the preset declare, and no capability is declared unused;
-* the reduced-motion preset is motionless: every generator in it has zero speed;
+* the reduced-motion preset is motionless: every generator in it has zero speed and it has no
+  reaction node;
 * static PNG previews are complete, CRC-valid, bounded PNG files whose decoded scanlines hash to
   the ``scanline_sha256`` the engine render produced (the committed file may be losslessly
   re-deflated, never re-rendered or edited);
@@ -468,6 +469,9 @@ def motion_errors(path: Path) -> list[str]:
     for node in scene.get("nodes", []) if isinstance(scene, dict) else []:
         if not isinstance(node, dict) or not isinstance(node.get("params"), dict):
             continue
+        if node.get("kind") in REACTION_CAPABILITIES:
+            found.append(f"{rel(path)}: reduced-motion presets are motionless; reaction node {node.get('id')!r} "
+                         f"({node.get('kind')}) animates content and must be removed")
         for name in MOTION_PARAMS.get(str(node.get("kind")), ()):
             if node["params"].get(name) != 0:
                 found.append(f"{rel(path)}: reduced-motion presets are motionless; {node.get('id')}.{name} must be 0")

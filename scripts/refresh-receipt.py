@@ -17,7 +17,8 @@ hand:
    with no optional feeds. A committed PNG is kept when its decoded scanlines equal the new
    render; otherwise the engine PNG is written with its IDAT stream losslessly re-deflated at zlib
    level 9 (``--update-previews`` is required to change pixels, and to write a new recipe's first
-   previews);
+   previews). Renders are staged in a scratch copy first, so a new recipe validates with its
+   previews in place, and ``rights.json`` preview digests follow the written renders;
 4. it records the SHA-256 and size of every other recipe file and writes the receipt.
 
 Nothing here downloads anything; ``cargo`` runs ``--locked`` against the pinned checkout.
@@ -194,6 +195,24 @@ def preview_command(example: str, scene_rel: str, record: dict[str, object]) -> 
             f"--layout {record['layout']} --step {record['step']}")
 
 
+def rights_with_preview_digests(recipe: Path, writes: dict[str, bytes]) -> bytes | None:
+    """``rights.json`` with the digests of newly rendered previews, or None when unchanged.
+
+    A rendered preview's digest is generated evidence, not an author assertion, so only records
+    whose path is a preview written by this run change; every other record stays as authored."""
+    path = recipe / "rights.json"
+    if not writes or not path.is_file():
+        return None
+    ledger = json.loads(path.read_text(encoding="utf-8"))
+    changed = False
+    for record in ledger.get("assets", []) if isinstance(ledger, dict) else []:
+        if isinstance(record, dict) and record.get("path") in writes:
+            digest = _sha256(writes[record["path"]])
+            changed |= record.get("sha256") != digest
+            record["sha256"] = digest
+    return (json.dumps(ledger, indent=2) + "\n").encode("utf-8") if changed else None
+
+
 def refresh(recipe: Path, checkout: Path, update_previews: bool) -> dict[str, object]:
     conformance = _load("app-conformance.py")
     try:
@@ -203,25 +222,44 @@ def refresh(recipe: Path, checkout: Path, update_previews: bool) -> dict[str, ob
     receipt_path = recipe / "engine-receipt.json"
     old = json.loads(receipt_path.read_text(encoding="utf-8")) if receipt_path.is_file() else {}
     relative = recipe.resolve().relative_to(ROOT).as_posix()
-    report = validate(checkout, recipe)
-    features_line = next((line for line in report if line.startswith("features ")), "")
-    declared = features_line.split("declared=", 1)[1].split(" ", 1)[0].split(",") if "declared=" in features_line else []
-    implied = features_line.split("implied=", 1)[1].split(",") if "implied=" in features_line else []
-    presets = {}
-    for preset in sorted(p.relative_to(recipe).as_posix() for p in (recipe / "presets").glob("*.json")):
-        presets[preset] = validate_preset(checkout, recipe, preset)
-    previews = []
-    for record in preview_records(recipe, old):
+    # Render first: a new recipe's manifest names previews that only the engine can produce, so
+    # validation runs on a scratch copy holding the renders. Nothing in the recipe changes until
+    # every render and every validation passed.
+    records = preview_records(recipe, old)
+    renders: list[tuple[dict[str, object], bytes, tuple[int, int, str]]] = []
+    writes: dict[str, bytes] = {}
+    for record in records:
         engine_png = render(checkout, recipe, record)
-        width, height, scanlines = scanline_sha256(engine_png)
+        decoded = scanline_sha256(engine_png)
         target = recipe / str(record["path"])
         committed = target.read_bytes() if target.is_file() else b""
-        keep = bool(committed) and scanline_sha256(committed)[2] == scanlines
-        if not keep:
+        if not (committed and scanline_sha256(committed)[2] == decoded[2]):
             if not update_previews:
                 raise RefreshError(f"{record['path']}: the pinned engine renders different pixels; "
                                    "rerun with --update-previews to commit the new render")
-            target.write_bytes(redeflate(engine_png))
+            writes[str(record["path"])] = redeflate(engine_png)
+        renders.append((record, engine_png, decoded))
+    rights = rights_with_preview_digests(recipe, writes)
+    with tempfile.TemporaryDirectory(prefix="asciiwall-refresh-") as tmp:
+        staged = Path(tmp) / recipe.name
+        shutil.copytree(recipe, staged, ignore=shutil.ignore_patterns("engine-receipt.json"))
+        for name, data in writes.items():
+            (staged / name).write_bytes(data)
+        if rights is not None:
+            (staged / "rights.json").write_bytes(rights)
+        report = validate(checkout, staged)
+        presets = {}
+        for preset in sorted(p.relative_to(staged).as_posix() for p in (staged / "presets").glob("*.json")):
+            presets[preset] = validate_preset(checkout, staged, preset)
+    features_line = next((line for line in report if line.startswith("features ")), "")
+    declared = features_line.split("declared=", 1)[1].split(" ", 1)[0].split(",") if "declared=" in features_line else []
+    implied = features_line.split("implied=", 1)[1].split(",") if "implied=" in features_line else []
+    for name, data in writes.items():
+        (recipe / name).write_bytes(data)
+    if rights is not None:
+        (recipe / "rights.json").write_bytes(rights)
+    previews = []
+    for record, engine_png, (width, height, scanlines) in renders:
         scene_rel = f"{relative}/{record['scene']}"
         example = preview_example(recipe / str(record["scene"]))[1]
         previews.append({
