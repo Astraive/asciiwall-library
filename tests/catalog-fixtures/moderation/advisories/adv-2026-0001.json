@@ -1,0 +1,23 @@
+{
+  "advisory_version": 1,
+  "id": "ADV-2026-0001",
+  "recorded_at": "2026-12-15",
+  "package": {
+    "id": "org.asciiwall.fixture.ember-drift",
+    "version": "1.0.0",
+    "sha256": "e63393036f6333192224ee4d3f189d42eb9160a29fb22c324fa32ee13f7aaaa5"
+  },
+  "classification": "unsupported",
+  "action": "de-recommend",
+  "severity": null,
+  "reason": "The video source needs a decoder that the default Windows build does not ship, so it is blocked on every recorded default profile.",
+  "maintainer": "@NeerajCodz",
+  "reported_via": "compatibility",
+  "compatibility": [
+    "codec-disabled"
+  ],
+  "user_guidance": "Keep using it on a build with video decoding; otherwise choose another wallpaper. Nothing changes on your machine.",
+  "offline_limitation": "Installed copies keep working and are not revoked; an offline client learns of this advisory only at its next authenticated catalog refresh.",
+  "local_files": "untouched",
+  "effective_sequence": null
+}
