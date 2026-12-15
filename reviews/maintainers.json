@@ -142,6 +142,20 @@
       "report_route": "quality"
     },
     {
+      "slug": "mist-field",
+      "package_id": "org.asciiwall.library.mist-field",
+      "version": "1.0.0",
+      "package_sha256": "bbe8a356793223e18bd22c2c362c0715337fde364c59303c99479592b779f281",
+      "maintainer": "@NeerajCodz",
+      "review_owner": "@NeerajCodz",
+      "authors": [
+        "AsciiWall contributors"
+      ],
+      "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
+      "compatibility": "live on 10/10 recorded pin profiles",
+      "report_route": "quality"
+    },
+    {
       "slug": "forest-rain",
       "package_id": "org.asciiwall.library.forest-rain",
       "version": "1.0.0",
