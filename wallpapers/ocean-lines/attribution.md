@@ -7,7 +7,7 @@ Ocean Lines is an original procedural wallpaper by AsciiWall contributors, dedic
 | File | Origin | Author / rights holder | License | Modifications |
 | --- | --- | --- | --- | --- |
 | `scene.json` | Original declarative scene written for this recipe | AsciiWall contributors | CC0-1.0 | None |
-| `presets/tide.json` | Original parameter set (broader, slower layers in darker blue, 24 FPS) | AsciiWall contributors | CC0-1.0 | None |
+| `presets/tide.json` | Original parameter set (broader, slower layers in darker blue, 15 FPS) | AsciiWall contributors | CC0-1.0 | None |
 | `presets/low-power.json` | Original parameter set (120 columns, 10 FPS, two simpler lower-frequency layers) | AsciiWall contributors | CC0-1.0 | None |
 | `presets/reduced-motion.json` | Original parameter set (both layers motionless, same composite) | AsciiWall contributors | CC0-1.0 | None |
 | `preview.png` | Rendered from `scene.json` by the pinned engine (`engine-receipt.json`), 200 x 56 cells | AsciiWall contributors | CC0-1.0 | None after rendering |
@@ -25,7 +25,7 @@ The scene is a draft-v1 graph of built-in nodes (`composite`, `waves`) from `Ast
 
 ## Design
 
-Every preset is exactly two `waves` generators feeding one binary `composite` (`over`): the fine `current` on slot 0 and the broad `swell` on slot 1, one incoming edge per slot, so every node contributes to the output. Swell opacity 0.6 keeps the swell glyphs where the swell is visible while the deep current shows through the swell troughs as thin lines. The graph stays within the reviewed budget of 4 generators and 16 nodes, and each preset's grid within the preset cell budget.
+Every preset is exactly two `waves` generators feeding one binary `composite` (`over`): the fine `current` on slot 0 and the broad `swell` on slot 1, one incoming edge per slot, so every node contributes to the output. Swell opacity 0.6 keeps the swell glyphs where the swell is visible while the deep current shows through the swell troughs as thin lines. The graph stays within the reviewed budget of 4 generators and 16 nodes, and each preset's grid within the preset cell budget. Two full-grid wave layers cost about twice one layer, so the quality preset runs at 200 columns and 20 FPS rather than the brief's proposed 240 columns and 30 FPS: the 240 x 68 / 30 FPS candidate measured above the reviewed 5% CPU quality budget on the reference machine.
 
 ## Reduced motion
 

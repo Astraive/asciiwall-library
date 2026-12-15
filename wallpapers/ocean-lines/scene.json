@@ -8,7 +8,7 @@
       "params": {
         "amplitude": 10,
         "frequency": 5.0,
-        "speed": 1.0,
+        "speed": 0.95,
         "color": "#1d4f80ff"
       }
     },
@@ -18,7 +18,7 @@
       "params": {
         "amplitude": 10,
         "frequency": 1.5,
-        "speed": 0.6,
+        "speed": 0.55,
         "color": "#9fd4ecff"
       }
     },

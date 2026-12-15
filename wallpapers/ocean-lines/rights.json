@@ -3,7 +3,7 @@
   "assets": [
     {
       "path": "scene.json",
-      "sha256": "5d601cf6e5b9b246f84f532aeec2121fcab1aea18239409931f9687025607d46",
+      "sha256": "8a594d2d31ec4f4cf5f988232e4ddf6085a3a6a80146b6c1efd5b08bd03be048",
       "role": "scene",
       "origin": "original",
       "author": "AsciiWall contributors",
@@ -18,7 +18,7 @@
     },
     {
       "path": "presets/tide.json",
-      "sha256": "db35a7391b55c4797a1f6774c64e9374395947d33ef515b1998c0faeb4057fda",
+      "sha256": "97368955abbd7e7ca4dcff3b71d2a001073a4c638359fa1255bf6de914eb3676",
       "role": "preset",
       "origin": "original",
       "author": "AsciiWall contributors",
@@ -33,7 +33,7 @@
     },
     {
       "path": "presets/low-power.json",
-      "sha256": "6cf2be7d0d4478dbef7e6263648a01c925bc203b81b5db1c99b2bf1cda1d93d8",
+      "sha256": "3650c5277ab31b17c154f73d554341e1401a4b54089b07106ab4ad271503a532",
       "role": "preset",
       "origin": "original",
       "author": "AsciiWall contributors",
@@ -63,7 +63,7 @@
     },
     {
       "path": "preview.png",
-      "sha256": "91b2110c1237d50053e5fdb1c520a1e976e75163bef6a13c2219148157b7bb43",
+      "sha256": "4dfb5b1b835fafaa4a10815f1fb35bce443fadda9dcceefb05409780887965fd",
       "role": "preview",
       "origin": "original",
       "author": "AsciiWall contributors",
@@ -79,7 +79,7 @@
     },
     {
       "path": "preview-portrait.png",
-      "sha256": "e238866e3845ed06770c72b67de1e0e9010f487ccaa2f5512c132dd183046009",
+      "sha256": "c1b828bed6f36c3b6f91e901d6b083679fff8a61d293184fcd9e1f7033241c3c",
       "role": "preview",
       "origin": "original",
       "author": "AsciiWall contributors",
@@ -95,7 +95,7 @@
     },
     {
       "path": "fallback.png",
-      "sha256": "e470457f6365721586a706029b11132c04c7361ad9efd14d63461380408a9c43",
+      "sha256": "b34d81f34ffe4580e93316318903ca690ef27ebb8d3d6460e3dcaa9b45cdfbfa",
       "role": "fallback",
       "origin": "original",
       "author": "AsciiWall contributors",

@@ -55,8 +55,8 @@
     }
   ],
   "settings": {
-    "grid.columns": 240,
-    "playback.fps": 30,
+    "grid.columns": 200,
+    "playback.fps": 20,
     "scene.seed": 1601,
     "scene.simulation-hz": 60
   },
