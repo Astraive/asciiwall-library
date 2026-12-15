@@ -25,9 +25,10 @@ Four commands, all fail-closed:
     For each recipe: the curation gate (``check-recipe.py`` for ``wallpapers/``; fixtures only with
     ``--fixture``, receipts marked non-publishable), resolution of locked inputs
     (``resolve-assets.py``), the source plan, a staging directory holding exactly the planned files
-    plus the translated ``manifest.source.json``, an independent bounded inspection of every media file
-    (``inspect-media.py``: magic, extension, PNG/JPEG structure and the engine's pixel budgets, scene
-    media references), two ``asciiwall package pack`` runs whose archives
+    plus the translated ``manifest.source.json``, an independent inspection of every media file in an
+    isolated decoder worker (``inspect-media.py --batch`` under ``bounded-run.py``: magic, extension,
+    PNG/JPEG structure and the engine's pixel budgets; a hang, memory blow-up or output flood kills
+    the worker and refuses the recipe), scene media references, two ``asciiwall package pack`` runs whose archives
     must be byte-identical, ``asciiwall package validate``, and an independent inspection of the
     archive (inventory, digests, closed manifest, preserved credits, no creator path, private
     setting or self-digest). The engine executable is verified against the lock's digest before it
@@ -367,6 +368,10 @@ WALLPAPERS = ROOT / "wallpapers"
 ENGINE_TIMEOUT_SECONDS = 600
 ENGINE_OUTPUT_LIMIT = 1024 * 1024
 ENGINE_MEMORY_LIMIT = 2 * 1024 * 1024 * 1024
+# The media decoder never runs in the build controller: it is an isolated, bounded worker.
+MEDIA_TIMEOUT_SECONDS = 300
+MEDIA_OUTPUT_LIMIT = 4 * 1024 * 1024
+MEDIA_MEMORY_LIMIT = 1024 * 1024 * 1024
 MAX_ARCHIVE_BYTES = MAX_PACKAGE_BYTES + 16 * 1024 * 1024
 MAX_MANIFEST_BYTES = 1024 * 1024
 PREVIEW_ROLES = (("preview", "preview.png"), ("preview-portrait", "preview-portrait.png"), ("fallback", "fallback.png"))
@@ -437,10 +442,9 @@ class Engine:
 
     def run(self, *args: str) -> dict:
         bounded = _load_script("bounded-run.py")
-        env = {name: os.environ[name] for name in ("SYSTEMROOT", "WINDIR", "PATH", "TEMP", "TMP") if name in os.environ}
         try:
             result = bounded.run(self.command(args), timeout=ENGINE_TIMEOUT_SECONDS,
-                                 max_output=ENGINE_OUTPUT_LIMIT, max_memory=ENGINE_MEMORY_LIMIT, env=env)
+                                 max_output=ENGINE_OUTPUT_LIMIT, max_memory=ENGINE_MEMORY_LIMIT, env=child_env())
         except bounded.BoundedError as exc:
             raise BuildRefused([Finding("E-ENGINE-RUN", " ".join(args[:2]), str(exc))]) from exc
         try:
@@ -457,6 +461,47 @@ class Engine:
 
     def validate(self, archive: Path) -> dict:
         return self.run("package", "validate", str(archive))
+
+
+def child_env() -> dict[str, str]:
+    """The only environment a bounded child sees: enough to start, nothing a contribution could steer."""
+    return {name: os.environ[name] for name in ("SYSTEMROOT", "WINDIR", "PATH", "TEMP", "TMP") if name in os.environ}
+
+
+def media_inspector() -> list[str]:
+    """The isolated decoder worker: this interpreter in isolated mode (no site, no user paths, no
+    ``PYTHON*`` variables) running ``inspect-media.py --batch``."""
+    return [sys.executable, "-I", "-S", str(ROOT / "scripts" / "inspect-media.py"), "--batch"]
+
+
+def inspect_media_isolated(files: list[tuple[str, str, Path]], where: str) -> list[dict]:
+    """Decodes ``(name, media_type, path)`` files in one bounded worker (wall-clock, memory and output
+    ceilings; the whole process tree is killed on any breach). A breach, crash or malformed reply is a
+    refusal of the whole recipe (``E-MEDIA-TIMEOUT``/``-MEMORY``/``-OUTPUT``/``-WORKER``); it is never
+    retried in-process. Returns one result per file, in order."""
+    if not files:
+        return []
+    bounded = _load_script("bounded-run.py")
+    request = json.dumps({"files": [{"name": name, "media_type": media_type, "path": str(path)}
+                                    for name, media_type, path in files]}).encode("utf-8")
+    try:
+        result = bounded.run(media_inspector(), timeout=MEDIA_TIMEOUT_SECONDS, max_output=MEDIA_OUTPUT_LIMIT,
+                             max_memory=MEDIA_MEMORY_LIMIT, env=child_env(), stdin=request)
+    except bounded.BoundedError as exc:
+        code = {"E-TIMEOUT": "E-MEDIA-TIMEOUT", "E-MEMORY": "E-MEDIA-MEMORY", "E-OUTPUT": "E-MEDIA-OUTPUT"}.get(
+            exc.code, "E-MEDIA-WORKER")
+        raise BuildRefused([Finding(code, where, f"isolated media inspection was terminated: {exc}")]) from exc
+    try:
+        reply = json.loads(result.stdout.decode("utf-8")) if result.returncode == 0 else None
+    except (UnicodeError, ValueError):
+        reply = None
+    results = reply.get("results") if isinstance(reply, dict) else None
+    if (not isinstance(results, list) or len(results) != len(files)
+            or any(not isinstance(item, dict) or item.get("name") != name for item, (name, _, _) in zip(results, files))):
+        detail = result.stderr.decode("utf-8", "replace").strip()[-400:]
+        raise BuildRefused([Finding("E-MEDIA-WORKER", where, f"media worker exited {result.returncode} without a "
+                                    f"complete reply{': ' + detail if detail else ''}")])
+    return results
 
 
 def git_source(recipe: Path) -> dict[str, object]:
@@ -633,12 +678,14 @@ def inspect_archive(archive: Path, plan: dict, desc: dict, recipe: Path) -> dict
 def inspect_inputs(recipe: Path, plan: dict, desc: dict, resolved: dict[str, Path]) -> dict[str, object]:
     """Independent, bounded inspection of every planned file before the engine is started: magic and
     extension agree with the declared media type, every PNG and JPEG is structurally decoded under the
-    engine's pixel and canvas budgets, and scene media nodes reference declared still images."""
-    media = _load_script("inspect-media.py")
+    engine's pixel and canvas budgets, and scene media nodes reference declared still images. The
+    decoding happens in an isolated bounded worker, which must report the planned digest of every
+    file it inspected."""
     types = {asset["path"]: asset["media_type"] for asset in desc["assets"]}
     findings: list[Finding] = []
     images: list[dict[str, object]] = []
     contents: dict[str, bytes] = {}
+    requested: list[tuple[str, str, Path]] = []
     for entry in plan["files"]:
         rel = entry["path"]
         origin = recipe / rel if (recipe / rel).is_file() else resolved[rel]
@@ -646,15 +693,21 @@ def inspect_inputs(recipe: Path, plan: dict, desc: dict, resolved: dict[str, Pat
         if hashlib.sha256(data).hexdigest() != entry["sha256"]:
             findings.append(Finding("E-STAGING", rel, "file changed between planning and inspection"))
             continue
-        try:
-            report = media.inspect(rel, types.get(rel, "text/plain"), data)
-        except media.MediaError as exc:
-            findings.append(Finding(exc.code, rel, exc.message))
-            continue
-        if report is not None:
-            images.append({"path": rel, "media_type": types[rel], **report})
+        requested.append((rel, types.get(rel, "text/plain"), origin))
         if rel == desc["source"]["path"]:
             contents[rel] = data
+    if findings:
+        raise BuildRefused(findings)
+    planned = {entry["path"]: (entry["sha256"], entry["size"]) for entry in plan["files"]}
+    for result in inspect_media_isolated(requested, desc["id"]):
+        rel = result["name"]
+        error = result.get("error")
+        if isinstance(error, dict):
+            findings.append(Finding(str(error.get("code")), rel, str(error.get("message"))))
+        elif (result.get("sha256"), result.get("size")) != planned[rel]:
+            findings.append(Finding("E-STAGING", rel, "the media worker inspected bytes other than the planned file"))
+        elif result.get("report") is not None:
+            images.append({"path": rel, "media_type": types[rel], **result["report"]})
     if findings:
         raise BuildRefused(findings)
     kind = desc["source"]["kind"]
@@ -697,12 +750,14 @@ def check_scene_media(raw: bytes, types: dict[str, str]) -> list[dict[str, str]]
 def inspect_preview(path: Path, role: str, recipe: Path) -> tuple[int, int]:
     """A static preview is a still PNG that decodes under the budgets and, for curated recipes, has
     exactly the dimensions the engine render receipt recorded. A failed preview fails the set."""
-    media = _load_script("inspect-media.py")
     try:
-        report = media.inspect(path.name, "image/png", read_regular_file(path, MAX_FILE_BYTES, path.name))
-    except (media.MediaError, BuildRefused) as exc:
-        detail = exc.message if isinstance(exc, media.MediaError) else str(exc)
-        raise BuildRefused([Finding("E-PREVIEW", role, f"static preview failed inspection: {detail}")]) from exc
+        [result] = inspect_media_isolated([(path.name, "image/png", path)], role)
+    except BuildRefused as exc:
+        raise BuildRefused([Finding("E-PREVIEW", role, f"static preview failed inspection: {exc}")]) from exc
+    error, report = result.get("error"), result.get("report")
+    if isinstance(error, dict) or not isinstance(report, dict):
+        detail = f"[{error.get('code')}] {error.get('message')}" if isinstance(error, dict) else "no image report"
+        raise BuildRefused([Finding("E-PREVIEW", role, f"static preview failed inspection: {detail}")])
     receipt_path = recipe / "engine-receipt.json"
     if receipt_path.is_file():
         receipt = strict_json(read_regular_file(receipt_path, MAX_DESCRIPTOR_BYTES, receipt_path.name), receipt_path.name)

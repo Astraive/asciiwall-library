@@ -9,6 +9,15 @@ oversized, animated or mislabelled file fails the release set instead of being p
 ``python scripts/inspect-media.py FILE --media-type TYPE``
     Prints the inspection report as JSON, or the refusal on stderr with exit status 1.
 
+``python -I -S scripts/inspect-media.py --batch`` (request JSON on stdin)
+    The isolated decoder worker ``build-library.py`` starts through ``bounded-run.py`` (wall-clock,
+    memory and output ceilings, killed with its whole process tree), so a decoder hang or blow-up
+    ends the worker instead of the build controller. The request is
+    ``{"files": [{"name": REL, "media_type": TYPE, "path": FILE}]}``; stdout is
+    ``{"results": [{"name", "sha256", "size", "report"} | {"name", "error": {"code", "message"}}]}``
+    in request order. ``sha256``/``size`` are of the exact bytes inspected, so the caller can prove
+    they are the bytes it planned.
+
 What is checked (mirroring the engine's restricted decoders in ``ascii-media`` at the pinned commit):
 
 * **Every asset:** the leading-magic sniff agrees with the declared media type and the path
@@ -34,6 +43,7 @@ file that cannot be inspected is never packed.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import struct
@@ -415,17 +425,64 @@ def inspect(path: str, media_type: str, data: bytes) -> dict | None:
     return None
 
 
+MAX_BATCH_FILES = 4096
+MAX_REQUEST_BYTES = 4 * 1024 * 1024
+
+
+def read_input(path: Path) -> bytes:
+    if path.is_symlink() or not path.is_file():
+        raise MediaError("E-MEDIA-PATH", "must be a regular file")
+    with path.open("rb") as handle:
+        data = handle.read(MAX_INPUT_BYTES + 1)
+    if len(data) > MAX_INPUT_BYTES:
+        raise MediaError("E-MEDIA-BUDGET", f"file exceeds {MAX_INPUT_BYTES} bytes")
+    return data
+
+
+def batch(request: object) -> dict:
+    """Inspects every requested file independently; one refusal never hides another."""
+    files = request.get("files") if isinstance(request, dict) else None
+    if not isinstance(files, list) or len(files) > MAX_BATCH_FILES:
+        raise ValueError(f"request must hold a files list of at most {MAX_BATCH_FILES} entries")
+    results = []
+    for item in files:
+        if not (isinstance(item, dict) and all(isinstance(item.get(key), str) for key in ("name", "media_type", "path"))):
+            raise ValueError("every request entry needs string name, media_type and path")
+        name, media_type = item["name"], item["media_type"]
+        try:
+            if media_type not in MEDIA_EXTENSIONS:
+                raise MediaError("E-MEDIA-TYPE", f"media type {media_type!r} is not permitted by package policy")
+            data = read_input(Path(item["path"]))
+            report = inspect(name.lower(), media_type, data)
+            results.append({"name": name, "sha256": hashlib.sha256(data).hexdigest(), "size": len(data),
+                            "report": report})
+        except MediaError as exc:
+            results.append({"name": name, "error": {"code": exc.code, "message": exc.message}})
+    return {"results": results}
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n", 1)[0])
-    parser.add_argument("file", type=Path)
-    parser.add_argument("--media-type", required=True, choices=sorted(MEDIA_EXTENSIONS))
+    parser.add_argument("file", type=Path, nargs="?")
+    parser.add_argument("--media-type", choices=sorted(MEDIA_EXTENSIONS))
+    parser.add_argument("--batch", action="store_true", help="inspect the files of a JSON request read from stdin")
     args = parser.parse_args(argv)
+    if args.batch:
+        if args.file is not None or args.media_type is not None:
+            parser.error("--batch takes its files from stdin")
+        raw = sys.stdin.buffer.read(MAX_REQUEST_BYTES + 1)
+        try:
+            if len(raw) > MAX_REQUEST_BYTES:
+                raise ValueError(f"request exceeds {MAX_REQUEST_BYTES} bytes")
+            print(json.dumps(batch(json.loads(raw.decode("utf-8"))), sort_keys=True))
+        except (UnicodeError, ValueError) as exc:
+            print(f"[E-MEDIA-REQUEST] {exc}", file=sys.stderr)
+            return 2
+        return 0
+    if args.file is None or args.media_type is None:
+        parser.error("FILE and --media-type are required without --batch")
     try:
-        if args.file.is_symlink() or not args.file.is_file():
-            raise MediaError("E-MEDIA-PATH", "must be a regular file")
-        if args.file.stat().st_size > MAX_INPUT_BYTES:
-            raise MediaError("E-MEDIA-BUDGET", f"file exceeds {MAX_INPUT_BYTES} bytes")
-        report = inspect(args.file.name.lower(), args.media_type, args.file.read_bytes())
+        report = inspect(args.file.name.lower(), args.media_type, read_input(args.file))
     except MediaError as exc:
         print(exc, file=sys.stderr)
         return 1
