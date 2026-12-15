@@ -1,0 +1,175 @@
+{
+  "evidence_version": 1,
+  "ticket": "LREL-001",
+  "kind": "rehearsal",
+  "store": "dir: nonproduction artifact store (rehearsal only; nothing is uploaded to GitHub)",
+  "key": {
+    "key_id": "org.asciiwall.library.test-catalog-1",
+    "status": "nonproduction",
+    "trust_file": "tests/catalog-fixtures/signature/trusted-keys.json"
+  },
+  "library": {
+    "repository": "Astraive/asciiwall-library",
+    "revision": "6c57f934d2f8993cd83048ad9991c9256e7e5591"
+  },
+  "engine": {
+    "commit": "01c4030c05307b6c32e24431ea5a683930d6a72e",
+    "lock_sha256": "fe3a6f6c56e0ceabeef8c6e2bf01db21ccb0fa2ece0e561298c9b87368690480"
+  },
+  "host": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10"
+  },
+  "publication": {
+    "release_tag": "library-2026.12.15",
+    "files": 153,
+    "packages": 21,
+    "catalog_sha256": "496c662fe885cb6dcf8ee760bc2dcf482cc273fcd7fe6287ae693477310e8284",
+    "signature_sha256": "9c9649910d8236850d4f0a3caf23dec84896c4d1e6b37eaee5809ffd3cbd4159",
+    "build_manifest_sha256": "dd39bd9c934746dda6574818280db04e37c90eb96940e59e54c614bc8241851e",
+    "reviews": [
+      "pending"
+    ]
+  },
+  "interruption": {
+    "staged_files": 3,
+    "partial_temporaries": 1,
+    "corrupted_for_retry": "amber-terminal-1.0.0-fallback.png",
+    "catalog_advertised": false
+  },
+  "cases": [
+    {
+      "case": "unreviewed-package-in-production",
+      "expected": "E-UNREVIEWED",
+      "observed": "E-UNREVIEWED",
+      "earlier_published_bytes_unchanged": true,
+      "activation_unchanged": true,
+      "result": "pass"
+    },
+    {
+      "case": "unprotected-source-commit",
+      "expected": "E-VERIFY",
+      "observed": "E-VERIFY",
+      "earlier_published_bytes_unchanged": true,
+      "activation_unchanged": true,
+      "result": "pass"
+    },
+    {
+      "case": "unprotected-branch-preflight",
+      "expected": "refused",
+      "observed": "refused",
+      "refusals": [
+        "releases run only from refs/heads/main, not 'refs/heads/feature'",
+        "branch main is not protected",
+        "deployment environment 'library-release' does not exist; a maintainer must create it with required reviewers before any release (docs/ci-and-release.md)"
+      ],
+      "published_bytes_unchanged": true,
+      "activation_unchanged": true,
+      "result": "pass"
+    },
+    {
+      "case": "tampered-artifact",
+      "expected": "E-DIGEST",
+      "observed": "E-DIGEST",
+      "earlier_published_bytes_unchanged": true,
+      "activation_unchanged": true,
+      "result": "pass"
+    },
+    {
+      "case": "missing-signature",
+      "expected": "E-UNSIGNED",
+      "observed": "E-UNSIGNED",
+      "earlier_published_bytes_unchanged": true,
+      "activation_unchanged": true,
+      "result": "pass"
+    },
+    {
+      "case": "interrupted-upload",
+      "expected": "E-UPLOAD",
+      "observed": "E-UPLOAD",
+      "earlier_published_bytes_unchanged": true,
+      "activation_unchanged": true,
+      "result": "pass"
+    },
+    {
+      "case": "retry-after-interruption",
+      "expected": "published",
+      "observed": "published",
+      "earlier_published_bytes_unchanged": true,
+      "activation_unchanged": false,
+      "result": "pass"
+    },
+    {
+      "case": "idempotent-retry",
+      "expected": "already-published",
+      "observed": "already-published",
+      "earlier_published_bytes_unchanged": true,
+      "activation_unchanged": true,
+      "result": "pass"
+    },
+    {
+      "case": "reused-conflicting-version",
+      "expected": "E-IMMUTABLE",
+      "observed": "E-IMMUTABLE",
+      "earlier_published_bytes_unchanged": true,
+      "activation_unchanged": true,
+      "result": "pass"
+    },
+    {
+      "case": "sequence-reuse",
+      "expected": "E-SEQUENCE-REUSE",
+      "observed": "E-SEQUENCE-REUSE",
+      "earlier_published_bytes_unchanged": true,
+      "activation_unchanged": true,
+      "result": "pass"
+    },
+    {
+      "case": "rehearsal-in-production-store",
+      "expected": "E-REHEARSAL",
+      "observed": "E-REHEARSAL",
+      "earlier_published_bytes_unchanged": true,
+      "activation_unchanged": true,
+      "result": "pass"
+    },
+    {
+      "case": "test-key-for-production",
+      "expected": "E-KEY",
+      "observed": "E-KEY",
+      "earlier_published_bytes_unchanged": true,
+      "activation_unchanged": true,
+      "result": "pass"
+    },
+    {
+      "case": "next-sequence-release",
+      "expected": "published",
+      "observed": "published",
+      "earlier_published_bytes_unchanged": true,
+      "activation_unchanged": false,
+      "result": "pass"
+    },
+    {
+      "case": "rollback",
+      "expected": "E-ROLLBACK",
+      "observed": "E-ROLLBACK",
+      "earlier_published_bytes_unchanged": true,
+      "activation_unchanged": true,
+      "result": "pass"
+    }
+  ],
+  "first_release_unchanged": true,
+  "activated": [
+    {
+      "release_tag": "library-2026.12.15",
+      "sequence": 2,
+      "catalog_sha256": "496c662fe885cb6dcf8ee760bc2dcf482cc273fcd7fe6287ae693477310e8284",
+      "assets": 153
+    },
+    {
+      "release_tag": "library-2026.12.16",
+      "sequence": 5,
+      "catalog_sha256": "6b7f36e07e4647377450b873416e79cb7402f274261c36d95000be7b77a4e245",
+      "assets": 153
+    }
+  ],
+  "result": "pass"
+}

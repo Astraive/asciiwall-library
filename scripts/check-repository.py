@@ -506,6 +506,18 @@ def check_l3_release_evidence(errors: list[str]) -> list[str]:
         problems = load_script("publish-library.py").check_rehearsal(document)
         errors.extend(f"release rehearsal: {problem}" for problem in problems)
         notes.append(f"LREL-001 rehearsal {document.get('result')} ({len(document.get('cases', []))} cases)")
+    bom = ROOT / "reviews" / "gates" / "L3" / "release-candidate-1.0.json"
+    if bom.is_file():
+        try:
+            document = json.loads(bom.read_text(encoding="utf-8"))
+        except ValueError as exc:
+            errors.append(f"{bom.relative_to(ROOT).as_posix()}: invalid JSON ({exc})")
+            return notes
+        notes_path = ROOT / "docs" / "releases" / "1-0-changelog.md"
+        changelog = notes_path.read_text(encoding="utf-8") if notes_path.is_file() else ""
+        problems = load_script("release-candidate.py").check(document, changelog, strict=False)
+        errors.extend(f"1.0 candidate: {problem}" for problem in problems)
+        notes.append(f"LREL-004 1.0 {document.get('status')} ({len(document.get('blockers', []))} open blocker(s))")
     return notes
 
 
