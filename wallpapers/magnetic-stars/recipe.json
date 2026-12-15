@@ -114,7 +114,84 @@
     }
   ],
   "resource_observations": {
-    "status": "unmeasured",
-    "reason": "Not yet measured: scripts/measure-recipe.py replaces this on the named reference machine."
+    "status": "measured",
+    "measurements": [
+      {
+        "machine": "astraive-ref-win-01",
+        "os_build": "Windows 10.0.26300",
+        "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+        "gpu": "Intel(R) UHD Graphics + NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "gpu_driver": "32.0.101.7026 + 32.0.16.2124",
+        "engine_commit": "01c4030c05307b6c32e24431ea5a683930d6a72e",
+        "preset": "default",
+        "layout": "240x68",
+        "columns": 240,
+        "rows": 68,
+        "fps": 30,
+        "cpu_percent": 0.352,
+        "memory_mib": 66.3,
+        "gpu_percent": null,
+        "idle_redraw": "animated: frame changes across 600 steps; identical runs reproduce frame 171184e171b3eafa",
+        "measured_at": "2026-12-15",
+        "procedure": "python scripts/measure-recipe.py wallpapers/magnetic-stars --machine astraive-ref-win-01: pinned scene_preview executor at 240x68 cells and 30 FPS from step 3600, 9 runs of 1s and 10s presentation; CPU = median cycle difference / 9s as % of one logical processor (noise floor 0.17%); memory = peak working set incl. PNG rasterization; optional feeds and network off; headless CPU rasterizer, GPU not exercised"
+      },
+      {
+        "machine": "astraive-ref-win-01",
+        "os_build": "Windows 10.0.26300",
+        "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+        "gpu": "Intel(R) UHD Graphics + NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "gpu_driver": "32.0.101.7026 + 32.0.16.2124",
+        "engine_commit": "01c4030c05307b6c32e24431ea5a683930d6a72e",
+        "preset": "gentle",
+        "layout": "240x68",
+        "columns": 240,
+        "rows": 68,
+        "fps": 24,
+        "cpu_percent": 0.012,
+        "memory_mib": 66.4,
+        "gpu_percent": null,
+        "idle_redraw": "animated: frame changes across 600 steps; identical runs reproduce frame 702207dee1217e4e",
+        "measured_at": "2026-12-15",
+        "procedure": "python scripts/measure-recipe.py wallpapers/magnetic-stars --machine astraive-ref-win-01: pinned scene_preview executor at 240x68 cells and 24 FPS from step 3600, 9 runs of 1s and 10s presentation; CPU = median cycle difference / 9s as % of one logical processor (noise floor 0.143%); memory = peak working set incl. PNG rasterization; optional feeds and network off; headless CPU rasterizer, GPU not exercised"
+      },
+      {
+        "machine": "astraive-ref-win-01",
+        "os_build": "Windows 10.0.26300",
+        "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+        "gpu": "Intel(R) UHD Graphics + NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "gpu_driver": "32.0.101.7026 + 32.0.16.2124",
+        "engine_commit": "01c4030c05307b6c32e24431ea5a683930d6a72e",
+        "preset": "low-power",
+        "layout": "120x34",
+        "columns": 120,
+        "rows": 34,
+        "fps": 10,
+        "cpu_percent": 0.175,
+        "memory_mib": 54.1,
+        "gpu_percent": null,
+        "idle_redraw": "animated: frame changes across 600 steps; identical runs reproduce frame cd77bff606aedf35",
+        "measured_at": "2026-12-15",
+        "procedure": "python scripts/measure-recipe.py wallpapers/magnetic-stars --machine astraive-ref-win-01: pinned scene_preview executor at 120x34 cells and 10 FPS from step 3600, 9 runs of 1s and 10s presentation; CPU = median cycle difference / 9s as % of one logical processor (noise floor 0.08%); memory = peak working set incl. PNG rasterization; optional feeds and network off; headless CPU rasterizer, GPU not exercised"
+      },
+      {
+        "machine": "astraive-ref-win-01",
+        "os_build": "Windows 10.0.26300",
+        "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+        "gpu": "Intel(R) UHD Graphics + NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "gpu_driver": "32.0.101.7026 + 32.0.16.2124",
+        "engine_commit": "01c4030c05307b6c32e24431ea5a683930d6a72e",
+        "preset": "reduced-motion",
+        "layout": "240x68",
+        "columns": 240,
+        "rows": 68,
+        "fps": 1,
+        "cpu_percent": 0.187,
+        "memory_mib": 66.5,
+        "gpu_percent": null,
+        "idle_redraw": "frame unchanged across 600 steps (c2bc4e4a7657fc38); host redraw suppression is not observable headless",
+        "measured_at": "2026-12-15",
+        "procedure": "python scripts/measure-recipe.py wallpapers/magnetic-stars --machine astraive-ref-win-01: pinned scene_preview executor at 240x68 cells and 1 FPS from step 3600, 9 runs of 1s and 10s presentation; CPU = median cycle difference / 9s as % of one logical processor (noise floor 0.126%); memory = peak working set incl. PNG rasterization; optional feeds and network off; headless CPU rasterizer, GPU not exercised"
+      }
+    ]
   }
 }
