@@ -10,7 +10,13 @@ the unshipped pinned packer (LIB-002 / LIB-003 / PKG-010):
 * ``manifest-source.json`` shape (computed ``sha256`` / ``size`` omitted, every file declared);
 * scene documents and presets use known node kinds at the scene version and engine feature
   they require (``event-horizon`` needs scene 1.1 and ``scene-event-horizon-v1``;
-  ``event-horizon-v2`` needs scene 1.2 and ``scene-event-horizon-v2``);
+  ``event-horizon-v2`` needs scene 1.2 and ``scene-event-horizon-v2``), every node carries
+  exactly its registry parameters within the engine's bounds (AST-001..AST-020), and the graph
+  is a well-formed v1 DAG: known endpoints, exact slot arity (0 for sources, slot 0 for unary
+  effects, slots 0 and 1 for ``composite``), no cycle, and every node contributing to ``output``;
+* reaction nodes (``pointer-force``, ``click-ripple``, ``window-avoid``) consume only optional
+  capabilities the manifest and the preset declare, and no capability is declared unused;
+* the reduced-motion preset is motionless: every generator in it has zero speed;
 * static PNG previews are complete, CRC-valid, bounded PNG files whose decoded scanlines hash to
   the ``scanline_sha256`` the engine render produced (the committed file may be losslessly
   re-deflated, never re-rendered or edited);
@@ -44,6 +50,7 @@ PORTABLE = re.compile(r"^[a-z0-9][a-z0-9./-]*$")
 SHA256 = re.compile(r"^[0-9a-f]{64}$")
 COMMIT = re.compile(r"^[0-9a-f]{40}$")
 COLOR = re.compile(r"^#[0-9a-f]{8}$")
+NODE_ID = re.compile(r"^[a-z][a-z0-9-]{0,63}$")
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 MAX_PREVIEW_BYTES = 8 * 1024 * 1024
 MAX_PREVIEW_PIXELS = 64_000_000
@@ -102,6 +109,47 @@ EVENT_HORIZON_V2_BOUNDS = {
 EVENT_HORIZON_V2_ENUMS = {
     "spin": {"counterclockwise", "clockwise"},
     "quality": {"low", "standard", "high"},
+}
+# Draft-v1 registry parameters (``crates/ascii-package/schemas/scene-1.0.json`` at the pinned
+# engine): kind -> {param: ("number"|"integer", minimum, maximum) | ("color",) | ("enum", {...}) |
+# ("path",)}. Every node must carry exactly these keys within these bounds.
+V1_NODE_PARAMS: dict[str, dict[str, tuple]] = {
+    "solid": {"color": ("color",)},
+    "matrix-rain": {"density": ("number", 0.0, 1.0), "speed": ("number", 0.0, 10.0),
+                    "trail_cells": ("integer", 1, 200), "color": ("color",)},
+    "starfield": {"count": ("integer", 1, 20000), "speed": ("number", 0.0, 10.0),
+                  "depth": ("number", 0.1, 100.0), "color": ("color",)},
+    "waves": {"amplitude": ("number", 0.0, 10.0), "frequency": ("number", 0.0, 20.0),
+              "speed": ("number", 0.0, 10.0), "color": ("color",)},
+    "noise-field": {"scale": ("number", 0.01, 100.0), "speed": ("number", 0.0, 10.0), "color": ("color",)},
+    "cube-wireframe": {"speed": ("number", 0.0, 10.0), "scale": ("number", 0.05, 1.0), "color": ("color",)},
+    "image-source": {"path": ("path",)},
+    "video-source": {"path": ("path",)},
+    "glyph-color": {"color": ("color",), "strength": ("number", 0.0, 1.0)},
+    "pointer-force": {"mode": ("enum", {"attract", "repel"}), "radius_cells": ("number", 0.5, 100.0),
+                      "strength": ("number", 0.0, 5.0)},
+    "click-ripple": {"radius_cells": ("number", 1.0, 100.0), "duration_ms": ("integer", 50, 5000),
+                     "strength": ("number", 0.0, 3.0)},
+    "window-avoid": {"margin_cells": ("number", 0.0, 32.0), "strength": ("number", 0.0, 5.0)},
+    "trails": {"decay": ("number", 0.0, 0.99)},
+    "composite": {"mode": ("enum", {"over", "add", "multiply"}), "opacity": ("number", 0.0, 1.0)},
+}
+SOURCE_KINDS = {
+    "solid", "matrix-rain", "starfield", "waves", "noise-field", "cube-wireframe", "image-source",
+    "video-source", "event-horizon", "event-horizon-v2",
+}
+BINARY_KINDS = {"composite"}
+# Optional feeds each reaction node consumes (scene-schema "Behavior without optional feeds").
+REACTION_CAPABILITIES = {
+    "pointer-force": {"pointer-position"},
+    "click-ripple": {"pointer-buttons", "pointer-position"},
+    "window-avoid": {"window-rectangles"},
+}
+# Parameters that must be zero for a generator to be motionless (reduced-motion presets).
+MOTION_PARAMS = {
+    "matrix-rain": ("speed",), "starfield": ("speed",), "waves": ("speed",), "noise-field": ("speed",),
+    "cube-wireframe": ("speed",), "event-horizon": ("speed", "twinkle"),
+    "event-horizon-v2": ("speed", "twinkle"),
 }
 
 
@@ -271,40 +319,49 @@ def scan_strings(value: object, where: str, errors: list[str], *, remote: bool, 
             reject(errors, where, "R-REMOTE", f"{trail} = {value[:80]!r}")
 
 
-def check_scene(path: Path, declared_features: set[str], errors: list[str]) -> None:
+def check_scene(path: Path, declared_features: set[str], errors: list[str]) -> set[str]:
+    """Checks one scene document; returns the optional capabilities its reaction nodes consume."""
     scene = strict_json(path, errors)
     if not isinstance(scene, dict):
         if scene is not None:
             errors.append(f"{rel(path)}: scene must be a JSON object")
-        return
+        return set()
     scan_strings(scene, rel(path), errors, remote=True)
     allowed = {"scene_version", "seed", "nodes", "edges", "output", "controls"}
     if set(scene) - allowed or {"scene_version", "seed", "nodes", "edges", "output"} - set(scene):
         errors.append(f"{rel(path)}: scene keys must be {sorted(allowed)}")
-        return
+        return set()
     version = SUPPORTED_SCENE_VERSIONS.get(scene["scene_version"])
     if version is None:
         errors.append(f"{rel(path)}: unsupported scene_version {scene['scene_version']!r}")
-        return
+        return set()
     seed = scene["seed"]
     if not isinstance(seed, int) or isinstance(seed, bool) or not 0 <= seed <= 0xFFFF_FFFF:
         errors.append(f"{rel(path)}: seed must be a u32 integer")
     nodes = scene["nodes"]
     if not isinstance(nodes, list) or not 1 <= len(nodes) <= 128:
         errors.append(f"{rel(path)}: nodes must hold 1..128 entries")
-        return
+        return set()
     ids = [node.get("id") for node in nodes if isinstance(node, dict)]
     if len(ids) != len(nodes) or len(set(ids)) != len(ids):
         errors.append(f"{rel(path)}: node ids must be present and unique")
+    for node_id in ids:
+        if not isinstance(node_id, str) or not NODE_ID.fullmatch(node_id):
+            errors.append(f"{rel(path)}: node id {node_id!r} must match ^[a-z][a-z0-9-]{{0,63}}$")
     if scene["output"] not in ids:
         errors.append(f"{rel(path)}: output must name a node")
     if not isinstance(scene["edges"], list) or len(scene["edges"]) > 256:
         errors.append(f"{rel(path)}: edges must hold at most 256 entries")
+    elif len(ids) == len(nodes) and len(set(ids)) == len(ids):
+        check_graph(path, nodes, scene["edges"], scene["output"], errors)
+    consumed: set[str] = set()
     for node in nodes:
         if not isinstance(node, dict):
             continue
         kind = node.get("kind")
         if kind in SCENE_1_0_KINDS:
+            check_v1_node(path, node, errors)
+            consumed |= REACTION_CAPABILITIES.get(kind, set())
             continue
         if kind not in SCENE_EXTENSIONS:
             errors.append(f"{rel(path)}: unknown node kind {kind!r} fails closed")
@@ -318,6 +375,103 @@ def check_scene(path: Path, declared_features: set[str], errors: list[str]) -> N
             check_event_horizon(path, node, errors)
         elif kind == "event-horizon-v2":
             check_event_horizon_v2(path, node, errors)
+    return consumed
+
+
+def _number(value: object) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and value == value
+
+
+def check_v1_node(path: Path, node: dict[str, object], errors: list[str]) -> None:
+    """Exact registry parameters within the engine's bounds for one draft-v1 node."""
+    kind = str(node.get("kind"))
+    spec = V1_NODE_PARAMS[kind]
+    params = node.get("params")
+    if set(node) != {"id", "kind", "params"} or not isinstance(params, dict) or set(params) != set(spec):
+        errors.append(f"{rel(path)}: {kind} node {node.get('id')!r} must carry exactly params {sorted(spec)}")
+        return
+    for name, rule in spec.items():
+        value = params[name]
+        where = f"{rel(path)}: {node.get('id')}.{name}"
+        if rule[0] == "color":
+            if not isinstance(value, str) or not COLOR.fullmatch(value):
+                errors.append(f"{where} must be a lowercase #rrggbbaa color")
+        elif rule[0] == "enum":
+            if value not in rule[1]:
+                errors.append(f"{where} must be one of {sorted(rule[1])}")
+        elif rule[0] == "path":
+            if not isinstance(value, str) or not PORTABLE.fullmatch(value) or ".." in value:
+                errors.append(f"{where} must be a portable recipe-relative path")
+        elif rule[0] == "integer":
+            if not isinstance(value, int) or isinstance(value, bool) or not rule[1] <= value <= rule[2]:
+                errors.append(f"{where} must be an integer in {rule[1]}..{rule[2]}")
+        elif not _number(value) or not rule[1] <= value <= rule[2]:
+            errors.append(f"{where} must be a number in {rule[1]}..{rule[2]}")
+
+
+def check_graph(path: Path, nodes: list[object], edges: list[object], output: object, errors: list[str]) -> None:
+    """v1 topology: known endpoints, exact slot arity, acyclic, every node reaching ``output``."""
+    kinds = {node["id"]: node.get("kind") for node in nodes if isinstance(node, dict)}
+    inputs: dict[str, dict[int, str]] = {node_id: {} for node_id in kinds}
+    consumers: dict[str, set[str]] = {node_id: set() for node_id in kinds}
+    for index, edge in enumerate(edges):
+        at = f"{rel(path)}: edges[{index}]"
+        if not isinstance(edge, dict) or set(edge) != {"from", "to", "slot"}:
+            errors.append(f"{at} must hold exactly from, to and slot")
+            continue
+        source, target, slot = edge["from"], edge["to"], edge["slot"]
+        if source not in kinds or target not in kinds:
+            errors.append(f"{at} references an unknown node")
+            continue
+        if not isinstance(slot, int) or isinstance(slot, bool) or slot not in (0, 1):
+            errors.append(f"{at} slot must be 0 or 1")
+            continue
+        if slot in inputs[target]:
+            errors.append(f"{at} fills slot {slot} of {target} twice")
+            continue
+        inputs[target][slot] = source
+        consumers[source].add(target)
+    for node_id, kind in kinds.items():
+        expected = set() if kind in SOURCE_KINDS else {0, 1} if kind in BINARY_KINDS else {0}
+        if set(inputs[node_id]) != expected:
+            errors.append(f"{rel(path)}: {kind} node {node_id!r} needs input slots {sorted(expected)}, "
+                          f"has {sorted(inputs[node_id])}")
+    # Kahn's algorithm: any node left over sits on a cycle.
+    remaining = {node_id: len(slots) for node_id, slots in inputs.items()}
+    ready = [node_id for node_id, count in remaining.items() if count == 0]
+    ordered = 0
+    while ready:
+        current = ready.pop()
+        ordered += 1
+        for target in consumers[current]:
+            remaining[target] -= sum(1 for source in inputs[target].values() if source == current)
+            if remaining[target] == 0:
+                ready.append(target)
+    if ordered != len(kinds):
+        errors.append(f"{rel(path)}: the scene graph has a cycle")
+        return
+    reaching = {output} if output in kinds else set()
+    frontier = list(reaching)
+    while frontier:
+        for source in inputs[frontier.pop()].values():
+            if source not in reaching:
+                reaching.add(source)
+                frontier.append(source)
+    for node_id in sorted(set(kinds) - reaching):
+        errors.append(f"{rel(path)}: node {node_id!r} does not contribute to output")
+
+
+def motion_errors(path: Path) -> list[str]:
+    """Generators that still move in a scene that must be motionless (reduced-motion presets)."""
+    scene = strict_json(path, [])
+    found = []
+    for node in scene.get("nodes", []) if isinstance(scene, dict) else []:
+        if not isinstance(node, dict) or not isinstance(node.get("params"), dict):
+            continue
+        for name in MOTION_PARAMS.get(str(node.get("kind")), ()):
+            if node["params"].get(name) != 0:
+                found.append(f"{rel(path)}: reduced-motion presets are motionless; {node.get('id')}.{name} must be 0")
+    return found
 
 
 def check_event_horizon(path: Path, node: dict[str, object], errors: list[str]) -> None:
@@ -714,6 +868,29 @@ def check_recipe_metadata(recipe: Path, files: list[str], errors: list[str]) -> 
                     errors.append(f"{where}: measurements[{index}] needs a 40-hex engine commit and a known preset")
 
 
+def check_capabilities(recipe: Path, consumed: dict[str, set[str]], errors: list[str]) -> None:
+    """Reaction feeds are optional, declared, and never declared without a consumer."""
+    manifest = strict_json(recipe / "manifest-source.json", [])
+    meta = strict_json(recipe / "recipe.json", [])
+    if not isinstance(manifest, dict) or not isinstance(manifest.get("capabilities"), dict):
+        return
+    where = rel(recipe / "manifest-source.json")
+    optional = set(manifest["capabilities"].get("optional", []))
+    used = set().union(*consumed.values()) if consumed else set()
+    for capability in sorted(used - optional):
+        errors.append(f"{where}: a reaction node consumes {capability}; declare it in capabilities.optional")
+    for capability in sorted(optional - used):
+        errors.append(f"{where}: capabilities.optional declares {capability} but no scene consumes it")
+    for index, preset in enumerate(meta.get("presets", []) if isinstance(meta, dict) else []):
+        if not isinstance(preset, dict) or not isinstance(preset.get("capabilities"), dict):
+            continue
+        needs = consumed.get(str(preset.get("scene")), set())
+        declared = set(preset["capabilities"].get("optional", []))
+        if needs != declared:
+            errors.append(f"{rel(recipe / 'recipe.json')} presets[{index}]: optional capabilities "
+                          f"{sorted(declared)} must equal what {preset.get('scene')} consumes ({sorted(needs)})")
+
+
 def check_recipe(recipe: Path) -> list[str]:
     errors: list[str] = []
     if not SLUG.fullmatch(recipe.name):
@@ -723,9 +900,13 @@ def check_recipe(recipe: Path) -> list[str]:
     if errors:
         return errors
     features = check_manifest(recipe, files, errors)
+    consumed: dict[str, set[str]] = {}
     for name in files:
         if name == "scene.json" or name.startswith("presets/"):
-            check_scene(recipe / name, features, errors)
+            consumed[name] = check_scene(recipe / name, features, errors)
+    check_capabilities(recipe, consumed, errors)
+    if "presets/reduced-motion.json" in files:
+        errors.extend(motion_errors(recipe / "presets/reduced-motion.json"))
     check_lock(recipe, errors)
     check_attribution(recipe, files, errors)
     check_receipt(recipe, files, errors)
