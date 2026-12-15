@@ -1,0 +1,128 @@
+{
+  "ledger_version": 1,
+  "assets": [
+    {
+      "path": "scene.json",
+      "sha256": "b4001cf10d80654d834c3449bc9f8e8f27210e2f5a7b7486082e18bb45014b58",
+      "role": "scene",
+      "origin": "original",
+      "author": "AsciiWall contributors",
+      "license": "CC0-1.0",
+      "evidence": {
+        "author_declaration": true,
+        "license_file": "licenses/cc0-1.0.txt"
+      },
+      "modifications": "None",
+      "redistribution": "Unrestricted (CC0-1.0 public domain dedication)",
+      "attribution_text": "Constellation Drift scene by AsciiWall contributors (CC0-1.0)"
+    },
+    {
+      "path": "presets/faint.json",
+      "sha256": "e2b1935df37e43aff96242045f81a596b0398db7ec6a27507a3b4fc02851accf",
+      "role": "preset",
+      "origin": "original",
+      "author": "AsciiWall contributors",
+      "license": "CC0-1.0",
+      "evidence": {
+        "author_declaration": true,
+        "license_file": "licenses/cc0-1.0.txt"
+      },
+      "modifications": "None",
+      "redistribution": "Unrestricted (CC0-1.0 public domain dedication)",
+      "attribution_text": "Constellation Drift faint preset by AsciiWall contributors (CC0-1.0)"
+    },
+    {
+      "path": "presets/low-power.json",
+      "sha256": "3548d7ba069dacf423d5ad5ec2167eca22b8364c1e1187d4401260c22e1bd549",
+      "role": "preset",
+      "origin": "original",
+      "author": "AsciiWall contributors",
+      "license": "CC0-1.0",
+      "evidence": {
+        "author_declaration": true,
+        "license_file": "licenses/cc0-1.0.txt"
+      },
+      "modifications": "None",
+      "redistribution": "Unrestricted (CC0-1.0 public domain dedication)",
+      "attribution_text": "Constellation Drift low-power preset by AsciiWall contributors (CC0-1.0)"
+    },
+    {
+      "path": "presets/reduced-motion.json",
+      "sha256": "b31131ec9f3a45ef6e16b9f72e8ad975371538e7229f6b72eec2ff0dd5d359f0",
+      "role": "preset",
+      "origin": "original",
+      "author": "AsciiWall contributors",
+      "license": "CC0-1.0",
+      "evidence": {
+        "author_declaration": true,
+        "license_file": "licenses/cc0-1.0.txt"
+      },
+      "modifications": "None",
+      "redistribution": "Unrestricted (CC0-1.0 public domain dedication)",
+      "attribution_text": "Constellation Drift reduced-motion preset by AsciiWall contributors (CC0-1.0)"
+    },
+    {
+      "path": "preview.png",
+      "sha256": "533968133f73cb1ae1ca64908db88a961430a100366933b8f25bc3b4d3734a83",
+      "role": "preview",
+      "origin": "original",
+      "author": "AsciiWall contributors",
+      "license": "CC0-1.0",
+      "evidence": {
+        "author_declaration": true,
+        "license_file": "licenses/cc0-1.0.txt"
+      },
+      "modifications": "None after rendering",
+      "redistribution": "Unrestricted (CC0-1.0 public domain dedication)",
+      "attribution_text": "Constellation Drift wide preview rendered by the pinned AsciiWall engine from scene.json (CC0-1.0)",
+      "derived_from": "scene.json"
+    },
+    {
+      "path": "preview-portrait.png",
+      "sha256": "730efcf0bc01b9493e2fb373dfd504d011486f2b6ae4f579a75509369308cd87",
+      "role": "preview",
+      "origin": "original",
+      "author": "AsciiWall contributors",
+      "license": "CC0-1.0",
+      "evidence": {
+        "author_declaration": true,
+        "license_file": "licenses/cc0-1.0.txt"
+      },
+      "modifications": "None after rendering",
+      "redistribution": "Unrestricted (CC0-1.0 public domain dedication)",
+      "attribution_text": "Constellation Drift portrait preview rendered by the pinned AsciiWall engine from scene.json (CC0-1.0)",
+      "derived_from": "scene.json"
+    },
+    {
+      "path": "fallback.png",
+      "sha256": "23e00d94333fb596cd34c6fa0c49a845764ee5e805e61a5e7d64ba7579a8956f",
+      "role": "fallback",
+      "origin": "original",
+      "author": "AsciiWall contributors",
+      "license": "CC0-1.0",
+      "evidence": {
+        "author_declaration": true,
+        "license_file": "licenses/cc0-1.0.txt"
+      },
+      "modifications": "None after rendering",
+      "redistribution": "Unrestricted (CC0-1.0 public domain dedication)",
+      "attribution_text": "Constellation Drift static reduced-motion fallback frame rendered by the pinned AsciiWall engine from scene.json (CC0-1.0)",
+      "derived_from": "scene.json"
+    },
+    {
+      "path": "licenses/cc0-1.0.txt",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "role": "license-text",
+      "origin": "third-party",
+      "author": "Creative Commons",
+      "license": "CC0-1.0",
+      "evidence": {
+        "origin_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt",
+        "rights_holder": "Creative Commons"
+      },
+      "modifications": "None",
+      "redistribution": "Verbatim copies of the legal code may be shared",
+      "attribution_text": "Creative Commons CC0 1.0 Universal legal code"
+    }
+  ]
+}

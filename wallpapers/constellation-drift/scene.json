@@ -1,0 +1,45 @@
+{
+  "scene_version": "1.0",
+  "seed": 909,
+  "nodes": [
+    {
+      "id": "night",
+      "kind": "solid",
+      "params": {
+        "color": "#070a14ff"
+      }
+    },
+    {
+      "id": "stars",
+      "kind": "starfield",
+      "params": {
+        "count": 160,
+        "speed": 0.35,
+        "depth": 8.0,
+        "color": "#dfe6ffff"
+      }
+    },
+    {
+      "id": "sky",
+      "kind": "composite",
+      "params": {
+        "mode": "over",
+        "opacity": 1
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "night",
+      "to": "sky",
+      "slot": 0
+    },
+    {
+      "from": "stars",
+      "to": "sky",
+      "slot": 1
+    }
+  ],
+  "output": "sky",
+  "controls": []
+}
