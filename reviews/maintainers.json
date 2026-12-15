@@ -70,6 +70,20 @@
       "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
       "compatibility": "live on 10/10 recorded pin profiles",
       "report_route": "quality"
+    },
+    {
+      "slug": "paper-waves",
+      "package_id": "org.asciiwall.library.paper-waves",
+      "version": "1.0.0",
+      "package_sha256": "b2f9e8998733b8867a363267d268d7cdbb58e200f4aef67f7a72e66f17e39f51",
+      "maintainer": "@NeerajCodz",
+      "review_owner": "@NeerajCodz",
+      "authors": [
+        "AsciiWall contributors"
+      ],
+      "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
+      "compatibility": "live on 10/10 recorded pin profiles",
+      "report_route": "quality"
     }
   ]
 }
