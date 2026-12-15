@@ -56,6 +56,24 @@ class RefreshReceiptTests(unittest.TestCase):
         identity = refresh.engine_identity(EVENT_HORIZON, {})
         self.assertEqual(identity["feature"], "scene-event-horizon-v2")
         self.assertEqual(identity["scene_version"], "1.2")
+    def test_rendered_preview_digests_flow_into_the_rights_ledger(self) -> None:
+        import hashlib
+        import json
+        import shutil
+        import tempfile
+        from pathlib import Path
+
+        with tempfile.TemporaryDirectory() as tmp:
+            recipe = Path(tmp) / "matrix-rain"
+            shutil.copytree(ROOT / "wallpapers" / "matrix-rain", recipe)
+            self.assertIsNone(refresh.rights_with_preview_digests(recipe, {}))
+            same = (recipe / "preview.png").read_bytes()
+            self.assertIsNone(refresh.rights_with_preview_digests(recipe, {"preview.png": same}))
+            ledger = json.loads(refresh.rights_with_preview_digests(recipe, {"preview.png": b"new"}))
+            digests = {a["path"]: a["sha256"] for a in ledger["assets"]}
+            self.assertEqual(digests["preview.png"], hashlib.sha256(b"new").hexdigest())
+            self.assertEqual(digests["scene.json"], hashlib.sha256((recipe / "scene.json").read_bytes()).hexdigest())
+
 
 if __name__ == "__main__":
     unittest.main()
