@@ -238,6 +238,121 @@ def check_markdown(path: Path, relative: str, text: str, errors: list[str]) -> N
                 errors.append(f"{relative}: fragment #{parsed.fragment} not found in {target.relative_to(ROOT).as_posix()}")
 
 
+RELEASE_ENVIRONMENTS = {"library-release"}
+RELEASE_WRITE_SCOPES = {"contents", "id-token", "attestations"}
+# Code scanning uploads (CodeQL SARIF) write only analysis results, never code, releases or packages.
+ANALYSIS_WRITE_SCOPES = {"security-events"}
+WRITE_GRANT = re.compile(r"^\s*([a-z-]+)\s*:\s*write\b")
+
+
+def yaml_block(lines: list[str], start: int) -> list[tuple[int, str]]:
+    """``(index, line)`` of the indented block under the mapping key at ``lines[start]``."""
+    indent = len(lines[start]) - len(lines[start].lstrip(" "))
+    block = []
+    for index in range(start + 1, len(lines)):
+        line = lines[index]
+        if not line.strip():
+            continue
+        if len(line) - len(line.lstrip(" ")) <= indent:
+            break
+        block.append((index, line))
+    return block
+
+
+def workflow_triggers(lines: list[str]) -> set[str]:
+    for index, line in enumerate(lines):
+        match = re.match(r"^(?:on|\"on\"|'on'|true)\s*:\s*(.*)$", line)
+        if not match:
+            continue
+        inline = match.group(1).strip()
+        if inline:
+            return {item.strip() for item in inline.strip("[]").split(",") if item.strip()}
+        child_indent = None
+        triggers = set()
+        for _, child in yaml_block(lines, index):
+            indent = len(child) - len(child.lstrip(" "))
+            child_indent = indent if child_indent is None else child_indent
+            if indent == child_indent:
+                key = re.match(r"^\s*(?:-\s*)?([A-Za-z_]+)", child)
+                if key:
+                    triggers.add(key.group(1))
+        return triggers
+    return set()
+
+
+def workflow_jobs(lines: list[str]) -> dict[str, list[tuple[int, str]]]:
+    for index, line in enumerate(lines):
+        if re.match(r"^jobs\s*:\s*$", line):
+            jobs: dict[str, list[tuple[int, str]]] = {}
+            block = yaml_block(lines, index)
+            job_indent = min((len(l) - len(l.lstrip(" ")) for _, l in block), default=0)
+            current = None
+            for position, child in block:
+                if len(child) - len(child.lstrip(" ")) == job_indent:
+                    key = re.match(r"^\s*([A-Za-z0-9_-]+)\s*:", child)
+                    current = key.group(1) if key else None
+                    if current:
+                        jobs[current] = []
+                elif current:
+                    jobs[current].append((position, child))
+            return jobs
+    return {}
+
+
+def check_release_privileges(relative: str, lines: list[str], errors: list[str]) -> None:
+    """LQA-001: write scopes exist only in a manually dispatched release workflow, only per job, only
+    behind a protected deployment environment, and never with artifacts from another run."""
+    jobs = workflow_jobs(lines)
+    first_job = min((body[0][0] for body in jobs.values() if body), default=len(lines))
+    for index, line in enumerate(lines[:first_job]):
+        if re.match(r"^permissions\s*:", line):
+            for _, child in yaml_block(lines, index):
+                grant = WRITE_GRANT.match(child)
+                if grant:
+                    errors.append(f"{relative}: top-level permissions must be read-only ({grant.group(1)}: write); "
+                                  "grant write per job behind a protected environment")
+    triggers = workflow_triggers(lines)
+    writing_jobs = []
+    for name, body in jobs.items():
+        body_lines = [line for _, line in body]
+        job_indent = min((len(line) - len(line.lstrip(" ")) for line in body_lines), default=0)
+        grants: list[str] = []
+        environment = None
+        for position, (index, line) in enumerate(body):
+            indent = len(line) - len(line.lstrip(" "))
+            if indent != job_indent:
+                continue
+            if re.match(r"^\s*permissions\s*:", line):
+                grants += [m.group(1) for _, child in yaml_block(lines, index)
+                           if (m := WRITE_GRANT.match(child)) and m.group(1) not in ANALYSIS_WRITE_SCOPES]
+            env_match = re.match(r"^\s*environment\s*:\s*(\S*)", line)
+            if env_match:
+                value = env_match.group(1).strip("\"'")
+                if not value:
+                    named = [re.match(r"^\s*name\s*:\s*(\S+)", child) for _, child in yaml_block(lines, index)]
+                    value = next((m.group(1).strip("\"'") for m in named if m), "")
+                environment = value
+        if not grants:
+            continue
+        writing_jobs.append(name)
+        for scope in grants:
+            if scope not in RELEASE_WRITE_SCOPES:
+                errors.append(f"{relative}: {scope}: write is not permitted in any workflow (job {name})")
+        if environment not in RELEASE_ENVIRONMENTS:
+            errors.append(f"{relative}: job {name} grants write permissions without a protected deployment environment "
+                          f"({sorted(RELEASE_ENVIRONMENTS)})")
+    if writing_jobs and triggers != {"workflow_dispatch"}:
+        errors.append(f"{relative}: write permissions are allowed only in a workflow_dispatch release workflow "
+                      f"(triggers {sorted(triggers)})")
+    if writing_jobs:
+        text = "\n".join(lines)
+        foreign = [value for value in re.findall(r"(?m)^\s*repository\s*:\s*(\S+)", text)
+                   if value.strip("\"'") != "Astraive/asciiwall"]
+        if re.search(r"(?m)^\s*(?:run-id|github-token)\s*:", text) or foreign:
+            errors.append(f"{relative}: a release workflow must not consume artifacts or sources from other workflow "
+                          "runs or repositories")
+
+
 def check_yaml_and_workflow(relative: str, text: str, errors: list[str]) -> None:
     for line_no, line in enumerate(text.splitlines(), 1):
         if "\t" in line:
@@ -253,15 +368,14 @@ def check_yaml_and_workflow(relative: str, text: str, errors: list[str]) -> None
         errors.append(f"{relative}: workflow must declare least-privilege permissions")
     if re.search(r"(?m)^\s*permissions\s*:\s*write-all\b", uncommented):
         errors.append(f"{relative}: write-all workflow permissions are forbidden")
-    for forbidden_perm in ("contents", "packages", "id-token", "actions", "deployments", "issues", "pull-requests"):
-        if re.search(rf"(?m)^\s*{forbidden_perm}\s*:\s*write\b", uncommented):
-            errors.append(f"{relative}: {forbidden_perm}: write is not permitted in unprivileged CI workflows")
+    check_release_privileges(relative, stripped_lines, errors)
     if not re.search(r"(?m)^\s*timeout-minutes\s*:", uncommented):
         errors.append(f"{relative}: workflow jobs must define timeout-minutes")
     # LQA-001: untrusted contribution code never meets release privileges.
     if re.search(r"(?m)^\s*workflow_run\s*:", uncommented):
         errors.append(f"{relative}: workflow_run is forbidden: a privileged follow-up must not consume untrusted PR artifacts")
-    pr_triggered = re.search(r"(?m)^\s*(?:-\s*)?pull_request\b", uncommented) is not None
+    pr_triggered = ("pull_request" in workflow_triggers(stripped_lines)
+                    or re.search(r"(?m)^\s*(?:-\s*)?pull_request\b", uncommented) is not None)
     if pr_triggered:
         for match in re.finditer(r"secrets\.([A-Za-z_][A-Za-z0-9_]*)", uncommented):
             if match.group(1) != "GITHUB_TOKEN":

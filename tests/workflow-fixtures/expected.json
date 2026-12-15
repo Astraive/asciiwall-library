@@ -1,11 +1,6 @@
 {
-  "note": "LQA-001 workflow regression fixtures: each untrusted-execution pattern must be refused by scripts/check-repository.py as if the file were under .github/workflows/.",
+  "note": "LQA-001 workflow regression fixtures: each untrusted-execution or misplaced-privilege pattern must be refused by scripts/check-repository.py as if the file were under .github/workflows/; the safe shapes must pass.",
   "cases": {
-    "safe-pr.yml": [],
-    "pull-request-target-head-checkout.yml": [
-      "pull_request_target is forbidden",
-      "checking out the PR head by ref is forbidden"
-    ],
     "pr-with-release-secrets.yml": [
       "secrets.RELEASE_TOKEN is not available to pull-request workflows",
       "'secrets: inherit' is forbidden",
@@ -13,6 +8,24 @@
       "actions/checkout must set persist-credentials: false",
       "pass untrusted GitHub event fields via env:"
     ],
+    "pull-request-target-head-checkout.yml": [
+      "pull_request_target is forbidden",
+      "checking out the PR head by ref is forbidden"
+    ],
+    "release-cross-run-artifact.yml": [
+      "must not consume artifacts or sources from other workflow runs"
+    ],
+    "release-on-pull-request.yml": [
+      "top-level permissions must be read-only",
+      "write permissions are allowed only in a workflow_dispatch release workflow",
+      "deployment environments (and their secrets) are forbidden in pull-request workflows"
+    ],
+    "release-without-environment.yml": [
+      "job publish grants write permissions without a protected deployment environment",
+      "packages: write is not permitted in any workflow"
+    ],
+    "safe-pr.yml": [],
+    "trusted-release.yml": [],
     "workflow-run-artifact.yml": [
       "workflow_run is forbidden",
       "write-all workflow permissions are forbidden",
