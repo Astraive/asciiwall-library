@@ -1,0 +1,229 @@
+{
+  "recipe_version": 1,
+  "featured_candidate": true,
+  "presets": [
+    {
+      "id": "default",
+      "role": "quality",
+      "scene": "scene.json",
+      "settings": {
+        "grid.columns": 240,
+        "playback.fps": 30,
+        "scene.seed": 4409,
+        "scene.simulation-hz": 60
+      },
+      "capabilities": {
+        "required": [],
+        "optional": []
+      },
+      "fallback": "fallback.png",
+      "validated_by": "engine-receipt.json"
+    },
+    {
+      "id": "compact",
+      "role": "alternate",
+      "scene": "presets/compact.json",
+      "settings": {
+        "grid.columns": 240,
+        "playback.fps": 30,
+        "scene.seed": 4409,
+        "scene.simulation-hz": 60
+      },
+      "capabilities": {
+        "required": [],
+        "optional": []
+      },
+      "fallback": "fallback.png",
+      "validated_by": "engine-receipt.json"
+    },
+    {
+      "id": "large",
+      "role": "alternate",
+      "scene": "presets/large.json",
+      "settings": {
+        "grid.columns": 240,
+        "playback.fps": 30,
+        "scene.seed": 4409,
+        "scene.simulation-hz": 60
+      },
+      "capabilities": {
+        "required": [],
+        "optional": []
+      },
+      "fallback": "fallback.png",
+      "validated_by": "engine-receipt.json"
+    },
+    {
+      "id": "low-power",
+      "role": "low-power",
+      "scene": "presets/low-power.json",
+      "settings": {
+        "grid.columns": 120,
+        "playback.fps": 10,
+        "scene.seed": 4409,
+        "scene.simulation-hz": 30
+      },
+      "capabilities": {
+        "required": [],
+        "optional": []
+      },
+      "fallback": "fallback.png",
+      "validated_by": "engine-receipt.json"
+    },
+    {
+      "id": "reduced-motion",
+      "role": "reduced-motion",
+      "scene": "presets/reduced-motion.json",
+      "settings": {
+        "grid.columns": 240,
+        "playback.fps": 1,
+        "scene.seed": 4409,
+        "scene.simulation-hz": 15
+      },
+      "capabilities": {
+        "required": [],
+        "optional": []
+      },
+      "fallback": "fallback.png",
+      "validated_by": "engine-receipt.json"
+    }
+  ],
+  "previews": [
+    {
+      "path": "preview.png",
+      "layout": "wide",
+      "scene": "scene.json",
+      "columns": 200,
+      "rows": 56,
+      "step": 2400,
+      "simulation_hz": 60,
+      "seed": 4409,
+      "network": false,
+      "optional_feeds": false
+    },
+    {
+      "path": "preview-portrait.png",
+      "layout": "portrait",
+      "scene": "scene.json",
+      "columns": 68,
+      "rows": 120,
+      "step": 2400,
+      "simulation_hz": 60,
+      "seed": 4409,
+      "network": false,
+      "optional_feeds": false
+    },
+    {
+      "path": "fallback.png",
+      "layout": "wide",
+      "scene": "scene.json",
+      "columns": 200,
+      "rows": 56,
+      "step": 3600,
+      "simulation_hz": 60,
+      "seed": 4409,
+      "network": false,
+      "optional_feeds": false
+    }
+  ],
+  "resource_observations": {
+    "status": "measured",
+    "measurements": [
+      {
+        "machine": "astraive-ref-win-01",
+        "os_build": "Windows 10.0.26300",
+        "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+        "gpu": "Intel(R) UHD Graphics + NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "gpu_driver": "32.0.101.7026 + 32.0.16.2124",
+        "engine_commit": "01c4030c05307b6c32e24431ea5a683930d6a72e",
+        "preset": "default",
+        "layout": "240x68",
+        "columns": 240,
+        "rows": 68,
+        "fps": 30,
+        "cpu_percent": 0.337,
+        "memory_mib": 66.4,
+        "gpu_percent": null,
+        "idle_redraw": "animated: frame changes across 600 steps; identical runs reproduce frame dc9504f109244979",
+        "measured_at": "2026-12-15",
+        "procedure": "python scripts/measure-recipe.py wallpapers/wireframe-cube --machine astraive-ref-win-01: pinned scene_preview executor at 240x68 cells and 30 FPS from step 3600, 9 runs of 1s and 10s presentation; CPU = median cycle difference / 9s as % of one logical processor (noise floor 0.132%); memory = peak working set incl. PNG rasterization; optional feeds and network off; headless CPU rasterizer, GPU not exercised"
+      },
+      {
+        "machine": "astraive-ref-win-01",
+        "os_build": "Windows 10.0.26300",
+        "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+        "gpu": "Intel(R) UHD Graphics + NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "gpu_driver": "32.0.101.7026 + 32.0.16.2124",
+        "engine_commit": "01c4030c05307b6c32e24431ea5a683930d6a72e",
+        "preset": "compact",
+        "layout": "240x68",
+        "columns": 240,
+        "rows": 68,
+        "fps": 30,
+        "cpu_percent": 0.146,
+        "memory_mib": 66.3,
+        "gpu_percent": null,
+        "idle_redraw": "animated: frame changes across 600 steps; identical runs reproduce frame 7a9c212a3b56fbc1",
+        "measured_at": "2026-12-15",
+        "procedure": "python scripts/measure-recipe.py wallpapers/wireframe-cube --machine astraive-ref-win-01: pinned scene_preview executor at 240x68 cells and 30 FPS from step 3600, 9 runs of 1s and 10s presentation; CPU = median cycle difference / 9s as % of one logical processor (noise floor 0.103%); memory = peak working set incl. PNG rasterization; optional feeds and network off; headless CPU rasterizer, GPU not exercised"
+      },
+      {
+        "machine": "astraive-ref-win-01",
+        "os_build": "Windows 10.0.26300",
+        "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+        "gpu": "Intel(R) UHD Graphics + NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "gpu_driver": "32.0.101.7026 + 32.0.16.2124",
+        "engine_commit": "01c4030c05307b6c32e24431ea5a683930d6a72e",
+        "preset": "large",
+        "layout": "240x68",
+        "columns": 240,
+        "rows": 68,
+        "fps": 30,
+        "cpu_percent": 0.3,
+        "memory_mib": 66.3,
+        "gpu_percent": null,
+        "idle_redraw": "animated: frame changes across 600 steps; identical runs reproduce frame f35741506ce03179",
+        "measured_at": "2026-12-15",
+        "procedure": "python scripts/measure-recipe.py wallpapers/wireframe-cube --machine astraive-ref-win-01: pinned scene_preview executor at 240x68 cells and 30 FPS from step 3600, 9 runs of 1s and 10s presentation; CPU = median cycle difference / 9s as % of one logical processor (noise floor 0.15%); memory = peak working set incl. PNG rasterization; optional feeds and network off; headless CPU rasterizer, GPU not exercised"
+      },
+      {
+        "machine": "astraive-ref-win-01",
+        "os_build": "Windows 10.0.26300",
+        "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+        "gpu": "Intel(R) UHD Graphics + NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "gpu_driver": "32.0.101.7026 + 32.0.16.2124",
+        "engine_commit": "01c4030c05307b6c32e24431ea5a683930d6a72e",
+        "preset": "low-power",
+        "layout": "120x34",
+        "columns": 120,
+        "rows": 34,
+        "fps": 10,
+        "cpu_percent": 0.0,
+        "memory_mib": 53.9,
+        "gpu_percent": null,
+        "idle_redraw": "animated: frame changes across 600 steps; identical runs reproduce frame 38cf4ff1d5f7648b",
+        "measured_at": "2026-12-15",
+        "procedure": "python scripts/measure-recipe.py wallpapers/wireframe-cube --machine astraive-ref-win-01: pinned scene_preview executor at 120x34 cells and 10 FPS from step 3600, 9 runs of 1s and 10s presentation; CPU = median cycle difference / 9s as % of one logical processor (noise floor 0.06%); memory = peak working set incl. PNG rasterization; optional feeds and network off; headless CPU rasterizer, GPU not exercised"
+      },
+      {
+        "machine": "astraive-ref-win-01",
+        "os_build": "Windows 10.0.26300",
+        "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+        "gpu": "Intel(R) UHD Graphics + NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "gpu_driver": "32.0.101.7026 + 32.0.16.2124",
+        "engine_commit": "01c4030c05307b6c32e24431ea5a683930d6a72e",
+        "preset": "reduced-motion",
+        "layout": "240x68",
+        "columns": 240,
+        "rows": 68,
+        "fps": 1,
+        "cpu_percent": 0.0,
+        "memory_mib": 66.3,
+        "gpu_percent": null,
+        "idle_redraw": "frame unchanged across 600 steps (698a748cd8dad53d); host redraw suppression is not observable headless",
+        "measured_at": "2026-12-15",
+        "procedure": "python scripts/measure-recipe.py wallpapers/wireframe-cube --machine astraive-ref-win-01: pinned scene_preview executor at 240x68 cells and 1 FPS from step 3600, 9 runs of 1s and 10s presentation; CPU = median cycle difference / 9s as % of one logical processor (noise floor 0.073%); memory = peak working set incl. PNG rasterization; optional feeds and network off; headless CPU rasterizer, GPU not exercised"
+      }
+    ]
+  }
+}

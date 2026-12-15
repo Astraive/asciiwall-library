@@ -7,7 +7,7 @@
       "kind": "cube-wireframe",
       "params": {
         "speed": 0.0,
-        "scale": 0.5,
+        "scale": 0.55,
         "color": "#f4f4f4ff"
       }
     }

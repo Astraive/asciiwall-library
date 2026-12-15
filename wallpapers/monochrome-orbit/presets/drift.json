@@ -6,8 +6,8 @@
       "id": "cube",
       "kind": "cube-wireframe",
       "params": {
-        "speed": 0.15,
-        "scale": 0.35,
+        "speed": 0.1,
+        "scale": 0.3,
         "color": "#d8d8d8ff"
       }
     }

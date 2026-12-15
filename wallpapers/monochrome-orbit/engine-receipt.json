@@ -56,9 +56,9 @@
       "simulation_hz": 60,
       "width": 1600,
       "height": 896,
-      "engine_png_sha256": "fbb75f195b78aec130510b2109c1975b4e8df9eecc5f3c636283365ea38b5f2f",
+      "engine_png_sha256": "34b1e23dddfbf77d38a3926ad67de5c70d89eb721f49afaa44269adeaa734ffd",
       "engine_png_size": 5753099,
-      "scanline_sha256": "ef9876cd6a5b5d78db16f7ebe576c5f5163d01f4133a87919ab42db5c7f019a8",
+      "scanline_sha256": "b66b3de3b11963749b0afab9ec7f09e742bac720071041524d0dc6d5efa08b97",
       "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
       "command": "cargo run --release -p ascii-render --example scene_preview -- --out <dir> --scene wallpapers/monochrome-orbit/scene.json --layout wide --step 2400"
     },
@@ -72,9 +72,9 @@
       "simulation_hz": 60,
       "width": 544,
       "height": 1920,
-      "engine_png_sha256": "5dc44ddc8255245b13d738844d495e28fb7c4af8073a0ea0e4b36193bb4ff20b",
+      "engine_png_sha256": "a1ed7fa6a46e23f481c64e135c2544a1e591f8ff252ef46edad0543569dbb2f6",
       "engine_png_size": 4192838,
-      "scanline_sha256": "c2ebe0730145b6820cc7f3bf49c4c099813835bc4d97f9cafb9100c3eef8d2c2",
+      "scanline_sha256": "a6879bb67ccf9c54da388c934e4ce6c666eda33874a7374a7259c7a485fda971",
       "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
       "command": "cargo run --release -p ascii-render --example scene_preview -- --out <dir> --scene wallpapers/monochrome-orbit/scene.json --layout portrait --step 2400"
     },
@@ -88,9 +88,9 @@
       "simulation_hz": 60,
       "width": 1600,
       "height": 896,
-      "engine_png_sha256": "017fccc380d030298a93acf12f92b6fc55ec72afbfc16fa5ae670228a82c8780",
+      "engine_png_sha256": "fc5189d8efadb2e83c5fee18b6fd1c09f3eeaaf66eefc867814e48ac6f55411c",
       "engine_png_size": 5753099,
-      "scanline_sha256": "271997f71aef56aedab22a6bb4e4cd613bf841e51766b59292b4903c4be4326c",
+      "scanline_sha256": "f2716473381a592e5923dbae040a1727d3f6562c430f47a78b12b7b43508f39f",
       "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
       "command": "cargo run --release -p ascii-render --example scene_preview -- --out <dir> --scene wallpapers/monochrome-orbit/scene.json --layout wide --step 3600"
     }
@@ -108,8 +108,8 @@
     },
     {
       "path": "fallback.png",
-      "sha256": "fb2396492bb9423449ea8077d3ce9697c117bc86e53e2a986bde958813dc407a",
-      "size": 15390
+      "sha256": "1c30fb7211c95f1e43dc3aee9bb826baee3880a1f33df36623b5521471bd92e8",
+      "size": 18434
     },
     {
       "path": "licenses/cc0-1.0.txt",
@@ -123,43 +123,43 @@
     },
     {
       "path": "presets/drift.json",
-      "sha256": "dd302e302f00ea34699780781cc2448dca9c2da99a41773b6715b1033deb9602",
-      "size": 281
+      "sha256": "41d85a180448196ede23483cac5db9221e72abc7bf4302bb3d3ed8c205b98678",
+      "size": 279
     },
     {
       "path": "presets/low-power.json",
-      "sha256": "77957fa6e2e498860f86bb7aaf43cb35773898f8156f477d25bacc86611b3d5d",
-      "size": 279
+      "sha256": "239f515ed3a2356777c15742588345cdbf5ba270901b201d776ae4f7b74ed51d",
+      "size": 281
     },
     {
       "path": "presets/reduced-motion.json",
-      "sha256": "b2e03915cc06fa7f9fdc074bc5688eff6ca9acbaa75104dc27542fbcefdccac2",
-      "size": 279
+      "sha256": "7fdad16ac170a5dab82597f4c4b90b7b0c4d9d7f21b6b671438f61bdfc46a6d1",
+      "size": 280
     },
     {
       "path": "preview-portrait.png",
-      "sha256": "9f3f6d3e770fd63e7a443e3524e285693064b8e71185e18b843f542dcec86635",
-      "size": 12337
+      "sha256": "8bbcb898d65c9e3ebd89fdb47415ec11fc4881739f7eaacb9c33020dc419ee14",
+      "size": 12942
     },
     {
       "path": "preview.png",
-      "sha256": "c47146365fe4b2f4fee5324473415f6a35107536d86455ccb2ef7cb2f05ac148",
-      "size": 17080
+      "sha256": "232319e873a82c94da9b46b078a0204e42af7c475841358c659eb4f3a74ce5e6",
+      "size": 18337
     },
     {
       "path": "recipe.json",
-      "sha256": "ee7fa939ef89e8369d5de9d54c5fe46953a8a1896394ac77408125f130f668b5",
-      "size": 7248
+      "sha256": "489c2c122499bdae86555ebfcbb813538efaba890ea23fa0f10b901fd0a77d6d",
+      "size": 7247
     },
     {
       "path": "rights.json",
-      "sha256": "e34fdc362d9ad9b8a734848ff74ad9cc27fc34fd176a2e3e9ea8c8c27cf83a9f",
+      "sha256": "8e4184f8cf24ec445a1a137c7b130bbab7da1bd162cd2279cc2120ee172d3c9f",
       "size": 4877
     },
     {
       "path": "scene.json",
-      "sha256": "69e7b18ea9d1cc37509415391276596bb808a47c4be50eef89de346bf28853f7",
-      "size": 280
+      "sha256": "7bfbffc9b343aaa941ec03de5f7f5311f13997b706dd269bdaeae100f8444dab",
+      "size": 281
     }
   ]
 }

@@ -114,6 +114,34 @@
       "report_route": "quality"
     },
     {
+      "slug": "deep-starfield",
+      "package_id": "org.asciiwall.library.deep-starfield",
+      "version": "1.0.0",
+      "package_sha256": "6b83d2f2874c83e2de2fd9d080661a7b5e3a17042f38d95b5028e284a1f947db",
+      "maintainer": "@NeerajCodz",
+      "review_owner": "@NeerajCodz",
+      "authors": [
+        "AsciiWall contributors"
+      ],
+      "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
+      "compatibility": "live on 10/10 recorded pin profiles",
+      "report_route": "quality"
+    },
+    {
+      "slug": "wireframe-cube",
+      "package_id": "org.asciiwall.library.wireframe-cube",
+      "version": "1.0.0",
+      "package_sha256": "85cf470e909898bfd85bc8cc96bd4779788721cbf0514944936623a39e359b71",
+      "maintainer": "@NeerajCodz",
+      "review_owner": "@NeerajCodz",
+      "authors": [
+        "AsciiWall contributors"
+      ],
+      "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
+      "compatibility": "live on 10/10 recorded pin profiles",
+      "report_route": "quality"
+    },
+    {
       "slug": "desktop-ripples",
       "package_id": "org.asciiwall.library.desktop-ripples",
       "version": "1.0.0",
@@ -145,7 +173,7 @@
       "slug": "monochrome-orbit",
       "package_id": "org.asciiwall.library.monochrome-orbit",
       "version": "1.0.0",
-      "package_sha256": "6fd00b090e4451179824aff4b3ea4afaf58ade4fa96d3101f834cd784c8d823e",
+      "package_sha256": "2b0373cb78efd6856a11137ac351a26654747a352f56cebb7a10bb6daca14722",
       "maintainer": "@NeerajCodz",
       "review_owner": "@NeerajCodz",
       "authors": [
