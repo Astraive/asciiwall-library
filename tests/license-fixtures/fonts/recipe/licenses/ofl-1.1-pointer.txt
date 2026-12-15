@@ -1,0 +1,3 @@
+Fixture Reserved Sans declares the SIL Open Font License, Version 1.1, with Reserved Font Name
+"Fixture Reserved". This file is deliberately only a pointer (https://openfontlicense.org), not the
+complete license, so the review must block embedding until the full text ships.

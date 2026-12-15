@@ -1,0 +1,157 @@
+{
+  "catalog_version": "1.0",
+  "catalog_id": "org.asciiwall.fixture.moderation",
+  "sequence": 1,
+  "published_at": "2026-12-01T00:00:00Z",
+  "expires_at": "2026-12-31T00:00:00Z",
+  "entries": [
+    {
+      "id": "org.asciiwall.fixture.ember-drift",
+      "version": "1.0.0",
+      "name": "Ember Drift",
+      "summary": "Moderation tabletop fixture ember-drift 1.0.0; never a release asset.",
+      "source_kind": "video",
+      "license": "CC0-1.0",
+      "authors": [
+        "AsciiWall contributors"
+      ],
+      "tags": [
+        "fixture"
+      ],
+      "engine_min_version": "0.1.0",
+      "features_required": [],
+      "capabilities_required": [],
+      "capabilities_optional": [],
+      "package": {
+        "url": "https://github.com/Astraive/asciiwall-library/releases/download/library-2026.12.01/ember-drift-1.0.0.asciiwall",
+        "sha256": "e63393036f6333192224ee4d3f189d42eb9160a29fb22c324fa32ee13f7aaaa5",
+        "size": 200000
+      },
+      "preview": {
+        "url": "https://github.com/Astraive/asciiwall-library/releases/download/library-2026.12.01/ember-drift-1.0.0-preview.png",
+        "sha256": "0834871bf80902e6bca8781101da1356c8436922386ddac783169a08bd7a27dc",
+        "size": 40000
+      }
+    },
+    {
+      "id": "org.asciiwall.fixture.glass-rain",
+      "version": "1.2.0",
+      "name": "Glass Rain",
+      "summary": "Moderation tabletop fixture glass-rain 1.2.0; never a release asset.",
+      "source_kind": "scene",
+      "license": "CC0-1.0",
+      "authors": [
+        "AsciiWall contributors"
+      ],
+      "tags": [
+        "fixture"
+      ],
+      "engine_min_version": "0.1.0",
+      "features_required": [
+        "scene-v1"
+      ],
+      "capabilities_required": [],
+      "capabilities_optional": [],
+      "package": {
+        "url": "https://github.com/Astraive/asciiwall-library/releases/download/library-2026.12.01/glass-rain-1.2.0.asciiwall",
+        "sha256": "bcbbebd7dfe5fe54a8840bc414da7b97a159dd46c25ff9cdb82aff285f842066",
+        "size": 200000
+      },
+      "preview": {
+        "url": "https://github.com/Astraive/asciiwall-library/releases/download/library-2026.12.01/glass-rain-1.2.0-preview.png",
+        "sha256": "514c4ccecd13f9fb024fa8b66d6fa7d02f4767a02f830186a3a4875652de3422",
+        "size": 40000
+      }
+    },
+    {
+      "id": "org.asciiwall.fixture.quiet-grid",
+      "version": "1.0.0",
+      "name": "Quiet Grid",
+      "summary": "Moderation tabletop fixture quiet-grid 1.0.0; never a release asset.",
+      "source_kind": "scene",
+      "license": "CC0-1.0",
+      "authors": [
+        "AsciiWall contributors"
+      ],
+      "tags": [
+        "fixture"
+      ],
+      "engine_min_version": "0.1.0",
+      "features_required": [
+        "scene-v1"
+      ],
+      "capabilities_required": [],
+      "capabilities_optional": [],
+      "package": {
+        "url": "https://github.com/Astraive/asciiwall-library/releases/download/library-2026.12.01/quiet-grid-1.0.0.asciiwall",
+        "sha256": "229e1afa728b6b90da0c0b3cd9e55970d2c488c72807dc7fd90c7b3719b6a1fc",
+        "size": 200000
+      },
+      "preview": {
+        "url": "https://github.com/Astraive/asciiwall-library/releases/download/library-2026.12.01/quiet-grid-1.0.0-preview.png",
+        "sha256": "01b17e8e0f27d71200cab4280ee95bf68573b25f6a94e547ef0da91c510ed6a7",
+        "size": 40000
+      }
+    },
+    {
+      "id": "org.asciiwall.fixture.quiet-grid",
+      "version": "1.1.0",
+      "name": "Quiet Grid",
+      "summary": "Moderation tabletop fixture quiet-grid 1.1.0; never a release asset.",
+      "source_kind": "scene",
+      "license": "CC0-1.0",
+      "authors": [
+        "AsciiWall contributors"
+      ],
+      "tags": [
+        "fixture"
+      ],
+      "engine_min_version": "0.1.0",
+      "features_required": [
+        "scene-v1"
+      ],
+      "capabilities_required": [],
+      "capabilities_optional": [],
+      "package": {
+        "url": "https://github.com/Astraive/asciiwall-library/releases/download/library-2026.12.01/quiet-grid-1.1.0.asciiwall",
+        "sha256": "6157962b2edb2e7c0d41e52bed91f9f158530310bf973182cb860958fb7653d9",
+        "size": 200000
+      },
+      "preview": {
+        "url": "https://github.com/Astraive/asciiwall-library/releases/download/library-2026.12.01/quiet-grid-1.1.0-preview.png",
+        "sha256": "4f9644731ffd97ff66a2326dacc012ec7ae73883d395946ba2b865d34a6b91aa",
+        "size": 40000
+      }
+    },
+    {
+      "id": "org.asciiwall.fixture.signal-noise",
+      "version": "2.0.0",
+      "name": "Signal Noise",
+      "summary": "Moderation tabletop fixture signal-noise 2.0.0; never a release asset.",
+      "source_kind": "scene",
+      "license": "CC0-1.0",
+      "authors": [
+        "AsciiWall contributors"
+      ],
+      "tags": [
+        "fixture"
+      ],
+      "engine_min_version": "0.1.0",
+      "features_required": [
+        "scene-v1"
+      ],
+      "capabilities_required": [],
+      "capabilities_optional": [],
+      "package": {
+        "url": "https://github.com/Astraive/asciiwall-library/releases/download/library-2026.12.01/signal-noise-2.0.0.asciiwall",
+        "sha256": "578850a4247fb465cc2676da71cbe1fd9d08d5f01d785ff88e67edabe80e35c8",
+        "size": 200000
+      },
+      "preview": {
+        "url": "https://github.com/Astraive/asciiwall-library/releases/download/library-2026.12.01/signal-noise-2.0.0-preview.png",
+        "sha256": "7048b2a2059882ca2cabab288a6bcc1e261871e617003ceacd48ce93baabede2",
+        "size": 40000
+      }
+    }
+  ]
+}
