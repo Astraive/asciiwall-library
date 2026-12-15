@@ -81,6 +81,8 @@ Every curated package records a responsible maintainer, package ID/version/SHA-2
 
 ## Rights Disputes and Takedown Process
 
+The operating procedure, record format and tooling (`LLEG-004`) are in [takedown-process.md](takedown-process.md).
+
 1. **Report route:** Submit rights, copyright, font-license, or consent disputes privately by emailing maintainer `@NeerajCodz` at `neerajcodz@gmail.com` (or via [GitHub Private Vulnerability Reporting](https://github.com/Astraive/asciiwall-library/security/advisories/new) if confidential evidence must be shared before public notice). Include the claimed package ID, version, asset/package SHA-256, and basis of the claim without posting private PII in public issue threads.
 2. **Immediate review & future catalog exclusion:** Maintainers retain an internal hash-bound audit trail (`LLEG-004`) while removing disputed entries from subsequent catalog sequences during investigation.
 3. **Resolution & public notices:** Published takedown or reinstatement notices cite affected package IDs, versions, exact SHA-256 hashes, and resulting catalog sequence numbers while omitting private personal proofs.

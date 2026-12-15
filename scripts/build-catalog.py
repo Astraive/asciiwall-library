@@ -370,6 +370,8 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--out", type=Path, help="output directory (default: --release)")
     build.add_argument("--advisories", type=Path, help="hash-specific advisories to exclude (LCOM-003; default: advisories/)",
                        default=ROOT / "advisories")
+    build.add_argument("--rights-disputes", type=Path, default=ROOT / "docs" / "moderation-records",
+                       help="rights dispute records whose active cases withhold their hashes (LLEG-004)")
     verify = commands.add_parser("verify")
     verify.add_argument("--catalog", type=Path, required=True)
     verify.add_argument("--release", type=Path, required=True)
@@ -386,6 +388,10 @@ def main(argv: list[str] | None = None) -> int:
         advisories, advisory_problems = moderation.load_advisories(args.advisories, logins)
         if problems or advisory_problems:
             raise CatalogError("E-MODERATION", "advisories", "; ".join((problems + advisory_problems)[:3]))
+        try:
+            advisories += moderation.load_rights_exclusions(args.rights_disputes)
+        except moderation.ModerationError as exc:
+            raise CatalogError("E-MODERATION", "rights-disputes", str(exc)) from exc
         raw, receipt = build_catalog(args.release, tag=args.release_tag, catalog_id=args.catalog_id,
                                      sequence=args.sequence, published_at=args.published_at,
                                      expires_at=args.expires_at, ledger=ledger, advisories=advisories)

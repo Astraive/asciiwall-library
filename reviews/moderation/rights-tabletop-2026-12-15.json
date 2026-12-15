@@ -1,0 +1,165 @@
+{
+  "tabletop_version": 1,
+  "scenario": "Report a disputed package hash, withhold it from the next catalog, publish a privacy-safe notice, then uphold or reinstate through review.",
+  "previous_catalog": {
+    "sequence": 1,
+    "sha256": "ac0609e5fa4d0d416d1473f079ba80c5553052ca661f94dc68c6b124d697314e",
+    "entries": 5
+  },
+  "next_catalog": {
+    "sequence": 2,
+    "sha256": "ec496d9407cc10e03dbaa687795f83734b211b28fb0b3b0b00c4999461744963",
+    "size": 3391,
+    "entries": 3,
+    "published_at": "2026-12-15T00:00:00Z",
+    "expires_at": "2027-01-14T00:00:00Z",
+    "sequence_status": "new"
+  },
+  "cases": [
+    {
+      "id": "RD-2026-0001",
+      "status": "under-investigation",
+      "basis": "copyright",
+      "audit_events": [
+        "opened",
+        "evidence-received",
+        "exclusion-drafted",
+        "notice-published",
+        "catalog-excluded"
+      ],
+      "audit_head": "4b6aae98e98632b858c03f6d6f8d44754452b9bb5399034bf23873aff88d8d11",
+      "evidence": [
+        {
+          "id": "EV-001",
+          "sha256": "88b85f05cdc718261c7d257e3a283aa923301a236626b9227e77bfbdcc207466"
+        },
+        {
+          "id": "EV-002",
+          "sha256": "7afaf59298df6cf5078eb96866c341e22897c7dfe920a3a244bb03446ef832c8"
+        }
+      ],
+      "packages": [
+        {
+          "id": "org.asciiwall.fixture.ember-drift",
+          "version": "1.0.0",
+          "sha256": "e63393036f6333192224ee4d3f189d42eb9160a29fb22c324fa32ee13f7aaaa5"
+        }
+      ],
+      "catalog": {
+        "excluded_in_sequence": 2
+      }
+    },
+    {
+      "id": "RD-2026-0002",
+      "status": "upheld",
+      "basis": "font-license",
+      "audit_events": [
+        "opened",
+        "evidence-received",
+        "exclusion-drafted",
+        "notice-published",
+        "catalog-excluded",
+        "upheld",
+        "replacement-published"
+      ],
+      "audit_head": "90554ebceb5f319282d8b22e1c56b9405bb61d1c10d291470a33826021fd5697",
+      "evidence": [
+        {
+          "id": "EV-001",
+          "sha256": "1dddd5b076e1394c8197cf106f3d321d51d6cd1f1060a9729dec347399ab7b7c"
+        },
+        {
+          "id": "EV-002",
+          "sha256": "f0fe21cf4ee3721b464fa2f33ba3b9c16bd59bf91cfccbb95e2b650d36d6ea23"
+        }
+      ],
+      "packages": [
+        {
+          "id": "org.asciiwall.fixture.quiet-grid",
+          "version": "1.0.0",
+          "sha256": "229e1afa728b6b90da0c0b3cd9e55970d2c488c72807dc7fd90c7b3719b6a1fc"
+        }
+      ],
+      "catalog": {
+        "excluded_in_sequence": 2
+      }
+    },
+    {
+      "id": "RD-2026-0003",
+      "status": "reinstated",
+      "basis": "subject-consent",
+      "audit_events": [
+        "opened",
+        "evidence-received",
+        "reinstated"
+      ],
+      "audit_head": "d295dde3ec6af74debc6f17174eb0553dfe23be9776f38e75ec42af4ae8cff28",
+      "evidence": [
+        {
+          "id": "EV-001",
+          "sha256": "88b85f05cdc718261c7d257e3a283aa923301a236626b9227e77bfbdcc207466"
+        },
+        {
+          "id": "EV-002",
+          "sha256": "01b623bdf3e1744b65e6ffe573e4551e9771410ec81632fcf1a220a72d0fbcf5"
+        }
+      ],
+      "packages": [
+        {
+          "id": "org.asciiwall.fixture.glass-rain",
+          "version": "1.2.0",
+          "sha256": "bcbbebd7dfe5fe54a8840bc414da7b97a159dd46c25ff9cdb82aff285f842066"
+        }
+      ],
+      "catalog": {}
+    }
+  ],
+  "removed": [
+    {
+      "id": "org.asciiwall.fixture.ember-drift",
+      "version": "1.0.0",
+      "sha256": "e63393036f6333192224ee4d3f189d42eb9160a29fb22c324fa32ee13f7aaaa5",
+      "advisory": "RD-2026-0001",
+      "classification": "rights-dispute",
+      "action": "withhold",
+      "evidence": [
+        {
+          "id": "EV-001",
+          "sha256": "88b85f05cdc718261c7d257e3a283aa923301a236626b9227e77bfbdcc207466"
+        },
+        {
+          "id": "EV-002",
+          "sha256": "7afaf59298df6cf5078eb96866c341e22897c7dfe920a3a244bb03446ef832c8"
+        }
+      ],
+      "reason": "A rights holder reports that the media inside Ember Drift 1.0.0 reuses their work without permission. The claim is under review."
+    },
+    {
+      "id": "org.asciiwall.fixture.quiet-grid",
+      "version": "1.0.0",
+      "sha256": "229e1afa728b6b90da0c0b3cd9e55970d2c488c72807dc7fd90c7b3719b6a1fc",
+      "advisory": "RD-2026-0002",
+      "classification": "rights-dispute",
+      "action": "withdraw",
+      "evidence": [
+        {
+          "id": "EV-001",
+          "sha256": "1dddd5b076e1394c8197cf106f3d321d51d6cd1f1060a9729dec347399ab7b7c"
+        },
+        {
+          "id": "EV-002",
+          "sha256": "f0fe21cf4ee3721b464fa2f33ba3b9c16bd59bf91cfccbb95e2b650d36d6ea23"
+        }
+      ],
+      "reason": "Quiet Grid 1.0.0 embeds a font whose license does not allow redistribution inside packages. The claim was reviewed and upheld."
+    }
+  ],
+  "kept": [
+    "org.asciiwall.fixture.glass-rain 1.2.0",
+    "org.asciiwall.fixture.quiet-grid 1.1.0",
+    "org.asciiwall.fixture.signal-noise 2.0.0"
+  ],
+  "historic_and_local_files": "unchanged",
+  "local_files": "untouched",
+  "public_notices": "omit private proof; each states that offline copies keep working until the client refreshes"
+}
