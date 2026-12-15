@@ -1,0 +1,165 @@
+{
+  "receipt_version": 1,
+  "kind": "draft-recipe-engine-validation",
+  "note": "Draft recipe evidence only: not a packed, signed or published package. Generated from the recorded engine commit; regenerate after any engine scene change.",
+  "engine": {
+    "repository": "Astraive/asciiwall",
+    "commit": "01c4030c05307b6c32e24431ea5a683930d6a72e",
+    "generator": "draft-v1 graph: builtin.solid, builtin.starfield",
+    "scene_version": "1.0",
+    "feature": "scene-v1",
+    "validator": "cargo run -p ascii-package --example validate_recipe -- wallpapers/constellation-drift"
+  },
+  "validation": {
+    "result": "pass",
+    "report": [
+      "PASS org.asciiwall.library.constellation-drift 1.0.0",
+      "scene_version 1.0",
+      "graph_order night,stars,sky",
+      "features declared=scene-v1 implied=scene-v1"
+    ],
+    "features_declared": [
+      "scene-v1"
+    ],
+    "features_implied": [
+      "scene-v1"
+    ],
+    "presets": {
+      "presets/faint.json": [
+        "PASS org.asciiwall.library.constellation-drift 1.0.0",
+        "scene_version 1.0",
+        "graph_order night,stars,sky",
+        "features declared=scene-v1 implied=scene-v1"
+      ],
+      "presets/low-power.json": [
+        "PASS org.asciiwall.library.constellation-drift 1.0.0",
+        "scene_version 1.0",
+        "graph_order night,stars,sky",
+        "features declared=scene-v1 implied=scene-v1"
+      ],
+      "presets/reduced-motion.json": [
+        "PASS org.asciiwall.library.constellation-drift 1.0.0",
+        "scene_version 1.0",
+        "graph_order night,stars,sky",
+        "features declared=scene-v1 implied=scene-v1"
+      ]
+    }
+  },
+  "previews": [
+    {
+      "path": "preview.png",
+      "scene": "scene.json",
+      "layout": "wide",
+      "columns": 200,
+      "rows": 56,
+      "step": 2400,
+      "simulation_hz": 60,
+      "width": 1600,
+      "height": 896,
+      "engine_png_sha256": "9de221f2d1144a067b3dec947f3cab1bf495da0e2f06bfcd7c6f60b864a5a31c",
+      "engine_png_size": 5753099,
+      "scanline_sha256": "db17a50516c877237c6834001da82e78ca7d052dd7a76653e60d3b0deca938dc",
+      "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
+      "command": "cargo run --release -p ascii-render --example scene_preview -- --out <dir> --scene wallpapers/constellation-drift/scene.json --layout wide --step 2400"
+    },
+    {
+      "path": "preview-portrait.png",
+      "scene": "scene.json",
+      "layout": "portrait",
+      "columns": 68,
+      "rows": 120,
+      "step": 2400,
+      "simulation_hz": 60,
+      "width": 544,
+      "height": 1920,
+      "engine_png_sha256": "14e8bef38669adb44595a90119962a0e35c357982e980665813ba2290d776440",
+      "engine_png_size": 4192838,
+      "scanline_sha256": "b5a2635eda2ffd1bc062f8fc468e122abfe72f336321b8740fd8048a52b284f8",
+      "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
+      "command": "cargo run --release -p ascii-render --example scene_preview -- --out <dir> --scene wallpapers/constellation-drift/scene.json --layout portrait --step 2400"
+    },
+    {
+      "path": "fallback.png",
+      "scene": "scene.json",
+      "layout": "wide",
+      "columns": 200,
+      "rows": 56,
+      "step": 3600,
+      "simulation_hz": 60,
+      "width": 1600,
+      "height": 896,
+      "engine_png_sha256": "bb79301e680e7176d73b19deb1f7231dd57ef679052fd3417ce22f55350722a5",
+      "engine_png_size": 5753099,
+      "scanline_sha256": "3ac43551b092e7b3161427db4b9030fe469b1244dc7961826185d46c5e86eef2",
+      "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
+      "command": "cargo run --release -p ascii-render --example scene_preview -- --out <dir> --scene wallpapers/constellation-drift/scene.json --layout wide --step 3600"
+    }
+  ],
+  "files": [
+    {
+      "path": "assets.lock.json",
+      "sha256": "d9bda3d04b1b46fa950b26dc89d427957588f74db4b180aecd7022c5288d1a56",
+      "size": 41
+    },
+    {
+      "path": "attribution.md",
+      "sha256": "553e95845dddeee8a85b7be47ebaf0c3f5598f46293d733a61ac03dc1e11d2c1",
+      "size": 3659
+    },
+    {
+      "path": "fallback.png",
+      "sha256": "23e00d94333fb596cd34c6fa0c49a845764ee5e805e61a5e7d64ba7579a8956f",
+      "size": 19924
+    },
+    {
+      "path": "licenses/cc0-1.0.txt",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "size": 7048
+    },
+    {
+      "path": "manifest-source.json",
+      "sha256": "d3087e24a746288dd9c675c3b78755617b25126a35d385e23054c13b0b7558e9",
+      "size": 1916
+    },
+    {
+      "path": "presets/faint.json",
+      "sha256": "e2b1935df37e43aff96242045f81a596b0398db7ec6a27507a3b4fc02851accf",
+      "size": 681
+    },
+    {
+      "path": "presets/low-power.json",
+      "sha256": "3548d7ba069dacf423d5ad5ec2167eca22b8364c1e1187d4401260c22e1bd549",
+      "size": 681
+    },
+    {
+      "path": "presets/reduced-motion.json",
+      "sha256": "b31131ec9f3a45ef6e16b9f72e8ad975371538e7229f6b72eec2ff0dd5d359f0",
+      "size": 681
+    },
+    {
+      "path": "preview-portrait.png",
+      "sha256": "730efcf0bc01b9493e2fb373dfd504d011486f2b6ae4f579a75509369308cd87",
+      "size": 19213
+    },
+    {
+      "path": "preview.png",
+      "sha256": "533968133f73cb1ae1ca64908db88a961430a100366933b8f25bc3b4d3734a83",
+      "size": 19095
+    },
+    {
+      "path": "recipe.json",
+      "sha256": "250a6d9dee0024a175d9a8c8972cbf5cf4a5a8870431642350ff265622929df9",
+      "size": 2676
+    },
+    {
+      "path": "rights.json",
+      "sha256": "50f94b2c7ed002e8b93d3175aee0d5ff4afe7c2ff81c5e9852cd8cd9414cb175",
+      "size": 4913
+    },
+    {
+      "path": "scene.json",
+      "sha256": "b4001cf10d80654d834c3449bc9f8e8f27210e2f5a7b7486082e18bb45014b58",
+      "size": 682
+    }
+  ]
+}
