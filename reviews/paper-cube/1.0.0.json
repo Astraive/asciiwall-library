@@ -1,12 +1,12 @@
 {
   "review_version": 1,
   "package": {
-    "id": "org.asciiwall.library.event-horizon",
-    "version": "2.0.0"
+    "id": "org.asciiwall.library.paper-cube",
+    "version": "1.0.0"
   },
   "source": {
-    "engine_receipt_sha256": "ae00dbb69fcbfb9cf8a1d4ec8a8c71c92c4769e23f2f13ed7c5fa941656861d9",
-    "engine_commit": "4ab448608423ba2f4a3e281c950f6f1c6847ba69"
+    "engine_receipt_sha256": "e924e9fa02e94d96ba35a53144a17170e99c9ab2f465f514e1d3228b7d1ecd2a",
+    "engine_commit": "01c4030c05307b6c32e24431ea5a683930d6a72e"
   },
   "status": "pending",
   "status_reason": "Awaiting a named human reviewer. Automated recipe, rights and budget checks passed; they are not curation.",
@@ -81,8 +81,8 @@
   },
   "variants": {
     "diversity": {
-      "result": "not-applicable",
-      "notes": "Not a featured candidate."
+      "result": "pending",
+      "notes": ""
     }
   },
   "rights": {
@@ -91,7 +91,7 @@
   },
   "recipe_cases": [
     {
-      "case": "Reduced-motion fallback shows the static disk with no flashing star field",
+      "case": "Unchanged pose incurs no continuous redraw; scale/crop works in portrait and wide while still visibly geometric.",
       "result": "pending",
       "notes": ""
     }

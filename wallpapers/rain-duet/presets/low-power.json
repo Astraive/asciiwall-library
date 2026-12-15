@@ -1,0 +1,48 @@
+{
+  "scene_version": "1.0",
+  "seed": 1717,
+  "nodes": [
+    {
+      "id": "rain-far",
+      "kind": "matrix-rain",
+      "params": {
+        "density": 0.16,
+        "speed": 2.0,
+        "trail_cells": 10,
+        "color": "#2a7f8fff"
+      }
+    },
+    {
+      "id": "rain-near",
+      "kind": "matrix-rain",
+      "params": {
+        "density": 0.08,
+        "speed": 4.0,
+        "trail_cells": 6,
+        "color": "#c8fff0ff"
+      }
+    },
+    {
+      "id": "duet",
+      "kind": "composite",
+      "params": {
+        "mode": "over",
+        "opacity": 1.0
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "rain-far",
+      "to": "duet",
+      "slot": 0
+    },
+    {
+      "from": "rain-near",
+      "to": "duet",
+      "slot": 1
+    }
+  ],
+  "output": "duet",
+  "controls": []
+}

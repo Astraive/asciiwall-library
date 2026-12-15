@@ -46,8 +46,8 @@
     {
       "slug": "event-horizon",
       "package_id": "org.asciiwall.library.event-horizon",
-      "version": "2.0.0",
-      "package_sha256": "41b3ab4e3f22471507a40ffd974d91005aaa1fa642730e7aac784841d6f5540b",
+      "version": "2.0.1",
+      "package_sha256": "9a234ff7fc2ee93b8bc729931a0710e67d7e8de7547dcc5a74146dd43770fef1",
       "maintainer": "@NeerajCodz",
       "review_owner": "@NeerajCodz",
       "authors": [
@@ -202,6 +202,62 @@
       "package_id": "org.asciiwall.library.forest-rain",
       "version": "1.0.0",
       "package_sha256": "ce15d577d67b58d1dceac0af07745f0dc882b5348cb465875c163c0db8651039",
+      "maintainer": "@NeerajCodz",
+      "review_owner": "@NeerajCodz",
+      "authors": [
+        "AsciiWall contributors"
+      ],
+      "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
+      "compatibility": "live on 10/10 recorded pin profiles",
+      "report_route": "quality"
+    },
+    {
+      "slug": "rain-duet",
+      "package_id": "org.asciiwall.library.rain-duet",
+      "version": "1.0.0",
+      "package_sha256": "44760cb632c8ee551007d769ae1e12d80392fd84612ac6a490a7eaf239fafcd0",
+      "maintainer": "@NeerajCodz",
+      "review_owner": "@NeerajCodz",
+      "authors": [
+        "AsciiWall contributors"
+      ],
+      "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
+      "compatibility": "live on 10/10 recorded pin profiles",
+      "report_route": "quality"
+    },
+    {
+      "slug": "still-night",
+      "package_id": "org.asciiwall.library.still-night",
+      "version": "1.0.0",
+      "package_sha256": "c3198d0e6b097f6482806f98a1ef7f06a9f639c62b603743b3faacc992318434",
+      "maintainer": "@NeerajCodz",
+      "review_owner": "@NeerajCodz",
+      "authors": [
+        "AsciiWall contributors"
+      ],
+      "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
+      "compatibility": "live on 10/10 recorded pin profiles",
+      "report_route": "quality"
+    },
+    {
+      "slug": "paper-cube",
+      "package_id": "org.asciiwall.library.paper-cube",
+      "version": "1.0.0",
+      "package_sha256": "2e9d3329d58cd028460effd9062f38937be08dbfdba31e4a43100dbd2912ebf5",
+      "maintainer": "@NeerajCodz",
+      "review_owner": "@NeerajCodz",
+      "authors": [
+        "AsciiWall contributors"
+      ],
+      "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
+      "compatibility": "live on 10/10 recorded pin profiles",
+      "report_route": "quality"
+    },
+    {
+      "slug": "slow-tide",
+      "package_id": "org.asciiwall.library.slow-tide",
+      "version": "1.0.0",
+      "package_sha256": "3e3a5e7c227a7abb2b350cc17660756359af3dd77a47a4099371516571cd6b02",
       "maintainer": "@NeerajCodz",
       "review_owner": "@NeerajCodz",
       "authors": [

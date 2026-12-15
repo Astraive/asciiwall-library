@@ -8,7 +8,7 @@ import shutil
 import tempfile
 import unittest
 
-from _support import ROOT, load_script
+from _support import EVENT_HORIZON_VERSION, ROOT, load_script
 from test_build_catalog import RELEASE, built_release
 
 kit = load_script("build-offline-kit.py")
@@ -41,8 +41,8 @@ class OfflineKitTests(unittest.TestCase):
 
     def test_kit_holds_ordinary_packages_checksums_and_attribution(self) -> None:
         files = kit.build_kit(self.release, self.kit)
-        self.assertEqual(files, ["attribution/event-horizon-2.0.0.txt", "packages/event-horizon-2.0.0.asciiwall",
-                                 "previews/event-horizon-2.0.0-preview.png"])
+        self.assertEqual(files, [f"attribution/event-horizon-{EVENT_HORIZON_VERSION}.txt", f"packages/event-horizon-{EVENT_HORIZON_VERSION}.asciiwall",
+                                 f"previews/event-horizon-{EVENT_HORIZON_VERSION}-preview.png"])
         self.assertEqual((self.kit / files[1]).read_bytes(), (self.release / files[1]).read_bytes())
         self.assertEqual(kit.verify_kit(self.kit), sorted([*files, "README.txt"]))
         sums = (self.kit / "SHA256SUMS").read_text(encoding="ascii")
@@ -54,14 +54,14 @@ class OfflineKitTests(unittest.TestCase):
         self.assertEqual((again / "SHA256SUMS").read_bytes(), (self.kit / "SHA256SUMS").read_bytes())
 
     def test_tampered_release_bytes_never_reach_a_kit(self) -> None:
-        package = self.release / "packages" / "event-horizon-2.0.0.asciiwall"
+        package = self.release / "packages" / f"event-horizon-{EVENT_HORIZON_VERSION}.asciiwall"
         package.write_bytes(package.read_bytes() + b"\0")
         self.assertEqual(self.refused(kit.build_kit, self.release, self.kit), "E-TAMPERED")
         self.assertFalse(self.kit.exists() and any(self.kit.iterdir()))
 
     def test_verification_refuses_changed_extra_missing_or_malformed_files(self) -> None:
         kit.build_kit(self.release, self.kit)
-        package = self.kit / "packages" / "event-horizon-2.0.0.asciiwall"
+        package = self.kit / "packages" / f"event-horizon-{EVENT_HORIZON_VERSION}.asciiwall"
         original = package.read_bytes()
         package.write_bytes(original[:-1] + bytes([original[-1] ^ 1]))
         self.assertEqual(self.refused(kit.verify_kit, self.kit), "E-DIGEST")
@@ -93,7 +93,7 @@ class OfflineKitTests(unittest.TestCase):
         kit.build_kit(release, self.kit)
         data_root = self.tmp / "data-root"
         results = kit.import_kit(self.kit, Path(os.environ["LIBRARY_ENGINE_BIN"]), data_root)
-        self.assertEqual([item["package"] for item in results], ["event-horizon-2.0.0.asciiwall"])
+        self.assertEqual([item["package"] for item in results], [f"event-horizon-{EVENT_HORIZON_VERSION}.asciiwall"])
         self.assertTrue(any(data_root.rglob("*")))
 
 

@@ -1,0 +1,19 @@
+{
+  "scene_version": "1.0",
+  "seed": 3407,
+  "nodes": [
+    {
+      "id": "swell",
+      "kind": "waves",
+      "params": {
+        "amplitude": 10.0,
+        "frequency": 3.5,
+        "speed": 0.0,
+        "color": "#3a7fa3ff"
+      }
+    }
+  ],
+  "edges": [],
+  "output": "swell",
+  "controls": []
+}

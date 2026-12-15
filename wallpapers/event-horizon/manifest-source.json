@@ -2,7 +2,7 @@
   "format": "asciiwall",
   "format_version": "1.0",
   "id": "org.asciiwall.library.event-horizon",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "name": "Event Horizon",
   "summary": "An original procedural ASCII black hole, ray-traced through Schwarzschild spacetime: a solid shadow, a thin photon ring, a beamed accretion disk lensed over and under it, and gently lensed twinkling stars.",
   "authors": [

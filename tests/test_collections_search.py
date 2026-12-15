@@ -9,7 +9,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-from _support import ROOT, load_script
+from _support import EVENT_HORIZON_VERSION, ROOT, load_script
 
 collections = load_script("check-collections.py")
 search = load_script("search-catalog.py")
@@ -127,7 +127,7 @@ class CollectionTests(unittest.TestCase):
     def test_repository_mode_enforces_low_power_presets_and_featured_candidates(self) -> None:
         self.dir = self.tmp / "repo-collections"
         self.dir.mkdir()
-        member = {"id": "org.asciiwall.library.event-horizon", "version": "2.0.0", "featured": True}
+        member = {"id": "org.asciiwall.library.event-horizon", "version": EVENT_HORIZON_VERSION, "featured": True}
         (self.dir / "reactive.json").write_text(json.dumps({
             "collection_version": 1, "id": "reactive", "kind": "reactive", "name": "Reactive", "summary": "x",
             "featured_limit": 1, "members": [member]}), encoding="utf-8")
