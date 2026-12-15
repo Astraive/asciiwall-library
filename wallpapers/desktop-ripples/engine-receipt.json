@@ -1,0 +1,165 @@
+{
+  "receipt_version": 1,
+  "kind": "draft-recipe-engine-validation",
+  "note": "Draft recipe evidence only: not a packed, signed or published package. Generated from the recorded engine commit; regenerate after any engine scene change.",
+  "engine": {
+    "repository": "Astraive/asciiwall",
+    "commit": "01c4030c05307b6c32e24431ea5a683930d6a72e",
+    "generator": "draft-v1 graph: builtin.waves",
+    "scene_version": "1.0",
+    "feature": "scene-v1",
+    "validator": "cargo run -p ascii-package --example validate_recipe -- wallpapers/desktop-ripples"
+  },
+  "validation": {
+    "result": "pass",
+    "report": [
+      "PASS org.asciiwall.library.desktop-ripples 1.0.0",
+      "scene_version 1.0",
+      "graph_order swell,ripple",
+      "features declared=scene-v1 implied=scene-v1"
+    ],
+    "features_declared": [
+      "scene-v1"
+    ],
+    "features_implied": [
+      "scene-v1"
+    ],
+    "presets": {
+      "presets/calm.json": [
+        "PASS org.asciiwall.library.desktop-ripples 1.0.0",
+        "scene_version 1.0",
+        "graph_order swell,ripple",
+        "features declared=scene-v1 implied=scene-v1"
+      ],
+      "presets/low-power.json": [
+        "PASS org.asciiwall.library.desktop-ripples 1.0.0",
+        "scene_version 1.0",
+        "graph_order swell",
+        "features declared=scene-v1 implied=scene-v1"
+      ],
+      "presets/reduced-motion.json": [
+        "PASS org.asciiwall.library.desktop-ripples 1.0.0",
+        "scene_version 1.0",
+        "graph_order swell",
+        "features declared=scene-v1 implied=scene-v1"
+      ]
+    }
+  },
+  "previews": [
+    {
+      "path": "preview.png",
+      "scene": "scene.json",
+      "layout": "wide",
+      "columns": 200,
+      "rows": 56,
+      "step": 2400,
+      "simulation_hz": 60,
+      "width": 1600,
+      "height": 896,
+      "engine_png_sha256": "72dfffec00a00f72092e25cd9ed22a43d396bb1f8e6ab735707f38763318935d",
+      "engine_png_size": 5753099,
+      "scanline_sha256": "57cd54adf65f3d530374e89f087f812a2c30408d864550fbdcae5eabac796fc1",
+      "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
+      "command": "cargo run --release -p ascii-render --example scene_preview -- --out <dir> --scene wallpapers/desktop-ripples/scene.json --layout wide --step 2400"
+    },
+    {
+      "path": "preview-portrait.png",
+      "scene": "scene.json",
+      "layout": "portrait",
+      "columns": 68,
+      "rows": 120,
+      "step": 2400,
+      "simulation_hz": 60,
+      "width": 544,
+      "height": 1920,
+      "engine_png_sha256": "b080ff5875b06fdc751461d3b98b6b351cc84aec7a843bf0854ae57235d23ae2",
+      "engine_png_size": 4192838,
+      "scanline_sha256": "c2fd8793f8a33346d6d938551e6edfdfd0d5bcd6d3e319b0c702b99f151e19ea",
+      "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
+      "command": "cargo run --release -p ascii-render --example scene_preview -- --out <dir> --scene wallpapers/desktop-ripples/scene.json --layout portrait --step 2400"
+    },
+    {
+      "path": "fallback.png",
+      "scene": "scene.json",
+      "layout": "wide",
+      "columns": 200,
+      "rows": 56,
+      "step": 3600,
+      "simulation_hz": 60,
+      "width": 1600,
+      "height": 896,
+      "engine_png_sha256": "72dfffec00a00f72092e25cd9ed22a43d396bb1f8e6ab735707f38763318935d",
+      "engine_png_size": 5753099,
+      "scanline_sha256": "57cd54adf65f3d530374e89f087f812a2c30408d864550fbdcae5eabac796fc1",
+      "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
+      "command": "cargo run --release -p ascii-render --example scene_preview -- --out <dir> --scene wallpapers/desktop-ripples/scene.json --layout wide --step 3600"
+    }
+  ],
+  "files": [
+    {
+      "path": "assets.lock.json",
+      "sha256": "d9bda3d04b1b46fa950b26dc89d427957588f74db4b180aecd7022c5288d1a56",
+      "size": 41
+    },
+    {
+      "path": "attribution.md",
+      "sha256": "0897a7628149d0ae8f6910018168e715d7971361312468a5bae2ef1998ae4cd4",
+      "size": 4318
+    },
+    {
+      "path": "fallback.png",
+      "sha256": "94942db08181707cd44118c834808ac470e5f049bc05a44c9b29366a79832aba",
+      "size": 73449
+    },
+    {
+      "path": "licenses/cc0-1.0.txt",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "size": 7048
+    },
+    {
+      "path": "manifest-source.json",
+      "sha256": "2e68794df55ecad550ba64a1a566260db2a703c1bfd9e60d25fd517455eeb79a",
+      "size": 2031
+    },
+    {
+      "path": "presets/calm.json",
+      "sha256": "141248baebe7d360e71635b7f928d87b76eca4a56788b159c1f2078930b8aefe",
+      "size": 550
+    },
+    {
+      "path": "presets/low-power.json",
+      "sha256": "caf8126ad29de70d0aa87b8547f7b668dd92102f313d3923c207b341cbbfd71d",
+      "size": 302
+    },
+    {
+      "path": "presets/reduced-motion.json",
+      "sha256": "a4bcc6c68edd0941236c6b17b8c72fe80c828aefc3b53d68981ddbe39c8ae276",
+      "size": 301
+    },
+    {
+      "path": "preview-portrait.png",
+      "sha256": "0b423eb1f9a04652bcc0ef94ac23cdb2cacc66aa86a2213fa8f48c8de483d170",
+      "size": 97544
+    },
+    {
+      "path": "preview.png",
+      "sha256": "94942db08181707cd44118c834808ac470e5f049bc05a44c9b29366a79832aba",
+      "size": 73449
+    },
+    {
+      "path": "recipe.json",
+      "sha256": "9cff913d621e11a12290a718e9507636602ca1e38d6743cdf8973c2f188ef51f",
+      "size": 7377
+    },
+    {
+      "path": "rights.json",
+      "sha256": "9eee6074c73d8632d1fa923959408daccfd6767b15a5c2dcc3baa588635ed651",
+      "size": 4868
+    },
+    {
+      "path": "scene.json",
+      "sha256": "651f502f62a723bcfd754446f176fc04dc8553c3aff9a38b8bc659bf81988cda",
+      "size": 551
+    }
+  ]
+}

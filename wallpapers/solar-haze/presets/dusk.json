@@ -1,0 +1,31 @@
+{
+  "scene_version": "1.0",
+  "seed": 1501,
+  "nodes": [
+    {
+      "id": "haze",
+      "kind": "noise-field",
+      "params": {
+        "scale": 1.0,
+        "speed": 0.15,
+        "color": "#c9744aff"
+      }
+    },
+    {
+      "id": "glow",
+      "kind": "trails",
+      "params": {
+        "decay": 0.75
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "haze",
+      "to": "glow",
+      "slot": 0
+    }
+  ],
+  "output": "glow",
+  "controls": []
+}

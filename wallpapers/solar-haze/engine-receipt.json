@@ -1,0 +1,165 @@
+{
+  "receipt_version": 1,
+  "kind": "draft-recipe-engine-validation",
+  "note": "Draft recipe evidence only: not a packed, signed or published package. Generated from the recorded engine commit; regenerate after any engine scene change.",
+  "engine": {
+    "repository": "Astraive/asciiwall",
+    "commit": "01c4030c05307b6c32e24431ea5a683930d6a72e",
+    "generator": "draft-v1 graph: builtin.noise-field",
+    "scene_version": "1.0",
+    "feature": "scene-v1",
+    "validator": "cargo run -p ascii-package --example validate_recipe -- wallpapers/solar-haze"
+  },
+  "validation": {
+    "result": "pass",
+    "report": [
+      "PASS org.asciiwall.library.solar-haze 1.0.0",
+      "scene_version 1.0",
+      "graph_order haze,glow",
+      "features declared=scene-v1 implied=scene-v1"
+    ],
+    "features_declared": [
+      "scene-v1"
+    ],
+    "features_implied": [
+      "scene-v1"
+    ],
+    "presets": {
+      "presets/dusk.json": [
+        "PASS org.asciiwall.library.solar-haze 1.0.0",
+        "scene_version 1.0",
+        "graph_order haze,glow",
+        "features declared=scene-v1 implied=scene-v1"
+      ],
+      "presets/low-power.json": [
+        "PASS org.asciiwall.library.solar-haze 1.0.0",
+        "scene_version 1.0",
+        "graph_order haze",
+        "features declared=scene-v1 implied=scene-v1"
+      ],
+      "presets/reduced-motion.json": [
+        "PASS org.asciiwall.library.solar-haze 1.0.0",
+        "scene_version 1.0",
+        "graph_order haze",
+        "features declared=scene-v1 implied=scene-v1"
+      ]
+    }
+  },
+  "previews": [
+    {
+      "path": "preview.png",
+      "scene": "scene.json",
+      "layout": "wide",
+      "columns": 200,
+      "rows": 56,
+      "step": 2400,
+      "simulation_hz": 60,
+      "width": 1600,
+      "height": 896,
+      "engine_png_sha256": "1131278c2f31882595774e9622ef82600b880e5a8bb8b13293a000f9950c8e59",
+      "engine_png_size": 5753099,
+      "scanline_sha256": "581ed7c5054e1e4adab4257efbd1be8d37846f5d691e1d3f902599784e9ae242",
+      "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
+      "command": "cargo run --release -p ascii-render --example scene_preview -- --out <dir> --scene wallpapers/solar-haze/scene.json --layout wide --step 2400"
+    },
+    {
+      "path": "preview-portrait.png",
+      "scene": "scene.json",
+      "layout": "portrait",
+      "columns": 68,
+      "rows": 120,
+      "step": 2400,
+      "simulation_hz": 60,
+      "width": 544,
+      "height": 1920,
+      "engine_png_sha256": "91c43dd7098b06bc0004b0015fb37ec5c8f6ff77ef0461ef5f0b3e0a6b7f6229",
+      "engine_png_size": 4192838,
+      "scanline_sha256": "cef4173b0611b8f6e97a61a6fbe52f73670b01e1ba4701eb62d193018f69ef15",
+      "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
+      "command": "cargo run --release -p ascii-render --example scene_preview -- --out <dir> --scene wallpapers/solar-haze/scene.json --layout portrait --step 2400"
+    },
+    {
+      "path": "fallback.png",
+      "scene": "scene.json",
+      "layout": "wide",
+      "columns": 200,
+      "rows": 56,
+      "step": 3600,
+      "simulation_hz": 60,
+      "width": 1600,
+      "height": 896,
+      "engine_png_sha256": "76eae0e1660411cab130d29d9bd743267d51b243ca7c11187716fad051e2712a",
+      "engine_png_size": 5753099,
+      "scanline_sha256": "1d4fdca3ce54add8d4d7a11fef3e1c2555eb65231fa3957810250d7a1bb57c7e",
+      "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
+      "command": "cargo run --release -p ascii-render --example scene_preview -- --out <dir> --scene wallpapers/solar-haze/scene.json --layout wide --step 3600"
+    }
+  ],
+  "files": [
+    {
+      "path": "assets.lock.json",
+      "sha256": "d9bda3d04b1b46fa950b26dc89d427957588f74db4b180aecd7022c5288d1a56",
+      "size": 41
+    },
+    {
+      "path": "attribution.md",
+      "sha256": "8c34daef707d47c82e6ea31a792a95fb149f471421e0c1c52faf51924c79ef61",
+      "size": 3959
+    },
+    {
+      "path": "fallback.png",
+      "sha256": "8408f0399646a8ef038e9f3a51fefdd6077e694905b23d7243401abbc60f2e38",
+      "size": 171847
+    },
+    {
+      "path": "licenses/cc0-1.0.txt",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "size": 7048
+    },
+    {
+      "path": "manifest-source.json",
+      "sha256": "6a2166fa6d58f328e2a91a03434979ea84d2d074985090d1dfa95e6271e022ee",
+      "size": 1886
+    },
+    {
+      "path": "presets/dusk.json",
+      "sha256": "8d8435057e01d739874ddbc754c5a0dc7ee04af1df0c1e6b422777db5ec19c42",
+      "size": 455
+    },
+    {
+      "path": "presets/low-power.json",
+      "sha256": "595a3593acaac6eed2d671f01f7161e7e230ba75b1568d24592466b20e896bd2",
+      "size": 276
+    },
+    {
+      "path": "presets/reduced-motion.json",
+      "sha256": "916f3f1e8b6a50bdaf544d5edb835e019c5d7a1da73efa0202235854217b284f",
+      "size": 276
+    },
+    {
+      "path": "preview-portrait.png",
+      "sha256": "872d26afd2f54f428b82c546e3bd9236f8d61fd62710e87cab42475a0bb4e1f6",
+      "size": 175218
+    },
+    {
+      "path": "preview.png",
+      "sha256": "bab2e924842ee617b86e437fe253d4e74348c9662cbee5365f05ae5348cfb8f5",
+      "size": 171482
+    },
+    {
+      "path": "recipe.json",
+      "sha256": "02fe964fefbf0fb80802db78e0396f8824628d3d47844b20b85fda50734999b1",
+      "size": 7221
+    },
+    {
+      "path": "rights.json",
+      "sha256": "b9368e1cb4dc18628c3b725a28ff4c03b61e222a1607497647fb55d322938cdf",
+      "size": 4833
+    },
+    {
+      "path": "scene.json",
+      "sha256": "e99e0064529aa0ad05e11c014780aaf412d6c538d5d5f25fcbb23202c97629a0",
+      "size": 454
+    }
+  ]
+}

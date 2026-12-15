@@ -1,0 +1,81 @@
+{
+  "format": "asciiwall",
+  "format_version": "1.0",
+  "id": "org.asciiwall.library.ocean-lines",
+  "version": "1.0.0",
+  "name": "Ocean Lines",
+  "summary": "Two independently tuned wave layers: a broad pale swell drawn over a fine deep-blue current that shows through the swell's troughs as thin lines, blended by one binary composite.",
+  "authors": [
+    {
+      "name": "AsciiWall contributors"
+    }
+  ],
+  "license": "CC0-1.0",
+  "license_files": [
+    "licenses/cc0-1.0.txt"
+  ],
+  "engine": {
+    "min_version": "0.1.0",
+    "features_required": [
+      "scene-v1"
+    ]
+  },
+  "source": {
+    "kind": "scene",
+    "path": "scene.json"
+  },
+  "assets": [
+    {
+      "path": "scene.json",
+      "media_type": "application/json",
+      "license": "CC0-1.0"
+    },
+    {
+      "path": "preview.png",
+      "media_type": "image/png",
+      "license": "CC0-1.0",
+      "attribution": "Rendered by the pinned AsciiWall engine from scene.json; see attribution.md."
+    },
+    {
+      "path": "preview-portrait.png",
+      "media_type": "image/png",
+      "license": "CC0-1.0",
+      "attribution": "Rendered by the pinned AsciiWall engine from scene.json; see attribution.md."
+    },
+    {
+      "path": "fallback.png",
+      "media_type": "image/png",
+      "license": "CC0-1.0",
+      "attribution": "Static approved frame rendered by the pinned AsciiWall engine from scene.json; see attribution.md."
+    },
+    {
+      "path": "licenses/cc0-1.0.txt",
+      "media_type": "text/plain",
+      "license": "CC0-1.0"
+    }
+  ],
+  "settings": {
+    "grid.columns": 200,
+    "playback.fps": 20,
+    "scene.seed": 1601,
+    "scene.simulation-hz": 60
+  },
+  "capabilities": {
+    "required": [],
+    "optional": []
+  },
+  "tags": [
+    "procedural",
+    "waves",
+    "layered",
+    "blue",
+    "minimal"
+  ],
+  "preview": {
+    "path": "preview.png"
+  },
+  "fallback": {
+    "kind": "image",
+    "path": "fallback.png"
+  }
+}

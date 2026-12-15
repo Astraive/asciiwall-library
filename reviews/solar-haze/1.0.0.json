@@ -1,0 +1,104 @@
+{
+  "review_version": 1,
+  "package": {
+    "id": "org.asciiwall.library.solar-haze",
+    "version": "1.0.0"
+  },
+  "source": {
+    "engine_receipt_sha256": "1ef191646cf4e6f5c8ba53fd161f0fcc237eec79f5670c14cab198a58a91455f",
+    "engine_commit": "01c4030c05307b6c32e24431ea5a683930d6a72e"
+  },
+  "status": "pending",
+  "status_reason": "Awaiting a named human reviewer. Automated recipe, rights and budget checks passed; they are not curation.",
+  "reviewer": null,
+  "reviewed_at": null,
+  "environment": null,
+  "curation": {
+    "visual_quality": {
+      "result": "pending",
+      "notes": ""
+    },
+    "legibility": {
+      "result": "pending",
+      "notes": ""
+    },
+    "default_motion": {
+      "result": "pending",
+      "notes": ""
+    },
+    "attribution_plausibility": {
+      "result": "pending",
+      "notes": ""
+    },
+    "original_origin": {
+      "result": "pending",
+      "notes": ""
+    }
+  },
+  "accessibility": {
+    "reduced_motion": {
+      "result": "pending",
+      "notes": ""
+    },
+    "low_power": {
+      "result": "pending",
+      "notes": ""
+    },
+    "no_flash": {
+      "result": "pending",
+      "notes": ""
+    }
+  },
+  "permissions": {
+    "optional_permission_explanation": {
+      "result": "not-applicable",
+      "notes": "The recipe declares no optional capability."
+    },
+    "observer_denied": {
+      "result": "not-applicable",
+      "notes": "The recipe consumes no observer feed."
+    },
+    "network_off": {
+      "result": "pending",
+      "notes": ""
+    }
+  },
+  "layouts": {
+    "wide": {
+      "result": "pending",
+      "notes": ""
+    },
+    "portrait": {
+      "result": "pending",
+      "notes": ""
+    }
+  },
+  "playback": {
+    "apply_stop": {
+      "result": "pending",
+      "notes": ""
+    }
+  },
+  "variants": {
+    "diversity": {
+      "result": "not-applicable",
+      "notes": "Not a featured candidate."
+    }
+  },
+  "rights": {
+    "decision": "pending",
+    "notes": ""
+  },
+  "recipe_cases": [
+    {
+      "case": "Warm colours avoid intense flashing at every preset",
+      "result": "pending",
+      "notes": ""
+    },
+    {
+      "case": "Curator records how Solar Haze differs from the other noise variants (mist-field, window-wake)",
+      "result": "pending",
+      "notes": ""
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "scene_version": "1.0",
+  "seed": 1601,
+  "nodes": [
+    {
+      "id": "current",
+      "kind": "waves",
+      "params": {
+        "amplitude": 10,
+        "frequency": 4.0,
+        "speed": 0.65,
+        "color": "#23467aff"
+      }
+    },
+    {
+      "id": "swell",
+      "kind": "waves",
+      "params": {
+        "amplitude": 9,
+        "frequency": 1.0,
+        "speed": 0.35,
+        "color": "#b7dcebff"
+      }
+    },
+    {
+      "id": "blend",
+      "kind": "composite",
+      "params": {
+        "mode": "over",
+        "opacity": 0.55
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "current",
+      "to": "blend",
+      "slot": 0
+    },
+    {
+      "from": "swell",
+      "to": "blend",
+      "slot": 1
+    }
+  ],
+  "output": "blend",
+  "controls": []
+}
