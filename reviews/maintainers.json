@@ -1,0 +1,159 @@
+{
+  "maintainers_version": 1,
+  "maintainers": [
+    {
+      "login": "@NeerajCodz",
+      "roles": [
+        "curator",
+        "moderator",
+        "rights-reviewer",
+        "security-contact"
+      ],
+      "areas": [
+        "*"
+      ],
+      "since": "2026-11-11"
+    }
+  ],
+  "routes": {
+    "security": {
+      "channel": "GitHub Private Vulnerability Reporting on Astraive/asciiwall-library (SECURITY.md); compromised hashes are handled here first",
+      "owner": "@NeerajCodz",
+      "private": true
+    },
+    "rights": {
+      "channel": "Rights dispute issue form on Astraive/asciiwall-library; personal proof is requested privately, never in public threads",
+      "owner": "@NeerajCodz",
+      "private": false
+    },
+    "compatibility": {
+      "channel": "Compatibility issue form with the exact package id, version, SHA-256 and engine build (docs/compatibility-matrix.md)",
+      "owner": "@NeerajCodz",
+      "private": false
+    },
+    "quality": {
+      "channel": "Curation issue form for aesthetic, accessibility or motion concerns about a curated package",
+      "owner": "@NeerajCodz",
+      "private": false
+    },
+    "moderation": {
+      "channel": "Moderation issue form; decisions are recorded as hash-specific advisories under advisories/",
+      "owner": "@NeerajCodz",
+      "private": false
+    }
+  },
+  "candidates": [
+    {
+      "slug": "event-horizon",
+      "package_id": "org.asciiwall.library.event-horizon",
+      "version": "2.0.1",
+      "package_sha256": "9a234ff7fc2ee93b8bc729931a0710e67d7e8de7547dcc5a74146dd43770fef1",
+      "maintainer": "@NeerajCodz",
+      "review_owner": "@NeerajCodz",
+      "authors": [
+        "AsciiWall contributors"
+      ],
+      "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
+      "compatibility": "live on 10/10 recorded pin profiles",
+      "report_route": "quality"
+    },
+    {
+      "slug": "matrix-rain",
+      "package_id": "org.asciiwall.library.matrix-rain",
+      "version": "1.0.0",
+      "package_sha256": "cb49d5228a1da37c8008f1436da0f78eeeb11b3b9ff74849eec08cbc6bfeec76",
+      "maintainer": "@NeerajCodz",
+      "review_owner": "@NeerajCodz",
+      "authors": [
+        "AsciiWall contributors"
+      ],
+      "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
+      "compatibility": "live on 10/10 recorded pin profiles",
+      "report_route": "quality"
+    },
+    {
+      "slug": "paper-waves",
+      "package_id": "org.asciiwall.library.paper-waves",
+      "version": "1.0.0",
+      "package_sha256": "b2f9e8998733b8867a363267d268d7cdbb58e200f4aef67f7a72e66f17e39f51",
+      "maintainer": "@NeerajCodz",
+      "review_owner": "@NeerajCodz",
+      "authors": [
+        "AsciiWall contributors"
+      ],
+      "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
+      "compatibility": "live on 10/10 recorded pin profiles",
+      "report_route": "quality"
+    },
+    {
+      "slug": "blue-hour",
+      "package_id": "org.asciiwall.library.blue-hour",
+      "version": "1.0.0",
+      "package_sha256": "50e980e41fb695c6359d04eb482083901e9dc9b8ae9241dec7053531017ee1c1",
+      "maintainer": "@NeerajCodz",
+      "review_owner": "@NeerajCodz",
+      "authors": [
+        "AsciiWall contributors"
+      ],
+      "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
+      "compatibility": "live on 10/10 recorded pin profiles",
+      "report_route": "quality"
+    },
+    {
+      "slug": "rain-duet",
+      "package_id": "org.asciiwall.library.rain-duet",
+      "version": "1.0.0",
+      "package_sha256": "44760cb632c8ee551007d769ae1e12d80392fd84612ac6a490a7eaf239fafcd0",
+      "maintainer": "@NeerajCodz",
+      "review_owner": "@NeerajCodz",
+      "authors": [
+        "AsciiWall contributors"
+      ],
+      "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
+      "compatibility": "live on 10/10 recorded pin profiles",
+      "report_route": "quality"
+    },
+    {
+      "slug": "still-night",
+      "package_id": "org.asciiwall.library.still-night",
+      "version": "1.0.0",
+      "package_sha256": "c3198d0e6b097f6482806f98a1ef7f06a9f639c62b603743b3faacc992318434",
+      "maintainer": "@NeerajCodz",
+      "review_owner": "@NeerajCodz",
+      "authors": [
+        "AsciiWall contributors"
+      ],
+      "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
+      "compatibility": "live on 10/10 recorded pin profiles",
+      "report_route": "quality"
+    },
+    {
+      "slug": "paper-cube",
+      "package_id": "org.asciiwall.library.paper-cube",
+      "version": "1.0.0",
+      "package_sha256": "2e9d3329d58cd028460effd9062f38937be08dbfdba31e4a43100dbd2912ebf5",
+      "maintainer": "@NeerajCodz",
+      "review_owner": "@NeerajCodz",
+      "authors": [
+        "AsciiWall contributors"
+      ],
+      "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
+      "compatibility": "live on 10/10 recorded pin profiles",
+      "report_route": "quality"
+    },
+    {
+      "slug": "slow-tide",
+      "package_id": "org.asciiwall.library.slow-tide",
+      "version": "1.0.0",
+      "package_sha256": "3e3a5e7c227a7abb2b350cc17660756359af3dd77a47a4099371516571cd6b02",
+      "maintainer": "@NeerajCodz",
+      "review_owner": "@NeerajCodz",
+      "authors": [
+        "AsciiWall contributors"
+      ],
+      "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
+      "compatibility": "live on 10/10 recorded pin profiles",
+      "report_route": "quality"
+    }
+  ]
+}

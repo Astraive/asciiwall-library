@@ -1,0 +1,111 @@
+{
+  "font_engine_receipt_version": 1,
+  "ticket": "LLEG-003",
+  "engine": {
+    "target": "x86_64-pc-windows-msvc",
+    "binary": "asciiwall.exe",
+    "sha256": "72fcb74804e10512bdd54c0bcfc67ba3b478e1e6403cae0cdf083d6e6b40d3da",
+    "size": 17391616
+  },
+  "cases_sha256": "25ed6986dd8202064283019e4bf82cb40640d43e20518145d967e584adaf5827",
+  "results": [
+    {
+      "case": "approved-original-cc0-font",
+      "decision": "approved",
+      "codes": [],
+      "face": "package-font",
+      "engine": "accepted",
+      "archive_sha256": "4718c216f8e25f14d9a2fff8adf161493073768817a9521876f5595b0ae07995",
+      "entries": [
+        "fallback.png",
+        "fonts/asciiwall-fixture-mono.ttf",
+        "licenses/cc0-1.0.txt",
+        "manifest.json",
+        "preview-portrait.png",
+        "preview.png",
+        "scene.json"
+      ],
+      "font": {
+        "path": "fonts/asciiwall-fixture-mono.ttf"
+      },
+      "font_face": "package-font",
+      "font_embedded": true,
+      "ok": true
+    },
+    {
+      "case": "modified-ofl-font-keeps-reserved-name",
+      "decision": "blocked",
+      "codes": [
+        "L-FONT-LICENSE-TEXT",
+        "L-FONT-RESERVED-NAME"
+      ],
+      "face": "builtin-mono",
+      "engine": "accepted",
+      "archive_sha256": "cae400878a1344706e2a7514bfa3fa67e3169b735f30b8de08200a7fe2fbe2aa",
+      "entries": [
+        "fallback.png",
+        "licenses/cc0-1.0.txt",
+        "manifest.json",
+        "preview-portrait.png",
+        "preview.png",
+        "scene.json"
+      ],
+      "font": null,
+      "font_face": "builtin-mono",
+      "font_embedded": false,
+      "ok": true
+    },
+    {
+      "case": "restricted-embedding-font",
+      "decision": "blocked",
+      "codes": [
+        "L-FONT-EMBEDDING"
+      ],
+      "face": "builtin-mono",
+      "engine": "accepted",
+      "archive_sha256": "cae400878a1344706e2a7514bfa3fa67e3169b735f30b8de08200a7fe2fbe2aa",
+      "entries": [
+        "fallback.png",
+        "licenses/cc0-1.0.txt",
+        "manifest.json",
+        "preview-portrait.png",
+        "preview.png",
+        "scene.json"
+      ],
+      "font": null,
+      "font_face": "builtin-mono",
+      "font_embedded": false,
+      "ok": true
+    },
+    {
+      "case": "package-font-without-font",
+      "engine": "refused",
+      "detail": "[E-ENGINE-RUN] package pack: exited 3: {\"command\":\"package.pack\",\"error\":{\"category\":\"validation\",\"code\":\"package.semantic\",\"message\":\"$.settings.font.face: package-font requires a declared font asset\",\"retryable\":false},\"result\":null,\"schema_version\":1,\"status\":\"error\"}",
+      "ok": true
+    },
+    {
+      "case": "truncated-font",
+      "engine": "accepted",
+      "archive_sha256": "adb236f80d67609b7e8e668d1caf40e16aa4568064dcca3a8ddd2ae61d572640",
+      "entries": [
+        "fallback.png",
+        "fonts/broken.ttf",
+        "licenses/cc0-1.0.txt",
+        "manifest.json",
+        "preview-portrait.png",
+        "preview.png",
+        "scene.json"
+      ],
+      "font": {
+        "path": "fonts/broken.ttf"
+      },
+      "font_face": "package-font",
+      "library_review": "blocked",
+      "library_codes": [
+        "L-FONT-MALFORMED"
+      ],
+      "ok": true
+    }
+  ],
+  "result": "pass"
+}
