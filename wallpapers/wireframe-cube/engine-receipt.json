@@ -58,15 +58,15 @@
       "layout": "wide",
       "columns": 200,
       "rows": 56,
-      "step": 2475,
+      "step": 2400,
       "simulation_hz": 60,
       "width": 1600,
       "height": 896,
-      "engine_png_sha256": "d98d53822e584da3195af5454b0a5ad3f8a070b4ee9e1abeb7728f3c1123431c",
+      "engine_png_sha256": "24c7422f436896b62344ca32cdb3ece2366432f589aed5ace5e34aa58d04e0ad",
       "engine_png_size": 5753099,
-      "scanline_sha256": "76265f936cd339299de6eaf28192ab560f7f692a3ae4fadf0b6f802e2ceec562",
+      "scanline_sha256": "f96cab57db8d53cda20bedfcfaca355c425eae999961fca8e7d1e970f7c6428e",
       "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
-      "command": "cargo run --release -p ascii-render --example scene_preview -- --out <dir> --scene wallpapers/wireframe-cube/scene.json --layout wide --step 2475"
+      "command": "cargo run --release -p ascii-render --example scene_preview -- --out <dir> --scene wallpapers/wireframe-cube/scene.json --layout wide --step 2400"
     },
     {
       "path": "preview-portrait.png",
@@ -74,15 +74,15 @@
       "layout": "portrait",
       "columns": 68,
       "rows": 120,
-      "step": 2475,
+      "step": 2400,
       "simulation_hz": 60,
       "width": 544,
       "height": 1920,
-      "engine_png_sha256": "79286b1cdc5c67253319cc47d6ca539b0ea455e8287512e919e19ba15cd073c3",
+      "engine_png_sha256": "0ce85ed6a2edeb184b41bdfc3d11f67c16eced917e8509baac4e4e3ca9004f12",
       "engine_png_size": 4192838,
-      "scanline_sha256": "48de43f0461dd1ec1df8a1c07032e26c0e2a8c82c897400c6a11a69aa2af41b2",
+      "scanline_sha256": "1f18a279d894d02c943f38819ee313ab593055952ee272cb5e4c1b18b7bf7121",
       "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
-      "command": "cargo run --release -p ascii-render --example scene_preview -- --out <dir> --scene wallpapers/wireframe-cube/scene.json --layout portrait --step 2475"
+      "command": "cargo run --release -p ascii-render --example scene_preview -- --out <dir> --scene wallpapers/wireframe-cube/scene.json --layout portrait --step 2400"
     },
     {
       "path": "fallback.png",
@@ -90,15 +90,15 @@
       "layout": "wide",
       "columns": 200,
       "rows": 56,
-      "step": 3550,
+      "step": 3600,
       "simulation_hz": 60,
       "width": 1600,
       "height": 896,
-      "engine_png_sha256": "79c9c48e38a62fa00ece9b823d5ded71b9a41863a26def90ef6980ca9f8c42df",
+      "engine_png_sha256": "c5f820253c539160c2aaff78eb022c2facd8d4bef13d7e4e947fd7e05a14709b",
       "engine_png_size": 5753099,
-      "scanline_sha256": "9eabaad56f8510ec2c8e3758deead62486a46283dce16e471ba36e62ab894c13",
+      "scanline_sha256": "d6c84e8d9af04cb75ec71f1c11e64972536f1602774905867fbf04eb5eac1ec5",
       "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
-      "command": "cargo run --release -p ascii-render --example scene_preview -- --out <dir> --scene wallpapers/wireframe-cube/scene.json --layout wide --step 3550"
+      "command": "cargo run --release -p ascii-render --example scene_preview -- --out <dir> --scene wallpapers/wireframe-cube/scene.json --layout wide --step 3600"
     }
   ],
   "files": [
@@ -109,13 +109,13 @@
     },
     {
       "path": "attribution.md",
-      "sha256": "f65f96dbadadfdac0ee561cab7f28ada90ece13fd2450f91bf7e7cdca55117d8",
-      "size": 4752
+      "sha256": "3ee9c2abf8ad44b790c91af18db46ee8b8a81ca03cc27e23f95feda47c1cefe5",
+      "size": 4796
     },
     {
       "path": "fallback.png",
-      "sha256": "4b41cf67a4d2c9e2793f380726acd682c4b80548d2f4ca250c5b3118452eacda",
-      "size": 15830
+      "sha256": "d38e35de3caba2dc06fbbd9a8f832593e762f3c6a09f9bad39a55a0a5d4e1748",
+      "size": 16527
     },
     {
       "path": "licenses/cc0-1.0.txt",
@@ -129,18 +129,18 @@
     },
     {
       "path": "presets/compact.json",
-      "sha256": "e6a072f60599ab7e18f976696da5848f115abbe71fab190eea858dd519182929",
-      "size": 280
+      "sha256": "22782eb65ea6b1f87cbb5818ae45ddccaa406d01f43d9276efc7fb82de4343f5",
+      "size": 281
     },
     {
       "path": "presets/large.json",
-      "sha256": "a65f740111dd1b330531792369df8d62d55ebda11dfaee94e9397c6de80b2343",
-      "size": 280
+      "sha256": "7c448296b78dd7f2b65a7cad3160b95e249f79d4146cabeef871c74556ea52e7",
+      "size": 281
     },
     {
       "path": "presets/low-power.json",
-      "sha256": "ebfda2a4ea79e08c86978bf8e807d9ebfc23824c82aef21200bc9261acdf0862",
-      "size": 280
+      "sha256": "a8d52c74378c47649b4da216012e1de6c05ac04c4d906c0d5437dc9740129670",
+      "size": 281
     },
     {
       "path": "presets/reduced-motion.json",
@@ -149,28 +149,28 @@
     },
     {
       "path": "preview-portrait.png",
-      "sha256": "bf394fbc97cdb927de68ef13fe9916fbdc014985c2108c862ae53769dad5c72c",
-      "size": 11885
+      "sha256": "8393ddba8b5e87b8db7f8b3f3271f38808e5edb8682603e7be486279723662ae",
+      "size": 12350
     },
     {
       "path": "preview.png",
-      "sha256": "a3209dab947898376767723427abd3e92768a66f56b925709f5a0a0d7f7b4d4f",
-      "size": 15998
+      "sha256": "b444e617a65b6776c05cc83a5a8b725da9569df01d2fe3e5a8f2a56c0ca669ce",
+      "size": 17235
     },
     {
       "path": "recipe.json",
-      "sha256": "73e6d8a17a02b6a6bcd582b5ead3c29f7fa513a78af23cc5d81c9f1f81b72d6c",
-      "size": 8687
+      "sha256": "879d324278673554c73a5cddcb5ba518faf6c7139d175a1c8de0ab94db43a528",
+      "size": 8796
     },
     {
       "path": "rights.json",
-      "sha256": "47a53ada3821964be9bf8895f42815375dbffe49a33b88620c5122e2a9f21308",
+      "sha256": "d0d121df6293e49d2056f9249dd13a5a0e17d55b858ba8c2fd6f2c7bb65532eb",
       "size": 5447
     },
     {
       "path": "scene.json",
-      "sha256": "8444ca5b0889008c146d01564f2ef0e97607ad97274fa4c2318004b00ac59073",
-      "size": 280
+      "sha256": "8e855beb4205ed7ef3e773ebafec0b08bb9011f0b44d7c24d44dff5302150d58",
+      "size": 281
     }
   ]
 }

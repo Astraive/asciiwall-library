@@ -11,9 +11,9 @@ Wireframe Cube is an original procedural wallpaper by AsciiWall contributors, de
 | `presets/large.json` | Original parameter set (maximum reviewed scale 0.55) | AsciiWall contributors | CC0-1.0 | None |
 | `presets/low-power.json` | Original parameter set (120 columns, 10 FPS, slower rotation) | AsciiWall contributors | CC0-1.0 | None |
 | `presets/reduced-motion.json` | Original parameter set (static pose, 1 FPS) | AsciiWall contributors | CC0-1.0 | None |
-| `preview.png` | Rendered from `scene.json` by the pinned engine (`engine-receipt.json`) at step 2475, 200 x 56 cells | AsciiWall contributors | CC0-1.0 | None after rendering |
-| `preview-portrait.png` | Rendered from `scene.json` by the pinned engine at step 2475, 68 x 120 cells | AsciiWall contributors | CC0-1.0 | None after rendering |
-| `fallback.png` | Static approved frame rendered from `scene.json` by the pinned engine at step 3550, 200 x 56 cells | AsciiWall contributors | CC0-1.0 | None after rendering |
+| `preview.png` | Rendered from `scene.json` by the pinned engine (`engine-receipt.json`) at step 2400, 200 x 56 cells | AsciiWall contributors | CC0-1.0 | None after rendering |
+| `preview-portrait.png` | Rendered from `scene.json` by the pinned engine at step 2400, 68 x 120 cells | AsciiWall contributors | CC0-1.0 | None after rendering |
+| `fallback.png` | Static approved frame rendered from `scene.json` by the pinned engine at step 3600, 200 x 56 cells | AsciiWall contributors | CC0-1.0 | None after rendering |
 | `manifest-source.json` | Original build-input descriptor | AsciiWall contributors | CC0-1.0 | None |
 | `assets.lock.json` | Original; declares no fetched inputs | AsciiWall contributors | CC0-1.0 | None |
 | `rights.json` | Original machine-readable rights ledger for every asset above | AsciiWall contributors | CC0-1.0 | None |
@@ -22,9 +22,9 @@ Wireframe Cube is an original procedural wallpaper by AsciiWall contributors, de
 
 ## Composition
 
-Wireframe Cube is one built-in `cube-wireframe` generator: rotation speed 0.4 (0.025 turns per second, one symmetric quarter turn every 10 seconds), half-extent 0.45 of the shorter screen half-axis and a pale blue `#9fd8ff` line colour. Rotation is a pure function of the simulation step, so the same step always shows the same pose. Scale is the editable parameter: the `compact` (0.25) and `large` (0.55) presets are the minimum and maximum reviewed scales.
+Wireframe Cube is one built-in `cube-wireframe` generator: rotation speed 0.35 (0.35 sixteenths of a turn per second, a symmetric quarter turn about every 11.4 seconds), half-extent 0.45 of the shorter screen half-axis and a pale blue `#9fd8ff` line colour. Rotation is a pure function of the simulation step, so the same step always shows the same pose. Scale is the editable parameter: the `compact` (0.25) and `large` (0.55) presets are the minimum and maximum reviewed scales.
 
-Scene 1.0 controls can bind only registered portable settings, not node parameters, so the cube's scale is edited by choosing a preset rather than by a free slider. The generator places the cube with the engine's responsive centred layout, sized from the shorter screen side. Sampling the pinned engine every 10 steps across a full symmetric period (steps 2400 to 3000) shows every reviewed scale inside the frame in both preview layouts: at the large scale the closest approach is 2 cells from the top edge in wide (200 x 56) and 5 cells from the sides in portrait (68 x 120). Larger scales were rejected because their rotating corners reach the frame edge.
+Scene 1.0 controls can bind only registered portable settings, not node parameters, so the cube's scale is edited by choosing a preset rather than by a free slider. The generator places the cube with the engine's responsive centred layout, sized from the shorter screen side. Sampling the pinned engine every 10 steps across a full symmetric period (1.5 degree pose steps over a quarter turn) shows every reviewed scale inside the frame in both preview layouts: at the large scale the closest approach is 2 cells from the top edge in wide (200 x 56) and 5 cells from the sides in portrait (68 x 120). Larger scales were rejected because their rotating corners reach the frame edge.
 
 ## Rendering provenance
 

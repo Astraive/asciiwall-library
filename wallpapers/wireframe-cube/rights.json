@@ -3,7 +3,7 @@
   "assets": [
     {
       "path": "scene.json",
-      "sha256": "8444ca5b0889008c146d01564f2ef0e97607ad97274fa4c2318004b00ac59073",
+      "sha256": "8e855beb4205ed7ef3e773ebafec0b08bb9011f0b44d7c24d44dff5302150d58",
       "role": "scene",
       "origin": "original",
       "author": "AsciiWall contributors",
@@ -18,7 +18,7 @@
     },
     {
       "path": "presets/compact.json",
-      "sha256": "e6a072f60599ab7e18f976696da5848f115abbe71fab190eea858dd519182929",
+      "sha256": "22782eb65ea6b1f87cbb5818ae45ddccaa406d01f43d9276efc7fb82de4343f5",
       "role": "preset",
       "origin": "original",
       "author": "AsciiWall contributors",
@@ -33,7 +33,7 @@
     },
     {
       "path": "presets/large.json",
-      "sha256": "a65f740111dd1b330531792369df8d62d55ebda11dfaee94e9397c6de80b2343",
+      "sha256": "7c448296b78dd7f2b65a7cad3160b95e249f79d4146cabeef871c74556ea52e7",
       "role": "preset",
       "origin": "original",
       "author": "AsciiWall contributors",
@@ -48,7 +48,7 @@
     },
     {
       "path": "presets/low-power.json",
-      "sha256": "ebfda2a4ea79e08c86978bf8e807d9ebfc23824c82aef21200bc9261acdf0862",
+      "sha256": "a8d52c74378c47649b4da216012e1de6c05ac04c4d906c0d5437dc9740129670",
       "role": "preset",
       "origin": "original",
       "author": "AsciiWall contributors",
@@ -78,7 +78,7 @@
     },
     {
       "path": "preview.png",
-      "sha256": "a3209dab947898376767723427abd3e92768a66f56b925709f5a0a0d7f7b4d4f",
+      "sha256": "b444e617a65b6776c05cc83a5a8b725da9569df01d2fe3e5a8f2a56c0ca669ce",
       "role": "preview",
       "origin": "original",
       "author": "AsciiWall contributors",
@@ -94,7 +94,7 @@
     },
     {
       "path": "preview-portrait.png",
-      "sha256": "bf394fbc97cdb927de68ef13fe9916fbdc014985c2108c862ae53769dad5c72c",
+      "sha256": "8393ddba8b5e87b8db7f8b3f3271f38808e5edb8682603e7be486279723662ae",
       "role": "preview",
       "origin": "original",
       "author": "AsciiWall contributors",
@@ -110,7 +110,7 @@
     },
     {
       "path": "fallback.png",
-      "sha256": "4b41cf67a4d2c9e2793f380726acd682c4b80548d2f4ca250c5b3118452eacda",
+      "sha256": "d38e35de3caba2dc06fbbd9a8f832593e762f3c6a09f9bad39a55a0a5d4e1748",
       "role": "fallback",
       "origin": "original",
       "author": "AsciiWall contributors",

@@ -95,7 +95,7 @@
       "scene": "scene.json",
       "columns": 200,
       "rows": 56,
-      "step": 2475,
+      "step": 2400,
       "simulation_hz": 60,
       "seed": 4409,
       "network": false,
@@ -107,7 +107,7 @@
       "scene": "scene.json",
       "columns": 68,
       "rows": 120,
-      "step": 2475,
+      "step": 2400,
       "simulation_hz": 60,
       "seed": 4409,
       "network": false,
@@ -119,7 +119,7 @@
       "scene": "scene.json",
       "columns": 200,
       "rows": 56,
-      "step": 3550,
+      "step": 3600,
       "simulation_hz": 60,
       "seed": 4409,
       "network": false,
@@ -141,12 +141,12 @@
         "columns": 240,
         "rows": 68,
         "fps": 30,
-        "cpu_percent": 0.272,
+        "cpu_percent": 0.337,
         "memory_mib": 66.4,
         "gpu_percent": null,
-        "idle_redraw": "frame unchanged across 600 steps (698a748cd8dad53d)",
+        "idle_redraw": "animated: frame changes across 600 steps; identical runs reproduce frame dc9504f109244979",
         "measured_at": "2026-12-15",
-        "procedure": "python scripts/measure-recipe.py wallpapers/wireframe-cube --machine astraive-ref-win-01: pinned scene_preview executor at 240x68 cells and 30 FPS from step 3600, 9 runs of 1s and 10s presentation; CPU = median cycle difference / 9s as % of one logical processor (noise floor 0.139%); memory = peak working set incl. PNG rasterization; optional feeds and network off; headless CPU rasterizer, GPU not exercised"
+        "procedure": "python scripts/measure-recipe.py wallpapers/wireframe-cube --machine astraive-ref-win-01: pinned scene_preview executor at 240x68 cells and 30 FPS from step 3600, 9 runs of 1s and 10s presentation; CPU = median cycle difference / 9s as % of one logical processor (noise floor 0.132%); memory = peak working set incl. PNG rasterization; optional feeds and network off; headless CPU rasterizer, GPU not exercised"
       },
       {
         "machine": "astraive-ref-win-01",
@@ -160,12 +160,12 @@
         "columns": 240,
         "rows": 68,
         "fps": 30,
-        "cpu_percent": 0.291,
+        "cpu_percent": 0.146,
         "memory_mib": 66.3,
         "gpu_percent": null,
-        "idle_redraw": "frame unchanged across 600 steps (e0fd403bebbf22ed)",
+        "idle_redraw": "animated: frame changes across 600 steps; identical runs reproduce frame 7a9c212a3b56fbc1",
         "measured_at": "2026-12-15",
-        "procedure": "python scripts/measure-recipe.py wallpapers/wireframe-cube --machine astraive-ref-win-01: pinned scene_preview executor at 240x68 cells and 30 FPS from step 3600, 9 runs of 1s and 10s presentation; CPU = median cycle difference / 9s as % of one logical processor (noise floor 0.149%); memory = peak working set incl. PNG rasterization; optional feeds and network off; headless CPU rasterizer, GPU not exercised"
+        "procedure": "python scripts/measure-recipe.py wallpapers/wireframe-cube --machine astraive-ref-win-01: pinned scene_preview executor at 240x68 cells and 30 FPS from step 3600, 9 runs of 1s and 10s presentation; CPU = median cycle difference / 9s as % of one logical processor (noise floor 0.103%); memory = peak working set incl. PNG rasterization; optional feeds and network off; headless CPU rasterizer, GPU not exercised"
       },
       {
         "machine": "astraive-ref-win-01",
@@ -179,12 +179,12 @@
         "columns": 240,
         "rows": 68,
         "fps": 30,
-        "cpu_percent": 0.244,
+        "cpu_percent": 0.3,
         "memory_mib": 66.3,
         "gpu_percent": null,
-        "idle_redraw": "frame unchanged across 600 steps (8b02078170eddb15)",
+        "idle_redraw": "animated: frame changes across 600 steps; identical runs reproduce frame f35741506ce03179",
         "measured_at": "2026-12-15",
-        "procedure": "python scripts/measure-recipe.py wallpapers/wireframe-cube --machine astraive-ref-win-01: pinned scene_preview executor at 240x68 cells and 30 FPS from step 3600, 9 runs of 1s and 10s presentation; CPU = median cycle difference / 9s as % of one logical processor (noise floor 0.145%); memory = peak working set incl. PNG rasterization; optional feeds and network off; headless CPU rasterizer, GPU not exercised"
+        "procedure": "python scripts/measure-recipe.py wallpapers/wireframe-cube --machine astraive-ref-win-01: pinned scene_preview executor at 240x68 cells and 30 FPS from step 3600, 9 runs of 1s and 10s presentation; CPU = median cycle difference / 9s as % of one logical processor (noise floor 0.15%); memory = peak working set incl. PNG rasterization; optional feeds and network off; headless CPU rasterizer, GPU not exercised"
       },
       {
         "machine": "astraive-ref-win-01",
@@ -201,9 +201,9 @@
         "cpu_percent": 0.0,
         "memory_mib": 53.9,
         "gpu_percent": null,
-        "idle_redraw": "animated: frame changes across 600 steps; identical runs reproduce frame 4fddf168e96a1d21",
+        "idle_redraw": "animated: frame changes across 600 steps; identical runs reproduce frame 38cf4ff1d5f7648b",
         "measured_at": "2026-12-15",
-        "procedure": "python scripts/measure-recipe.py wallpapers/wireframe-cube --machine astraive-ref-win-01: pinned scene_preview executor at 120x34 cells and 10 FPS from step 3600, 9 runs of 1s and 10s presentation; CPU = median cycle difference / 9s as % of one logical processor (noise floor 0.02%); memory = peak working set incl. PNG rasterization; optional feeds and network off; headless CPU rasterizer, GPU not exercised"
+        "procedure": "python scripts/measure-recipe.py wallpapers/wireframe-cube --machine astraive-ref-win-01: pinned scene_preview executor at 120x34 cells and 10 FPS from step 3600, 9 runs of 1s and 10s presentation; CPU = median cycle difference / 9s as % of one logical processor (noise floor 0.06%); memory = peak working set incl. PNG rasterization; optional feeds and network off; headless CPU rasterizer, GPU not exercised"
       },
       {
         "machine": "astraive-ref-win-01",
@@ -217,12 +217,12 @@
         "columns": 240,
         "rows": 68,
         "fps": 1,
-        "cpu_percent": 0.017,
+        "cpu_percent": 0.0,
         "memory_mib": 66.3,
         "gpu_percent": null,
         "idle_redraw": "frame unchanged across 600 steps (698a748cd8dad53d); host redraw suppression is not observable headless",
         "measured_at": "2026-12-15",
-        "procedure": "python scripts/measure-recipe.py wallpapers/wireframe-cube --machine astraive-ref-win-01: pinned scene_preview executor at 240x68 cells and 1 FPS from step 3600, 9 runs of 1s and 10s presentation; CPU = median cycle difference / 9s as % of one logical processor (noise floor 0.036%); memory = peak working set incl. PNG rasterization; optional feeds and network off; headless CPU rasterizer, GPU not exercised"
+        "procedure": "python scripts/measure-recipe.py wallpapers/wireframe-cube --machine astraive-ref-win-01: pinned scene_preview executor at 240x68 cells and 1 FPS from step 3600, 9 runs of 1s and 10s presentation; CPU = median cycle difference / 9s as % of one logical processor (noise floor 0.073%); memory = peak working set incl. PNG rasterization; optional feeds and network off; headless CPU rasterizer, GPU not exercised"
       }
     ]
   }
