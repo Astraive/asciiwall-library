@@ -36,10 +36,17 @@ This table is the contract for every path in `Astraive/asciiwall-library` (`LIB-
 | `tests/app-conformance/` | Test fixture: Rust harness replaying the catalog corpora through `ascii_library::verify_catalog` | Maintainers | `scripts/app-conformance.py` (maintainer-side, needs the pinned engine checkout) | Present |
 | `tests/catalog-fixtures/search/`, `tests/catalog-fixtures/distribution/`, `tests/workflow-fixtures/` | Test fixture: frozen offline search catalog and collections, remote-catalog distribution targets, workflow-policy regressions | Maintainers | `tests/test_collections_search.py`, `tests/test_distribution.py`, `tests/test_repository_gate.py` | Present |
 | `tests/license-fixtures/` | Test fixture: license policy decision cases | Maintainers | `scripts/check-license-policy.py` | Present (`policy/`) |
+| `reviews/<slug>/<version>.json` | Review record: human curation, accessibility and permission review of one recipe version, bound to its engine receipt (`LCOM-002`, [review policy](review-policy.md)) | Named reviewer; created `pending` by the recipe change | `scripts/check-reviews.py` against `schemas/review-record.schema.json` | Present (`pending`) |
+| `reviews/collection-selection.json` | Review record: featured and excluded versions per collection with diversity rationale and reviewed variant exceptions (`LQA-003`) | Maintainers | `scripts/check-duplicates.py` | Present (nothing featured) |
+| `schemas/recipe-budgets.json` | Policy: reviewed source, preview, graph, preset and measured budgets beneath the engine ceilings, and the named reference machines (`LQA-002`) | Maintainers | `scripts/check-budgets.py`; measured by `scripts/measure-recipe.py` | Present |
 | `reviews/gates/<milestone>/signoff.json` | Review record: milestone gate evidence and named reviewer | Named reviewer | `scripts/check-gate-signoff.py` | Present (`L0`, blocked until reviewed) |
 | `.github/workflows/repository-checks.yml`, `security-analysis.yml` | Tooling: **validation** workflows. They run on untrusted pull requests with `contents: read`, no secrets and no `pull_request_target` | Maintainers | `scripts/check-repository.py` workflow policy | Present |
 | `.github/workflows/release*.yml` | Tooling: **release** workflow. Runs only from protected reviewed refs and holds the signing custody | Maintainers (`LREL-001`) | Not created until signing custody exists | Intentionally absent |
 | `.github/ISSUE_TEMPLATE/`, `.github/PULL_REQUEST_TEMPLATE/`, `.github/pull_request_template.md` | Policy: intake templates | Maintainers | `scripts/check-repository.py` YAML/Markdown checks | Present |
+
+## Starter Recipe Changes
+
+A starter recipe change touches only `wallpapers/<slug>/` and `reviews/<slug>/`; its built `receipts/<slug>-<version>.json` and package stay release assets. See the [starter recipe contract](recipe-contract.md), checked by `scripts/check-recipe-scope.py`.
 
 ## Boundaries the Layout Enforces
 
