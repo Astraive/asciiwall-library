@@ -126,6 +126,20 @@
       "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
       "compatibility": "live on 10/10 recorded pin profiles",
       "report_route": "quality"
+    },
+    {
+      "slug": "wireframe-cube",
+      "package_id": "org.asciiwall.library.wireframe-cube",
+      "version": "1.0.0",
+      "package_sha256": "85cf470e909898bfd85bc8cc96bd4779788721cbf0514944936623a39e359b71",
+      "maintainer": "@NeerajCodz",
+      "review_owner": "@NeerajCodz",
+      "authors": [
+        "AsciiWall contributors"
+      ],
+      "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
+      "compatibility": "live on 10/10 recorded pin profiles",
+      "report_route": "quality"
     }
   ]
 }
