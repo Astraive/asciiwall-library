@@ -1,0 +1,99 @@
+{
+  "review_version": 1,
+  "package": {
+    "id": "org.asciiwall.library.mist-field",
+    "version": "1.0.0"
+  },
+  "source": {
+    "engine_receipt_sha256": "cf3c35f1dcb597a2ff39654b5101f1a5e0384411f6baa940af59d9958fcda2db",
+    "engine_commit": "01c4030c05307b6c32e24431ea5a683930d6a72e"
+  },
+  "status": "pending",
+  "status_reason": "Awaiting a named human reviewer. Automated recipe, rights and budget checks passed; they are not curation.",
+  "reviewer": null,
+  "reviewed_at": null,
+  "environment": null,
+  "curation": {
+    "visual_quality": {
+      "result": "pending",
+      "notes": ""
+    },
+    "legibility": {
+      "result": "pending",
+      "notes": ""
+    },
+    "default_motion": {
+      "result": "pending",
+      "notes": ""
+    },
+    "attribution_plausibility": {
+      "result": "pending",
+      "notes": ""
+    },
+    "original_origin": {
+      "result": "pending",
+      "notes": ""
+    }
+  },
+  "accessibility": {
+    "reduced_motion": {
+      "result": "pending",
+      "notes": ""
+    },
+    "low_power": {
+      "result": "pending",
+      "notes": ""
+    },
+    "no_flash": {
+      "result": "pending",
+      "notes": ""
+    }
+  },
+  "permissions": {
+    "optional_permission_explanation": {
+      "result": "not-applicable",
+      "notes": "The recipe declares no optional capability."
+    },
+    "observer_denied": {
+      "result": "not-applicable",
+      "notes": "The recipe consumes no observer feed."
+    },
+    "network_off": {
+      "result": "pending",
+      "notes": ""
+    }
+  },
+  "layouts": {
+    "wide": {
+      "result": "pending",
+      "notes": ""
+    },
+    "portrait": {
+      "result": "pending",
+      "notes": ""
+    }
+  },
+  "playback": {
+    "apply_stop": {
+      "result": "pending",
+      "notes": ""
+    }
+  },
+  "variants": {
+    "diversity": {
+      "result": "pending",
+      "notes": ""
+    }
+  },
+  "rights": {
+    "decision": "pending",
+    "notes": ""
+  },
+  "recipe_cases": [
+    {
+      "case": "Time sampling across preview interval shows no flash-like default transitions; static fallback remains recognizable",
+      "result": "pending",
+      "notes": ""
+    }
+  ]
+}
