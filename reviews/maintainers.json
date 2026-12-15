@@ -100,6 +100,20 @@
       "report_route": "quality"
     },
     {
+      "slug": "quiet-waves",
+      "package_id": "org.asciiwall.library.quiet-waves",
+      "version": "1.0.0",
+      "package_sha256": "401296b9afe9e0db006982b1638d2eb60fab6788152ff2c13cca8894b53efce5",
+      "maintainer": "@NeerajCodz",
+      "review_owner": "@NeerajCodz",
+      "authors": [
+        "AsciiWall contributors"
+      ],
+      "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
+      "compatibility": "live on 10/10 recorded pin profiles",
+      "report_route": "quality"
+    },
+    {
       "slug": "desktop-ripples",
       "package_id": "org.asciiwall.library.desktop-ripples",
       "version": "1.0.0",

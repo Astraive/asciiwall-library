@@ -125,6 +125,16 @@ Generated from `wallpapers/*/manifest-source.json` and their scenes; `check-comp
 | `paper-waves` | 1.0.0 | `candidate-0.1.0-ec3a265a` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
 | `paper-waves` | 1.0.0 | `candidate-0.1.0-ec3a265a` | `limited-preview` | scene valid | yes | live | no | - | - |
 | `paper-waves` | 1.0.0 | `candidate-0.1.0-ec3a265a` | `desktop-live` | scene valid | yes | live | no | - | - |
+| `quiet-waves` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `conformance-full` | scene valid | yes | live | no | - | - |
+| `quiet-waves` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-default` | scene valid | yes | live | no | - | - |
+| `quiet-waves` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
+| `quiet-waves` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `limited-preview` | scene valid | yes | live | no | - | - |
+| `quiet-waves` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `desktop-live` | scene valid | yes | live | no | - | - |
+| `quiet-waves` | 1.0.0 | `candidate-0.1.0-ec3a265a` | `conformance-full` | scene valid | yes | live | no | - | - |
+| `quiet-waves` | 1.0.0 | `candidate-0.1.0-ec3a265a` | `windows-default` | scene valid | yes | live | no | - | - |
+| `quiet-waves` | 1.0.0 | `candidate-0.1.0-ec3a265a` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
+| `quiet-waves` | 1.0.0 | `candidate-0.1.0-ec3a265a` | `limited-preview` | scene valid | yes | live | no | - | - |
+| `quiet-waves` | 1.0.0 | `candidate-0.1.0-ec3a265a` | `desktop-live` | scene valid | yes | live | no | - | - |
 | `solar-haze` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `conformance-full` | scene valid | yes | live | no | - | - |
 | `solar-haze` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-default` | scene valid | yes | live | no | - | - |
 | `solar-haze` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-observers-denied` | scene valid | yes | live | no | - | - |

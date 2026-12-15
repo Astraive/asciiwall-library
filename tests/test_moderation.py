@@ -32,8 +32,8 @@ class RecordTests(unittest.TestCase):
     def test_committed_records_pass(self) -> None:
         errors, notes = moderation.check()
         self.assertEqual(errors, [])
-        recipes = sum(1 for path in (ROOT / "wallpapers").iterdir() if path.is_dir())
-        self.assertIn(f"{recipes} curated candidate record(s)", notes[0])
+        recipes = [path for path in (ROOT / "wallpapers").iterdir() if path.is_dir()]
+        self.assertIn(f"{len(recipes)} curated candidate record(s)", notes[0])
 
     def test_tabletop_advisories_are_valid_and_distinct(self) -> None:
         loaded = advisories()
