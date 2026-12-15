@@ -1,0 +1,34 @@
+{
+  "scene_version": "1.0",
+  "seed": 1111,
+  "nodes": [
+    {
+      "id": "stars",
+      "kind": "starfield",
+      "params": {
+        "count": 900,
+        "speed": 1.2,
+        "depth": 4.0,
+        "color": "#ffd9a8ff"
+      }
+    },
+    {
+      "id": "pull",
+      "kind": "pointer-force",
+      "params": {
+        "mode": "attract",
+        "radius_cells": 14.0,
+        "strength": 1.2
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "stars",
+      "to": "pull",
+      "slot": 0
+    }
+  ],
+  "output": "pull",
+  "controls": []
+}
