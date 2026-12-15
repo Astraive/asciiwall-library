@@ -43,6 +43,7 @@ COMMIT = re.compile(r"^[0-9a-f]{40}$")
 ENVIRONMENT = re.compile(r"^[a-z0-9][a-z0-9-]{0,62}$")
 MAX_RESPONSE_BYTES = 1024 * 1024
 TIMEOUT_SECONDS = 20
+MAX_PUBLISHED_LIFETIME = 31 * 86400  # ascii_library::trust_root refuses longer catalogs (lifetime_too_long)
 RELEASE_DIRS = ("packages", "previews", "attribution", "receipts", "catalog")
 
 
@@ -132,8 +133,9 @@ def check_inputs(tag: str, sequence: str, published_at: str, expires_at: str) ->
     published, expires = validate_catalog.parse_utc(published_at), validate_catalog.parse_utc(expires_at)
     if published is None or expires is None:
         problems.append("published_at and expires_at must be real UTC instants")
-    elif not published < expires <= published + build_catalog.MAX_VALIDITY_SECONDS:
-        problems.append("expires_at must follow published_at by at most 400 days")
+    elif not published < expires <= published + MAX_PUBLISHED_LIFETIME:
+        problems.append("expires_at must follow published_at by at most 31 days (the application's catalog "
+                        "lifetime limit)")
     return problems
 
 

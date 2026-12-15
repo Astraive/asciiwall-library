@@ -1,0 +1,1213 @@
+{
+  "bom_version": 1,
+  "ticket": "LREL-004",
+  "candidate": "library-1.0-rc",
+  "status": "candidate",
+  "library": {
+    "repository": "Astraive/asciiwall-library",
+    "revision": "6c57f934d2f8993cd83048ad9991c9256e7e5591"
+  },
+  "engine": {
+    "commit": "01c4030c05307b6c32e24431ea5a683930d6a72e",
+    "version": "0.1.0",
+    "toolchain": "1.100.0",
+    "lock_sha256": "fe3a6f6c56e0ceabeef8c6e2bf01db21ccb0fa2ece0e561298c9b87368690480",
+    "executables": [
+      {
+        "target": "x86_64-pc-windows-msvc",
+        "sha256": "72fcb74804e10512bdd54c0bcfc67ba3b478e1e6403cae0cdf083d6e6b40d3da"
+      }
+    ]
+  },
+  "scope": {
+    "briefs": 36,
+    "implemented_as_candidates": 21,
+    "not_implemented": "the 8 rights-cleared media briefs and the 8 later-capability briefs are not implemented; they are not part of this candidate and are not downloadable"
+  },
+  "packages": [
+    {
+      "id": "org.asciiwall.library.amber-terminal",
+      "version": "1.0.0",
+      "name": "Amber Terminal",
+      "source_kind": "scene",
+      "license": "CC0-1.0",
+      "package": {
+        "name": "amber-terminal-1.0.0.asciiwall",
+        "sha256": "a44d4e0a7268665ccdc43baad9ec099babcff182f99852bc03cc4c625c054d4b",
+        "size": 76049
+      },
+      "receipt_sha256": "0d872c5196f27a71082facd986e865ad2e5fcea971000c7c0a283071f914243e",
+      "previews": {
+        "preview": {
+          "sha256": "200bcab6fc10caaac0382a6eded300713bfdadb19192dedf15969280e6e281a2",
+          "size": 26379,
+          "width": 1600,
+          "height": 896
+        },
+        "preview-portrait": {
+          "sha256": "099cae577c6aa594e41fbe496bdb714d9e28f4de3e6379e550c5ca7e8d6e071c",
+          "size": 15410,
+          "width": 544,
+          "height": 1920
+        },
+        "fallback": {
+          "sha256": "da44b22e8f36dcb3a60c20888fd5da63faa3ae04684e5d85cb829b8085508278",
+          "size": 23619,
+          "width": 1600,
+          "height": 896
+        }
+      },
+      "attribution_sha256": "010fec58ce9b0a7daea104a83fff169a498bce275bfa3e3ba40dd01b2736a0d2",
+      "rights_ledger_sha256": "37b3afe6c1da8d77dd2599573dd031dd195ca73bacd170a56cce95acaf0a5b71",
+      "review": {
+        "status": "pending",
+        "reviewer": null,
+        "record_sha256": "6bf114a847a8cba91e149414cd9563e1aa5f44e9b6832aca6d3fd5d8fcd87714"
+      },
+      "resources": {
+        "budget_findings": [],
+        "measured": "measured",
+        "measurements": 3
+      },
+      "conformance": "imported-windows"
+    },
+    {
+      "id": "org.asciiwall.library.blue-hour",
+      "version": "1.0.0",
+      "name": "Blue Hour",
+      "source_kind": "scene",
+      "license": "CC0-1.0",
+      "package": {
+        "name": "blue-hour-1.0.0.asciiwall",
+        "sha256": "50e980e41fb695c6359d04eb482083901e9dc9b8ae9241dec7053531017ee1c1",
+        "size": 188056
+      },
+      "receipt_sha256": "6af7e6e90e947d9ca48a19b3d4e7bdddd5ee72df5d64e1463097b0fc9fcd8313",
+      "previews": {
+        "preview": {
+          "sha256": "d20b340c4d995bdbe65cfcffd324a256e4fb1e07e68ea5bc207bb6af94346898",
+          "size": 78520,
+          "width": 1600,
+          "height": 896
+        },
+        "preview-portrait": {
+          "sha256": "c845845b4451fb35680d6749dd2dff152a469634c3e1f62b8c47f2bd58f4dd91",
+          "size": 52006,
+          "width": 544,
+          "height": 1920
+        },
+        "fallback": {
+          "sha256": "1815d8cebe229c392bfd6a1e5eabd132148ac9d70921a06ded619169733df983",
+          "size": 46758,
+          "width": 1600,
+          "height": 896
+        }
+      },
+      "attribution_sha256": "f5752d8697d0491117be266f807e6bc85d60a7b2dcdcd5e87f115eecacc9a610",
+      "rights_ledger_sha256": "72584a9e2eb0fb03d59d8a3cdfc3b8a8e13158280ff0c5e301b5a259a83b4e93",
+      "review": {
+        "status": "pending",
+        "reviewer": null,
+        "record_sha256": "1fa12711f57190cd1742319e5c28fcf76ecc9c81ee5a0d8e574ed44228382c06"
+      },
+      "resources": {
+        "budget_findings": [],
+        "measured": "measured",
+        "measurements": 4
+      },
+      "conformance": "imported-windows"
+    },
+    {
+      "id": "org.asciiwall.library.constellation-drift",
+      "version": "1.0.0",
+      "name": "Constellation Drift",
+      "source_kind": "scene",
+      "license": "CC0-1.0",
+      "package": {
+        "name": "constellation-drift-1.0.0.asciiwall",
+        "sha256": "bc67bfc285c0448b5a9b2c177b482f06869cc965921395327b0e5bb1dc4c9578",
+        "size": 69050
+      },
+      "receipt_sha256": "5e3b5cbea8a33c2a014721d18f34adbbc3914a6525a7efa43e629c73d89bac76",
+      "previews": {
+        "preview": {
+          "sha256": "533968133f73cb1ae1ca64908db88a961430a100366933b8f25bc3b4d3734a83",
+          "size": 19095,
+          "width": 1600,
+          "height": 896
+        },
+        "preview-portrait": {
+          "sha256": "730efcf0bc01b9493e2fb373dfd504d011486f2b6ae4f579a75509369308cd87",
+          "size": 19213,
+          "width": 544,
+          "height": 1920
+        },
+        "fallback": {
+          "sha256": "23e00d94333fb596cd34c6fa0c49a845764ee5e805e61a5e7d64ba7579a8956f",
+          "size": 19924,
+          "width": 1600,
+          "height": 896
+        }
+      },
+      "attribution_sha256": "82873519c9a9c90b6539f4a0922d9f9355381d276ab2e5768f1473ff1d3e47a7",
+      "rights_ledger_sha256": "50f94b2c7ed002e8b93d3175aee0d5ff4afe7c2ff81c5e9852cd8cd9414cb175",
+      "review": {
+        "status": "pending",
+        "reviewer": null,
+        "record_sha256": "16cff35f9a7d18059e53d317cbf5508526d2560587056258f914947c575a8d34"
+      },
+      "resources": {
+        "budget_findings": [],
+        "measured": "measured",
+        "measurements": 4
+      },
+      "conformance": "imported-windows"
+    },
+    {
+      "id": "org.asciiwall.library.deep-starfield",
+      "version": "1.0.0",
+      "name": "Deep Starfield",
+      "source_kind": "scene",
+      "license": "CC0-1.0",
+      "package": {
+        "name": "deep-starfield-1.0.0.asciiwall",
+        "sha256": "6b83d2f2874c83e2de2fd9d080661a7b5e3a17042f38d95b5028e284a1f947db",
+        "size": 172313
+      },
+      "receipt_sha256": "7c3ec2de90135e43dcad9384ad9849ca04a5156cfe5bf0823b6b80ee8867293e",
+      "previews": {
+        "preview": {
+          "sha256": "c07a6d40197118421b47e3400a37db701978a5ec912460f65c6730ead6ac14a5",
+          "size": 52014,
+          "width": 1600,
+          "height": 896
+        },
+        "preview-portrait": {
+          "sha256": "02bf772c90bb6f502dc5c2f8a6e5a89c860ee722916631b629351b57b398b2a4",
+          "size": 57627,
+          "width": 544,
+          "height": 1920
+        },
+        "fallback": {
+          "sha256": "57a4537b8ae5d32ecbb17a4223340d6f74bed809fe44877295abe1110b26b3b9",
+          "size": 51905,
+          "width": 1600,
+          "height": 896
+        }
+      },
+      "attribution_sha256": "acadd7cc87dc0cf29102cff539286546f020a39d9734230fbea60ea084e4e72c",
+      "rights_ledger_sha256": "bd54935a8277f585ddc8460b1a5d18a020261fb1598f705f1dc606206071ce65",
+      "review": {
+        "status": "pending",
+        "reviewer": null,
+        "record_sha256": "9d41f7b2783466bbee5cecbc632988a482b1ffa9397d11846c81fd4b9d02afca"
+      },
+      "resources": {
+        "budget_findings": [],
+        "measured": "measured",
+        "measurements": 3
+      },
+      "conformance": "imported-windows"
+    },
+    {
+      "id": "org.asciiwall.library.desktop-ripples",
+      "version": "1.0.0",
+      "name": "Desktop Ripples",
+      "source_kind": "scene",
+      "license": "CC0-1.0",
+      "package": {
+        "name": "desktop-ripples-1.0.0.asciiwall",
+        "sha256": "03616c67ffc592942827e5348ea01096bbcfd4fdea1d37dd1114f7a7ddf521e9",
+        "size": 255244
+      },
+      "receipt_sha256": "4a30b1e703bd7c896a018ae0276a6842e5ddb359f489f13d50ea0b30baea61e5",
+      "previews": {
+        "preview": {
+          "sha256": "94942db08181707cd44118c834808ac470e5f049bc05a44c9b29366a79832aba",
+          "size": 73449,
+          "width": 1600,
+          "height": 896
+        },
+        "preview-portrait": {
+          "sha256": "0b423eb1f9a04652bcc0ef94ac23cdb2cacc66aa86a2213fa8f48c8de483d170",
+          "size": 97544,
+          "width": 544,
+          "height": 1920
+        },
+        "fallback": {
+          "sha256": "94942db08181707cd44118c834808ac470e5f049bc05a44c9b29366a79832aba",
+          "size": 73449,
+          "width": 1600,
+          "height": 896
+        }
+      },
+      "attribution_sha256": "05fc3c5533dca50365f20725dc5d840ff6747497060348353b88c0dc231502ca",
+      "rights_ledger_sha256": "9eee6074c73d8632d1fa923959408daccfd6767b15a5c2dcc3baa588635ed651",
+      "review": {
+        "status": "pending",
+        "reviewer": null,
+        "record_sha256": "34354099a71fea063bd2e3433d920c281df585ab2d4e963800f0d926f4f84330"
+      },
+      "resources": {
+        "budget_findings": [],
+        "measured": "measured",
+        "measurements": 4
+      },
+      "conformance": "imported-windows"
+    },
+    {
+      "id": "org.asciiwall.library.event-horizon",
+      "version": "2.0.1",
+      "name": "Event Horizon",
+      "source_kind": "scene",
+      "license": "CC0-1.0",
+      "package": {
+        "name": "event-horizon-2.0.1.asciiwall",
+        "sha256": "9a234ff7fc2ee93b8bc729931a0710e67d7e8de7547dcc5a74146dd43770fef1",
+        "size": 363197
+      },
+      "receipt_sha256": "1bac70654ce61d533e35ed0c0e0deb0f49b728be5979e04c211b8d0e378e5dad",
+      "previews": {
+        "preview": {
+          "sha256": "48673cd5737ad693c5c6b773e861f5821cc1535605de59d31c3f642acc44e3b4",
+          "size": 150604,
+          "width": 1600,
+          "height": 896
+        },
+        "preview-portrait": {
+          "sha256": "66800852d539b410304b7f87956a1be0c701995de37eb336550325495a7243ff",
+          "size": 59190,
+          "width": 544,
+          "height": 1920
+        },
+        "fallback": {
+          "sha256": "c3f8a1e12a6c116cce60ce45caa90124a696867654efbb0c66a6c94b832bda0e",
+          "size": 142662,
+          "width": 1600,
+          "height": 896
+        }
+      },
+      "attribution_sha256": "1196ad02d140dd1b9c0d64485c33648d1737ab2eb5110b542a5566ecd23178ab",
+      "rights_ledger_sha256": "e16215934c770f963060da06cd63526cb099338dde12b9dba9dfe259d7e25200",
+      "review": {
+        "status": "pending",
+        "reviewer": null,
+        "record_sha256": "82a4f4f3a86d48d89b73dfb83b984288a6c754eff528b73513c92fea577ca53e"
+      },
+      "resources": {
+        "budget_findings": [],
+        "measured": "measured",
+        "measurements": 5
+      },
+      "conformance": "imported-windows"
+    },
+    {
+      "id": "org.asciiwall.library.forest-rain",
+      "version": "1.0.0",
+      "name": "Forest Rain",
+      "source_kind": "scene",
+      "license": "CC0-1.0",
+      "package": {
+        "name": "forest-rain-1.0.0.asciiwall",
+        "sha256": "ce15d577d67b58d1dceac0af07745f0dc882b5348cb465875c163c0db8651039",
+        "size": 201047
+      },
+      "receipt_sha256": "97d46a6be3cebbf387b73ba280aa7d5b03206f6406bc8a2624ca1fe9437a9de8",
+      "previews": {
+        "preview": {
+          "sha256": "135b31529501740b770169d90f60f987afeaaf9208840ded36657a1a19e94e6a",
+          "size": 34627,
+          "width": 1600,
+          "height": 896
+        },
+        "preview-portrait": {
+          "sha256": "b4d77b803b6c787070d4102e2c1d9cfd227d6c58c4d3a37e7615f70afe724d89",
+          "size": 64754,
+          "width": 544,
+          "height": 1920
+        },
+        "fallback": {
+          "sha256": "3df15186bafbb6e845aab7ee54de9cf201c57510e1562a97fefdd63bcd911f4e",
+          "size": 90668,
+          "width": 1600,
+          "height": 896
+        }
+      },
+      "attribution_sha256": "d7718749270ba44f1bf2aa7a55da728e60d8a00928f565e2c1d20f2969b2deec",
+      "rights_ledger_sha256": "9be4ef2292a3e760fc4bce6cc73959942ae25fec1164af08b467e3306403cdc0",
+      "review": {
+        "status": "pending",
+        "reviewer": null,
+        "record_sha256": "24629823525b2758395c471e8bc22f4911b828bf755862bcc1a5c8dd2457fa5f"
+      },
+      "resources": {
+        "budget_findings": [],
+        "measured": "measured",
+        "measurements": 4
+      },
+      "conformance": "imported-windows"
+    },
+    {
+      "id": "org.asciiwall.library.magnetic-stars",
+      "version": "1.0.0",
+      "name": "Magnetic Stars",
+      "source_kind": "scene",
+      "license": "CC0-1.0",
+      "package": {
+        "name": "magnetic-stars-1.0.0.asciiwall",
+        "sha256": "3a1205107943bad8a709847c32f3ecdf0fba68528b30c9421c4134f3d85c410f",
+        "size": 175366
+      },
+      "receipt_sha256": "3b155cfb8159ebeb3f7c9fac9d3a225288208469b318cb187d5b80e57c0a24f6",
+      "previews": {
+        "preview": {
+          "sha256": "43522bde1ef25f575af7ff1f1dfcd4a7d0393f57104941b51dd24b42adddb126",
+          "size": 52887,
+          "width": 1600,
+          "height": 896
+        },
+        "preview-portrait": {
+          "sha256": "015a91263953c94261363eeab1a8cb212db475e16c382801542a6948c6666c8a",
+          "size": 58139,
+          "width": 544,
+          "height": 1920
+        },
+        "fallback": {
+          "sha256": "7a4a533509de0ba2f7f592417033dde55085fb7981697c12a012da8d570e0e8d",
+          "size": 53612,
+          "width": 1600,
+          "height": 896
+        }
+      },
+      "attribution_sha256": "cf17c870866736a39e264c773e233f4419844878ef95ce628abefae948b2f44e",
+      "rights_ledger_sha256": "76ae13c89e5ceeae7bec4ed9e6d44b3d4a76ac5a656fe1a0af947365a8836503",
+      "review": {
+        "status": "pending",
+        "reviewer": null,
+        "record_sha256": "1ae9f42d406ed9a356182f06768f30939c6889c946a5604201f93705fed4bf12"
+      },
+      "resources": {
+        "budget_findings": [],
+        "measured": "measured",
+        "measurements": 4
+      },
+      "conformance": "imported-windows"
+    },
+    {
+      "id": "org.asciiwall.library.matrix-rain",
+      "version": "1.0.0",
+      "name": "Matrix Rain",
+      "source_kind": "scene",
+      "license": "CC0-1.0",
+      "package": {
+        "name": "matrix-rain-1.0.0.asciiwall",
+        "sha256": "cb49d5228a1da37c8008f1436da0f78eeeb11b3b9ff74849eec08cbc6bfeec76",
+        "size": 176272
+      },
+      "receipt_sha256": "c5c22dea9c8e45e17f24d413f35ae96d4943a766d58e707184e45dbef66685b2",
+      "previews": {
+        "preview": {
+          "sha256": "06f010d7e195aed056d8645e382ff1aef90fa6e9d831eed822d58616774ea863",
+          "size": 72563,
+          "width": 1600,
+          "height": 896
+        },
+        "preview-portrait": {
+          "sha256": "bb3481b0dd5b4e056effd219931719556c2ea9e1c27b3ff3eb6384a2809c907b",
+          "size": 33638,
+          "width": 544,
+          "height": 1920
+        },
+        "fallback": {
+          "sha256": "00a671c895405acecba713973ce4de5614ddf287f49c78d2a9fec82c64fe4ce4",
+          "size": 59120,
+          "width": 1600,
+          "height": 896
+        }
+      },
+      "attribution_sha256": "6a5d6c92133a77df4a1585fa6db06d03ebe2d5fc0b47ad335657e30e578940c9",
+      "rights_ledger_sha256": "9a15c17ac2712c7aeac6bc070f8cafe5aac1c7c96538c933cbb7b420d00e91c8",
+      "review": {
+        "status": "pending",
+        "reviewer": null,
+        "record_sha256": "8371cce149e393ffa71d32da0539813294f61aca757b0bf0e979a82ba62704c7"
+      },
+      "resources": {
+        "budget_findings": [],
+        "measured": "measured",
+        "measurements": 5
+      },
+      "conformance": "imported-windows"
+    },
+    {
+      "id": "org.asciiwall.library.mist-field",
+      "version": "1.0.0",
+      "name": "Mist Field",
+      "source_kind": "scene",
+      "license": "CC0-1.0",
+      "package": {
+        "name": "mist-field-1.0.0.asciiwall",
+        "sha256": "bbe8a356793223e18bd22c2c362c0715337fde364c59303c99479592b779f281",
+        "size": 335144
+      },
+      "receipt_sha256": "5d0eaebcb4eeda568e6e4423872a5cc17dca28fb146bcb013e0623010755321a",
+      "previews": {
+        "preview": {
+          "sha256": "f8ba58985b1fbdde7d7ca06f58e914677041044eefed8c5201131e3610202a46",
+          "size": 106004,
+          "width": 1600,
+          "height": 896
+        },
+        "preview-portrait": {
+          "sha256": "43dfafb405c60542bddad8661aa8d2aef68affea40159c8371d61eecfe66e44f",
+          "size": 106229,
+          "width": 544,
+          "height": 1920
+        },
+        "fallback": {
+          "sha256": "c8ada67dbd5509316ec0659fc2bd26c4da1dcef9eff41422eccb9de906a9b90e",
+          "size": 112486,
+          "width": 1600,
+          "height": 896
+        }
+      },
+      "attribution_sha256": "ebd21a765499144eeab84c7d2db902b54d6494850090a73339873567a8bf1350",
+      "rights_ledger_sha256": "eb4f157544a347ab606664c9a474a502ddc21a6594e87c57007c60921e1a6bba",
+      "review": {
+        "status": "pending",
+        "reviewer": null,
+        "record_sha256": "b12d491642eaf2b5b5f54b0f2d49365e1644c60c48446edf2f365f1296d2f9c0"
+      },
+      "resources": {
+        "budget_findings": [],
+        "measured": "measured",
+        "measurements": 3
+      },
+      "conformance": "imported-windows"
+    },
+    {
+      "id": "org.asciiwall.library.monochrome-orbit",
+      "version": "1.0.0",
+      "name": "Monochrome Orbit",
+      "source_kind": "scene",
+      "license": "CC0-1.0",
+      "package": {
+        "name": "monochrome-orbit-1.0.0.asciiwall",
+        "sha256": "2b0373cb78efd6856a11137ac351a26654747a352f56cebb7a10bb6daca14722",
+        "size": 60129
+      },
+      "receipt_sha256": "08f5790f0033a68d8adb1101a59d897b27ad34ecc9643d672466737209e19c0c",
+      "previews": {
+        "preview": {
+          "sha256": "232319e873a82c94da9b46b078a0204e42af7c475841358c659eb4f3a74ce5e6",
+          "size": 18337,
+          "width": 1600,
+          "height": 896
+        },
+        "preview-portrait": {
+          "sha256": "8bbcb898d65c9e3ebd89fdb47415ec11fc4881739f7eaacb9c33020dc419ee14",
+          "size": 12942,
+          "width": 544,
+          "height": 1920
+        },
+        "fallback": {
+          "sha256": "1c30fb7211c95f1e43dc3aee9bb826baee3880a1f33df36623b5521471bd92e8",
+          "size": 18434,
+          "width": 1600,
+          "height": 896
+        }
+      },
+      "attribution_sha256": "cc02881ae1f58b17d7f403b70db6b34f8bd02e1dfa8750b135b119d8c1f76856",
+      "rights_ledger_sha256": "8e4184f8cf24ec445a1a137c7b130bbab7da1bd162cd2279cc2120ee172d3c9f",
+      "review": {
+        "status": "pending",
+        "reviewer": null,
+        "record_sha256": "940d0b88636c3a528ddfb58b5eb88168a2d902f9be62f92ba910e7886ec5a813"
+      },
+      "resources": {
+        "budget_findings": [],
+        "measured": "measured",
+        "measurements": 4
+      },
+      "conformance": "imported-windows"
+    },
+    {
+      "id": "org.asciiwall.library.ocean-lines",
+      "version": "1.0.0",
+      "name": "Ocean Lines",
+      "source_kind": "scene",
+      "license": "CC0-1.0",
+      "package": {
+        "name": "ocean-lines-1.0.0.asciiwall",
+        "sha256": "8459ad65f139bb33f51d731782aac80ef7bb35d56972850903b84130d81d577a",
+        "size": 355818
+      },
+      "receipt_sha256": "6f080dc4fddcfa855fb44331ac2d05c2f3e9cf3ac0375bf53081c202cf39fecd",
+      "previews": {
+        "preview": {
+          "sha256": "4dfb5b1b835fafaa4a10815f1fb35bce443fadda9dcceefb05409780887965fd",
+          "size": 113128,
+          "width": 1600,
+          "height": 896
+        },
+        "preview-portrait": {
+          "sha256": "c1b828bed6f36c3b6f91e901d6b083679fff8a61d293184fcd9e1f7033241c3c",
+          "size": 119722,
+          "width": 544,
+          "height": 1920
+        },
+        "fallback": {
+          "sha256": "b34d81f34ffe4580e93316318903ca690ef27ebb8d3d6460e3dcaa9b45cdfbfa",
+          "size": 112048,
+          "width": 1600,
+          "height": 896
+        }
+      },
+      "attribution_sha256": "f4d1df5553e68769d297487d62289cbea39709a4f6b48652c98858def04ec1af",
+      "rights_ledger_sha256": "f95fcb70fb72b579fda2d7920e1352b01ef38c1156d6999d85f3d5974e227a5c",
+      "review": {
+        "status": "pending",
+        "reviewer": null,
+        "record_sha256": "0f8ae937edc3230b87274364c2cc5391b3758ae6f15cc2d0af8f6ac48f27eda5"
+      },
+      "resources": {
+        "budget_findings": [],
+        "measured": "measured",
+        "measurements": 4
+      },
+      "conformance": "imported-windows"
+    },
+    {
+      "id": "org.asciiwall.library.paper-cube",
+      "version": "1.0.0",
+      "name": "Paper Cube",
+      "source_kind": "scene",
+      "license": "CC0-1.0",
+      "package": {
+        "name": "paper-cube-1.0.0.asciiwall",
+        "sha256": "2e9d3329d58cd028460effd9062f38937be08dbfdba31e4a43100dbd2912ebf5",
+        "size": 58784
+      },
+      "receipt_sha256": "6c6b5d2f45347c278b3e24c4f838c1015bc02609cc841c9dc58ab3eeadf76617",
+      "previews": {
+        "preview": {
+          "sha256": "3d15c9ddd91dada50d66c4795b34f0a9cce2c25beefce60035acc9179f21cfd4",
+          "size": 17830,
+          "width": 1600,
+          "height": 896
+        },
+        "preview-portrait": {
+          "sha256": "af9bfab3a63b758fa316ab050bd7f1c4b8a2c6206eabd3786e888497ad0d3dc7",
+          "size": 12676,
+          "width": 544,
+          "height": 1920
+        },
+        "fallback": {
+          "sha256": "3d15c9ddd91dada50d66c4795b34f0a9cce2c25beefce60035acc9179f21cfd4",
+          "size": 17830,
+          "width": 1600,
+          "height": 896
+        }
+      },
+      "attribution_sha256": "f72cba26ef732de1c1be4b6aa13bf9a9c75fe9c07aed3a2d86dc856d49a8f40f",
+      "rights_ledger_sha256": "574b1c53a8d0d51b08377ae174347e0a55b5951ca2d660d4f30ad7b5df64bf36",
+      "review": {
+        "status": "pending",
+        "reviewer": null,
+        "record_sha256": "c9aaceb4a57485b0474c0d03922e0704868ee036664e3fc9ae5c51cbe5eb490e"
+      },
+      "resources": {
+        "budget_findings": [],
+        "measured": "measured",
+        "measurements": 3
+      },
+      "conformance": "imported-windows"
+    },
+    {
+      "id": "org.asciiwall.library.paper-waves",
+      "version": "1.0.0",
+      "name": "Paper Waves",
+      "source_kind": "scene",
+      "license": "CC0-1.0",
+      "package": {
+        "name": "paper-waves-1.0.0.asciiwall",
+        "sha256": "b2f9e8998733b8867a363267d268d7cdbb58e200f4aef67f7a72e66f17e39f51",
+        "size": 312223
+      },
+      "receipt_sha256": "7b174f1e2992012049e0c15c281c910bdeb42d186fdd686f852a23e59d91f756",
+      "previews": {
+        "preview": {
+          "sha256": "49db1f2933c060ecc66e491b1cb3e1cecdd3eeaebebb078cecc2c5aacfab4453",
+          "size": 98889,
+          "width": 1600,
+          "height": 896
+        },
+        "preview-portrait": {
+          "sha256": "bce85fc5bdf091cb67682a5ce0d68213dbf8a4729dd45caaac180b1f0f8fe000",
+          "size": 104164,
+          "width": 544,
+          "height": 1920
+        },
+        "fallback": {
+          "sha256": "00911b84dc82a6033c1ed5c2cb6a9abff639ea99eead6d639742da6e550c2eb8",
+          "size": 98348,
+          "width": 1600,
+          "height": 896
+        }
+      },
+      "attribution_sha256": "8a0344e420ecbd0fbbab9f6d963077abde7dd5268a53c583a2f9f0c594e33b6c",
+      "rights_ledger_sha256": "79a24c1a0523f29dd7c94f51d2435f801d5a39027574de5decd0961d48639f10",
+      "review": {
+        "status": "pending",
+        "reviewer": null,
+        "record_sha256": "0c1b18dcaa0997e4db2610a205d66dd34ac887ce2289fc74699cb3f4d8be1960"
+      },
+      "resources": {
+        "budget_findings": [],
+        "measured": "measured",
+        "measurements": 4
+      },
+      "conformance": "imported-windows"
+    },
+    {
+      "id": "org.asciiwall.library.quiet-waves",
+      "version": "1.0.0",
+      "name": "Quiet Waves",
+      "source_kind": "scene",
+      "license": "CC0-1.0",
+      "package": {
+        "name": "quiet-waves-1.0.0.asciiwall",
+        "sha256": "401296b9afe9e0db006982b1638d2eb60fab6788152ff2c13cca8894b53efce5",
+        "size": 247001
+      },
+      "receipt_sha256": "f57d145cfabf17f7ddce6c1137390b356a9f81f6d8f1b91359b053664fdbaa7a",
+      "previews": {
+        "preview": {
+          "sha256": "f5e2ee4d4a4433b9936a92a8558140ffa56d3c69e2db90e83694ec71902b471f",
+          "size": 74280,
+          "width": 1600,
+          "height": 896
+        },
+        "preview-portrait": {
+          "sha256": "cfa91c6ac4267798cbb338f14361bf421ece7d574340fc9b18c5e0e39a4fd6c9",
+          "size": 88430,
+          "width": 544,
+          "height": 1920
+        },
+        "fallback": {
+          "sha256": "d9a2116db0bd17419afe7ccf7c4bdb75687137d01d42557f2282aaf7527be5aa",
+          "size": 73840,
+          "width": 1600,
+          "height": 896
+        }
+      },
+      "attribution_sha256": "e82f96958659ae02791517e7b5887208e22c3d6e47cb5953259390a0a07bc7b7",
+      "rights_ledger_sha256": "1ce847258fe48a78da09409cf5917938e0b4ba57d5205ff178a14c6eecf49c98",
+      "review": {
+        "status": "pending",
+        "reviewer": null,
+        "record_sha256": "188e5a7efc916ae95b5afe9400acb4431830ca97aa4646c85db976c8df728cbf"
+      },
+      "resources": {
+        "budget_findings": [],
+        "measured": "measured",
+        "measurements": 3
+      },
+      "conformance": "imported-windows"
+    },
+    {
+      "id": "org.asciiwall.library.rain-duet",
+      "version": "1.0.0",
+      "name": "Rain Duet",
+      "source_kind": "scene",
+      "license": "CC0-1.0",
+      "package": {
+        "name": "rain-duet-1.0.0.asciiwall",
+        "sha256": "44760cb632c8ee551007d769ae1e12d80392fd84612ac6a490a7eaf239fafcd0",
+        "size": 192715
+      },
+      "receipt_sha256": "eb2047ada2753c4a7d83af498620d52579e116b49e64e7fd88484bcc9c6aadf7",
+      "previews": {
+        "preview": {
+          "sha256": "c63c238be0ae06c0d2e2d7f6b368668dffe019f857f8e73df95d451ee41b51df",
+          "size": 63454,
+          "width": 1600,
+          "height": 896
+        },
+        "preview-portrait": {
+          "sha256": "ba2e88aed68c26f3888285d6a5109cf8fc81f48880bf49cc032731dbdae8bafa",
+          "size": 42649,
+          "width": 544,
+          "height": 1920
+        },
+        "fallback": {
+          "sha256": "b4af411dfd49793dfbe48279eeb7ca1594f7aa0259df63df9da62c2e0bc496b8",
+          "size": 75488,
+          "width": 1600,
+          "height": 896
+        }
+      },
+      "attribution_sha256": "9c7be78061b2235190a3de3aa1bce9ee42fd769eb5faf850a18007a8080dc476",
+      "rights_ledger_sha256": "3c32b5997fbd16b81d2ab23508410b05036fccbb386f60fb42af8dbbe39c2aff",
+      "review": {
+        "status": "pending",
+        "reviewer": null,
+        "record_sha256": "dc19c047b13a13691624f54eb68ff5aa0c64a3b2b35bb38f48b312078d9cac0b"
+      },
+      "resources": {
+        "budget_findings": [],
+        "measured": "measured",
+        "measurements": 4
+      },
+      "conformance": "imported-windows"
+    },
+    {
+      "id": "org.asciiwall.library.slow-tide",
+      "version": "1.0.0",
+      "name": "Slow Tide",
+      "source_kind": "scene",
+      "license": "CC0-1.0",
+      "package": {
+        "name": "slow-tide-1.0.0.asciiwall",
+        "sha256": "3e3a5e7c227a7abb2b350cc17660756359af3dd77a47a4099371516571cd6b02",
+        "size": 294025
+      },
+      "receipt_sha256": "f22b7fa7a950a9eca72e5bcd68a2785e532765f52649de6335ad827b59f9cd94",
+      "previews": {
+        "preview": {
+          "sha256": "0f52104446c13cbe5bc5886c5e308141492a8467ad0650416618c5ffe41c4efe",
+          "size": 94248,
+          "width": 1600,
+          "height": 896
+        },
+        "preview-portrait": {
+          "sha256": "cf11b680e3bf8c9badc29748a2700b04535fcb3939bb6f634019e9480f14f1cb",
+          "size": 94574,
+          "width": 544,
+          "height": 1920
+        },
+        "fallback": {
+          "sha256": "2bd556ec6f24db3b53f466468a68c64719285a1c8e8f68db9b8416af5f9fef22",
+          "size": 94743,
+          "width": 1600,
+          "height": 896
+        }
+      },
+      "attribution_sha256": "2fc0528456f27c4cc238f6caea68ca412bfa605409d30100d9439d6fe9fe7378",
+      "rights_ledger_sha256": "f9e0820ad0d5b0818021dc63f98399e5e58a5a66f0072192ab080aeae8f3554a",
+      "review": {
+        "status": "pending",
+        "reviewer": null,
+        "record_sha256": "a0d6a46a80790a404892fca01a242eb488e9f24999e331067b7f8a30e36a2340"
+      },
+      "resources": {
+        "budget_findings": [],
+        "measured": "measured",
+        "measurements": 3
+      },
+      "conformance": "imported-windows"
+    },
+    {
+      "id": "org.asciiwall.library.solar-haze",
+      "version": "1.0.0",
+      "name": "Solar Haze",
+      "source_kind": "scene",
+      "license": "CC0-1.0",
+      "package": {
+        "name": "solar-haze-1.0.0.asciiwall",
+        "sha256": "5a13344e4fae4f4202034208cde782c93a5aa3181997b725810eac93fb7ddd94",
+        "size": 529110
+      },
+      "receipt_sha256": "1cef7b618cf36a126d6fce2e114eb8206170a4abbbf78eea5e855ecff9f43bd9",
+      "previews": {
+        "preview": {
+          "sha256": "bab2e924842ee617b86e437fe253d4e74348c9662cbee5365f05ae5348cfb8f5",
+          "size": 171482,
+          "width": 1600,
+          "height": 896
+        },
+        "preview-portrait": {
+          "sha256": "872d26afd2f54f428b82c546e3bd9236f8d61fd62710e87cab42475a0bb4e1f6",
+          "size": 175218,
+          "width": 544,
+          "height": 1920
+        },
+        "fallback": {
+          "sha256": "8408f0399646a8ef038e9f3a51fefdd6077e694905b23d7243401abbc60f2e38",
+          "size": 171847,
+          "width": 1600,
+          "height": 896
+        }
+      },
+      "attribution_sha256": "73ac5a569183033153a3228f0eb1c6757a7a098685c9015f071d50f301a3ec3f",
+      "rights_ledger_sha256": "b9368e1cb4dc18628c3b725a28ff4c03b61e222a1607497647fb55d322938cdf",
+      "review": {
+        "status": "pending",
+        "reviewer": null,
+        "record_sha256": "cad0dd1428e0385f7b07c790ab3c9f2c802786c722b5a98653c238a035ef07b9"
+      },
+      "resources": {
+        "budget_findings": [],
+        "measured": "measured",
+        "measurements": 4
+      },
+      "conformance": "imported-windows"
+    },
+    {
+      "id": "org.asciiwall.library.still-night",
+      "version": "1.0.0",
+      "name": "Still Night",
+      "source_kind": "scene",
+      "license": "CC0-1.0",
+      "package": {
+        "name": "still-night-1.0.0.asciiwall",
+        "sha256": "c3198d0e6b097f6482806f98a1ef7f06a9f639c62b603743b3faacc992318434",
+        "size": 144217
+      },
+      "receipt_sha256": "52a24bec7edf6d89fa1ed3b30124bf0ed6de773382413ea623ca14e4213f562d",
+      "previews": {
+        "preview": {
+          "sha256": "379802a0137d7ac7a4f9ca9364dd3d04bdd4ea5e5592e0d157d75a0311ac1525",
+          "size": 44010,
+          "width": 1600,
+          "height": 896
+        },
+        "preview-portrait": {
+          "sha256": "397ed23680c6c7bbe3de963b69450a89f82aa94ac42a134f07d49d80d9e2f4e0",
+          "size": 45273,
+          "width": 544,
+          "height": 1920
+        },
+        "fallback": {
+          "sha256": "379802a0137d7ac7a4f9ca9364dd3d04bdd4ea5e5592e0d157d75a0311ac1525",
+          "size": 44010,
+          "width": 1600,
+          "height": 896
+        }
+      },
+      "attribution_sha256": "1488851def1eefb3ce9424f42216f82e66ddcccde863485a51f60b0f1e80104b",
+      "rights_ledger_sha256": "be9747a56bb9d8e6160ab092b27a24e89afcf9fbf8fed394e383d08972e274b6",
+      "review": {
+        "status": "pending",
+        "reviewer": null,
+        "record_sha256": "9ed3a827afb87eaddd866976241fc186000cf4d55a1ecc094eae9b78668ed709"
+      },
+      "resources": {
+        "budget_findings": [],
+        "measured": "measured",
+        "measurements": 3
+      },
+      "conformance": "imported-windows"
+    },
+    {
+      "id": "org.asciiwall.library.window-wake",
+      "version": "1.0.0",
+      "name": "Window Wake",
+      "source_kind": "scene",
+      "license": "CC0-1.0",
+      "package": {
+        "name": "window-wake-1.0.0.asciiwall",
+        "sha256": "fc7a0c039759bf4424ada5ed079e9782686028f1adcec9661c817c11344939a5",
+        "size": 501104
+      },
+      "receipt_sha256": "63aad19a61143830486f84b79b9bfed9c4ffc2bf17e0bf541a439c6d19443e72",
+      "previews": {
+        "preview": {
+          "sha256": "df0ddae81c292682e1bc601a8b79982f4378669526a41f378cb09086fc60ed7c",
+          "size": 162593,
+          "width": 1600,
+          "height": 896
+        },
+        "preview-portrait": {
+          "sha256": "1b70322da7dd4559d1a945b0495a21b7e1a77d2529a60ff04ef6949965bb29af",
+          "size": 166089,
+          "width": 544,
+          "height": 1920
+        },
+        "fallback": {
+          "sha256": "fc7e9d991785400d2fb26ad1045cab7cf94e26788bdf9f14f86d7413c738badf",
+          "size": 161686,
+          "width": 1600,
+          "height": 896
+        }
+      },
+      "attribution_sha256": "423c7197d18d2f3472d2b6657da9a0172048f5d35c8fd11946514acd7b8edd3a",
+      "rights_ledger_sha256": "a277eeac70f3dee11b60df0356bd782bbed64978f607c662bb662ad3c9c32406",
+      "review": {
+        "status": "pending",
+        "reviewer": null,
+        "record_sha256": "ecfb58c7a94dbe5fb79dd766af338bdaa064508a64169db20eb728207d7e923d"
+      },
+      "resources": {
+        "budget_findings": [],
+        "measured": "measured",
+        "measurements": 4
+      },
+      "conformance": "imported-windows"
+    },
+    {
+      "id": "org.asciiwall.library.wireframe-cube",
+      "version": "1.0.0",
+      "name": "Wireframe Cube",
+      "source_kind": "scene",
+      "license": "CC0-1.0",
+      "package": {
+        "name": "wireframe-cube-1.0.0.asciiwall",
+        "sha256": "85cf470e909898bfd85bc8cc96bd4779788721cbf0514944936623a39e359b71",
+        "size": 56565
+      },
+      "receipt_sha256": "d59483d2ff5116b922a98d4e18b5354faccff25383659b82cf4739d5013381c9",
+      "previews": {
+        "preview": {
+          "sha256": "b444e617a65b6776c05cc83a5a8b725da9569df01d2fe3e5a8f2a56c0ca669ce",
+          "size": 17235,
+          "width": 1600,
+          "height": 896
+        },
+        "preview-portrait": {
+          "sha256": "8393ddba8b5e87b8db7f8b3f3271f38808e5edb8682603e7be486279723662ae",
+          "size": 12350,
+          "width": 544,
+          "height": 1920
+        },
+        "fallback": {
+          "sha256": "d38e35de3caba2dc06fbbd9a8f832593e762f3c6a09f9bad39a55a0a5d4e1748",
+          "size": 16527,
+          "width": 1600,
+          "height": 896
+        }
+      },
+      "attribution_sha256": "b8736ffcbd6f476d92faf7fffb27de7bcf602e249930e20e6a84879e09f4f64b",
+      "rights_ledger_sha256": "d0d121df6293e49d2056f9249dd13a5a0e17d55b858ba8c2fd6f2c7bb65532eb",
+      "review": {
+        "status": "pending",
+        "reviewer": null,
+        "record_sha256": "5d627663868855e6f5f0b18adcb5bdb32694ab910405da344308b4dbe75514f6"
+      },
+      "resources": {
+        "budget_findings": [],
+        "measured": "measured",
+        "measurements": 5
+      },
+      "conformance": "imported-windows"
+    }
+  ],
+  "collections": {
+    "low-power": {
+      "members": [
+        [
+          "org.asciiwall.library.event-horizon",
+          "2.0.1"
+        ],
+        [
+          "org.asciiwall.library.matrix-rain",
+          "1.0.0"
+        ]
+      ],
+      "featured": [],
+      "descriptor_sha256": "9d038493615da89d182edca7c92587fd8017d2c1d5d01e6ab5c16a7f727cc28c"
+    },
+    "minimal": {
+      "members": [],
+      "featured": [],
+      "descriptor_sha256": "3fa3b28a6368a14ed7072925236e06f52030b8d344d49cceb1a2e30a5ba8925b"
+    },
+    "reactive": {
+      "members": [
+        [
+          "org.asciiwall.library.matrix-rain",
+          "1.0.0"
+        ]
+      ],
+      "featured": [],
+      "descriptor_sha256": "3f2630615221e530b57b325c33f57bf40a49ce5bd072a87df461188a33553233"
+    }
+  },
+  "offline_kit": {
+    "files": 63,
+    "packages": 21,
+    "sha256sums_sha256": "c1017100c7721b76419a0653b51d87516962c213068a8ccd69aeae363a80609e",
+    "verified": true
+  },
+  "conformance": {
+    "result": "partial",
+    "library_revision": "515a0af80095b8a70826f45f44f3e8c30f1ba7b2",
+    "source_kinds": {
+      "scene": "pass",
+      "image": "pass",
+      "video": "blocked",
+      "ascii-clip": "blocked",
+      "rendered-video": "blocked"
+    },
+    "malformed_cases": 22,
+    "signed_catalog_sha256": "0a819873cb3a9199ed729bbc8ad990550e3b7864364c6723ddab7f7c5f68722b"
+  },
+  "rehearsal": {
+    "result": "pass",
+    "library_revision": "6c57f934d2f8993cd83048ad9991c9256e7e5591",
+    "catalog_sha256": "496c662fe885cb6dcf8ee760bc2dcf482cc273fcd7fe6287ae693477310e8284",
+    "signature_sha256": "9c9649910d8236850d4f0a3caf23dec84896c4d1e6b37eaee5809ffd3cbd4159",
+    "activated": [
+      {
+        "release_tag": "library-2026.12.15",
+        "sequence": 2,
+        "catalog_sha256": "496c662fe885cb6dcf8ee760bc2dcf482cc273fcd7fe6287ae693477310e8284",
+        "assets": 153
+      },
+      {
+        "release_tag": "library-2026.12.16",
+        "sequence": 5,
+        "catalog_sha256": "6b7f36e07e4647377450b873416e79cb7402f274261c36d95000be7b77a4e245",
+        "assets": 153
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "path": "reviews/gates/L3/conformance-windows.json",
+      "ticket": "LQA-004",
+      "what": "Windows source-kind, malformed-package, clean-import and signed-catalog conformance",
+      "sha256": "6b84422b8923faf4b3be812310bf4055673b56e232fba1230071b5ae935b51f5"
+    },
+    {
+      "path": "reviews/gates/L3/release-rehearsal.json",
+      "ticket": "LREL-001",
+      "what": "trusted release rehearsal with the nonproduction key and a local store",
+      "sha256": "d270c50b05dad9684cb36a37b630b714a0f9dca28ed7eacd5516ed4d4d98d88d"
+    },
+    {
+      "path": "schemas/compatibility-matrix.json",
+      "ticket": "LIB-005",
+      "what": "compatibility matrix replayed through the engine at each pin",
+      "sha256": "0947671db928d848b58ed78585b90e2dcea47d0de14b723634603e139e708d9f"
+    },
+    {
+      "path": "reviews/compatibility/pin-upgrade-rehearsal-ec3a265a.json",
+      "ticket": "LIB-005",
+      "what": "pin-upgrade rehearsal",
+      "sha256": "cdeb811972893cc9dcba99beb9c3d4feba6991be49093120a040f8f309ed6780"
+    },
+    {
+      "path": "reviews/security/key-drill-2026-12-15.json",
+      "ticket": "LREL-003",
+      "what": "nonproduction key rotation and recovery drill",
+      "sha256": "c8fdab92189a800b976ae26887a72dfb0e3f32c06b40c6686f507f42a34300aa"
+    },
+    {
+      "path": "reviews/moderation/tabletop-2026-12-15.json",
+      "ticket": "LCOM-003",
+      "what": "moderation and takedown tabletop",
+      "sha256": "df147bd87ef23c78a1bc3c4a809c03b15d0d97bc48d87a5adfdec6416f82c451"
+    },
+    {
+      "path": "docs/dependency-license-review.md",
+      "ticket": "LLEG-003",
+      "what": "font and native media dependency licence review",
+      "sha256": "2cac151e9a9034b550feeb068258b051ebc7d895bef0847dc4e8573df8d45431"
+    },
+    {
+      "path": "reviews/gates/L0/signoff.json",
+      "ticket": "LQA-L0",
+      "what": "L0 gate record",
+      "sha256": "62fbe3870f04ff2bbf9d8c696164167dfbcfdcb7db8c96188ff281651dbc04b3"
+    },
+    {
+      "path": "reviews/gates/L1/signoff.json",
+      "ticket": "LQA-L1",
+      "what": "L1 gate record",
+      "sha256": "441edf400fe820a3c849054bdd22dac0038167cb81401a22207d0283e216e10b"
+    },
+    {
+      "path": "schemas/engine-schema-lock.json",
+      "ticket": "LIB-002",
+      "what": "reviewed engine and schema pin",
+      "sha256": "fe3a6f6c56e0ceabeef8c6e2bf01db21ccb0fa2ece0e561298c9b87368690480"
+    }
+  ],
+  "unsupported": [
+    "macOS and Linux (deferred by user decision; not exercised)",
+    "video, rendered-video and ascii-clip source kinds (blocked at the reviewed engine pin)",
+    "the 16 media and later-capability briefs (not implemented)"
+  ],
+  "blockers": [
+    {
+      "code": "B-REVIEW",
+      "summary": "21 of 21 candidate packages have no approved human review; only approved packages can be staged for production",
+      "owner": "@NeerajCodz",
+      "evidence": [
+        "reviews/<slug>/<version>.json",
+        "docs/review-policy.md"
+      ],
+      "items": [
+        "org.asciiwall.library.amber-terminal 1.0.0 (pending)",
+        "org.asciiwall.library.blue-hour 1.0.0 (pending)",
+        "org.asciiwall.library.constellation-drift 1.0.0 (pending)",
+        "org.asciiwall.library.deep-starfield 1.0.0 (pending)",
+        "org.asciiwall.library.desktop-ripples 1.0.0 (pending)",
+        "org.asciiwall.library.event-horizon 2.0.1 (pending)",
+        "org.asciiwall.library.forest-rain 1.0.0 (pending)",
+        "org.asciiwall.library.magnetic-stars 1.0.0 (pending)",
+        "org.asciiwall.library.matrix-rain 1.0.0 (pending)",
+        "org.asciiwall.library.mist-field 1.0.0 (pending)",
+        "org.asciiwall.library.monochrome-orbit 1.0.0 (pending)",
+        "org.asciiwall.library.ocean-lines 1.0.0 (pending)",
+        "org.asciiwall.library.paper-cube 1.0.0 (pending)",
+        "org.asciiwall.library.paper-waves 1.0.0 (pending)",
+        "org.asciiwall.library.quiet-waves 1.0.0 (pending)",
+        "org.asciiwall.library.rain-duet 1.0.0 (pending)",
+        "org.asciiwall.library.slow-tide 1.0.0 (pending)",
+        "org.asciiwall.library.solar-haze 1.0.0 (pending)",
+        "org.asciiwall.library.still-night 1.0.0 (pending)",
+        "org.asciiwall.library.window-wake 1.0.0 (pending)",
+        "org.asciiwall.library.wireframe-cube 1.0.0 (pending)"
+      ],
+      "approval": null
+    },
+    {
+      "code": "B-SOURCE-KINDS",
+      "summary": "required source-kind conformance is missing: the pinned engine cannot produce or decode these kinds on the review host (no WebM encoder or FFmpeg worker, no ascii-clip writer with a built-in font); the draft format cannot be frozen",
+      "owner": "@NeerajCodz",
+      "evidence": [
+        "reviews/gates/L3/conformance-windows.json",
+        "docs/conformance-matrix.md"
+      ],
+      "items": [
+        "ascii-clip: cli.capability-unavailable",
+        "rendered-video: cli.capability-unavailable",
+        "video: cli.capability-unavailable"
+      ],
+      "approval": null
+    },
+    {
+      "code": "B-PLATFORMS",
+      "summary": "macOS and Linux conformance runs are deferred by user decision; library 1.0 cannot claim those platforms",
+      "owner": "repository owner (user decision)",
+      "evidence": [
+        "reviews/gates/L3/conformance-windows.json"
+      ],
+      "items": [],
+      "approval": null
+    },
+    {
+      "code": "B-SIGNING-KEY",
+      "summary": "no production catalog key is pinned (schemas/catalog-signing-keys.json); custodians and the catalog signer are undecided",
+      "owner": "repository owner (user decision)",
+      "evidence": [
+        "docs/key-management-runbook.md",
+        "docs/release-runbook.md"
+      ],
+      "items": [],
+      "approval": null
+    },
+    {
+      "code": "B-ENVIRONMENT",
+      "summary": "the protected library-release environment is not configured (GET /repos/Astraive/asciiwall-library/environments/library-release returned 404 on 2026-12-15); the release workflow stops at preflight",
+      "owner": "@NeerajCodz",
+      "evidence": [
+        "docs/ci-and-release.md#maintainer-setup-one-time-repository-admin"
+      ],
+      "items": [],
+      "approval": null
+    }
+  ]
+}

@@ -66,15 +66,15 @@ class PreflightPolicyTests(unittest.TestCase):
         self.assertIn("immutable", problems[0])
 
     def test_dispatch_inputs_are_checked(self) -> None:
-        good = ("library-2026.12.15", "3", "2026-12-15T00:00:00Z", "2027-03-15T00:00:00Z")
+        good = ("library-2026.12.15", "3", "2026-12-15T00:00:00Z", "2027-01-14T00:00:00Z")
         self.assertEqual(release_gate.check_inputs(*good), [])
         cases = {
             "tag": (("v1.0", *good[1:]), "release tag"),
             "sequence": ((good[0], "0", *good[2:]), "positive integer"),
             "sequence-injection": ((good[0], "3; rm -rf /", *good[2:]), "positive integer"),
             "time": ((*good[:2], "yesterday", good[3]), "real UTC instants"),
-            "order": ((*good[:2], good[3], good[2]), "at most 400 days"),
-            "validity": ((*good[:3], "2028-12-15T00:00:00Z"), "at most 400 days"),
+            "order": ((*good[:2], good[3], good[2]), "at most 31 days"),
+            "validity": ((*good[:3], "2027-01-16T00:00:00Z"), "at most 31 days"),
         }
         for name, (inputs, message) in cases.items():
             with self.subTest(case=name):
@@ -95,16 +95,16 @@ class PreflightPolicyTests(unittest.TestCase):
         with mock.patch.dict(os.environ, environ), mock.patch.object(release_gate, "api_get", fake_get):
             with self.assertRaises(GateError) as caught:
                 release_gate.preflight("library-release", "library-2026.12.15", "3", "2026-12-15T00:00:00Z",
-                                       "2027-03-15T00:00:00Z")
+                                       "2027-01-14T00:00:00Z")
             self.assertIn("does not exist", str(caught.exception))
             self.assertTrue(all(token == "read-only-token" for _, token in calls))
             documents["/repos/Astraive/asciiwall-library/environments/library-release"] = ENVIRONMENT
             release_gate.preflight("library-release", "library-2026.12.15", "3", "2026-12-15T00:00:00Z",
-                                   "2027-03-15T00:00:00Z")
+                                   "2027-01-14T00:00:00Z")
         with mock.patch.dict(os.environ, dict(environ, GITHUB_REPOSITORY="not a repo")):
             with self.assertRaises(GateError):
                 release_gate.preflight("library-release", "library-2026.12.15", "3", "2026-12-15T00:00:00Z",
-                                       "2027-03-15T00:00:00Z")
+                                       "2027-01-14T00:00:00Z")
 
     def test_api_reads_stay_on_api_github_com(self) -> None:
         with mock.patch.dict(os.environ, {"GITHUB_API_URL": "https://attacker.example"}):
@@ -192,8 +192,14 @@ class ReleaseWorkflowTests(unittest.TestCase):
         publish = text.split("  publish:", 1)[1]
         self.assertIn("environment: library-release", publish)
         self.assertIn("release-gate.py verify", publish)
-        self.assertIn("--draft", publish)
-        self.assertNotIn("secrets.", text)
+        self.assertIn("publish-library.py check-trust", text.split("  build:", 1)[0])
+        stage, sign, upload = (publish.index(f"publish-library.py {step}") for step in ("stage", "sign", "publish --"))
+        self.assertLess(publish.index("release-gate.py verify"), stage)
+        self.assertTrue(stage < sign < upload)
+        # The catalog key is the only secret, and only the environment-gated publish job sees it.
+        self.assertNotIn("secrets.", text.split("  publish:", 1)[0])
+        self.assertEqual(publish.count("secrets."), 1)
+        self.assertIn("secrets.LIBRARY_CATALOG_SIGNING_KEY", publish)
 
     def test_no_other_workflow_grants_write(self) -> None:
         repository = load_script("check-repository.py")
