@@ -156,6 +156,20 @@
       "report_route": "quality"
     },
     {
+      "slug": "amber-terminal",
+      "package_id": "org.asciiwall.library.amber-terminal",
+      "version": "1.0.0",
+      "package_sha256": "a44d4e0a7268665ccdc43baad9ec099babcff182f99852bc03cc4c625c054d4b",
+      "maintainer": "@NeerajCodz",
+      "review_owner": "@NeerajCodz",
+      "authors": [
+        "AsciiWall contributors"
+      ],
+      "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
+      "compatibility": "live on 10/10 recorded pin profiles",
+      "report_route": "quality"
+    },
+    {
       "slug": "desktop-ripples",
       "package_id": "org.asciiwall.library.desktop-ripples",
       "version": "1.0.0",

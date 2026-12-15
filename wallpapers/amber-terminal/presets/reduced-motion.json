@@ -1,0 +1,19 @@
+{
+  "scene_version": "1.0",
+  "seed": 6607,
+  "nodes": [
+    {
+      "id": "streams",
+      "kind": "matrix-rain",
+      "params": {
+        "density": 0.22,
+        "speed": 0.0,
+        "trail_cells": 12,
+        "color": "#ffb547ff"
+      }
+    }
+  ],
+  "edges": [],
+  "output": "streams",
+  "controls": []
+}
