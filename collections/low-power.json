@@ -10,6 +10,11 @@
       "id": "org.asciiwall.library.event-horizon",
       "version": "2.0.0",
       "featured": false
+    },
+    {
+      "id": "org.asciiwall.library.matrix-rain",
+      "version": "1.0.0",
+      "featured": false
     }
   ]
 }
