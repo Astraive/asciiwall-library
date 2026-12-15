@@ -79,8 +79,10 @@ class RecipeMetadataTests(unittest.TestCase):
         self.assertTrue(self.mutated(lambda m: m.update(previews=m["previews"][:1])))
 
     def test_resource_observations_are_measured_never_invented(self) -> None:
-        invented = self.mutated(lambda m: m["resource_observations"].update(fps=60))
+        unmeasured = {"status": "unmeasured", "reason": "No reference-machine run yet.", "fps": 60}
+        invented = self.mutated(lambda m: m.update(resource_observations=unmeasured))
         self.assertTrue(any("never invented" in e for e in invented))
+        self.assertTrue(self.mutated(lambda m: m.update(resource_observations={"status": "measured", "measurements": []})))
         measurement = {
             "machine": "reference-desktop-1", "os_build": "Windows 11 26300", "cpu": "example CPU", "gpu": "example GPU",
             "gpu_driver": "1.0", "engine_commit": "4ab448608423ba2f4a3e281c950f6f1c6847ba69", "preset": "low-power",

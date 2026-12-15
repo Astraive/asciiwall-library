@@ -1,0 +1,154 @@
+{
+  "receipt_version": 1,
+  "kind": "draft-recipe-engine-validation",
+  "note": "Draft recipe evidence only: not a packed, signed or published package. Generated from the recorded engine commit; regenerate after any engine scene change.",
+  "engine": {
+    "repository": "Astraive/asciiwall",
+    "commit": "01c4030c05307b6c32e24431ea5a683930d6a72e",
+    "generator": "draft-v1 graph: builtin.starfield",
+    "scene_version": "1.0",
+    "feature": "scene-v1",
+    "validator": "cargo run -p ascii-package --example validate_recipe -- wallpapers/still-night"
+  },
+  "validation": {
+    "result": "pass",
+    "report": [
+      "PASS org.asciiwall.library.still-night 1.0.0",
+      "scene_version 1.0",
+      "graph_order stars-far,stars-near,sky",
+      "features declared=scene-v1 implied=scene-v1"
+    ],
+    "features_declared": [
+      "scene-v1"
+    ],
+    "features_implied": [
+      "scene-v1"
+    ],
+    "presets": {
+      "presets/low-power.json": [
+        "PASS org.asciiwall.library.still-night 1.0.0",
+        "scene_version 1.0",
+        "graph_order stars-far,stars-near,sky",
+        "features declared=scene-v1 implied=scene-v1"
+      ],
+      "presets/reduced-motion.json": [
+        "PASS org.asciiwall.library.still-night 1.0.0",
+        "scene_version 1.0",
+        "graph_order stars-far,stars-near,sky",
+        "features declared=scene-v1 implied=scene-v1"
+      ]
+    }
+  },
+  "previews": [
+    {
+      "path": "preview.png",
+      "scene": "scene.json",
+      "layout": "wide",
+      "columns": 200,
+      "rows": 56,
+      "step": 600,
+      "simulation_hz": 60,
+      "width": 1600,
+      "height": 896,
+      "engine_png_sha256": "6daba8c7fcde4f3ce17f6f1a74962cb7dae1d527e1803d36810b3086b2a04a21",
+      "engine_png_size": 5753099,
+      "scanline_sha256": "edd794291ecca198d39b5d6598fd83336c63f03cb20c93dcc690f698a7128016",
+      "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
+      "command": "cargo run --release -p ascii-render --example scene_preview -- --out <dir> --scene wallpapers/still-night/scene.json --layout wide --step 600"
+    },
+    {
+      "path": "preview-portrait.png",
+      "scene": "scene.json",
+      "layout": "portrait",
+      "columns": 68,
+      "rows": 120,
+      "step": 600,
+      "simulation_hz": 60,
+      "width": 544,
+      "height": 1920,
+      "engine_png_sha256": "82c721fdd58c4a6e70556d7cbcc61d7dd769c1745d6efef4f2aca76a661cf524",
+      "engine_png_size": 4192838,
+      "scanline_sha256": "c3e88b9456744dc18fa2b655154a5bb41589b396602edc5ba13b4310bbfe1c30",
+      "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
+      "command": "cargo run --release -p ascii-render --example scene_preview -- --out <dir> --scene wallpapers/still-night/scene.json --layout portrait --step 600"
+    },
+    {
+      "path": "fallback.png",
+      "scene": "scene.json",
+      "layout": "wide",
+      "columns": 200,
+      "rows": 56,
+      "step": 3600,
+      "simulation_hz": 60,
+      "width": 1600,
+      "height": 896,
+      "engine_png_sha256": "6daba8c7fcde4f3ce17f6f1a74962cb7dae1d527e1803d36810b3086b2a04a21",
+      "engine_png_size": 5753099,
+      "scanline_sha256": "edd794291ecca198d39b5d6598fd83336c63f03cb20c93dcc690f698a7128016",
+      "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
+      "command": "cargo run --release -p ascii-render --example scene_preview -- --out <dir> --scene wallpapers/still-night/scene.json --layout wide --step 3600"
+    }
+  ],
+  "files": [
+    {
+      "path": "assets.lock.json",
+      "sha256": "d9bda3d04b1b46fa950b26dc89d427957588f74db4b180aecd7022c5288d1a56",
+      "size": 41
+    },
+    {
+      "path": "attribution.md",
+      "sha256": "dc57b26369e76f4f9a5f1ad9795ae3cd3211bd0b71163012faedb0f2c84c8f3d",
+      "size": 4013
+    },
+    {
+      "path": "fallback.png",
+      "sha256": "379802a0137d7ac7a4f9ca9364dd3d04bdd4ea5e5592e0d157d75a0311ac1525",
+      "size": 44010
+    },
+    {
+      "path": "licenses/cc0-1.0.txt",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "size": 7048
+    },
+    {
+      "path": "manifest-source.json",
+      "sha256": "636efb9b65463b4c636ebf8bfdb7551fe20deeb20527da5539e863822ea795eb",
+      "size": 1932
+    },
+    {
+      "path": "presets/low-power.json",
+      "sha256": "1b47be868af857b089476b745afd238bd5b9d4927b5eecec06ca33a560ec4836",
+      "size": 772
+    },
+    {
+      "path": "presets/reduced-motion.json",
+      "sha256": "fb45d901393ce4dd0495469df2c1b9698b1799d6b4270a2a3c341104832b45be",
+      "size": 772
+    },
+    {
+      "path": "preview-portrait.png",
+      "sha256": "397ed23680c6c7bbe3de963b69450a89f82aa94ac42a134f07d49d80d9e2f4e0",
+      "size": 45273
+    },
+    {
+      "path": "preview.png",
+      "sha256": "379802a0137d7ac7a4f9ca9364dd3d04bdd4ea5e5592e0d157d75a0311ac1525",
+      "size": 44010
+    },
+    {
+      "path": "recipe.json",
+      "sha256": "6c3ef9bde95b5c8976dfbcb58adb6209a63e6967f6973d26c69f489940ab47fc",
+      "size": 5730
+    },
+    {
+      "path": "rights.json",
+      "sha256": "be9747a56bb9d8e6160ab092b27a24e89afcf9fbf8fed394e383d08972e274b6",
+      "size": 4295
+    },
+    {
+      "path": "scene.json",
+      "sha256": "fb45d901393ce4dd0495469df2c1b9698b1799d6b4270a2a3c341104832b45be",
+      "size": 772
+    }
+  ]
+}

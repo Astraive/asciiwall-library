@@ -1,0 +1,48 @@
+{
+  "scene_version": "1.0",
+  "seed": 2311,
+  "nodes": [
+    {
+      "id": "stars-far",
+      "kind": "starfield",
+      "params": {
+        "count": 260,
+        "speed": 0.0,
+        "depth": 40.0,
+        "color": "#6f7fa6ff"
+      }
+    },
+    {
+      "id": "stars-near",
+      "kind": "starfield",
+      "params": {
+        "count": 45,
+        "speed": 0.0,
+        "depth": 4.0,
+        "color": "#fff2d6ff"
+      }
+    },
+    {
+      "id": "sky",
+      "kind": "composite",
+      "params": {
+        "mode": "over",
+        "opacity": 1.0
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "stars-far",
+      "to": "sky",
+      "slot": 0
+    },
+    {
+      "from": "stars-near",
+      "to": "sky",
+      "slot": 1
+    }
+  ],
+  "output": "sky",
+  "controls": []
+}

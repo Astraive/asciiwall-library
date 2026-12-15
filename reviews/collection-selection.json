@@ -7,7 +7,7 @@
       "excluded": [
         {
           "id": "org.asciiwall.library.event-horizon",
-          "version": "2.0.0",
+          "version": "2.0.1",
           "reason": "Awaiting an approved human review of this exact version; draft recipes are not featured."
         },
         {

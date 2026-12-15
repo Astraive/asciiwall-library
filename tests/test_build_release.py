@@ -18,7 +18,7 @@ import unittest
 import zipfile
 
 import _media
-from _support import ROOT, load_script
+from _support import EVENT_HORIZON_VERSION, ROOT, load_script
 from test_rights_ledger import CC_BY_TEXT
 
 build_library = load_script("build-library.py")
@@ -175,7 +175,7 @@ class ReleaseBuildTests(ReleaseCase):
         artifact = self.out / receipt["artifact"]["path"]
         self.assertEqual(sha(artifact.read_bytes()), receipt["artifact"]["sha256"])
         self.assertEqual(artifact.stat().st_size, receipt["artifact"]["size"])
-        self.assertEqual(receipt["package"], {"id": "org.asciiwall.library.event-horizon", "version": "2.0.0",
+        self.assertEqual(receipt["package"], {"id": "org.asciiwall.library.event-horizon", "version": EVENT_HORIZON_VERSION,
                                               "name": "Event Horizon", "source_kind": "scene", "license": "CC0-1.0"})
         self.assertEqual([p["role"] for p in receipt["previews"]], ["preview", "preview-portrait", "fallback"])
         for preview in receipt["previews"]:
@@ -184,9 +184,9 @@ class ReleaseBuildTests(ReleaseCase):
         self.assertEqual(receipt["source"]["recipe"], "wallpapers/event-horizon")
         self.assertEqual(receipt["validation"]["curation"], "check-recipe")
         self.assertTrue(receipt["validation"]["deterministic"])
-        stored = json.loads((self.out / "receipts" / "event-horizon-2.0.0.json").read_text(encoding="utf-8"))
+        stored = json.loads((self.out / "receipts" / f"event-horizon-{EVENT_HORIZON_VERSION}.json").read_text(encoding="utf-8"))
         self.assertEqual(stored, receipt)
-        text = (self.out / "receipts" / "event-horizon-2.0.0.json").read_text(encoding="utf-8")
+        text = (self.out / "receipts" / f"event-horizon-{EVENT_HORIZON_VERSION}.json").read_text(encoding="utf-8")
         self.assertNotIn(str(self.tmp), text)
         self.assertNotIn(str(ROOT), text)
 

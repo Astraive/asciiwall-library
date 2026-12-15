@@ -2,11 +2,22 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "scripts"
+
+
+def recipe_version(slug: str) -> str:
+    """The committed ``manifest-source.json`` version of ``wallpapers/<slug>``, so tests that build the real
+    recipe follow its version bumps instead of hard-coding one."""
+    manifest = ROOT / "wallpapers" / slug / "manifest-source.json"
+    return json.loads(manifest.read_text(encoding="utf-8"))["version"]
+
+
+EVENT_HORIZON_VERSION = recipe_version("event-horizon")
 
 
 def load_script(filename: str):
