@@ -469,7 +469,10 @@ def check_l2_curation(errors: list[str]) -> list[str]:
     (LQA-003) and preview/resource budgets (LQA-002). Returns summary notes."""
     count, review_errors, pending = load_script("check-reviews.py").review_findings()
     errors.extend(f"review records: {error}" for error in review_errors)
-    return [f"{count} review record(s) ({len(pending)} pending a human reviewer)"]
+    duplicate_errors, flags = load_script("check-duplicates.py").duplicate_findings(ROOT)
+    errors.extend(f"duplicates: {error}" for error in duplicate_errors)
+    return [f"{count} review record(s) ({len(pending)} pending a human reviewer)",
+            f"{len(flags)} near-duplicate flag(s) for curation"]
 
 
 def check_art_gate_fail_closed(files: list[Path], errors: list[str]) -> list[str]:
