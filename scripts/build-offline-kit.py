@@ -164,31 +164,58 @@ def verify_kit(kit: Path) -> list[str]:
     return sorted(listed)
 
 
-def import_kit(kit: Path, engine_bin: Path, data_root: Path) -> list[dict]:
-    verify_kit(kit)
-    build_library = load_script("build-library.py")
-    bounded = load_script("bounded-run.py")
-    try:
-        engine = build_library.Engine(engine_bin, load_script("verify-engine.py").load_lock(),
-                                      load_script("verify-engine.py").host_target())
-    except build_library.BuildRefused as exc:
-        raise KitError("E-ENGINE", engine_bin.name, str(exc)) from exc
-    results = []
-    env = {name: os.environ[name] for name in ("SYSTEMROOT", "WINDIR", "PATH", "TEMP", "TMP") if name in os.environ}
-    for package in sorted((kit / "packages").glob("*.asciiwall")):
+class OfflineEngine:
+    """The reviewed (digest-checked) engine, run offline with bounded time, output and memory.
+
+    Shared by the v1 kit and the optional offline bundle (LREL-005): both hand every package to the
+    same ``asciiwall --offline package import`` validator.
+    """
+
+    def __init__(self, engine_bin: Path) -> None:
+        build_library = load_script("build-library.py")
+        verify_engine = load_script("verify-engine.py")
         try:
-            run = bounded.run([str(engine.binary), "--json", "--no-color", "--offline", "--data-root", str(data_root),
-                               "package", "import", str(package)], timeout=600, max_output=1 << 20,
-                              max_memory=2 << 30, env=env)
+            self.engine = build_library.Engine(engine_bin, verify_engine.load_lock(), verify_engine.host_target())
+        except build_library.BuildRefused as exc:
+            raise KitError("E-ENGINE", engine_bin.name, str(exc)) from exc
+        self.env = {name: os.environ[name] for name in ("SYSTEMROOT", "WINDIR", "PATH", "TEMP", "TMP") if name in os.environ}
+
+    def run(self, data_root: Path, *args: str, where: str) -> dict:
+        bounded = load_script("bounded-run.py")
+        try:
+            run = bounded.run([str(self.engine.binary), "--json", "--no-color", "--offline", "--data-root", str(data_root), *args],
+                              timeout=600, max_output=1 << 20, max_memory=2 << 30, env=self.env)
         except bounded.BoundedError as exc:
-            raise KitError("E-IMPORT", package.name, str(exc)) from exc
+            raise KitError("E-IMPORT", where, str(exc)) from exc
         try:
             status = json.loads(run.stdout.decode("utf-8"))
         except (UnicodeError, ValueError):
             status = None
         if run.returncode != 0 or not isinstance(status, dict) or status.get("status") != "ok":
             detail = (run.stdout + run.stderr).decode("utf-8", "replace")[-600:]
-            raise KitError("E-IMPORT", package.name, f"engine import failed ({run.returncode}): {detail}")
+            raise KitError("E-IMPORT", where, f"engine {' '.join(args[:2])} failed ({run.returncode}): {detail}")
+        return status
+
+    def import_package(self, package: Path, data_root: Path) -> dict:
+        """The normal import validator: full archive validation, then an immutable install; never applied."""
+        return self.run(data_root, "package", "import", str(package), where=package.name)
+
+    def installed(self, data_root: Path) -> list[dict]:
+        """``{id, version, sha256}`` of every package installed under ``data_root``."""
+        result = self.run(data_root, "library", "list", where="library list").get("result")
+        packages = result.get("packages") if isinstance(result, dict) else None
+        if not isinstance(packages, list) or not all(
+                isinstance(p, dict) and all(isinstance(p.get(k), str) for k in ("id", "version", "sha256")) for p in packages):
+            raise KitError("E-IMPORT", "library list", "the engine did not report installed packages as {id, version, sha256}")
+        return [{"id": p["id"], "version": p["version"], "sha256": p["sha256"]} for p in packages]
+
+
+def import_kit(kit: Path, engine_bin: Path, data_root: Path) -> list[dict]:
+    verify_kit(kit)
+    engine = OfflineEngine(engine_bin)
+    results = []
+    for package in sorted((kit / "packages").glob("*.asciiwall")):
+        status = engine.import_package(package, data_root)
         results.append({"package": package.name, "result": status.get("result")})
     return results
 

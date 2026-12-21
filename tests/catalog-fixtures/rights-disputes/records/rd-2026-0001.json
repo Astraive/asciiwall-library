@@ -1,0 +1,106 @@
+{
+  "dispute_version": 1,
+  "track": "rights",
+  "maintainer": "@NeerajCodz",
+  "local_files": "untouched",
+  "id": "RD-2026-0001",
+  "opened_at": "2026-12-14T09:00:00Z",
+  "intake": "private-report",
+  "basis": "copyright",
+  "summary": "A rights holder reports that the media inside Ember Drift 1.0.0 reuses their work without permission. The claim is under review.",
+  "packages": [
+    {
+      "id": "org.asciiwall.fixture.ember-drift",
+      "version": "1.0.0",
+      "sha256": "e63393036f6333192224ee4d3f189d42eb9160a29fb22c324fa32ee13f7aaaa5",
+      "assets": [
+        "16814437ea7e32ea0bab4db05b2c4a5400c7f22c47b69df3c4cf64c524797e6c"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "EV-001",
+      "kind": "claimant-statement",
+      "sha256": "88b85f05cdc718261c7d257e3a283aa923301a236626b9227e77bfbdcc207466",
+      "size": 1137,
+      "sealed_at": "2026-12-14T09:30:00Z",
+      "storage": "private-vault",
+      "public_description": "Sealed statement from the reporting party, held in the private vault."
+    },
+    {
+      "id": "EV-002",
+      "kind": "ownership-proof",
+      "sha256": "7afaf59298df6cf5078eb96866c341e22897c7dfe920a3a244bb03446ef832c8",
+      "size": 1274,
+      "sealed_at": "2026-12-14T09:30:00Z",
+      "storage": "private-vault",
+      "public_description": "Sealed material the reporting party offered as proof of ownership, held privately."
+    }
+  ],
+  "status": "under-investigation",
+  "audit": [
+    {
+      "seq": 1,
+      "at": "2026-12-14T09:00:00Z",
+      "actor": "@NeerajCodz",
+      "event": "opened",
+      "evidence": [],
+      "detail": "Case opened from a private rights report naming the exact package hash.",
+      "prev": "288201499316ae58ceb1ea6b1dd9f1676d4dfd6ece52eff1bce861d93b2c309c",
+      "hash": "4031071ef869d0f77cdefa4794868ebd4b75640ea2152726d356d067da67f44f"
+    },
+    {
+      "seq": 2,
+      "at": "2026-12-14T09:35:00Z",
+      "actor": "@NeerajCodz",
+      "event": "evidence-received",
+      "evidence": [
+        "EV-001",
+        "EV-002"
+      ],
+      "detail": "Evidence sealed in the private vault and committed by SHA-256.",
+      "prev": "4031071ef869d0f77cdefa4794868ebd4b75640ea2152726d356d067da67f44f",
+      "hash": "588358d11441ddc37720becbf2e0581e6cc624522106ca94ed92baa2c71c4a34"
+    },
+    {
+      "seq": 3,
+      "at": "2026-12-14T10:00:00Z",
+      "actor": "@NeerajCodz",
+      "event": "exclusion-drafted",
+      "evidence": [],
+      "detail": "Future catalog exclusion drafted while the claim is investigated.",
+      "prev": "588358d11441ddc37720becbf2e0581e6cc624522106ca94ed92baa2c71c4a34",
+      "hash": "edc18b3c0581b20676c7e094a5ea83f8862ddf884124a85b4e971db74b849650"
+    },
+    {
+      "seq": 4,
+      "at": "2026-12-14T11:00:00Z",
+      "actor": "@NeerajCodz",
+      "event": "notice-published",
+      "evidence": [],
+      "detail": "Privacy-safe public notice published without any private proof.",
+      "prev": "edc18b3c0581b20676c7e094a5ea83f8862ddf884124a85b4e971db74b849650",
+      "hash": "6579305c4445355e5a6352ff560801b1e96623a0c82be576009459a1353ad175"
+    },
+    {
+      "seq": 5,
+      "at": "2026-12-15T00:00:00Z",
+      "actor": "@NeerajCodz",
+      "event": "catalog-excluded",
+      "evidence": [],
+      "detail": "Catalog sequence 2 omits the disputed hash; sequence 1 bytes are unchanged.",
+      "prev": "6579305c4445355e5a6352ff560801b1e96623a0c82be576009459a1353ad175",
+      "hash": "4b6aae98e98632b858c03f6d6f8d44754452b9bb5399034bf23873aff88d8d11"
+    }
+  ],
+  "notice": {
+    "title": "Ember Drift 1.0.0 is withheld during a rights review",
+    "state": "published",
+    "body": "Ember Drift 1.0.0 (hash e63393036f6333192224ee4d3f189d42eb9160a29fb22c324fa32ee13f7aaaa5) is not offered in new catalog sequences while a rights claim is reviewed. A decision will be recorded here.",
+    "offline_limitation": "Copies already saved on your device keep working and are not changed or removed. An offline client learns of this notice only when it next refreshes the catalog."
+  },
+  "catalog": {
+    "excluded_in_sequence": 2
+  }
+}

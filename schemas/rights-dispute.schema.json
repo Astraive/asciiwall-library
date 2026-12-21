@@ -1,0 +1,341 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:asciiwall:schema:rights-dispute:1",
+  "$comment": "Hash-bound rights dispute and takedown case record (LLEG-004), one per case at docs/moderation-records/rd-YYYY-NNNN.json. This schema proves shape only; scripts/check-rights-disputes.py adds the hash-chained audit trail, status, privacy and non-destructive rules (docs/takedown-process.md). Private proof is never stored here: evidence appears only as a SHA-256 commitment to bytes held in a private vault. Unset facts are omitted, never null.",
+  "title": "AsciiWall library rights dispute record 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "dispute_version",
+    "id",
+    "track",
+    "opened_at",
+    "intake",
+    "basis",
+    "summary",
+    "packages",
+    "evidence",
+    "status",
+    "maintainer",
+    "audit",
+    "notice",
+    "local_files",
+    "catalog"
+  ],
+  "properties": {
+    "dispute_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^RD-[0-9]{4}-[0-9]{4}$"
+    },
+    "track": {
+      "const": "rights"
+    },
+    "opened_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "intake": {
+      "enum": [
+        "rights-issue-form",
+        "private-report"
+      ]
+    },
+    "basis": {
+      "enum": [
+        "copyright",
+        "font-license",
+        "subject-consent",
+        "attribution",
+        "other-rights"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 600
+    },
+    "packages": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "version",
+          "sha256",
+          "assets"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)+$",
+            "maxLength": 120
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$",
+            "maxLength": 80
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "assets": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 32,
+            "items": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "sha256",
+          "size",
+          "sealed_at",
+          "storage",
+          "public_description"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^EV-[0-9]{3}$"
+          },
+          "kind": {
+            "enum": [
+              "claimant-statement",
+              "ownership-proof",
+              "license-text",
+              "provenance-record",
+              "consent-record",
+              "correspondence"
+            ]
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1073741824
+          },
+          "sealed_at": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+          },
+          "storage": {
+            "const": "private-vault"
+          },
+          "public_description": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 300
+          }
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "under-investigation",
+        "upheld",
+        "reinstated"
+      ]
+    },
+    "maintainer": {
+      "type": "string",
+      "pattern": "^@[A-Za-z0-9][A-Za-z0-9-]{0,38}$"
+    },
+    "audit": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 256,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "seq",
+          "at",
+          "actor",
+          "event",
+          "evidence",
+          "detail",
+          "prev",
+          "hash"
+        ],
+        "properties": {
+          "seq": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 256
+          },
+          "at": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+          },
+          "actor": {
+            "type": "string",
+            "pattern": "^@[A-Za-z0-9][A-Za-z0-9-]{0,38}$"
+          },
+          "event": {
+            "enum": [
+              "opened",
+              "evidence-received",
+              "exclusion-drafted",
+              "notice-published",
+              "catalog-excluded",
+              "upheld",
+              "reinstated",
+              "replacement-published",
+              "catalog-restored",
+              "note"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 8,
+            "items": {
+              "type": "string",
+              "pattern": "^EV-[0-9]{3}$"
+            }
+          },
+          "detail": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 300
+          },
+          "prev": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "hash": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "notice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "body",
+        "offline_limitation",
+        "state"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120
+        },
+        "body": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 600
+        },
+        "offline_limitation": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 600
+        },
+        "state": {
+          "enum": [
+            "draft",
+            "published"
+          ]
+        }
+      }
+    },
+    "local_files": {
+      "const": "untouched"
+    },
+    "catalog": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "excluded_in_sequence": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 4294967295
+        },
+        "restored_in_sequence": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 4294967295
+        }
+      }
+    },
+    "resolution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision",
+        "decided_at",
+        "decided_by",
+        "rationale"
+      ],
+      "properties": {
+        "decision": {
+          "enum": [
+            "upheld",
+            "reinstated"
+          ]
+        },
+        "decided_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "decided_by": {
+          "type": "string",
+          "pattern": "^@[A-Za-z0-9][A-Za-z0-9-]{0,38}$"
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 600
+        },
+        "replacement": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "version"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)+$",
+              "maxLength": 120
+            },
+            "version": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$",
+              "maxLength": 80
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -42,6 +42,12 @@ jobs:
           python scripts/check-license-policy.py
           python scripts/check-gate-signoff.py
 
+      - name: Prove rights dispute records only grow (LLEG-004)
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: python scripts/check-rights-disputes.py check --base "$BASE_SHA"
+
       - name: Run the stdlib unit test suite
         run: python -m unittest discover -s tests -p "test_*.py" -v
 

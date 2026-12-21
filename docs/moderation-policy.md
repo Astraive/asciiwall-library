@@ -11,7 +11,7 @@ Normative upstream references: [Moderation and maintenance](https://github.com/A
 | Route | Channel | Visibility |
 | --- | --- | --- |
 | `security` | GitHub Private Vulnerability Reporting ([SECURITY.md](../SECURITY.md)); compromised hashes start here | Private |
-| `rights` | Rights dispute issue form; personal proof is requested privately | Public thread, private proof |
+| `rights` | Rights dispute issue form; personal proof is requested privately. Cases follow the [takedown process](takedown-process.md) | Public thread, private proof |
 | `compatibility` | Compatibility issue form with exact id, version, SHA-256 and engine build | Public |
 | `quality` | Curation issue form for aesthetic, accessibility or motion concerns | Public |
 | `moderation` | Moderation issue form; decisions become advisories | Public |

@@ -1,0 +1,88 @@
+{
+  "dispute_version": 1,
+  "track": "rights",
+  "maintainer": "@NeerajCodz",
+  "local_files": "untouched",
+  "id": "RD-2026-0003",
+  "opened_at": "2026-12-12T12:00:00Z",
+  "intake": "private-report",
+  "basis": "subject-consent",
+  "summary": "A person reports that a likeness in Glass Rain 1.2.0 was used without consent. Review found the consent record covers the use.",
+  "packages": [
+    {
+      "id": "org.asciiwall.fixture.glass-rain",
+      "version": "1.2.0",
+      "sha256": "bcbbebd7dfe5fe54a8840bc414da7b97a159dd46c25ff9cdb82aff285f842066",
+      "assets": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "EV-001",
+      "kind": "claimant-statement",
+      "sha256": "88b85f05cdc718261c7d257e3a283aa923301a236626b9227e77bfbdcc207466",
+      "size": 1137,
+      "sealed_at": "2026-12-12T12:20:00Z",
+      "storage": "private-vault",
+      "public_description": "Sealed statement from the reporting party, held in the private vault."
+    },
+    {
+      "id": "EV-002",
+      "kind": "consent-record",
+      "sha256": "01b623bdf3e1744b65e6ffe573e4551e9771410ec81632fcf1a220a72d0fbcf5",
+      "size": 1274,
+      "sealed_at": "2026-12-12T13:00:00Z",
+      "storage": "private-vault",
+      "public_description": "Sealed signed consent record for the featured subject, held privately."
+    }
+  ],
+  "status": "reinstated",
+  "audit": [
+    {
+      "seq": 1,
+      "at": "2026-12-12T12:00:00Z",
+      "actor": "@NeerajCodz",
+      "event": "opened",
+      "evidence": [],
+      "detail": "Case opened from a private report naming the exact package hash.",
+      "prev": "8f4ca2a651c8e9f7d914288cc0d94b8774c72c7ae090bed146113b43311edd50",
+      "hash": "db0ec9fdd476ab0d6ab0bb6a4b932a7cec8543560c82e077d008049d9f8b0b8f"
+    },
+    {
+      "seq": 2,
+      "at": "2026-12-12T13:10:00Z",
+      "actor": "@NeerajCodz",
+      "event": "evidence-received",
+      "evidence": [
+        "EV-001",
+        "EV-002"
+      ],
+      "detail": "Statement and consent record sealed in the private vault.",
+      "prev": "db0ec9fdd476ab0d6ab0bb6a4b932a7cec8543560c82e077d008049d9f8b0b8f",
+      "hash": "717377a4beb8a80c86ab8d092a657a0cec108c8326cae2dc85c4a7964e2faf81"
+    },
+    {
+      "seq": 3,
+      "at": "2026-12-12T15:00:00Z",
+      "actor": "@NeerajCodz",
+      "event": "reinstated",
+      "evidence": [],
+      "detail": "Review confirmed the sealed consent record covers this use; the hash stays eligible.",
+      "prev": "717377a4beb8a80c86ab8d092a657a0cec108c8326cae2dc85c4a7964e2faf81",
+      "hash": "d295dde3ec6af74debc6f17174eb0553dfe23be9776f38e75ec42af4ae8cff28"
+    }
+  ],
+  "notice": {
+    "title": "Glass Rain 1.2.0 review closed with no change",
+    "state": "draft",
+    "body": "A subject-consent review of Glass Rain 1.2.0 (hash bcbbebd7dfe5fe54a8840bc414da7b97a159dd46c25ff9cdb82aff285f842066) is closed. The package stays available.",
+    "offline_limitation": "Copies already saved on your device keep working and are not changed or removed. An offline client learns of this notice only when it next refreshes the catalog."
+  },
+  "catalog": {},
+  "resolution": {
+    "decision": "reinstated",
+    "decided_at": "2026-12-12T15:00:00Z",
+    "decided_by": "@NeerajCodz",
+    "rationale": "The sealed consent record covers the use, so the package was never withheld from a catalog and stays listed."
+  }
+}

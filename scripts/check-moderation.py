@@ -53,6 +53,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 MAINTAINERS_PATH = ROOT / "reviews" / "maintainers.json"
 ADVISORIES = ROOT / "advisories"
+RIGHTS_DISPUTES = ROOT / "docs" / "moderation-records"
 WALLPAPERS = ROOT / "wallpapers"
 MAX_RECORD_BYTES = 256 * 1024
 MAX_ADVISORIES = 1024
@@ -317,6 +318,15 @@ def load_advisories(directory: Path, logins: set[str]) -> tuple[list[dict], list
     return advisories, errors
 
 
+def load_rights_exclusions(directory: Path, maintainers: Path | None = None) -> list[dict]:
+    """Active rights disputes (LLEG-004) as advisory-shaped exclusions; invalid records stop the publication."""
+    disputes = load_script("check-rights-disputes.py")
+    records, problems = disputes.load_records(directory, disputes.maintainer_roles(maintainers))
+    if problems:
+        raise ModerationError("M-DISPUTE", "; ".join(problems[:5]))
+    return disputes.exclusions(records)
+
+
 def check() -> tuple[list[str], list[str]]:
     try:
         doc = strict_load(MAINTAINERS_PATH)
@@ -368,9 +378,12 @@ def next_catalog(previous: bytes, advisories: list[dict], *, published_at: str, 
         if advisory is None:
             kept.append(entry)
         else:
-            removed.append({"id": entry["id"], "version": entry["version"], "sha256": entry["package"]["sha256"],
-                            "advisory": advisory["id"], "classification": advisory["classification"],
-                            "action": advisory["action"]})
+            item = {"id": entry["id"], "version": entry["version"], "sha256": entry["package"]["sha256"],
+                    "advisory": advisory["id"], "classification": advisory["classification"],
+                    "action": advisory["action"]}
+            if "evidence" in advisory:  # rights disputes (LLEG-004) cite immutable evidence commitments, never the proof
+                item["evidence"] = advisory["evidence"]
+            removed.append(item)
     if not removed:
         raise ModerationError("M-NO-CHANGE", "no advised (id, version, sha256) is listed in the previous catalog")
     unmatched = sorted(set(a["id"] for a in advisories) - {r["advisory"] for r in removed})
@@ -415,6 +428,8 @@ def main(argv: list[str] | None = None) -> int:
     nxt = commands.add_parser("next-catalog", help="publish moderation decisions as the next catalog sequence")
     nxt.add_argument("--previous", type=Path, required=True)
     nxt.add_argument("--advisories", type=Path, default=ADVISORIES)
+    nxt.add_argument("--rights-disputes", type=Path, default=RIGHTS_DISPUTES,
+                     help="rights dispute records whose active cases withhold their hashes (LLEG-004)")
     nxt.add_argument("--published-at", required=True)
     nxt.add_argument("--expires-at", required=True)
     nxt.add_argument("--out", type=Path, required=True)
@@ -447,6 +462,7 @@ def main(argv: list[str] | None = None) -> int:
         advisories, problems = load_advisories(args.advisories, logins)
         if problems:
             raise ModerationError("M-ADVISORY", "; ".join(problems[:5]))
+        advisories += load_rights_exclusions(args.rights_disputes, args.maintainers)
         guarded = [*args.release, *args.local_root, args.previous.parent]
         before = {str(path): snapshot(path) for path in guarded}
         out = args.out.resolve()

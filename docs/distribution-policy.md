@@ -40,7 +40,7 @@ These rules are the library's half of the upstream `LIBAPP` download contract. T
 
 ## 4. v1 Offline Kit
 
-A v1 offline kit is a plain folder that needs no server: ordinary `.asciiwall` packages, their static previews and attribution sidecars, a `README.txt`, and `SHA256SUMS` covering every file. It has no catalog, no URLs and no bundle index. A multi-package bundle format (`LREL-005`) has its own later specification.
+A v1 offline kit is a plain folder that needs no server: ordinary `.asciiwall` packages, their static previews and attribution sidecars, a `README.txt`, and `SHA256SUMS` covering every file. It has no catalog, no URLs and no bundle index. The optional multi-package [offline collection bundle](offline-bundle.md) (`LREL-005`) is a separate, separately versioned format; the kit stays the supported v1 path.
 
 ```sh
 python scripts/build-library.py build wallpapers/<slug> --engine-bin <reviewed asciiwall.exe> --out dist
