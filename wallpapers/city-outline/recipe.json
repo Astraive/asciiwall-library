@@ -1,0 +1,176 @@
+{
+  "recipe_version": 1,
+  "featured_candidate": false,
+  "presets": [
+    {
+      "id": "default",
+      "role": "quality",
+      "preset": "manifest-source.json",
+      "settings": {
+        "grid.columns": 240,
+        "grid.fit": "cover",
+        "grid.anchor-x": 0.5,
+        "grid.anchor-y": 0.28,
+        "conversion.matcher": "structural",
+        "conversion.edge-strength": 0.5,
+        "color.mode": "monochrome",
+        "color.foreground": "#f2dfb8ff",
+        "color.background": "#0a0a10ff",
+        "charset.mode": "custom",
+        "charset.custom": " .,:;-=+*#/|_~ox",
+        "playback.fps": 1
+      },
+      "capabilities": {
+        "required": [],
+        "optional": []
+      },
+      "fallback": "fallback.png",
+      "validated_by": "engine-receipt.json"
+    },
+    {
+      "id": "low-power",
+      "role": "low-power",
+      "preset": "presets/low-power.json",
+      "settings": {
+        "grid.columns": 120,
+        "grid.fit": "cover",
+        "grid.anchor-x": 0.5,
+        "grid.anchor-y": 0.28,
+        "conversion.matcher": "density",
+        "conversion.edge-strength": 0.0,
+        "color.mode": "monochrome",
+        "color.foreground": "#f2dfb8ff",
+        "color.background": "#0a0a10ff",
+        "charset.mode": "custom",
+        "charset.custom": " .,:;-=+*#/|_~ox",
+        "playback.fps": 1
+      },
+      "capabilities": {
+        "required": [],
+        "optional": []
+      },
+      "fallback": "fallback.png",
+      "validated_by": "engine-receipt.json"
+    },
+    {
+      "id": "reduced-motion",
+      "role": "reduced-motion",
+      "preset": "presets/reduced-motion.json",
+      "settings": {
+        "grid.columns": 240,
+        "grid.fit": "cover",
+        "grid.anchor-x": 0.5,
+        "grid.anchor-y": 0.28,
+        "conversion.matcher": "structural",
+        "conversion.edge-strength": 0.5,
+        "color.mode": "monochrome",
+        "color.foreground": "#f2dfb8ff",
+        "color.background": "#0a0a10ff",
+        "charset.mode": "custom",
+        "charset.custom": " .,:;-=+*#/|_~ox",
+        "playback.fps": 1,
+        "transition.on-resume": false
+      },
+      "capabilities": {
+        "required": [],
+        "optional": []
+      },
+      "fallback": "fallback.png",
+      "validated_by": "engine-receipt.json"
+    }
+  ],
+  "previews": [
+    {
+      "path": "preview.png",
+      "layout": "wide",
+      "preset": "default",
+      "fit": "cover",
+      "columns": 200,
+      "rows": 56,
+      "network": false,
+      "optional_feeds": false
+    },
+    {
+      "path": "preview-portrait.png",
+      "layout": "portrait",
+      "preset": "default",
+      "fit": "cover",
+      "columns": 68,
+      "rows": 120,
+      "network": false,
+      "optional_feeds": false
+    },
+    {
+      "path": "fallback.png",
+      "layout": "wide",
+      "preset": "default",
+      "fit": "contain",
+      "columns": 200,
+      "rows": 56,
+      "network": false,
+      "optional_feeds": false
+    }
+  ],
+  "resource_observations": {
+    "status": "measured",
+    "measurements": [
+      {
+        "machine": "astraive-ref-win-01",
+        "os_build": "Windows 10.0.26300",
+        "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+        "gpu": "Intel(R) UHD Graphics + NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "gpu_driver": "32.0.101.7026 + 32.0.16.2124",
+        "engine_commit": "01c4030c05307b6c32e24431ea5a683930d6a72e",
+        "preset": "default",
+        "layout": "240x68",
+        "columns": 240,
+        "rows": 68,
+        "fps": 1,
+        "cpu_percent": 0.0,
+        "memory_mib": 212.3,
+        "gpu_percent": null,
+        "idle_redraw": "frame unchanged across 10 replays (1fdaccf630e4b0e9): a still converted once, each replay a matched-cell cache hit; host redraw suppression is not observable headless",
+        "measured_at": "2026-12-21",
+        "procedure": "python scripts/measure-recipe.py wallpapers/city-outline --machine astraive-ref-win-01: pinned library still harness (pinned decoder, conversion pipeline and rasterizer) at 240x68 cells and 1 FPS, 9 runs of 1s and 10s presentation; CPU = median cycle difference / 9s as % of one logical processor (noise floor 0.115%); memory = peak working set incl. PNG rasterization; optional feeds and network off; headless CPU rasterizer, GPU not exercised"
+      },
+      {
+        "machine": "astraive-ref-win-01",
+        "os_build": "Windows 10.0.26300",
+        "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+        "gpu": "Intel(R) UHD Graphics + NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "gpu_driver": "32.0.101.7026 + 32.0.16.2124",
+        "engine_commit": "01c4030c05307b6c32e24431ea5a683930d6a72e",
+        "preset": "low-power",
+        "layout": "120x34",
+        "columns": 120,
+        "rows": 34,
+        "fps": 1,
+        "cpu_percent": 0.0,
+        "memory_mib": 58.2,
+        "gpu_percent": null,
+        "idle_redraw": "frame unchanged across 10 replays (e8354428df8dc253): a still converted once, each replay a matched-cell cache hit; host redraw suppression is not observable headless",
+        "measured_at": "2026-12-21",
+        "procedure": "python scripts/measure-recipe.py wallpapers/city-outline --machine astraive-ref-win-01: pinned library still harness (pinned decoder, conversion pipeline and rasterizer) at 120x34 cells and 1 FPS, 9 runs of 1s and 10s presentation; CPU = median cycle difference / 9s as % of one logical processor (noise floor 0.01%); memory = peak working set incl. PNG rasterization; optional feeds and network off; headless CPU rasterizer, GPU not exercised"
+      },
+      {
+        "machine": "astraive-ref-win-01",
+        "os_build": "Windows 10.0.26300",
+        "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+        "gpu": "Intel(R) UHD Graphics + NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "gpu_driver": "32.0.101.7026 + 32.0.16.2124",
+        "engine_commit": "01c4030c05307b6c32e24431ea5a683930d6a72e",
+        "preset": "reduced-motion",
+        "layout": "240x68",
+        "columns": 240,
+        "rows": 68,
+        "fps": 1,
+        "cpu_percent": 0.0,
+        "memory_mib": 212.3,
+        "gpu_percent": null,
+        "idle_redraw": "frame unchanged across 10 replays (1fdaccf630e4b0e9): a still converted once, each replay a matched-cell cache hit; host redraw suppression is not observable headless",
+        "measured_at": "2026-12-21",
+        "procedure": "python scripts/measure-recipe.py wallpapers/city-outline --machine astraive-ref-win-01: pinned library still harness (pinned decoder, conversion pipeline and rasterizer) at 240x68 cells and 1 FPS, 9 runs of 1s and 10s presentation; CPU = median cycle difference / 9s as % of one logical processor (noise floor 0.043%); memory = peak working set incl. PNG rasterization; optional feeds and network off; headless CPU rasterizer, GPU not exercised"
+      }
+    ]
+  }
+}

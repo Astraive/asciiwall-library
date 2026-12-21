@@ -59,9 +59,9 @@ These 8 candidates require creating or acquiring original/CC0/authorized media w
 
 | Ticket | Slug | Collection | Source Kind | Rights & Fidelity Requirements | Disposition |
 | --- | --- | --- | --- | --- | --- |
-| `AST-021` | `mountain-study` | Image | `image` | Original or CC0 landscape; edge-aware conversion; portrait/wide crop safety | Brief only (`L3`, `asset-needed`) |
-| `AST-022` | `botanical-study` | Image | `image` | Original leaf photograph with reviewed attribution ledger | Brief only (`L3`, `asset-needed`) |
-| `AST-023` | `city-outline` | Image | `image` | Original architectural silhouette; crop-safe framing | Brief only (`L3`, `asset-needed`) |
+| `AST-021` | `mountain-study` | Image | `image` | Original or CC0 landscape; edge-aware conversion; portrait/wide crop safety | Draft recipe: original generated source, pinned-engine previews and packs, measured; pending human curation review |
+| `AST-022` | `botanical-study` | Image | `image` | Original leaf photograph with reviewed attribution ledger | Draft recipe: original generated leaf study (not a photograph), pinned-engine previews and packs, measured; pending human curation review |
+| `AST-023` | `city-outline` | Image | `image` | Original architectural silhouette; crop-safe framing | Draft recipe: original generated skyline, pinned-engine previews and packs, measured; pending human curation review |
 | `AST-024` | `portrait-study` | Image | `image` | Consented original portrait; private proof kept outside public repo without PII | Brief only (`L3`, `asset-needed`) |
 | `AST-025` | `cloud-loop` | Video | `video` | Original short cloud clip; clean loop boundary & codec audit | Brief only (`L3`, `asset-needed`) |
 | `AST-026` | `ocean-loop` | Video | `video` | Original/authorized waves with muted playback and codec audit | Brief only (`L3`, `asset-needed`) |

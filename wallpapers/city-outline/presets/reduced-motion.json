@@ -1,0 +1,19 @@
+{
+  "preset_version": 1,
+  "source": "assets/city-outline.png",
+  "settings": {
+    "grid.columns": 240,
+    "grid.fit": "cover",
+    "grid.anchor-x": 0.5,
+    "grid.anchor-y": 0.28,
+    "conversion.matcher": "structural",
+    "conversion.edge-strength": 0.5,
+    "color.mode": "monochrome",
+    "color.foreground": "#f2dfb8ff",
+    "color.background": "#0a0a10ff",
+    "charset.mode": "custom",
+    "charset.custom": " .,:;-=+*#/|_~ox",
+    "playback.fps": 1,
+    "transition.on-resume": false
+  }
+}

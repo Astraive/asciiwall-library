@@ -1,0 +1,167 @@
+{
+  "receipt_version": 1,
+  "kind": "draft-recipe-engine-validation",
+  "note": "Draft recipe evidence only: not a published package. The pinned packer packed and validated this recipe and its presets; previews were rendered by the pinned engine crates through the library still harness. Regenerate after any engine pin, harness or recipe change.",
+  "engine": {
+    "repository": "Astraive/asciiwall",
+    "commit": "01c4030c05307b6c32e24431ea5a683930d6a72e",
+    "source_kind": "image",
+    "feature": "image-v1",
+    "generator": "pinned ascii-media decode_image, ascii-convert ConversionPipeline and ascii-render rasterize_static with the source-generated v2 cell font",
+    "harness": "scripts/engine-harness/still_preview.rs",
+    "harness_sha256": "0f81ab7d7627fd3b2e7d44dd0e5675a3c3feaf74de34a99fc958d677ff1bb918",
+    "packer": {
+      "binary": "asciiwall.exe",
+      "sha256": "72fcb74804e10512bdd54c0bcfc67ba3b478e1e6403cae0cdf083d6e6b40d3da",
+      "identity": "reviewed-digest"
+    },
+    "validator": "asciiwall --json --no-color package pack wallpapers/city-outline (twice, byte-identical) and package validate, with the independent archive inspection of build-library.py"
+  },
+  "validation": {
+    "result": "pass",
+    "report": [
+      "PASS org.asciiwall.library.city-outline 1.0.0",
+      "package_sha256 0ad0b91647cfe1225a64b153f3997249d669b849c2799f7004b7ba2e9863f6e7",
+      "package_size 107576",
+      "deterministic two byte-identical packs"
+    ],
+    "features_declared": [
+      "image-v1"
+    ],
+    "package": {
+      "sha256": "0ad0b91647cfe1225a64b153f3997249d669b849c2799f7004b7ba2e9863f6e7",
+      "size": 107576,
+      "entries": 6,
+      "assets": 5
+    },
+    "presets": {
+      "presets/low-power.json": [
+        "PASS org.asciiwall.library.city-outline 1.0.0",
+        "settings presets/low-power.json packed twice byte-identically and validated",
+        "package_sha256 678b7ce260f0b33a463d3fd5345c2815d37a72dbea8d3c9860a6ca4f34b4cf7f"
+      ],
+      "presets/reduced-motion.json": [
+        "PASS org.asciiwall.library.city-outline 1.0.0",
+        "settings presets/reduced-motion.json packed twice byte-identically and validated",
+        "package_sha256 faeb45c473ec1ce0d27e47afa1bc8fb72899ccb3904f80de5ce6459f9f9e96d6"
+      ]
+    }
+  },
+  "previews": [
+    {
+      "path": "preview.png",
+      "preset": "default",
+      "layout": "wide",
+      "fit": "cover",
+      "columns": 200,
+      "rows": 56,
+      "width": 1600,
+      "height": 896,
+      "frame_fnv64": "199abe112960bd6c",
+      "engine_png_sha256": "dbac1a9987b4183ad2144f1d4b3affea519dee56e4a1dbfba7b22f8123075193",
+      "engine_png_size": 5753099,
+      "scanline_sha256": "13c2b282dc55a289bb387151583bf293f902c30d66cbce0b36b461353ae445f9",
+      "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
+      "command": "cargo run --release -p ascii-render --example library_still_preview -- --out <dir> --image wallpapers/city-outline/assets/city-outline.png --layout wide --fit cover --anchor-x 0.5 --anchor-y 0.28 --matcher structural --edge 0.5 --contrast 1.0 --gamma 1.0 --foreground #f2dfb8 --background #0a0a10 --charset ' .,:;-=+*#/|_~ox'"
+    },
+    {
+      "path": "preview-portrait.png",
+      "preset": "default",
+      "layout": "portrait",
+      "fit": "cover",
+      "columns": 68,
+      "rows": 120,
+      "width": 544,
+      "height": 1920,
+      "frame_fnv64": "7858442a7c0f0744",
+      "engine_png_sha256": "e7e6373f1a595ba261cf521231989e38a0c4d1e668d2840c791ee932290161a5",
+      "engine_png_size": 4192838,
+      "scanline_sha256": "866c4fd6afb55193934e517c3d4b7427f45f199064cf253fd146b1f37bb1855b",
+      "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
+      "command": "cargo run --release -p ascii-render --example library_still_preview -- --out <dir> --image wallpapers/city-outline/assets/city-outline.png --layout portrait --fit cover --anchor-x 0.5 --anchor-y 0.28 --matcher structural --edge 0.5 --contrast 1.0 --gamma 1.0 --foreground #f2dfb8 --background #0a0a10 --charset ' .,:;-=+*#/|_~ox'"
+    },
+    {
+      "path": "fallback.png",
+      "preset": "default",
+      "layout": "wide",
+      "fit": "contain",
+      "columns": 200,
+      "rows": 56,
+      "width": 1600,
+      "height": 896,
+      "frame_fnv64": "f7daae19ff1f0ddd",
+      "engine_png_sha256": "b868df77f0833e1333208e4aa2e7bd69bf9489938ee355f63016191a86d8d141",
+      "engine_png_size": 5753099,
+      "scanline_sha256": "6dcd23df6279d1fbe193697aca66cf830e9c68c2fb7376efaac3a7100c825ddf",
+      "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
+      "command": "cargo run --release -p ascii-render --example library_still_preview -- --out <dir> --image wallpapers/city-outline/assets/city-outline.png --layout wide --fit contain --anchor-x 0.5 --anchor-y 0.28 --matcher structural --edge 0.5 --contrast 1.0 --gamma 1.0 --foreground #f2dfb8 --background #0a0a10 --charset ' .,:;-=+*#/|_~ox'"
+    }
+  ],
+  "files": [
+    {
+      "path": "assets.lock.json",
+      "sha256": "d9bda3d04b1b46fa950b26dc89d427957588f74db4b180aecd7022c5288d1a56",
+      "size": 41
+    },
+    {
+      "path": "assets/city-outline.png",
+      "sha256": "12cfe163e98c787a515decc8b90d28363ea60592dd0cb1202baceb253bbd6190",
+      "size": 17790
+    },
+    {
+      "path": "attribution.md",
+      "sha256": "4e49a98712aa1698b63294849f8c7d516f09a0cb22d3fea7ea7ee5ce966fa1d0",
+      "size": 6022
+    },
+    {
+      "path": "fallback.png",
+      "sha256": "b3d25b9d8276998c2ed1ca1395ff15d73011aed53ebfb56ff0b62ff3dd96654e",
+      "size": 19688
+    },
+    {
+      "path": "licenses/cc0-1.0.txt",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "size": 7048
+    },
+    {
+      "path": "manifest-source.json",
+      "sha256": "880b3e2a5948b0ff10eb2b4f198c74659efc055494cbf2d4a0429f7558429f47",
+      "size": 2444
+    },
+    {
+      "path": "media-source.json",
+      "sha256": "e1e4b3d0440231c19ed6cad686f9b1dd4641786a4a7911ee6b9b231b1329bf0c",
+      "size": 2710
+    },
+    {
+      "path": "presets/low-power.json",
+      "sha256": "82b6a596857d7375791e9eb2484ed41c205f5e2bed59f74626bf8812bee45fb4",
+      "size": 463
+    },
+    {
+      "path": "presets/reduced-motion.json",
+      "sha256": "d533751619ab2ffcfaf81c9bb46ce99480732bb16988346538c1c5ccf473cdcc",
+      "size": 501
+    },
+    {
+      "path": "preview-portrait.png",
+      "sha256": "b0c620250e9b996f53501d5bac068a7517f66a1002957c7716da8fc6bd59dc74",
+      "size": 28182
+    },
+    {
+      "path": "preview.png",
+      "sha256": "31cd168d3c0bd4e44f360c7d021ee8c67117e426f767c80304c0744e2dcc3625",
+      "size": 31224
+    },
+    {
+      "path": "recipe.json",
+      "sha256": "c22796195a7d941438a1a5ca6d2132689c71a3630c750f9bba69f401967c0198",
+      "size": 6836
+    },
+    {
+      "path": "rights.json",
+      "sha256": "e89149a1427927dd31a35dca618f2a922d6a3824fe253e5b221771db366b2bc7",
+      "size": 4289
+    }
+  ]
+}

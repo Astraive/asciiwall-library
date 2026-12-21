@@ -1,0 +1,18 @@
+{
+  "preset_version": 1,
+  "source": "assets/mountain-study.png",
+  "settings": {
+    "grid.columns": 120,
+    "grid.fit": "cover",
+    "grid.anchor-x": 0.5,
+    "grid.anchor-y": 0.3,
+    "conversion.matcher": "density",
+    "conversion.edge-strength": 0.0,
+    "color.mode": "monochrome",
+    "color.foreground": "#dfe6eeff",
+    "color.background": "#080b10ff",
+    "charset.mode": "custom",
+    "charset.custom": " .,:;-=+*#/|_~ox",
+    "playback.fps": 1
+  }
+}

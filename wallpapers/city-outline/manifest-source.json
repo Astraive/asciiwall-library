@@ -1,0 +1,90 @@
+{
+  "format": "asciiwall",
+  "format_version": "1.0",
+  "id": "org.asciiwall.library.city-outline",
+  "version": "1.0.0",
+  "name": "City Outline",
+  "summary": "An original night skyline of invented towers, a spire, a dome and a harbour reflection, converted once into high-legibility structural ASCII with crop anchors on the central tower. Static; depicts no real city; no pointer, window or microphone observation.",
+  "authors": [
+    {
+      "name": "AsciiWall contributors"
+    }
+  ],
+  "license": "CC0-1.0",
+  "license_files": [
+    "licenses/cc0-1.0.txt"
+  ],
+  "engine": {
+    "min_version": "0.1.0",
+    "features_required": [
+      "image-v1"
+    ]
+  },
+  "source": {
+    "kind": "image",
+    "path": "assets/city-outline.png"
+  },
+  "assets": [
+    {
+      "path": "assets/city-outline.png",
+      "media_type": "image/png",
+      "license": "CC0-1.0",
+      "attribution": "City Outline by AsciiWall contributors (CC0-1.0); generated in-repo, see attribution.md."
+    },
+    {
+      "path": "preview.png",
+      "media_type": "image/png",
+      "license": "CC0-1.0",
+      "attribution": "Rendered by the pinned AsciiWall engine from assets/city-outline.png; see attribution.md."
+    },
+    {
+      "path": "preview-portrait.png",
+      "media_type": "image/png",
+      "license": "CC0-1.0",
+      "attribution": "Rendered by the pinned AsciiWall engine from assets/city-outline.png; see attribution.md."
+    },
+    {
+      "path": "fallback.png",
+      "media_type": "image/png",
+      "license": "CC0-1.0",
+      "attribution": "Static fallback rendered by the pinned AsciiWall engine from assets/city-outline.png; see attribution.md."
+    },
+    {
+      "path": "licenses/cc0-1.0.txt",
+      "media_type": "text/plain",
+      "license": "CC0-1.0"
+    }
+  ],
+  "settings": {
+    "grid.columns": 240,
+    "grid.fit": "cover",
+    "grid.anchor-x": 0.5,
+    "grid.anchor-y": 0.28,
+    "conversion.matcher": "structural",
+    "conversion.edge-strength": 0.5,
+    "color.mode": "monochrome",
+    "color.foreground": "#f2dfb8ff",
+    "color.background": "#0a0a10ff",
+    "charset.mode": "custom",
+    "charset.custom": " .,:;-=+*#/|_~ox",
+    "playback.fps": 1
+  },
+  "capabilities": {
+    "required": [],
+    "optional": []
+  },
+  "tags": [
+    "image",
+    "city",
+    "skyline",
+    "monochrome",
+    "static"
+  ],
+  "preview": {
+    "path": "preview.png"
+  },
+  "fallback": {
+    "kind": "image",
+    "path": "fallback.png"
+  }
+}

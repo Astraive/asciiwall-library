@@ -21,6 +21,20 @@ hand:
    previews in place, and ``rights.json`` preview digests follow the written renders;
 4. it records the SHA-256 and size of every other recipe file and writes the receipt.
 
+Image-source recipes (``source.kind: image``, AST-021..AST-023) take a different engine path,
+because the pinned ``validate_recipe`` accepts scene recipes only and ``scene_preview`` binds
+generator sources only:
+
+* previews are rendered by the library still harness (``scripts/engine-harness/still_preview.rs``
+  built against the pinned checkout by ``scripts/still-harness.py``): the pinned engine's PNG
+  decoder, stage-cached conversion pipeline and static rasterizer, with each preview's preset
+  settings mapped exactly onto the harness (``--update-previews`` rules as above);
+* validation is the reviewed pinned packer itself (``--engine-bin``, verified against the lock's
+  executable digest): the staged recipe is packed twice by ``asciiwall package pack`` (the archives
+  must be byte-identical), validated by ``asciiwall package validate`` and inspected independently
+  (``build-library.py``); each preset is packed and validated the same way with its settings as the
+  manifest defaults. The receipt records the archive digest and the harness digest.
+
 Nothing here downloads anything; ``cargo`` runs ``--locked`` against the pinned checkout.
 """
 from __future__ import annotations
@@ -300,15 +314,172 @@ def refresh(recipe: Path, checkout: Path, update_previews: bool) -> dict[str, ob
     }
 
 
+IMAGE_NOTE = ("Draft recipe evidence only: not a published package. The pinned packer packed and validated this "
+              "recipe and its presets; previews were rendered by the pinned engine crates through the library still "
+              "harness. Regenerate after any engine pin, harness or recipe change.")
+
+
+def _pack_and_validate(build_library, engine, recipe: Path, work: Path) -> dict[str, object]:
+    """Two byte-identical ``package pack`` runs, ``package validate`` and the independent archive
+    inspection of ``recipe`` (a staged scratch copy)."""
+    plan = build_library.build_plan(recipe, {})
+    desc = json.loads((recipe / "manifest-source.json").read_text(encoding="utf-8"))
+    media = build_library.inspect_inputs(recipe, plan, desc, {})
+    source = work / "source"
+    build_library.stage_source(recipe, plan, desc, {}, source)
+    first, second = work / "first.asciiwall", work / "second.asciiwall"
+    packed = engine.pack(source, first)
+    engine.pack(source, second)
+    if first.read_bytes() != second.read_bytes():
+        raise RefreshError(f"{recipe.name}: two pinned-engine packs differ")
+    if packed.get("id") != desc["id"] or packed.get("version") != desc["version"]:
+        raise RefreshError(f"{recipe.name}: the packer reported a different package identity")
+    validation = engine.validate(first)
+    if validation.get("valid") is not True or validation.get("network") is not False:
+        raise RefreshError(f"{recipe.name}: pinned-engine package validate did not pass: {validation}")
+    independent = build_library.inspect_archive(first, plan, desc, recipe)
+    data = first.read_bytes()
+    return {"id": desc["id"], "version": desc["version"], "sha256": _sha256(data), "size": len(data),
+            "entries": validation.get("entries"), "assets": validation.get("assets"),
+            "independent": independent, "media": media}
+
+
+def refresh_image(recipe: Path, checkout: Path, engine_bin: Path | None, update_previews: bool) -> dict[str, object]:
+    conformance = _load("app-conformance.py")
+    try:
+        commit = conformance.check_checkout(checkout)
+    except conformance.ConformanceError as exc:
+        raise RefreshError(str(exc)) from None
+    if engine_bin is None:
+        raise RefreshError("image recipes are validated by the reviewed pinned packer: pass --engine-bin")
+    build_library = _load("build-library.py")
+    harness = _load("still-harness.py")
+    try:
+        engine = build_library.open_engine(engine_bin.resolve(), build_library.LOCK_PATH)
+    except build_library.BuildRefused as exc:
+        raise RefreshError(f"engine refused: {exc}") from None
+    receipt_path = recipe / "engine-receipt.json"
+    old = json.loads(receipt_path.read_text(encoding="utf-8")) if receipt_path.is_file() else {}
+    relative = recipe.resolve().relative_to(ROOT).as_posix()
+    meta = json.loads((recipe / "recipe.json").read_text(encoding="utf-8"))
+    manifest = json.loads((recipe / "manifest-source.json").read_text(encoding="utf-8"))
+    image_rel = manifest["source"]["path"]
+    settings = {preset["id"]: preset["settings"] for preset in meta["presets"]}
+    try:
+        exe = harness.build(checkout, commit)
+        renders, writes = [], {}
+        for record in meta["previews"]:
+            args = harness.flags(settings[record["preset"]], record["fit"])
+            engine_png, stdout = harness.render(exe, recipe / image_rel, record["layout"], args)
+            decoded = scanline_sha256(engine_png)
+            if [decoded[0], decoded[1]] != [record["columns"] * 8, record["rows"] * 16]:
+                raise RefreshError(f"{record['path']}: the harness rendered {decoded[0]}x{decoded[1]} pixels")
+            target = recipe / str(record["path"])
+            committed = target.read_bytes() if target.is_file() else b""
+            if not (committed and scanline_sha256(committed)[2] == decoded[2]):
+                if not update_previews:
+                    raise RefreshError(f"{record['path']}: the pinned engine renders different pixels; "
+                                       "rerun with --update-previews to commit the new render")
+                writes[str(record["path"])] = redeflate(engine_png)
+            renders.append((record, engine_png, decoded, harness.frame_hash(stdout),
+                            harness.command_text(f"{relative}/{image_rel}", record["layout"], args)))
+    except harness.HarnessError as exc:
+        raise RefreshError(str(exc)) from None
+    rights = rights_with_preview_digests(recipe, writes)
+    presets: dict[str, list[str]] = {}
+    with tempfile.TemporaryDirectory(prefix="asciiwall-refresh-") as tmp:
+        staged = Path(tmp) / recipe.name
+        shutil.copytree(recipe, staged, ignore=shutil.ignore_patterns("engine-receipt.json"))
+        for name, data in writes.items():
+            (staged / name).write_bytes(data)
+        if rights is not None:
+            (staged / "rights.json").write_bytes(rights)
+        try:
+            package = _pack_and_validate(build_library, engine, staged, Path(tmp) / "default")
+            for preset in meta["presets"]:
+                if preset["preset"] == "manifest-source.json":
+                    continue
+                variant = Path(tmp) / f"preset-{preset['id']}" / recipe.name
+                shutil.copytree(staged, variant)
+                document = json.loads((staged / preset["preset"]).read_text(encoding="utf-8"))
+                variant_manifest = dict(manifest, settings=document["settings"])
+                (variant / "manifest-source.json").write_text(json.dumps(variant_manifest, indent=2) + "\n",
+                                                              encoding="utf-8", newline="\n")
+                result = _pack_and_validate(build_library, engine, variant, variant.parent)
+                presets[preset["preset"]] = [
+                    f"PASS {result['id']} {result['version']}",
+                    f"settings {preset['preset']} packed twice byte-identically and validated",
+                    f"package_sha256 {result['sha256']}",
+                ]
+        except build_library.BuildRefused as exc:
+            raise RefreshError(f"pinned-engine validation refused the recipe: {exc}") from None
+    for name, data in writes.items():
+        (recipe / name).write_bytes(data)
+    if rights is not None:
+        (recipe / "rights.json").write_bytes(rights)
+    previews = []
+    for record, engine_png, (width, height, scanlines), frame, command in renders:
+        previews.append({
+            "path": record["path"], "preset": record["preset"], "layout": record["layout"], "fit": record["fit"],
+            "columns": record["columns"], "rows": record["rows"], "width": width, "height": height,
+            "frame_fnv64": frame, "engine_png_sha256": _sha256(engine_png), "engine_png_size": len(engine_png),
+            "scanline_sha256": scanlines,
+            "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
+            "command": command,
+        })
+    files = []
+    for path in sorted(p.relative_to(recipe).as_posix() for p in recipe.rglob("*") if p.is_file()):
+        if path == "engine-receipt.json":
+            continue
+        data = (recipe / path).read_bytes()
+        files.append({"path": path, "sha256": _sha256(data), "size": len(data)})
+    return {
+        "receipt_version": 1,
+        "kind": "draft-recipe-engine-validation",
+        "note": old.get("note") or IMAGE_NOTE,
+        "engine": {
+            "repository": "Astraive/asciiwall",
+            "commit": commit,
+            "source_kind": "image",
+            "feature": "image-v1",
+            "generator": "pinned ascii-media decode_image, ascii-convert ConversionPipeline and ascii-render "
+                         "rasterize_static with the source-generated v2 cell font",
+            "harness": "scripts/engine-harness/still_preview.rs",
+            "harness_sha256": harness.harness_sha256(),
+            "packer": {"binary": engine.identity["binary"], "sha256": engine.identity["sha256"],
+                       "identity": engine.identity_kind},
+            "validator": f"asciiwall --json --no-color package pack {relative} (twice, byte-identical) "
+                         "and package validate, with the independent archive inspection of build-library.py",
+        },
+        "validation": {
+            "result": "pass",
+            "report": [f"PASS {package['id']} {package['version']}",
+                       f"package_sha256 {package['sha256']}", f"package_size {package['size']}",
+                       "deterministic two byte-identical packs"],
+            "features_declared": list(manifest["engine"]["features_required"]),
+            "package": {key: package[key] for key in ("sha256", "size", "entries", "assets")},
+            "presets": presets,
+        },
+        "previews": previews,
+        "files": files,
+    }
+
+
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("recipe", type=Path)
     parser.add_argument("--engine-checkout", type=Path, required=True)
+    parser.add_argument("--engine-bin", type=Path,
+                        help="the reviewed pinned asciiwall executable (required for image recipes)")
     parser.add_argument("--update-previews", action="store_true",
                         help="commit new engine renders when the pinned engine's pixels changed")
     args = parser.parse_args(argv)
     try:
-        receipt = refresh(args.recipe.resolve(), args.engine_checkout.resolve(), args.update_previews)
+        recipe = args.recipe.resolve()
+        if _load("check-recipe.py").source_kind(recipe) == "image":
+            receipt = refresh_image(recipe, args.engine_checkout.resolve(), args.engine_bin, args.update_previews)
+        else:
+            receipt = refresh(recipe, args.engine_checkout.resolve(), args.update_previews)
     except (RefreshError, subprocess.TimeoutExpired, OSError, ValueError) as exc:
         print(f"FAIL: {exc}", file=sys.stderr)
         return 1

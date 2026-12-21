@@ -75,6 +75,26 @@ Generated from `wallpapers/*/manifest-source.json` and their scenes; `check-comp
 | `blue-hour` | 1.0.0 | `candidate-0.1.0-ec3a265a` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
 | `blue-hour` | 1.0.0 | `candidate-0.1.0-ec3a265a` | `limited-preview` | scene valid | yes | live | no | - | - |
 | `blue-hour` | 1.0.0 | `candidate-0.1.0-ec3a265a` | `desktop-live` | scene valid | yes | live | no | - | - |
+| `botanical-study` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `conformance-full` | n/a | yes | live | no | - | - |
+| `botanical-study` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-default` | n/a | yes | live | no | - | - |
+| `botanical-study` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-observers-denied` | n/a | yes | live | no | - | - |
+| `botanical-study` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `limited-preview` | n/a | yes | live | no | - | - |
+| `botanical-study` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `desktop-live` | n/a | yes | blocked | yes | `feature-unknown`, `codec-disabled` | - |
+| `botanical-study` | 1.0.0 | `candidate-0.1.0-ec3a265a` | `conformance-full` | n/a | yes | live | no | - | - |
+| `botanical-study` | 1.0.0 | `candidate-0.1.0-ec3a265a` | `windows-default` | n/a | yes | live | no | - | - |
+| `botanical-study` | 1.0.0 | `candidate-0.1.0-ec3a265a` | `windows-observers-denied` | n/a | yes | live | no | - | - |
+| `botanical-study` | 1.0.0 | `candidate-0.1.0-ec3a265a` | `limited-preview` | n/a | yes | live | no | - | - |
+| `botanical-study` | 1.0.0 | `candidate-0.1.0-ec3a265a` | `desktop-live` | n/a | yes | blocked | yes | `feature-unknown`, `codec-disabled` | - |
+| `city-outline` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `conformance-full` | n/a | yes | live | no | - | - |
+| `city-outline` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-default` | n/a | yes | live | no | - | - |
+| `city-outline` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-observers-denied` | n/a | yes | live | no | - | - |
+| `city-outline` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `limited-preview` | n/a | yes | live | no | - | - |
+| `city-outline` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `desktop-live` | n/a | yes | blocked | yes | `feature-unknown`, `codec-disabled` | - |
+| `city-outline` | 1.0.0 | `candidate-0.1.0-ec3a265a` | `conformance-full` | n/a | yes | live | no | - | - |
+| `city-outline` | 1.0.0 | `candidate-0.1.0-ec3a265a` | `windows-default` | n/a | yes | live | no | - | - |
+| `city-outline` | 1.0.0 | `candidate-0.1.0-ec3a265a` | `windows-observers-denied` | n/a | yes | live | no | - | - |
+| `city-outline` | 1.0.0 | `candidate-0.1.0-ec3a265a` | `limited-preview` | n/a | yes | live | no | - | - |
+| `city-outline` | 1.0.0 | `candidate-0.1.0-ec3a265a` | `desktop-live` | n/a | yes | blocked | yes | `feature-unknown`, `codec-disabled` | - |
 | `constellation-drift` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `conformance-full` | scene valid | yes | live | no | - | - |
 | `constellation-drift` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-default` | scene valid | yes | live | no | - | - |
 | `constellation-drift` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
@@ -165,6 +185,16 @@ Generated from `wallpapers/*/manifest-source.json` and their scenes; `check-comp
 | `monochrome-orbit` | 1.0.0 | `candidate-0.1.0-ec3a265a` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
 | `monochrome-orbit` | 1.0.0 | `candidate-0.1.0-ec3a265a` | `limited-preview` | scene valid | yes | live | no | - | - |
 | `monochrome-orbit` | 1.0.0 | `candidate-0.1.0-ec3a265a` | `desktop-live` | scene valid | yes | live | no | - | - |
+| `mountain-study` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `conformance-full` | n/a | yes | live | no | - | - |
+| `mountain-study` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-default` | n/a | yes | live | no | - | - |
+| `mountain-study` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-observers-denied` | n/a | yes | live | no | - | - |
+| `mountain-study` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `limited-preview` | n/a | yes | live | no | - | - |
+| `mountain-study` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `desktop-live` | n/a | yes | blocked | yes | `feature-unknown`, `codec-disabled` | - |
+| `mountain-study` | 1.0.0 | `candidate-0.1.0-ec3a265a` | `conformance-full` | n/a | yes | live | no | - | - |
+| `mountain-study` | 1.0.0 | `candidate-0.1.0-ec3a265a` | `windows-default` | n/a | yes | live | no | - | - |
+| `mountain-study` | 1.0.0 | `candidate-0.1.0-ec3a265a` | `windows-observers-denied` | n/a | yes | live | no | - | - |
+| `mountain-study` | 1.0.0 | `candidate-0.1.0-ec3a265a` | `limited-preview` | n/a | yes | live | no | - | - |
+| `mountain-study` | 1.0.0 | `candidate-0.1.0-ec3a265a` | `desktop-live` | n/a | yes | blocked | yes | `feature-unknown`, `codec-disabled` | - |
 | `ocean-lines` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `conformance-full` | scene valid | yes | live | no | - | - |
 | `ocean-lines` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-default` | scene valid | yes | live | no | - | - |
 | `ocean-lines` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
