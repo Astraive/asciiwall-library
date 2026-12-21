@@ -186,8 +186,14 @@ def assemble(out: Path, members: list[dict], files: dict[str, Path], *, bundle_i
 
 
 def build_bundle(release: Path, catalog_path: Path, out: Path, *, bundle_id: str, created_at: str | None = None,
-                 limits: dict | None = None, only: set[str] | None = None) -> tuple[list[str], list[str]]:
-    """Derives a bundle from release receipts and the catalog. Returns ``(files, skipped_members)``."""
+                 limits: dict | None = None, only: set[str] | None = None,
+                 withheld: list[dict] | None = None) -> tuple[list[str], list[str]]:
+    """Derives a bundle from release receipts and the catalog. Returns ``(files, skipped_members)``.
+
+    ``withheld`` (advisories and active rights disputes) removes exact hashes even if the catalog
+    still lists them, so a bundle never carries bytes a newer moderation decision withholds.
+    """
+    blocked = {(w["package"]["id"], w["package"]["version"], w["package"]["sha256"]) for w in withheld or []}
     lock = load_script("verify-engine.py").load_lock()
     raw_catalog = read_bounded(catalog_path, validate_catalog.MAX_CATALOG_BYTES, catalog_path.name)
     checked = validate_catalog.validate_bytes(raw_catalog, policy="structural")
@@ -209,7 +215,8 @@ def build_bundle(release: Path, catalog_path: Path, out: Path, *, bundle_id: str
             if only is not None and f"{package['id']}@{package['version']}" not in only:
                 continue
             entry = listed.get((package["id"], package["version"]))
-            if entry is None or entry["package"]["sha256"] != receipt["artifact"]["sha256"]:
+            if entry is None or entry["package"]["sha256"] != receipt["artifact"]["sha256"] or \
+                    (package["id"], package["version"], receipt["artifact"]["sha256"]) in blocked:
                 skipped.append(f"{package['id']}@{package['version']}")  # moderated out, superseded or unlisted: never bundled
                 continue
             built = build_catalog.entry_from(receipt, release, "library-bundle", where)
@@ -256,7 +263,9 @@ def load_index(bundle: Path) -> tuple[dict, bytes]:
     validate_catalog.evaluate_schema(validate_catalog.load_schema(SCHEMA_PATH), document, "$", result)
     if not result.ok:
         first = result.diagnostics[0]
-        raise BundleError("E-SCHEMA", INDEX_NAME, f"{first.code} at {first.path}: {first.message}")
+        # A path that fails the schema pattern is a containment failure (traversal, absolute, URL, ...).
+        code = "E-PATH" if re.fullmatch(r"\$\.members\[\d+\]\.(?:package|attribution)\.path", first.path) else "E-SCHEMA"
+        raise BundleError(code, INDEX_NAME, f"{first.code} at {first.path}: {first.message}")
     return document, raw
 
 
@@ -276,8 +285,6 @@ def check_semantics(document: dict) -> None:
     digests: dict[str, tuple[str, str]] = {}
     for index, member in enumerate(members):
         where = f"members[{index}]"
-        for field in ("id", "version"):
-            pass
         require(validate_catalog.PACKAGE_ID.fullmatch(member["id"]) is not None, "E-INDEX", f"{where}.id", "not a package identifier")
         require(validate_catalog.semver_key(member["version"]) is not None, "E-INDEX", f"{where}.version", "not SemVer")
         package, attribution = member["package"], member["attribution"]
@@ -372,7 +379,13 @@ def verify_bundle(bundle: Path, *, catalog: bytes | None = None, envelope: bytes
                 "E-DIGEST", attribution["path"], "SHA-256 does not match the index")
         checked_bytes += package["size"] + attribution["size"]
         require(checked_bytes <= limits["max_total_bytes"], "E-BUDGET", where, "aggregate verified bytes exceed the declared limit")
-        text = (bundle / attribution["path"]).read_bytes().decode("utf-8", "replace")
+        notice = read_bounded(bundle / attribution["path"], min(attribution["size"], MAX_ATTRIBUTION_BYTES), attribution["path"])
+        require(hashlib.sha256(notice).hexdigest() == attribution["sha256"], "E-DIGEST", attribution["path"],
+                "attribution changed while it was being verified")
+        try:
+            text = notice.decode("utf-8")
+        except UnicodeError as exc:
+            raise BundleError("E-ATTRIBUTION", attribution["path"], "attribution is not UTF-8 text") from exc
         require(attribution_complete(text, member), "E-ATTRIBUTION", attribution["path"],
                 "attribution must name the license and every author of the member")
         manifest = package_manifest(bundle / package["path"], package["path"])
@@ -400,7 +413,8 @@ def verify_bundle(bundle: Path, *, catalog: bytes | None = None, envelope: bytes
         require(item is None, "E-WITHHELD", f"members[{index}]",
                 f"{member['id']} {member['version']} is withheld by {item['id'] if item else ''}; it stays out of new installs")
         plan_members.append({"id": member["id"], "version": member["version"], "sha256": member["package"]["sha256"],
-                             "path": member["package"]["path"], "state": "already-installed" if current else "new"})
+                             "size": member["package"]["size"], "path": member["package"]["path"],
+                             "state": "already-installed" if current else "new"})
     return {"bundle_version": document["bundle_version"], "bundle_id": document["bundle_id"], "index_sha256": hashlib.sha256(raw).hexdigest(),
             "catalog_sequence": source["sequence"], "freshness": freshness,
             "catalog_binding": "verified" if catalog is not None else "not-checked",
@@ -413,29 +427,51 @@ def verify_bundle(bundle: Path, *, catalog: bytes | None = None, envelope: bytes
 Importer = Callable[[Path, Path], dict]
 
 
-def import_bundle(bundle: Path, plan: dict, importer: Importer, data_root: Path) -> list[dict]:
-    """Stage every new member in a scratch data root, then commit to the real one.
+def import_bundle(bundle: Path, plan: dict, importer: Importer, data_root: Path, *,
+                  cancelled: Callable[[], bool] = lambda: False) -> list[dict]:
+    """Hand every new member to the normal import validator, all or nothing before the commit phase.
 
-    ``importer(package, data_root)`` is the normal import validator. A failure or cancel before the
-    commit phase leaves ``data_root`` untouched. Installs are individually atomic and idempotent in
-    the engine, so a failure inside the commit phase is reported with the exact installed list.
+    1. Copy each new member into a private staging directory and hash the copy against the plan, so
+       bytes that change on removable media after ``verify`` are never imported.
+    2. Run ``importer(copy, scratch_data_root)`` for every copy: the full engine validation and
+       install against a throwaway data root.
+    3. Only when every member passed, import the same copies into ``data_root``.
+
+    A failure or cancel in phases 1-2 leaves ``data_root`` untouched. Engine installs are individually
+    atomic and idempotent, so a failure inside phase 3 is reported with the exact installed list and
+    rerunning the same bundle finishes it. Nothing is ever applied, replaced or deleted.
     """
     todo = [m for m in plan["members"] if m["state"] == "new"]
+    sizes = {m["path"]: m["size"] for m in plan["members"]}
     stage = Path(tempfile.mkdtemp(prefix="bundle-stage-"))
     try:
+        copies: dict[str, Path] = {}
         for member in todo:
+            require(not cancelled(), "E-CANCELLED", member["path"], "cancelled before the commit phase; nothing was installed")
+            copy = stage / "members" / member["path"]
+            copy.parent.mkdir(parents=True, exist_ok=True)
+            source = bundle / member["path"]
+            require(not is_link(source) and source.is_file(), "E-MISSING-MEMBER", member["path"], "disappeared after verification")
+            shutil.copyfile(source, copy)
+            require(digest_file(copy, sizes[member["path"]], member["path"]) == member["sha256"], "E-DIGEST", member["path"],
+                    "bytes changed after verification; nothing was installed")
+            copies[member["path"]] = copy
+        scratch = stage / "data-root"
+        scratch.mkdir()
+        for member in todo:
+            require(not cancelled(), "E-CANCELLED", member["path"], "cancelled before the commit phase; nothing was installed")
             try:
-                result = importer(bundle / member["path"], stage)
+                result = importer(copies[member["path"]], scratch)
             except BundleError:
                 raise
             except Exception as exc:  # the importer's own refusal reaches the caller with the member named
-                raise BundleError("E-IMPORT", member["path"], f"the import validator refused the package: {exc}") from exc
+                raise BundleError("E-IMPORT", member["path"], f"the import validator refused the package; nothing was installed: {exc}") from exc
             require(isinstance(result, dict) and result.get("status", "ok") == "ok", "E-IMPORT", member["path"],
-                    "the import validator refused the package")
+                    "the import validator refused the package; nothing was installed")
         done: list[dict] = []
         for member in todo:
             try:
-                done.append({"package": member["path"], "result": importer(bundle / member["path"], data_root)})
+                done.append({"package": member["path"], "result": importer(copies[member["path"]], data_root)})
             except BaseException as exc:
                 installed = [d["package"] for d in done]
                 raise BundleError("E-COMMIT-PARTIAL", member["path"],
@@ -446,8 +482,31 @@ def import_bundle(bundle: Path, plan: dict, importer: Importer, data_root: Path)
         shutil.rmtree(stage, ignore_errors=True)
 
 
-def engine_importer(engine_bin: Path) -> Importer:
-    return load_script("build-offline-kit.py").engine_importer(engine_bin)
+def offline_engine(engine_bin: Path):
+    kit = load_script("build-offline-kit.py")
+    try:
+        return kit.OfflineEngine(engine_bin)
+    except kit.KitError as exc:
+        raise BundleError(exc.code, engine_bin.name, str(exc).split(": ", 1)[-1]) from exc
+
+
+def engine_importer(engine) -> Importer:
+    kit = load_script("build-offline-kit.py")
+
+    def run(package: Path, data_root: Path) -> dict:
+        try:
+            return engine.import_package(package, data_root)
+        except kit.KitError as exc:
+            raise BundleError(exc.code, package.name, str(exc).split(": ", 1)[-1]) from exc
+    return run
+
+
+def engine_installed(engine, data_root: Path) -> list[dict]:
+    kit = load_script("build-offline-kit.py")
+    try:
+        return engine.installed(data_root)
+    except kit.KitError as exc:
+        raise BundleError(exc.code, "library list", str(exc).split(": ", 1)[-1]) from exc
 
 
 # --------------------------------------------------------------------------------------------
@@ -487,7 +546,7 @@ def add_verify_options(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--moderation", action="store_true", help="refuse members under an advisory or active rights dispute")
 
 
-def run_verify(args: argparse.Namespace) -> dict:
+def run_verify(args: argparse.Namespace, installed: list[dict] | None = None) -> dict:
     catalog = read_bounded(args.catalog, validate_catalog.MAX_CATALOG_BYTES, args.catalog.name) if args.catalog else None
     envelope = trusted = None
     if args.signature:
@@ -495,7 +554,7 @@ def run_verify(args: argparse.Namespace) -> dict:
         envelope = read_bounded(args.signature, 64 * 1024, args.signature.name)
         trusted = load_script("catalog-signature.py").load_trusted_keys(args.trusted_keys)
     return verify_bundle(args.bundle, catalog=catalog, envelope=envelope, trusted_keys=trusted,
-                         installed=load_installed(args.installed) if args.installed else None,
+                         installed=[*(load_installed(args.installed) if args.installed else []), *(installed or [])],
                          withheld=moderation_exclusions() if args.moderation else None, now=args.now)
 
 
@@ -512,6 +571,8 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--max-members", type=int, default=MAX_MEMBERS)
     build.add_argument("--max-member-bytes", type=int, default=MAX_MEMBER_BYTES)
     build.add_argument("--max-total-bytes", type=int, default=MAX_TOTAL_BYTES)
+    build.add_argument("--no-moderation", action="store_true",
+                       help="do not drop hashes withheld by advisories/ and active rights disputes (default: drop them)")
     verify = commands.add_parser("verify")
     verify.add_argument("bundle", type=Path)
     add_verify_options(verify)
@@ -526,15 +587,21 @@ def main(argv: list[str] | None = None) -> int:
             limits = {"max_members": args.max_members, "max_member_bytes": args.max_member_bytes,
                       "max_total_bytes": args.max_total_bytes}
             files, skipped = build_bundle(args.release, args.catalog, args.out, bundle_id=args.bundle_id, created_at=args.created_at,
-                                          limits=limits, only=set(args.only) if args.only else None)
+                                          limits=limits, only=set(args.only) if args.only else None,
+                                          withheld=None if args.no_moderation else moderation_exclusions())
             print(f"PASS: offline bundle with {len(files)} file(s) and {INDEX_NAME}; skipped {len(skipped)} receipt(s) not in the catalog")
         elif args.command == "verify":
             plan = run_verify(args)
             print(json.dumps(plan, indent=2))
             print(f"PASS: {len(plan['members'])} member(s) verified; nothing was installed", file=sys.stderr)
         else:
-            plan = run_verify(args)
-            done = import_bundle(args.bundle, plan, engine_importer(args.engine_bin), args.data_root)
+            engine = offline_engine(args.engine_bin)
+            present = engine_installed(engine, args.data_root) if args.data_root.exists() else []
+            plan = run_verify(args, present)
+            done = import_bundle(args.bundle, plan, engine_importer(engine), args.data_root)
+            for item in plan["members"]:
+                if item["state"] == "already-installed":
+                    print(f"PASS: {item['path']} is already installed with the same bytes")
             for item in done:
                 print(f"PASS: imported {item['package']}")
         return 0
