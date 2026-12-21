@@ -55,6 +55,17 @@ class RecordTests(unittest.TestCase):
         self.assertEqual(errors, [])
         self.assertIn("rights dispute record(s)", notes[0])
 
+    def test_public_report_route_is_a_real_form_matching_the_schema(self) -> None:
+        self.assertEqual(disputes.report_form_errors(), [])
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertIn("is missing", disputes.report_form_errors(Path(tmp) / "rights-dispute.yml")[0])
+            form = Path(tmp) / "rights-dispute.yml"
+            text = disputes.REPORT_FORM.read_text(encoding="utf-8")
+            form.write_text(text.replace("        - other-rights\n", "        - other-rights\n        - trademark\n"), encoding="utf-8")
+            self.assertTrue(any("must equal the schema enum" in e for e in disputes.report_form_errors(form)))
+            form.write_text(text.replace("Do not post private proof", "Post your proof"), encoding="utf-8")
+            self.assertTrue(any("Do not post private proof" in e for e in disputes.report_form_errors(form)))
+
     def test_tabletop_records_are_valid_and_cover_every_outcome(self) -> None:
         records, errors = disputes.load_records(RECORDS, ROLES)
         self.assertEqual(errors, [])

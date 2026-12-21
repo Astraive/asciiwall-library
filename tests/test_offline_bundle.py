@@ -189,6 +189,26 @@ class BundleFormatTests(BundleCase):
         self.assertNotIn('"url"', index_schema)
 
 
+class RepositoryCheckTests(unittest.TestCase):
+    def test_schema_and_corpus_pass_the_repository_check(self) -> None:
+        errors, notes = bundle.check()
+        self.assertEqual(errors, [])
+        self.assertIn("conformance case(s)", notes[0])
+
+    def test_a_schema_that_admits_a_url_is_refused(self) -> None:
+        schema = json.loads(bundle.SCHEMA_PATH.read_text(encoding="utf-8"))
+        schema["properties"]["members"]["items"]["properties"]["package"]["properties"]["url"] = {
+            "type": "string", "pattern": "^(?:https|file)://"}
+        schema["properties"]["members"]["items"]["properties"]["package"]["properties"]["path"]["pattern"] = "^.+$"
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "offline-bundle.schema.json"
+            path.write_text(json.dumps(schema), encoding="utf-8")
+            with mock.patch.object(bundle, "SCHEMA_PATH", path):
+                errors, _ = bundle.check()
+        self.assertTrue(any("never names a URL" in e for e in errors), errors)
+        self.assertTrue(any("package.path pattern" in e for e in errors), errors)
+
+
 class MalformedBundleCorpusTests(BundleCase):
     def test_corpus_covers_every_required_failure(self) -> None:
         names = [case["name"] for case in CASES]

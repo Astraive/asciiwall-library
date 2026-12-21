@@ -43,6 +43,7 @@ RECORDS = ROOT / "docs" / "moderation-records"
 SCHEMA = ROOT / "schemas" / "rights-dispute.schema.json"
 FIXTURES = ROOT / "tests" / "catalog-fixtures" / "rights-disputes"
 TABLETOP = ROOT / "reviews" / "moderation" / "rights-tabletop-2026-12-15.json"
+REPORT_FORM = ROOT / ".github" / "ISSUE_TEMPLATE" / "rights-dispute.yml"
 MAX_RECORD_BYTES = 256 * 1024
 MAX_RECORDS = 1024
 ACTIVE = {"under-investigation", "upheld"}
@@ -417,19 +418,48 @@ def exclusions(records: list[dict]) -> list[dict]:
     return result
 
 
+def report_form_errors(path: Path = REPORT_FORM) -> list[str]:
+    """The public ``rights`` route is a real issue form that asks for exact hashes, offers exactly the
+    schema's bases and makes the reporter confirm that no private proof is posted."""
+    where = path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else path.name
+    if not path.is_file():
+        return [f"{where}: the rights dispute issue form (the documented 'rights' route) is missing"]
+    text = path.read_text(encoding="utf-8")
+    errors = []
+    for needle in ("id: package-id", "id: package-version", "id: package-sha256", "id: basis", "Do not post private proof",
+                   "I have not posted private proof", "never changed or removed", "next refresh"):
+        if needle not in text:
+            errors.append(f"{where}: must contain {needle!r}")
+    block = re.search(r"id: basis\n(?:.*\n)*?\s+options:\n((?:\s+- .+\n)+)", text)
+    options = re.findall(r"- (\S+)", block[1]) if block else []
+    schema = strict_load(SCHEMA)
+    expected = schema["properties"]["basis"]["enum"] if isinstance(schema, dict) else []
+    if options != expected:
+        errors.append(f"{where}: basis options {options} must equal the schema enum {expected}")
+    return errors
+
+
 def check(directory: Path = RECORDS, base: str | None = None) -> tuple[list[str], list[str]]:
     try:
         maintainers = maintainer_roles()
     except (OSError, DisputeError, KeyError) as exc:
         return [f"reviews/maintainers.json: {exc}"], []
     records, errors = load_records(directory, maintainers)
+    errors += report_form_errors()
+    fixtures: list[dict] = []
+    if directory == RECORDS:
+        # The tabletop cases are schema- and rule-checked like live records, so the documented
+        # examples can never drift from what the checker accepts.
+        fixtures, fixture_errors = load_records(FIXTURES / "records", maintainers)
+        errors += [f"tabletop fixture: {error}" for error in fixture_errors]
     if base is not None:
         try:
             errors += history_errors(base_records(base, directory), directory)
         except DisputeError as exc:
             errors.append(str(exc))
     active = sum(1 for r in records if r["status"] in ACTIVE)
-    return errors, [f"{len(records)} rights dispute record(s) ({active} withholding hashes from future catalogs)"]
+    return errors, [f"{len(records)} rights dispute record(s) ({active} withholding hashes from future catalogs), "
+                    f"{len(fixtures)} tabletop fixture record(s) and the rights issue form"]
 
 
 # --------------------------------------------------------------------------------------------

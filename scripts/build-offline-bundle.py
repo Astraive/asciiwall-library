@@ -510,6 +510,54 @@ def engine_installed(engine, data_root: Path) -> list[dict]:
 
 
 # --------------------------------------------------------------------------------------------
+# Repository check.
+
+CODES = {"E-INDEX", "E-SCHEMA", "E-PATH", "E-BUDGET", "E-DUPLICATE-PATH", "E-DUPLICATE-MEMBER", "E-DUPLICATE-BYTES",
+         "E-VERSION-CONFLICT", "E-ORDER", "E-MISSING-MEMBER", "E-INVENTORY", "E-LINK", "E-SIZE", "E-DIGEST", "E-ATTRIBUTION",
+         "E-MANIFEST", "E-CATALOG", "E-CATALOG-MISMATCH", "E-NOT-IN-CATALOG", "E-EXPIRED", "E-WITHHELD"}
+CORPUS = ROOT / "tests" / "catalog-fixtures" / "offline-bundle" / "cases.json"
+REQUIRED_CASES = ("traversal", "size mismatch", "duplicate", "oversized index", "same-version conflict", "over-budget aggregate",
+                  "missing member", "mismatched digest")
+
+
+def check() -> tuple[list[str], list[str]]:
+    """Static checks run by ``check-repository.py``: the index schema is closed and loadable by the
+    shared evaluator and never admits a location scheme, and the malformed-bundle corpus is well formed."""
+    errors: list[str] = []
+    try:
+        schema = validate_catalog.load_schema(SCHEMA_PATH)
+    except (OSError, ValueError) as exc:
+        return [f"{SCHEMA_PATH.name}: {exc}"], []
+    member = schema["properties"]["members"]["items"]
+    if schema.get("additionalProperties") is not False or member.get("additionalProperties") is not False:
+        errors.append(f"{SCHEMA_PATH.name}: the index and its members must be closed")
+    if schema["properties"]["bundle_version"].get("const") != BUNDLE_VERSION:
+        errors.append(f"{SCHEMA_PATH.name}: bundle_version must be the constant {BUNDLE_VERSION!r}")
+    for kind, pattern in (("package", PACKAGE_PATH), ("attribution", ATTRIBUTION_PATH)):
+        if member["properties"][kind]["properties"]["path"].get("pattern") != pattern.pattern:
+            errors.append(f"{SCHEMA_PATH.name}: {kind}.path pattern must equal the verifier's {pattern.pattern!r}")
+    if re.search(r'"(?:url|href|uri)"|file:|https?:', json.dumps(schema["properties"])):
+        errors.append(f"{SCHEMA_PATH.name}: a bundle index never names a URL or file scheme")
+    try:
+        corpus = validate_catalog.strict_loads(CORPUS.read_text(encoding="utf-8"))
+        cases = corpus["cases"]
+        names = [case["name"] for case in cases]
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        return errors + [f"{CORPUS.name}: {exc}"], []
+    if len(names) != len(set(names)):
+        errors.append(f"{CORPUS.name}: case names must be unique")
+    for case in cases:
+        if case.get("code") is not None and case["code"] not in CODES:
+            errors.append(f"{CORPUS.name}: {case['name']}: unknown failure code {case.get('code')!r}")
+    missing = [need for need in REQUIRED_CASES if not any(need in name for name in names)]
+    if missing:
+        errors.append(f"{CORPUS.name}: the corpus must cover {missing}")
+    if not any(case.get("code") is None for case in cases):
+        errors.append(f"{CORPUS.name}: the corpus needs a valid baseline case")
+    return errors, [f"offline bundle index {BUNDLE_VERSION} schema and {len(cases)} conformance case(s)"]
+
+
+# --------------------------------------------------------------------------------------------
 # CLI.
 
 def moderation_exclusions() -> list[dict]:

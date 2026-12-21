@@ -10,7 +10,7 @@ Normative upstream references: [Takedowns and provenance disputes](https://githu
 
 | Track | Use it for | Route | Record |
 | --- | --- | --- | --- |
-| Rights dispute | Copyright, font license, subject consent, attribution or other rights claims | `rights` route in [`reviews/maintainers.json`](../reviews/maintainers.json): the rights issue form, or a private report when proof must stay confidential | `docs/moderation-records/rd-YYYY-NNNN.json` (this document) |
+| Rights dispute | Copyright, font license, subject consent, attribution or other rights claims | `rights` route in [`reviews/maintainers.json`](../reviews/maintainers.json): the [rights dispute issue form](../.github/ISSUE_TEMPLATE/rights-dispute.yml), or a private report when proof must stay confidential | `docs/moderation-records/rd-YYYY-NNNN.json` (this document) |
 | Security advisory | Dangerous bytes, exploit triggers, compromised archives, supply-chain defects | Private vulnerability reporting ([SECURITY.md](../SECURITY.md)) | `advisories/adv-YYYY-NNNN.json` ([moderation policy](moderation-policy.md)) |
 | Quality deprecation | Aesthetic, accessibility, motion or engine-compatibility problems | Curation and compatibility issue forms | `advisories/adv-YYYY-NNNN.json`, classification `quality` or `unsupported` |
 

@@ -1,0 +1,67 @@
+name: Rights dispute
+description: Report a copyright, font-license, subject-consent or attribution claim against an exact package version and hash (LLEG-004).
+title: "[Rights] "
+labels: ["area:licensing"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is the public `rights` route of the [takedown process](https://github.com/Astraive/asciiwall-library/blob/main/docs/takedown-process.md). This issue is **public**.
+        - **Do not post private proof here:** no identity documents, contracts, contact details, signatures or unpublished originals. A maintainer will ask for them through a private channel and record only a SHA-256 commitment to them.
+        - If the evidence must stay confidential from the start, use [private reporting](https://github.com/Astraive/asciiwall-library/security/advisories/new) instead and say that it is a rights dispute.
+        - **Dangerous or compromised archives** are security reports ([SECURITY.md](https://github.com/Astraive/asciiwall-library/blob/main/SECURITY.md)), not rights disputes. **Quality or compatibility** concerns use the other forms.
+        - While a case is investigated, the exact disputed hash is withheld from future catalogs. Copies already installed on devices are never changed or removed by the library, and offline clients learn of a notice only when they next refresh their catalog.
+  - type: input
+    id: package-id
+    attributes:
+      label: Package id
+      placeholder: e.g. org.asciiwall.library.event-horizon
+    validations:
+      required: true
+  - type: input
+    id: package-version
+    attributes:
+      label: Package version
+      placeholder: e.g. 2.0.1
+    validations:
+      required: true
+  - type: input
+    id: package-sha256
+    attributes:
+      label: Package SHA-256
+      description: The 64-hex SHA-256 of the exact `.asciiwall` file, as listed in the catalog or bundle index.
+    validations:
+      required: true
+  - type: textarea
+    id: asset-sha256
+    attributes:
+      label: Disputed asset SHA-256 (optional)
+      description: One per line, if the claim concerns specific assets inside the package (font, image, sound, clip).
+  - type: dropdown
+    id: basis
+    attributes:
+      label: Basis of the claim
+      options:
+        - copyright
+        - font-license
+        - subject-consent
+        - attribution
+        - other-rights
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: What is claimed
+      description: Describe the work you believe is used and what you are asking for (credit, correction, withdrawal). Public text only.
+    validations:
+      required: true
+  - type: checkboxes
+    id: acknowledgements
+    attributes:
+      label: Acknowledgements
+      options:
+        - label: I have not posted private proof or personal data in this public issue.
+          required: true
+        - label: I understand that the library gives no legal opinion and that withholding a hash from future catalogs does not delete copies already installed on devices.
+          required: true
