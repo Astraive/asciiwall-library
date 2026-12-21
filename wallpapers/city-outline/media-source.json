@@ -1,0 +1,117 @@
+{
+  "media_source_version": 1,
+  "asset": "assets/city-outline.png",
+  "generator": {
+    "path": "scripts/generate-still-media.py",
+    "name": "city-outline",
+    "version": 1
+  },
+  "seed": 2309,
+  "width": 1200,
+  "height": 1200,
+  "parameters": {
+    "horizon_y": 0.66,
+    "sky": {
+      "top": 8,
+      "glow": 64
+    },
+    "stars": {
+      "max_y": 0.3,
+      "density": 0.0009,
+      "tone": 170
+    },
+    "back": {
+      "min_width": 34,
+      "max_width": 96,
+      "max_gap": 6,
+      "edge_height": 0.12,
+      "centre_height": 0.3,
+      "min_scale": 0.55,
+      "setback_chance": 0.35
+    },
+    "front": {
+      "min_width": 30,
+      "max_width": 84,
+      "max_gap": 10,
+      "edge_height": 0.07,
+      "centre_height": 0.2,
+      "min_scale": 0.45,
+      "setback_chance": 0.45
+    },
+    "landmarks": [
+      {
+        "x": 0.5,
+        "width": 92,
+        "height": 0.36,
+        "tiers": 3,
+        "inset": 16,
+        "tier_rise": 38,
+        "spire": 0.09,
+        "spire_px": 2
+      },
+      {
+        "x": 0.39,
+        "width": 66,
+        "height": 0.32,
+        "tiers": 2,
+        "inset": 12,
+        "tier_rise": 26,
+        "spire": 0.0,
+        "spire_px": 0
+      },
+      {
+        "x": 0.62,
+        "width": 70,
+        "height": 0.29,
+        "tiers": 2,
+        "inset": 14,
+        "tier_rise": 22,
+        "spire": 0.03,
+        "spire_px": 1
+      }
+    ],
+    "dome": {
+      "x": 0.25,
+      "radius": 0.05,
+      "drum": 0.06,
+      "rib_pitch": 12
+    },
+    "windows": {
+      "margin": 6,
+      "pitch_x": 10,
+      "width": 4,
+      "pitch_y": 14,
+      "height": 6,
+      "lit_ratio": 0.2
+    },
+    "tones": {
+      "back_fill": 44,
+      "back_edge": 108,
+      "front_fill": 22,
+      "front_edge": 226,
+      "spire": 236,
+      "window_lit": 196,
+      "window_dark": 10
+    },
+    "water": {
+      "dim": 0.38,
+      "ripple_period": 5,
+      "ripple_shift": 2,
+      "quay_px": 4,
+      "quay_tone": 160
+    }
+  },
+  "encoder": {
+    "format": "png-gray8-filter0",
+    "zlib": "1.3.1",
+    "level": 9
+  },
+  "output": {
+    "pixels_sha256": "b437b9652b83b1fa5ff9a7819045a17f376a40f4607a1bda30a44a045eab733e",
+    "sha256": "12cfe163e98c787a515decc8b90d28363ea60592dd0cb1202baceb253bbd6190",
+    "size": 17790
+  },
+  "license": "CC0-1.0",
+  "author": "AsciiWall contributors",
+  "method": "Procedural: an invented skyline of seeded back and front building rows with setbacks under a central height envelope, three stepped landmark towers (one with a spire), a ribbed dome, seeded static window lights, sparse stars and a rippled harbour reflection. It depicts no real city, building or skyline and uses no photograph, map or third-party image."
+}

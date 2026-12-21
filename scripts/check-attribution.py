@@ -47,7 +47,8 @@ WALLPAPERS = ROOT / "wallpapers"
 LEDGER = "rights.json"
 MAX_LEDGER_BYTES = 256 * 1024
 MAX_RECORDS = 512
-METADATA_FILES = {"manifest-source.json", "assets.lock.json", "engine-receipt.json", "attribution.md", LEDGER, "recipe.json"}
+METADATA_FILES = {"manifest-source.json", "assets.lock.json", "engine-receipt.json", "attribution.md", LEDGER, "recipe.json",
+                  "media-source.json"}
 RECORD_KEYS = {
     "path", "sha256", "role", "origin", "author", "license", "evidence", "modifications", "redistribution",
     "attribution_text", "derived_from", "adaptation", "depicts_person", "source_category", "private_evidence",

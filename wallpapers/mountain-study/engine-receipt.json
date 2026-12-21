@@ -1,0 +1,167 @@
+{
+  "receipt_version": 1,
+  "kind": "draft-recipe-engine-validation",
+  "note": "Draft recipe evidence only: not a published package. The pinned packer packed and validated this recipe and its presets; previews were rendered by the pinned engine crates through the library still harness. Regenerate after any engine pin, harness or recipe change.",
+  "engine": {
+    "repository": "Astraive/asciiwall",
+    "commit": "01c4030c05307b6c32e24431ea5a683930d6a72e",
+    "source_kind": "image",
+    "feature": "image-v1",
+    "generator": "pinned ascii-media decode_image, ascii-convert ConversionPipeline and ascii-render rasterize_static with the source-generated v2 cell font",
+    "harness": "scripts/engine-harness/still_preview.rs",
+    "harness_sha256": "d951fad0e3ae631cde0861815d4adfde474d2fb23e952c6ce68386dfb4a0c61f",
+    "packer": {
+      "binary": "asciiwall.exe",
+      "sha256": "72fcb74804e10512bdd54c0bcfc67ba3b478e1e6403cae0cdf083d6e6b40d3da",
+      "identity": "reviewed-digest"
+    },
+    "validator": "asciiwall --json --no-color package pack wallpapers/mountain-study (twice, byte-identical) and package validate, with the independent archive inspection of build-library.py"
+  },
+  "validation": {
+    "result": "pass",
+    "report": [
+      "PASS org.asciiwall.library.mountain-study 1.0.0",
+      "package_sha256 80764d77517bdf5de170fc4c8c0a048301ebdc7779b5c492fe9d9295269f94e5",
+      "package_size 128389",
+      "deterministic two byte-identical packs"
+    ],
+    "features_declared": [
+      "image-v1"
+    ],
+    "package": {
+      "sha256": "80764d77517bdf5de170fc4c8c0a048301ebdc7779b5c492fe9d9295269f94e5",
+      "size": 128389,
+      "entries": 6,
+      "assets": 5
+    },
+    "presets": {
+      "presets/low-power.json": [
+        "PASS org.asciiwall.library.mountain-study 1.0.0",
+        "settings presets/low-power.json packed twice byte-identically and validated",
+        "package_sha256 000cb5dc73b5642249eab59fe6dd2942c51a6cff71f4cb0836be7326fc2d11b9"
+      ],
+      "presets/reduced-motion.json": [
+        "PASS org.asciiwall.library.mountain-study 1.0.0",
+        "settings presets/reduced-motion.json packed twice byte-identically and validated",
+        "package_sha256 2f499b3e1ea5beec2def2a54d4de256e31d61678b76b604b83fb4e1ed9c86a16"
+      ]
+    }
+  },
+  "previews": [
+    {
+      "path": "preview.png",
+      "preset": "default",
+      "layout": "wide",
+      "fit": "cover",
+      "columns": 200,
+      "rows": 56,
+      "width": 1600,
+      "height": 896,
+      "frame_fnv64": "f98aabb5752d23b6",
+      "engine_png_sha256": "6cbb8ad12c43d51af6e34a11a9c7b2f8cc8cda7107db5c7871db1a20920ee166",
+      "engine_png_size": 5753099,
+      "scanline_sha256": "c5dfc4f4ab226e1a2e7a9fd3fec7076ddc88b23d54a9886a5115b051b7849170",
+      "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
+      "command": "cargo run --release -p ascii-render --example library_still_preview -- --out <dir> --image wallpapers/mountain-study/assets/mountain-study.png --layout wide --fit cover --anchor-x 0.5 --anchor-y 0.3 --matcher structural --edge 0.5 --contrast 1.0 --gamma 1.0 --foreground #dfe6ee --background #080b10 --charset ' .,:;-=+*#/|_~ox'"
+    },
+    {
+      "path": "preview-portrait.png",
+      "preset": "default",
+      "layout": "portrait",
+      "fit": "cover",
+      "columns": 68,
+      "rows": 120,
+      "width": 544,
+      "height": 1920,
+      "frame_fnv64": "35179cf3b7259561",
+      "engine_png_sha256": "235fe1c4b7abb36643e19e8b55f7a8216cd72d9d92b5d66b68f9801f1068adde",
+      "engine_png_size": 4192838,
+      "scanline_sha256": "3032e0dff08e5abdb7f33bd207ffbb3028aff3dd64a26e45bba6243fbc8078a5",
+      "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
+      "command": "cargo run --release -p ascii-render --example library_still_preview -- --out <dir> --image wallpapers/mountain-study/assets/mountain-study.png --layout portrait --fit cover --anchor-x 0.5 --anchor-y 0.3 --matcher structural --edge 0.5 --contrast 1.0 --gamma 1.0 --foreground #dfe6ee --background #080b10 --charset ' .,:;-=+*#/|_~ox'"
+    },
+    {
+      "path": "fallback.png",
+      "preset": "default",
+      "layout": "wide",
+      "fit": "contain",
+      "columns": 200,
+      "rows": 56,
+      "width": 1600,
+      "height": 896,
+      "frame_fnv64": "2c3e8c16a0d9c853",
+      "engine_png_sha256": "d9ac8a2cf0d3ba0f5731b1f2f1fd6a492374c29ab1b76bca206c5d23b9a01ed7",
+      "engine_png_size": 5753099,
+      "scanline_sha256": "1ff097f106b8c8af9dd0abecec006eded44b0e0563f97aede37b39e8f270ff2a",
+      "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
+      "command": "cargo run --release -p ascii-render --example library_still_preview -- --out <dir> --image wallpapers/mountain-study/assets/mountain-study.png --layout wide --fit contain --anchor-x 0.5 --anchor-y 0.3 --matcher structural --edge 0.5 --contrast 1.0 --gamma 1.0 --foreground #dfe6ee --background #080b10 --charset ' .,:;-=+*#/|_~ox'"
+    }
+  ],
+  "files": [
+    {
+      "path": "assets.lock.json",
+      "sha256": "d9bda3d04b1b46fa950b26dc89d427957588f74db4b180aecd7022c5288d1a56",
+      "size": 41
+    },
+    {
+      "path": "assets/mountain-study.png",
+      "sha256": "e831013ca85474e24211a2031460b25dda7fea2aa7c469e57f42ce2b350c1318",
+      "size": 35177
+    },
+    {
+      "path": "attribution.md",
+      "sha256": "b3afaf2d33ef799c1d28bd193066d54ee7cdafd672a6a53a2d5410eea308f813",
+      "size": 5996
+    },
+    {
+      "path": "fallback.png",
+      "sha256": "0adf731d169a3c85193318049074cd9e3721831ddc36038f90bae0d49b1cad6e",
+      "size": 21922
+    },
+    {
+      "path": "licenses/cc0-1.0.txt",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "size": 7048
+    },
+    {
+      "path": "manifest-source.json",
+      "sha256": "8616bfd778adccbf21fe64b27e9414f51b71ad56d48b098884c87738a79e1feb",
+      "size": 2458
+    },
+    {
+      "path": "media-source.json",
+      "sha256": "4e8b800bcc83c7befd3e6bdfa017a30915140d207242263e96390539d1fcf25b",
+      "size": 2773
+    },
+    {
+      "path": "presets/low-power.json",
+      "sha256": "3e8a43b7ac1efd6c05a84a6f78df7d97400cc2f72b3dc525d95dc021130c4721",
+      "size": 464
+    },
+    {
+      "path": "presets/reduced-motion.json",
+      "sha256": "ba6f440eedf5fde875bc11b5a1fb315c7a8959e311bc4a0914375f29f4d0477f",
+      "size": 502
+    },
+    {
+      "path": "preview-portrait.png",
+      "sha256": "09aa9563f9978e8542a3be09f05b7f17f3dc0975e3538fbfbfbf97839c151ed4",
+      "size": 26811
+    },
+    {
+      "path": "preview.png",
+      "sha256": "8cbc4c21d163d569756fc4f438eefeae4a0e0e9afe27eaa4e7f0d0792491da41",
+      "size": 33769
+    },
+    {
+      "path": "recipe.json",
+      "sha256": "39b24ff5eea06a906180ae3f4600315a150cd25c692b62214deb0f8295c8e7c5",
+      "size": 3066
+    },
+    {
+      "path": "rights.json",
+      "sha256": "dcadec35d72fa41115cbad902c8d4ec9a68494d5022d648b42040a690b062726",
+      "size": 4309
+    }
+  ]
+}

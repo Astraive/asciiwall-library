@@ -1,0 +1,118 @@
+{
+  "recipe_version": 1,
+  "featured_candidate": false,
+  "presets": [
+    {
+      "id": "default",
+      "role": "quality",
+      "preset": "manifest-source.json",
+      "settings": {
+        "grid.columns": 240,
+        "grid.fit": "cover",
+        "grid.anchor-x": 0.5,
+        "grid.anchor-y": 0.3,
+        "conversion.matcher": "structural",
+        "conversion.edge-strength": 0.5,
+        "color.mode": "monochrome",
+        "color.foreground": "#dfe6eeff",
+        "color.background": "#080b10ff",
+        "charset.mode": "custom",
+        "charset.custom": " .,:;-=+*#/|_~ox",
+        "playback.fps": 1
+      },
+      "capabilities": {
+        "required": [],
+        "optional": []
+      },
+      "fallback": "fallback.png",
+      "validated_by": "engine-receipt.json"
+    },
+    {
+      "id": "low-power",
+      "role": "low-power",
+      "preset": "presets/low-power.json",
+      "settings": {
+        "grid.columns": 120,
+        "grid.fit": "cover",
+        "grid.anchor-x": 0.5,
+        "grid.anchor-y": 0.3,
+        "conversion.matcher": "density",
+        "conversion.edge-strength": 0.0,
+        "color.mode": "monochrome",
+        "color.foreground": "#dfe6eeff",
+        "color.background": "#080b10ff",
+        "charset.mode": "custom",
+        "charset.custom": " .,:;-=+*#/|_~ox",
+        "playback.fps": 1
+      },
+      "capabilities": {
+        "required": [],
+        "optional": []
+      },
+      "fallback": "fallback.png",
+      "validated_by": "engine-receipt.json"
+    },
+    {
+      "id": "reduced-motion",
+      "role": "reduced-motion",
+      "preset": "presets/reduced-motion.json",
+      "settings": {
+        "grid.columns": 240,
+        "grid.fit": "cover",
+        "grid.anchor-x": 0.5,
+        "grid.anchor-y": 0.3,
+        "conversion.matcher": "structural",
+        "conversion.edge-strength": 0.5,
+        "color.mode": "monochrome",
+        "color.foreground": "#dfe6eeff",
+        "color.background": "#080b10ff",
+        "charset.mode": "custom",
+        "charset.custom": " .,:;-=+*#/|_~ox",
+        "playback.fps": 1,
+        "transition.on-resume": false
+      },
+      "capabilities": {
+        "required": [],
+        "optional": []
+      },
+      "fallback": "fallback.png",
+      "validated_by": "engine-receipt.json"
+    }
+  ],
+  "previews": [
+    {
+      "path": "preview.png",
+      "layout": "wide",
+      "preset": "default",
+      "fit": "cover",
+      "columns": 200,
+      "rows": 56,
+      "network": false,
+      "optional_feeds": false
+    },
+    {
+      "path": "preview-portrait.png",
+      "layout": "portrait",
+      "preset": "default",
+      "fit": "cover",
+      "columns": 68,
+      "rows": 120,
+      "network": false,
+      "optional_feeds": false
+    },
+    {
+      "path": "fallback.png",
+      "layout": "wide",
+      "preset": "default",
+      "fit": "contain",
+      "columns": 200,
+      "rows": 56,
+      "network": false,
+      "optional_feeds": false
+    }
+  ],
+  "resource_observations": {
+    "status": "unmeasured",
+    "reason": "Not yet measured on a reference machine."
+  }
+}

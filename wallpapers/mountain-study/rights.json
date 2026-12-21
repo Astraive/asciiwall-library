@@ -1,0 +1,113 @@
+{
+  "ledger_version": 1,
+  "assets": [
+    {
+      "path": "assets/mountain-study.png",
+      "sha256": "e831013ca85474e24211a2031460b25dda7fea2aa7c469e57f42ce2b350c1318",
+      "role": "source",
+      "origin": "original",
+      "author": "AsciiWall contributors",
+      "license": "CC0-1.0",
+      "evidence": {
+        "author_declaration": true,
+        "license_file": "licenses/cc0-1.0.txt"
+      },
+      "modifications": "None",
+      "redistribution": "Unrestricted (CC0-1.0 public domain dedication)",
+      "attribution_text": "Mountain Study source image by AsciiWall contributors (CC0-1.0)"
+    },
+    {
+      "path": "presets/low-power.json",
+      "sha256": "3e8a43b7ac1efd6c05a84a6f78df7d97400cc2f72b3dc525d95dc021130c4721",
+      "role": "preset",
+      "origin": "original",
+      "author": "AsciiWall contributors",
+      "license": "CC0-1.0",
+      "evidence": {
+        "author_declaration": true,
+        "license_file": "licenses/cc0-1.0.txt"
+      },
+      "modifications": "None",
+      "redistribution": "Unrestricted (CC0-1.0 public domain dedication)",
+      "attribution_text": "Mountain Study low-power preset by AsciiWall contributors (CC0-1.0)"
+    },
+    {
+      "path": "presets/reduced-motion.json",
+      "sha256": "ba6f440eedf5fde875bc11b5a1fb315c7a8959e311bc4a0914375f29f4d0477f",
+      "role": "preset",
+      "origin": "original",
+      "author": "AsciiWall contributors",
+      "license": "CC0-1.0",
+      "evidence": {
+        "author_declaration": true,
+        "license_file": "licenses/cc0-1.0.txt"
+      },
+      "modifications": "None",
+      "redistribution": "Unrestricted (CC0-1.0 public domain dedication)",
+      "attribution_text": "Mountain Study reduced-motion preset by AsciiWall contributors (CC0-1.0)"
+    },
+    {
+      "path": "preview.png",
+      "sha256": "8cbc4c21d163d569756fc4f438eefeae4a0e0e9afe27eaa4e7f0d0792491da41",
+      "role": "preview",
+      "origin": "original",
+      "author": "AsciiWall contributors",
+      "license": "CC0-1.0",
+      "evidence": {
+        "author_declaration": true,
+        "license_file": "licenses/cc0-1.0.txt"
+      },
+      "modifications": "Converted to ASCII by the pinned engine",
+      "redistribution": "Unrestricted (CC0-1.0 public domain dedication)",
+      "attribution_text": "Mountain Study wide preview by AsciiWall contributors (CC0-1.0)",
+      "derived_from": "assets/mountain-study.png"
+    },
+    {
+      "path": "preview-portrait.png",
+      "sha256": "09aa9563f9978e8542a3be09f05b7f17f3dc0975e3538fbfbfbf97839c151ed4",
+      "role": "preview",
+      "origin": "original",
+      "author": "AsciiWall contributors",
+      "license": "CC0-1.0",
+      "evidence": {
+        "author_declaration": true,
+        "license_file": "licenses/cc0-1.0.txt"
+      },
+      "modifications": "Converted to ASCII by the pinned engine",
+      "redistribution": "Unrestricted (CC0-1.0 public domain dedication)",
+      "attribution_text": "Mountain Study portrait preview by AsciiWall contributors (CC0-1.0)",
+      "derived_from": "assets/mountain-study.png"
+    },
+    {
+      "path": "fallback.png",
+      "sha256": "0adf731d169a3c85193318049074cd9e3721831ddc36038f90bae0d49b1cad6e",
+      "role": "fallback",
+      "origin": "original",
+      "author": "AsciiWall contributors",
+      "license": "CC0-1.0",
+      "evidence": {
+        "author_declaration": true,
+        "license_file": "licenses/cc0-1.0.txt"
+      },
+      "modifications": "Converted to ASCII by the pinned engine",
+      "redistribution": "Unrestricted (CC0-1.0 public domain dedication)",
+      "attribution_text": "Mountain Study static fallback by AsciiWall contributors (CC0-1.0)",
+      "derived_from": "assets/mountain-study.png"
+    },
+    {
+      "path": "licenses/cc0-1.0.txt",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "role": "license-text",
+      "origin": "third-party",
+      "author": "Creative Commons",
+      "license": "CC0-1.0",
+      "evidence": {
+        "origin_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt",
+        "rights_holder": "Creative Commons"
+      },
+      "modifications": "None",
+      "redistribution": "Verbatim copies may be shared",
+      "attribution_text": "Creative Commons CC0 1.0 Universal legal code"
+    }
+  ]
+}

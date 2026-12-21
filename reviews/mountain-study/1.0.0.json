@@ -1,0 +1,104 @@
+{
+  "review_version": 1,
+  "package": {
+    "id": "org.asciiwall.library.mountain-study",
+    "version": "1.0.0"
+  },
+  "source": {
+    "engine_receipt_sha256": "51bb4c599ba14bc2a021a3c0125d14a3b48810b5fedb0ff07eef4dbd66855052",
+    "engine_commit": "01c4030c05307b6c32e24431ea5a683930d6a72e"
+  },
+  "status": "pending",
+  "status_reason": "Awaiting a named human curation reviewer. Automated recipe, generator reproducibility, rights, budget and pinned-engine pack/validate checks passed; they are not curation.",
+  "reviewer": null,
+  "reviewed_at": null,
+  "environment": null,
+  "curation": {
+    "visual_quality": {
+      "result": "pending",
+      "notes": ""
+    },
+    "legibility": {
+      "result": "pending",
+      "notes": ""
+    },
+    "default_motion": {
+      "result": "pending",
+      "notes": ""
+    },
+    "attribution_plausibility": {
+      "result": "pending",
+      "notes": ""
+    },
+    "original_origin": {
+      "result": "pending",
+      "notes": ""
+    }
+  },
+  "accessibility": {
+    "reduced_motion": {
+      "result": "pending",
+      "notes": ""
+    },
+    "low_power": {
+      "result": "pending",
+      "notes": ""
+    },
+    "no_flash": {
+      "result": "pending",
+      "notes": ""
+    }
+  },
+  "permissions": {
+    "optional_permission_explanation": {
+      "result": "not-applicable",
+      "notes": "The recipe declares no optional capability."
+    },
+    "observer_denied": {
+      "result": "not-applicable",
+      "notes": "A still image consumes no observer feed."
+    },
+    "network_off": {
+      "result": "pending",
+      "notes": ""
+    }
+  },
+  "layouts": {
+    "wide": {
+      "result": "pending",
+      "notes": ""
+    },
+    "portrait": {
+      "result": "pending",
+      "notes": ""
+    }
+  },
+  "playback": {
+    "apply_stop": {
+      "result": "pending",
+      "notes": ""
+    }
+  },
+  "variants": {
+    "diversity": {
+      "result": "pending",
+      "notes": ""
+    }
+  },
+  "rights": {
+    "decision": "pending",
+    "notes": ""
+  },
+  "recipe_cases": [
+    {
+      "case": "Reject unattributed stock/search-engine photo; ridge edges remain recognizable in portrait/wide without exceeding image budget.",
+      "result": "pending",
+      "notes": ""
+    },
+    {
+      "case": "Source provenance: assets/mountain-study.png regenerates byte-for-byte from media-source.json (no photograph or third-party image)",
+      "result": "pending",
+      "notes": ""
+    }
+  ]
+}

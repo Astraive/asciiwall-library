@@ -1,0 +1,64 @@
+{
+  "media_source_version": 1,
+  "asset": "assets/botanical-study.png",
+  "generator": {
+    "path": "scripts/generate-still-media.py",
+    "name": "botanical-study",
+    "version": 1
+  },
+  "seed": 2207,
+  "width": 1200,
+  "height": 1200,
+  "parameters": {
+    "background": {
+      "centre": 26,
+      "falloff": 18
+    },
+    "leaf": {
+      "base_x": 0.09,
+      "base_y": 0.7,
+      "axis_cos": 0.4694715627858908,
+      "axis_sin": 0.8829475928589269,
+      "length": 0.9,
+      "half_width": 0.2,
+      "bend": 0.06,
+      "base_fullness": 0.6,
+      "teeth": 46,
+      "tooth_depth": 0.035,
+      "petiole": 0.09,
+      "petiole_px": 5
+    },
+    "veins": {
+      "pairs": 11,
+      "rise": 0.16,
+      "arch": 0.1,
+      "jitter": 0.05,
+      "width_px": 3.2,
+      "midrib_px": 6.0,
+      "margin_px": 3.0,
+      "net_threshold": 0.45
+    },
+    "tones": {
+      "lamina": 40,
+      "lamina_centre": 22,
+      "texture": 8,
+      "vein": 205,
+      "net": 26,
+      "midrib": 238,
+      "margin": 222
+    }
+  },
+  "encoder": {
+    "format": "png-gray8-filter0",
+    "zlib": "1.3.1",
+    "level": 9
+  },
+  "output": {
+    "pixels_sha256": "784d5084e49b228a0129809ba0a867a2e36fd5770bb0e2edd710d171a9a6096d",
+    "sha256": "6bfa09f2d2e8505d206de0a21e5875fe75ecf1d1fe800f685746016716b657be",
+    "size": 74984
+  },
+  "license": "CC0-1.0",
+  "author": "AsciiWall contributors",
+  "method": "Procedural: one ovate leaf drawn in a rotated leaf frame, with a serrated margin, a tapering midrib, curved alternate secondary veins with seeded jitter, a reticulate tertiary vein net and a fractal tone texture over a dark vignette. Bright midrib, veins and margin give edge-aware conversion clear structure. No photograph, scan or third-party image is used."
+}

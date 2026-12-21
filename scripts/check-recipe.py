@@ -22,6 +22,10 @@ the unshipped pinned packer (LIB-002 / LIB-003 / PKG-010):
   the ``scanline_sha256`` the engine render produced (the committed file may be losslessly
   re-deflated, never re-rendered or edited);
 * ``assets.lock.json`` declares no fetched inputs (the LIB-004 resolver does not exist yet);
+* image-source recipes (``source.kind: image``, AST-021..AST-023) replace ``scene.json`` with one
+  generated ``assets/<slug>.png`` whose ``media-source.json`` record (``generate-still-media.py``)
+  matches its bytes; their presets are settings documents every one of which the pinned-engine
+  still harness maps exactly (``still-harness.py``), and their receipt binds the harness digest;
 * ``attribution.md`` names every inventoried file;
 * ``engine-receipt.json`` records the pinned engine commit that validated the recipe and
   rendered its previews, and the SHA-256 and size of every other recipe file match it exactly;
@@ -66,6 +70,9 @@ FIXED_FILES = {
     "recipe.json",
 }
 PNG_FILES = {"preview.png", "preview-portrait.png", "fallback.png"}
+# Image-source recipes: the generated still and its generator record replace scene.json.
+IMAGE_FIXED_FILES = (FIXED_FILES - {"scene.json"}) | {"media-source.json"}
+IMAGE_FEATURE = "image-v1"
 REQUIRED_PRESETS = {"low-power", "reduced-motion"}
 MANIFEST_KEYS = {
     "format", "format_version", "id", "version", "name", "summary", "authors", "license",
@@ -283,10 +290,20 @@ def classify_disallowed(recipe: Path, name: str) -> str:
     return "R-LAYOUT"
 
 
-def check_file_set(recipe: Path, files: list[str], errors: list[str]) -> None:
+def source_kind(recipe: Path) -> str:
+    """``image`` when ``manifest-source.json`` declares an image source, otherwise ``scene``."""
+    path = recipe / "manifest-source.json"
+    manifest = strict_json(path, []) if path.is_file() else None
+    source = manifest.get("source") if isinstance(manifest, dict) else None
+    return "image" if isinstance(source, dict) and source.get("kind") == "image" else "scene"
+
+
+def check_file_set(recipe: Path, files: list[str], errors: list[str], kind: str = "scene") -> None:
+    fixed = IMAGE_FIXED_FILES if kind == "image" else FIXED_FILES
     for name in files:
         allowed = (
-            name in FIXED_FILES
+            name in fixed
+            or (kind == "image" and name == f"assets/{recipe.name}.png")
             or name in PNG_FILES
             or re.fullmatch(r"presets/[a-z0-9]+(?:-[a-z0-9]+)*\.json", name)
             or re.fullmatch(r"licenses/[a-z0-9][a-z0-9.-]*\.txt", name)
@@ -295,7 +312,7 @@ def check_file_set(recipe: Path, files: list[str], errors: list[str]) -> None:
             reject(errors, rel(recipe / name), classify_disallowed(recipe, name), "unexpected file")
         if not PORTABLE.fullmatch(name) or len(name) > 240 or "/." in name or ".." in name:
             reject(errors, rel(recipe / name), "R-PATH", "path is not portable")
-    for name in sorted(FIXED_FILES | {"preview.png", "fallback.png"}):
+    for name in sorted(fixed | {"preview.png", "fallback.png"} | ({f"assets/{recipe.name}.png"} if kind == "image" else set())):
         if name not in files:
             errors.append(f"{rel(recipe)}: missing required {name}")
     presets = {name[len("presets/"):-len(".json")] for name in files if name.startswith("presets/")}
@@ -576,8 +593,14 @@ def check_manifest(recipe: Path, files: list[str], errors: list[str]) -> set[str
         errors.append(f"{where}: id must end with the recipe slug")
     features = set(manifest.get("engine", {}).get("features_required", []))
     source = manifest["source"]
-    if source != {"kind": "scene", "path": "scene.json"}:
-        errors.append(f"{where}: draft recipes currently support only source scene.json")
+    image = isinstance(source, dict) and source.get("kind") == "image"
+    if image:
+        if source != {"kind": "image", "path": f"assets/{recipe.name}.png"}:
+            errors.append(f"{where}: an image recipe's source is assets/{recipe.name}.png")
+        if features != {IMAGE_FEATURE}:
+            errors.append(f"{where}: an image recipe requires exactly engine feature {IMAGE_FEATURE}")
+    elif source != {"kind": "scene", "path": "scene.json"}:
+        errors.append(f"{where}: draft recipes support source scene.json or an image source")
     declared: set[str] = set()
     for asset in manifest["assets"]:
         if not isinstance(asset, dict):
@@ -592,9 +615,13 @@ def check_manifest(recipe: Path, files: list[str], errors: list[str]) -> set[str
             errors.append(f"{where}: {path}: asset license must match the recipe license")
         declared.add(str(path))
     for path in files:
-        if path in PNG_FILES or path.startswith("licenses/") or path == "scene.json":
+        if path in PNG_FILES or path.startswith(("licenses/", "assets/")) or path == "scene.json":
             if path not in declared:
                 errors.append(f"{where}: {path} must be declared as an asset")
+    if image:
+        types = {asset.get("path"): asset.get("media_type") for asset in manifest["assets"] if isinstance(asset, dict)}
+        if types.get(source.get("path")) != "image/png":
+            errors.append(f"{where}: the image source must be a declared image/png asset")
     for path in manifest["license_files"]:
         if path not in declared:
             errors.append(f"{where}: license file {path} must be declared as an asset")
@@ -854,6 +881,11 @@ def check_recipe_metadata(recipe: Path, files: list[str], errors: list[str]) -> 
     if featured and not {"wide", "portrait"} <= layouts:
         errors.append(f"{where}: featured candidates need wide and portrait previews")
 
+    check_observations(meta, ids, where, errors)
+
+
+def check_observations(meta: dict, ids: set[str], where: str, errors: list[str]) -> None:
+    """Measured resource observations are real records for known presets, never invented numbers."""
     observations = meta["resource_observations"]
     if not isinstance(observations, dict) or observations.get("status") not in {"unmeasured", "measured"}:
         errors.append(f"{where}: resource_observations.status must be unmeasured or measured")
@@ -870,6 +902,177 @@ def check_recipe_metadata(recipe: Path, files: list[str], errors: list[str]) -> 
                     errors.append(f"{where}: measurements[{index}] must hold exactly {sorted(MEASUREMENT_KEYS)}")
                 elif not COMMIT.fullmatch(str(record["engine_commit"])) or record["preset"] not in ids:
                     errors.append(f"{where}: measurements[{index}] needs a 40-hex engine commit and a known preset")
+
+
+IMAGE_PRESET_KEYS = {"id", "role", "preset", "settings", "capabilities", "fallback", "validated_by"}
+IMAGE_PREVIEW_KEYS = {"path", "layout", "preset", "fit", "columns", "rows", "network", "optional_feeds"}
+IMAGE_PRESET_DOCUMENT_KEYS = {"preset_version", "source", "settings"}
+IMAGE_PRESET_FILES = {"low-power": "presets/low-power.json", "reduced-motion": "presets/reduced-motion.json"}
+PREVIEW_GRIDS = {"wide": (200, 56), "portrait": (68, 120)}
+
+
+def check_media_source(recipe: Path, files: list[str], errors: list[str]) -> None:
+    """The generated still matches its ``media-source.json`` generator record (AST-021..AST-023).
+
+    Regenerating the pixels is ``generate-still-media.py check`` (run by the repository gate and
+    the unit suite); here the record's shape and recorded output digest must name the committed
+    bytes, so a hand-edited or swapped image is rejected without executing the generator."""
+    where = rel(recipe / "media-source.json")
+    media = load_script("generate-still-media.py")
+    try:
+        record = media.load_record(recipe)
+    except media.MediaError as exc:
+        errors.append(f"{where}: {exc}")
+        return
+    scan_strings(record, where, errors, remote=True)
+    asset = recipe / record["asset"]
+    output = record["output"] if isinstance(record["output"], dict) else {}
+    if set(output) != {"pixels_sha256", "sha256", "size"}:
+        errors.append(f"{where}: output must record pixels_sha256, sha256 and size")
+    elif record["asset"] not in files or output["sha256"] != sha256(asset) or output["size"] != asset.stat().st_size:
+        errors.append(f"{where}: {record['asset']} bytes differ from the generator record")
+    if not isinstance(record["encoder"], dict) or set(record["encoder"]) != {"format", "zlib", "level"}:
+        errors.append(f"{where}: encoder must record format, zlib and level")
+    if not isinstance(record["method"], str) or len(record["method"].strip()) < 40:
+        errors.append(f"{where}: method must describe how the original image is generated")
+    decoded = check_png(asset, errors) if asset.is_file() else None
+    if decoded is not None and decoded[:2] != (record["width"], record["height"]):
+        errors.append(f"{where}: {record['asset']} is not {record['width']}x{record['height']}")
+
+
+def _image_preset_settings(recipe: Path, path: str, errors: list[str]) -> object:
+    """Settings of a preset document (``presets/*.json``) for an image recipe."""
+    where = rel(recipe / path)
+    document = strict_json(recipe / path, errors)
+    if not isinstance(document, dict) or set(document) != IMAGE_PRESET_DOCUMENT_KEYS or document.get("preset_version") != 1:
+        errors.append(f"{where}: an image preset holds exactly {sorted(IMAGE_PRESET_DOCUMENT_KEYS)} with preset_version 1")
+        return None
+    scan_strings(document, where, errors, remote=True)
+    if document["source"] != f"assets/{recipe.name}.png":
+        errors.append(f"{where}: source must be the recipe's image assets/{recipe.name}.png")
+    return document["settings"]
+
+
+def check_image_metadata(recipe: Path, files: list[str], errors: list[str]) -> None:
+    """``recipe.json`` for an image recipe: settings presets the still harness maps exactly, previews
+    bound to the receipt and the harness digest, and measured (never invented) observations."""
+    where = rel(recipe / "recipe.json")
+    meta = strict_json(recipe / "recipe.json", errors)
+    manifest = strict_json(recipe / "manifest-source.json", [])
+    receipt = strict_json(recipe / "engine-receipt.json", [])
+    if not isinstance(meta, dict) or not isinstance(manifest, dict) or not isinstance(receipt, dict):
+        if not isinstance(meta, dict):
+            errors.append(f"{where}: must be a JSON object")
+        return
+    scan_strings(meta, where, errors, remote=False)
+    expected = {"recipe_version", "featured_candidate", "presets", "previews", "resource_observations"}
+    if set(meta) != expected or meta["recipe_version"] != 1 or not isinstance(meta["featured_candidate"], bool):
+        errors.append(f"{where}: must hold exactly {sorted(expected)} with recipe_version 1")
+        return
+    harness = load_script("still-harness.py")
+    engine = receipt.get("engine", {}) if isinstance(receipt.get("engine"), dict) else {}
+    if engine.get("harness_sha256") != harness.harness_sha256():
+        errors.append(f"{rel(recipe / 'engine-receipt.json')}: harness_sha256 is not the committed "
+                      "scripts/engine-harness/still_preview.rs; regenerate the receipt")
+    validation = receipt.get("validation", {}) if isinstance(receipt.get("validation"), dict) else {}
+    validated_presets = validation.get("presets", {}) if isinstance(validation.get("presets"), dict) else {}
+    presets = meta["presets"]
+    if not isinstance(presets, list) or not presets:
+        errors.append(f"{where}: presets must be a non-empty list")
+        return
+    ids: set[str] = set()
+    roles: dict[str, list[dict]] = {}
+    settings_by_preset: dict[str, dict] = {}
+    for index, preset in enumerate(presets):
+        at = f"{where} presets[{index}]"
+        if not isinstance(preset, dict) or set(preset) != IMAGE_PRESET_KEYS:
+            errors.append(f"{at}: must hold exactly {sorted(IMAGE_PRESET_KEYS)}")
+            continue
+        if not isinstance(preset["id"], str) or not SLUG.fullmatch(preset["id"]) or preset["id"] in ids:
+            errors.append(f"{at}: id must be a unique kebab-case name")
+        ids.add(str(preset["id"]))
+        role = preset["role"]
+        if role not in PRESET_ROLES - {"alternate"}:
+            errors.append(f"{at}: role must be quality, low-power or reduced-motion")
+            continue
+        roles.setdefault(role, []).append(preset)
+        _setting_errors(preset["settings"], at, errors)
+        settings = preset["settings"] if isinstance(preset["settings"], dict) else {}
+        settings_by_preset[str(preset["id"])] = settings
+        path = preset["preset"]
+        if role == "quality":
+            if path != "manifest-source.json" or settings != manifest.get("settings"):
+                errors.append(f"{at}: the quality preset is manifest-source.json with the manifest's default settings")
+        elif path != IMAGE_PRESET_FILES[role] or path not in files:
+            errors.append(f"{at}: the {role} preset is {IMAGE_PRESET_FILES[role]}")
+        elif _image_preset_settings(recipe, path, errors) != settings:
+            errors.append(f"{at}: settings must equal {path}")
+        try:
+            harness.flags(settings)
+        except harness.HarnessError as exc:
+            errors.append(f"{at}: the pinned-engine still harness cannot render it exactly: {exc}")
+        if preset["capabilities"] != {"required": [], "optional": []}:
+            errors.append(f"{at}: a still image consumes no capability")
+        if preset["fallback"] != "fallback.png" or (manifest.get("fallback") or {}).get("path") != "fallback.png":
+            errors.append(f"{at}: fallback must be the manifest's static fallback.png")
+        if preset["validated_by"] != "engine-receipt.json":
+            errors.append(f"{at}: validated_by must be engine-receipt.json")
+        elif path == "manifest-source.json":
+            if validation.get("result") != "pass":
+                errors.append(f"{at}: the receipt has no passing pinned-engine validation for the recipe")
+        elif not any(str(line).startswith("PASS ") for line in validated_presets.get(path, [])):
+            errors.append(f"{at}: the receipt has no passing pinned-engine validation for {path}")
+        fps = settings.get("playback.fps")
+        if role == "low-power" and not (isinstance(fps, int) and 1 <= fps <= LOW_POWER_MAX_FPS):
+            errors.append(f"{at}: low-power presets set playback.fps to 1..{LOW_POWER_MAX_FPS}")
+        if role == "reduced-motion" and fps != 1:
+            errors.append(f"{at}: a reduced-motion still presents at playback.fps 1")
+    for role in ("quality", "low-power", "reduced-motion"):
+        if len(roles.get(role, [])) != 1:
+            errors.append(f"{where}: needs exactly one {role} preset")
+    for name in files:
+        if name.startswith("presets/") and name not in IMAGE_PRESET_FILES.values():
+            errors.append(f"{where}: {name} has no preset description")
+
+    previews = meta["previews"] if isinstance(meta["previews"], list) else []
+    receipt_previews = {p.get("path"): p for p in receipt.get("previews", []) if isinstance(p, dict)}
+    described = set()
+    for index, preview in enumerate(previews):
+        at = f"{where} previews[{index}]"
+        if not isinstance(preview, dict) or set(preview) != IMAGE_PREVIEW_KEYS:
+            errors.append(f"{at}: must hold exactly {sorted(IMAGE_PREVIEW_KEYS)}")
+            continue
+        described.add(preview["path"])
+        if PREVIEW_GRIDS.get(preview["layout"]) != (preview["columns"], preview["rows"]):
+            errors.append(f"{at}: layout must be wide (200x56) or portrait (68x120)")
+        if preview["preset"] not in settings_by_preset:
+            errors.append(f"{at}: preset {preview['preset']!r} is not a recipe preset")
+        if preview["fit"] not in {"contain", "cover", "stretch"}:
+            errors.append(f"{at}: fit must be contain, cover or stretch")
+        if preview["network"] is not False or preview["optional_feeds"] is not False:
+            errors.append(f"{at}: static previews render with network and optional feeds off")
+        record = receipt_previews.get(preview["path"])
+        if record is None:
+            errors.append(f"{at}: {preview['path']!r} has no engine receipt preview record")
+            continue
+        for key in ("layout", "preset", "fit", "columns", "rows"):
+            if preview[key] != record.get(key):
+                errors.append(f"{at}: {key} {preview[key]!r} differs from the receipt ({record.get(key)!r})")
+        settings = settings_by_preset.get(str(preview["preset"]))
+        if settings is not None:
+            try:
+                expected_command = harness.command_text(f"wallpapers/{recipe.name}/assets/{recipe.name}.png",
+                                                        preview["layout"], harness.flags(settings, preview["fit"]))
+            except harness.HarnessError:
+                expected_command = None
+            if expected_command is not None and record.get("command") != expected_command:
+                errors.append(f"{at}: the receipt command does not render these settings; regenerate the receipt")
+    if described != set(receipt_previews) or described != {f for f in files if f in PNG_FILES}:
+        errors.append(f"{where}: previews must describe every receipt preview and committed PNG")
+    layouts = {p.get("layout") for p in previews if isinstance(p, dict) and p.get("path") != "fallback.png"}
+    if not {"wide", "portrait"} <= layouts:
+        errors.append(f"{where}: an image recipe ships wide and portrait previews")
+    check_observations(meta, ids, where, errors)
 
 
 def check_capabilities(recipe: Path, consumed: dict[str, set[str]], errors: list[str]) -> None:
@@ -900,10 +1103,20 @@ def check_recipe(recipe: Path) -> list[str]:
     if not SLUG.fullmatch(recipe.name):
         reject(errors, rel(recipe), "R-SLUG", f"slug {recipe.name!r}")
     files = recipe_files(recipe)
-    check_file_set(recipe, files, errors)
+    kind = source_kind(recipe)
+    check_file_set(recipe, files, errors, kind)
     if errors:
         return errors
     features = check_manifest(recipe, files, errors)
+    if kind == "image":
+        check_media_source(recipe, files, errors)
+        check_lock(recipe, errors)
+        check_attribution(recipe, files, errors)
+        check_receipt(recipe, files, errors)
+        check_image_metadata(recipe, files, errors)
+        for finding in load_script("check-attribution.py").ledger_findings(recipe):
+            errors.append(f"{rel(recipe)}: rights ledger {finding!r}")
+        return errors
     consumed: dict[str, set[str]] = {}
     for name in files:
         if name == "scene.json" or name.startswith("presets/"):

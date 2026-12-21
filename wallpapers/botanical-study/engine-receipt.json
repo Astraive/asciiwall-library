@@ -1,0 +1,167 @@
+{
+  "receipt_version": 1,
+  "kind": "draft-recipe-engine-validation",
+  "note": "Draft recipe evidence only: not a published package. The pinned packer packed and validated this recipe and its presets; previews were rendered by the pinned engine crates through the library still harness. Regenerate after any engine pin, harness or recipe change.",
+  "engine": {
+    "repository": "Astraive/asciiwall",
+    "commit": "01c4030c05307b6c32e24431ea5a683930d6a72e",
+    "source_kind": "image",
+    "feature": "image-v1",
+    "generator": "pinned ascii-media decode_image, ascii-convert ConversionPipeline and ascii-render rasterize_static with the source-generated v2 cell font",
+    "harness": "scripts/engine-harness/still_preview.rs",
+    "harness_sha256": "d951fad0e3ae631cde0861815d4adfde474d2fb23e952c6ce68386dfb4a0c61f",
+    "packer": {
+      "binary": "asciiwall.exe",
+      "sha256": "72fcb74804e10512bdd54c0bcfc67ba3b478e1e6403cae0cdf083d6e6b40d3da",
+      "identity": "reviewed-digest"
+    },
+    "validator": "asciiwall --json --no-color package pack wallpapers/botanical-study (twice, byte-identical) and package validate, with the independent archive inspection of build-library.py"
+  },
+  "validation": {
+    "result": "pass",
+    "report": [
+      "PASS org.asciiwall.library.botanical-study 1.0.0",
+      "package_sha256 e5323221537e68895efeea140c30c7de17f6c01435806fcc4b0e646350558c50",
+      "package_size 202359",
+      "deterministic two byte-identical packs"
+    ],
+    "features_declared": [
+      "image-v1"
+    ],
+    "package": {
+      "sha256": "e5323221537e68895efeea140c30c7de17f6c01435806fcc4b0e646350558c50",
+      "size": 202359,
+      "entries": 6,
+      "assets": 5
+    },
+    "presets": {
+      "presets/low-power.json": [
+        "PASS org.asciiwall.library.botanical-study 1.0.0",
+        "settings presets/low-power.json packed twice byte-identically and validated",
+        "package_sha256 a210c661c771af76a4ee12a8eb8ae665fb11af97fcd287b622fb6bde31fa90e8"
+      ],
+      "presets/reduced-motion.json": [
+        "PASS org.asciiwall.library.botanical-study 1.0.0",
+        "settings presets/reduced-motion.json packed twice byte-identically and validated",
+        "package_sha256 6e8802d5b6811d92fb4a4ae30a30eff2991f62fe7f647ab2d6162c257608014d"
+      ]
+    }
+  },
+  "previews": [
+    {
+      "path": "preview.png",
+      "preset": "default",
+      "layout": "wide",
+      "fit": "cover",
+      "columns": 200,
+      "rows": 56,
+      "width": 1600,
+      "height": 896,
+      "frame_fnv64": "91b67082b3a1682c",
+      "engine_png_sha256": "b21f0fb9d298870c075e9e365e622c3a39ea7320c52776064c1dd028db05c0a5",
+      "engine_png_size": 5753099,
+      "scanline_sha256": "7b4c87f0b3406a072a11f78dc400aac6b54baddfbe1b6beef55b1bb7f50456db",
+      "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
+      "command": "cargo run --release -p ascii-render --example library_still_preview -- --out <dir> --image wallpapers/botanical-study/assets/botanical-study.png --layout wide --fit cover --anchor-x 0.5 --anchor-y 0.5 --matcher structural --edge 0.5 --contrast 1.0 --gamma 1.0 --foreground #cfe3c0 --background #090e0a --charset ' .,:;-=+*#/|_~ox'"
+    },
+    {
+      "path": "preview-portrait.png",
+      "preset": "default",
+      "layout": "portrait",
+      "fit": "cover",
+      "columns": 68,
+      "rows": 120,
+      "width": 544,
+      "height": 1920,
+      "frame_fnv64": "e6cc6f6ee8678c79",
+      "engine_png_sha256": "d345ca6c8adb89a2628d3a44a01672d4885034b18e9e4d84b545f959037c195e",
+      "engine_png_size": 4192838,
+      "scanline_sha256": "6828c550e69b320b63e6a87c1515feb798520f874866f5cca2a8eec32baa2a1e",
+      "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
+      "command": "cargo run --release -p ascii-render --example library_still_preview -- --out <dir> --image wallpapers/botanical-study/assets/botanical-study.png --layout portrait --fit cover --anchor-x 0.5 --anchor-y 0.5 --matcher structural --edge 0.5 --contrast 1.0 --gamma 1.0 --foreground #cfe3c0 --background #090e0a --charset ' .,:;-=+*#/|_~ox'"
+    },
+    {
+      "path": "fallback.png",
+      "preset": "default",
+      "layout": "wide",
+      "fit": "contain",
+      "columns": 200,
+      "rows": 56,
+      "width": 1600,
+      "height": 896,
+      "frame_fnv64": "91194a10f487aa2a",
+      "engine_png_sha256": "4044af413f1d205afad77875634c289735f551a93eca3ee9f1c275f207d73469",
+      "engine_png_size": 5753099,
+      "scanline_sha256": "58ba7bb4a5d48f44ebe97de82a66ff43ee3d8b25819287c06aafc7dc96e0b6ea",
+      "encoding": "engine PNG with its IDAT stream losslessly re-deflated at zlib level 9; scanline_sha256 covers the decoded filtered scanlines",
+      "command": "cargo run --release -p ascii-render --example library_still_preview -- --out <dir> --image wallpapers/botanical-study/assets/botanical-study.png --layout wide --fit contain --anchor-x 0.5 --anchor-y 0.5 --matcher structural --edge 0.5 --contrast 1.0 --gamma 1.0 --foreground #cfe3c0 --background #090e0a --charset ' .,:;-=+*#/|_~ox'"
+    }
+  ],
+  "files": [
+    {
+      "path": "assets.lock.json",
+      "sha256": "d9bda3d04b1b46fa950b26dc89d427957588f74db4b180aecd7022c5288d1a56",
+      "size": 41
+    },
+    {
+      "path": "assets/botanical-study.png",
+      "sha256": "6bfa09f2d2e8505d206de0a21e5875fe75ecf1d1fe800f685746016716b657be",
+      "size": 74984
+    },
+    {
+      "path": "attribution.md",
+      "sha256": "e1e43ea09b8d9c479d165a95ee14b5a2176414a2dc37a10b4a92768656d1906a",
+      "size": 5923
+    },
+    {
+      "path": "fallback.png",
+      "sha256": "bfaba51df799b1d0d1965af5d2b629cec0d4c1751037daac054c9df79f2f28ab",
+      "size": 31367
+    },
+    {
+      "path": "licenses/cc0-1.0.txt",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "size": 7048
+    },
+    {
+      "path": "manifest-source.json",
+      "sha256": "7dfe69598b5a58c890ca77403074fddfbb9a2bb9b4b7c8ca407a58ee923fad41",
+      "size": 2448
+    },
+    {
+      "path": "media-source.json",
+      "sha256": "6dac3dd5935234b2dd84058f20592c0ddd767c23c436f20a4ce244d9a538c35f",
+      "size": 1759
+    },
+    {
+      "path": "presets/low-power.json",
+      "sha256": "c1e76c73a1ac437b9c3c27269f3dc0096cf7b799cc7065eaf31c7be40a76df9f",
+      "size": 465
+    },
+    {
+      "path": "presets/reduced-motion.json",
+      "sha256": "ebdb3a37166df157cbd4227facac4c287ec1021c4a8bcfe02e47bad87b54a879",
+      "size": 503
+    },
+    {
+      "path": "preview-portrait.png",
+      "sha256": "8dfce98589f80b1b8ff237e05a5124dab9087f7f405dfcdbf29327827282ffe5",
+      "size": 33161
+    },
+    {
+      "path": "preview.png",
+      "sha256": "fa11e2719448c85f4de2bf73beda9c4b9a18920e8f049f5559e003095d6c9bc5",
+      "size": 52145
+    },
+    {
+      "path": "recipe.json",
+      "sha256": "34b647d74c002f019d91a475ee6610ad375c6fad14f183ba7a3feaaeae975301",
+      "size": 3066
+    },
+    {
+      "path": "rights.json",
+      "sha256": "b84ba14e39066a21728bd1d15c5c305dddd8a2f592e3854184070c2493a1b43d",
+      "size": 4319
+    }
+  ]
+}

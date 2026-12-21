@@ -492,9 +492,9 @@ def load_record(recipe: Path) -> dict:
     if record["media_source_version"] != RECORD_VERSION:
         raise MediaError(f"{recipe.name}/{RECORD}: unsupported media_source_version")
     generator = record["generator"]
-    if not isinstance(generator, dict) or set(generator) != {"script", "name", "version"}:
-        raise MediaError(f"{recipe.name}/{RECORD}: generator must hold script, name and version")
-    if generator["script"] != "scripts/generate-still-media.py" or generator["name"] not in GENERATORS:
+    if not isinstance(generator, dict) or set(generator) != {"path", "name", "version"}:
+        raise MediaError(f"{recipe.name}/{RECORD}: generator must hold path, name and version")
+    if generator["path"] != "scripts/generate-still-media.py" or generator["name"] not in GENERATORS:
         raise MediaError(f"{recipe.name}/{RECORD}: unknown generator {generator}")
     if generator["version"] != GENERATOR_VERSION:
         raise MediaError(f"{recipe.name}/{RECORD}: generator version {generator['version']} is not {GENERATOR_VERSION}")
