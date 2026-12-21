@@ -21,6 +21,14 @@ and presentation FPS, with every optional feed and the network off:
 * **GPU**: the headless executor renders on the CPU, so ``gpu_percent`` is ``null`` (not measured),
   never an invented number.
 
+Image-source recipes (``source.kind: image``) run the library still harness instead
+(``scripts/still-harness.py``: the pinned engine's PNG decoder, stage-cached conversion pipeline and
+rasterizer) at each preset's grid with its settings. A still converts once; each presented frame is
+a replay of the same request, which must be answered from the matched-cell cache with an identical
+frame. The 1 s and 10 s runs present ``playback.fps`` x 1 and x 10 replays, so the CPU difference is
+the steady cost of re-presenting the unchanged still, and ``idle_redraw`` records that the frame
+never changes.
+
 Results replace ``recipe.json`` ``resource_observations`` (status ``measured``); budgets are
 checked by ``scripts/check-budgets.py``. Afterwards run ``scripts/refresh-receipt.py`` (the
 recipe bytes changed) and rebind the pending review record. Windows only; nothing is downloaded.
@@ -180,6 +188,35 @@ def measure_preset(exe: Path, scene: Path, layout: str, fps: int, rate: float, r
             "idle_redraw": idle, "noise_percent": round(noise, 3)}
 
 
+def measure_still(exe: Path, image: Path, layout: str, args: list[str], fps: int, rate: float) -> dict[str, object]:
+    """The image-recipe equivalent of :func:`measure_preset` through the still harness."""
+    harness = _load("still-harness.py")
+
+    def play(seconds: int) -> tuple[str, int, float, float]:
+        with tempfile.TemporaryDirectory(prefix="asciiwall-measure-") as tmp:
+            return _run([str(exe), "--out", tmp, "--image", str(image), "--layout", layout, "--name", "still",
+                         *args, "--present", str(fps * seconds)])
+
+    short = [play(SHORT) for _ in range(RUNS)]
+    long = [play(LONG) for _ in range(RUNS)]
+    frames = {harness.frame_hash(run[0]) for run in short + long}
+    if len(frames) != 1:
+        raise MeasureError(f"{image.name}: identical runs converted different frames (not deterministic)")
+    for run in short + long:
+        if "matches=1 " not in run[0]:
+            raise MeasureError(f"{image.name}: a replay re-ran the matcher instead of the cache")
+    extra_cycles = statistics.median(r[1] for r in long) - statistics.median(r[1] for r in short)
+    cpu_percent = max(0.0, extra_cycles / rate / (LONG - SHORT)) * 100
+    spread = [r[1] for r in short + long]
+    centre = statistics.median(spread)
+    noise = statistics.median(abs(c - centre) for c in spread) / rate / (LONG - SHORT) * 100
+    frame = frames.pop()
+    idle = (f"frame unchanged across {fps * LONG} replays ({frame}): a still converted once, each replay a "
+            "matched-cell cache hit; host redraw suppression is not observable headless")
+    return {"cpu_percent": round(cpu_percent, 3), "memory_mib": round(max(r[3] for r in short + long), 1),
+            "idle_redraw": idle, "noise_percent": round(noise, 3)}
+
+
 def measure(recipe: Path, checkout: Path, machine: str) -> list[dict[str, object]]:
     budgets_module = _load("check-budgets.py")
     budgets, errors = budgets_module.load_budgets()
@@ -196,7 +233,14 @@ def measure(recipe: Path, checkout: Path, machine: str) -> list[dict[str, object
     if receipt["engine"]["commit"] != commit:
         raise MeasureError(f"the receipt was produced at {receipt['engine']['commit']}, the checkout is {commit}")
     meta = json.loads((recipe / "recipe.json").read_text(encoding="utf-8"))
-    exe = build_example(checkout)
+    image = _load("check-recipe.py").source_kind(recipe) == "image"
+    if image:
+        harness = _load("still-harness.py")
+        exe = harness.build(checkout, commit)
+        manifest = json.loads((recipe / "manifest-source.json").read_text(encoding="utf-8"))
+        source = recipe / manifest["source"]["path"]
+    else:
+        exe = build_example(checkout)
     rate = cycles_per_second()
     facts = machine_facts()
     today = datetime.date.today().isoformat()
@@ -205,14 +249,20 @@ def measure(recipe: Path, checkout: Path, machine: str) -> list[dict[str, object
         columns, fps = preset["settings"]["grid.columns"], preset["settings"]["playback.fps"]
         rows = budgets_module.preset_rows(columns, budgets)
         layout = f"{columns}x{rows}"
-        result = measure_preset(exe, recipe / preset["scene"], layout, fps, rate, preset["role"] == "reduced-motion")
+        if image:
+            result = measure_still(exe, source, layout, harness.flags(preset["settings"]), fps, rate)
+            executor = "library still harness (pinned decoder, conversion pipeline and rasterizer)"
+        else:
+            result = measure_preset(exe, recipe / preset["scene"], layout, fps, rate, preset["role"] == "reduced-motion")
+            executor = "scene_preview executor"
         records.append({
             "machine": machine, **facts, "engine_commit": commit, "preset": preset["id"], "layout": layout,
             "columns": columns, "rows": rows, "fps": fps, "cpu_percent": result["cpu_percent"],
             "memory_mib": result["memory_mib"], "gpu_percent": None, "idle_redraw": result["idle_redraw"],
             "measured_at": today,
             "procedure": (f"python scripts/measure-recipe.py wallpapers/{recipe.name} --machine {machine}: pinned "
-                          f"scene_preview executor at {layout} cells and {fps} FPS from step {START_STEP}, {RUNS} runs of "
+                          f"{executor} at {layout} cells and {fps} FPS"
+                          + ("" if image else f" from step {START_STEP}") + f", {RUNS} runs of "
                           f"{SHORT}s and {LONG}s presentation; CPU = median cycle difference / {LONG - SHORT}s as % of one "
                           f"logical processor (noise floor {result['noise_percent']}%); memory = peak working set incl. PNG rasterization; optional feeds and "
                           "network off; headless CPU rasterizer, GPU not exercised"),
@@ -234,7 +284,8 @@ def main(argv: list[str]) -> int:
     recipe = args.recipe.resolve()
     try:
         records = measure(recipe, args.engine_checkout.resolve(), args.machine)
-    except (MeasureError, subprocess.TimeoutExpired, OSError, ValueError, KeyError) as exc:
+    except (MeasureError, subprocess.TimeoutExpired, OSError, ValueError, KeyError,
+            _load("still-harness.py").HarnessError) as exc:
         print(f"FAIL: {exc}", file=sys.stderr)
         return 1
     path = recipe / "recipe.json"

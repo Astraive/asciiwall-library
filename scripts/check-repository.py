@@ -536,7 +536,12 @@ def check_l2_curation(errors: list[str]) -> list[str]:
     errors.extend(f"duplicates: {error}" for error in duplicate_errors)
     budgeted, budget_errors = load_script("check-budgets.py").budget_findings(ROOT)
     errors.extend(f"budgets: {error}" for error in budget_errors)
+    media = load_script("generate-still-media.py")
+    stills = media.image_recipes()
+    for recipe in stills:
+        errors.extend(f"generated still source: {finding}" for finding in media.check(recipe))
     return [f"{budgeted} recipe(s) within budget",
+            f"{len(stills)} generated still source(s) reproduced from their records",
             f"{count} review record(s) ({len(pending)} pending a human reviewer)",
             f"{len(flags)} near-duplicate flag(s) for curation"]
 

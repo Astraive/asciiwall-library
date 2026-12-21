@@ -9,7 +9,7 @@
     "feature": "image-v1",
     "generator": "pinned ascii-media decode_image, ascii-convert ConversionPipeline and ascii-render rasterize_static with the source-generated v2 cell font",
     "harness": "scripts/engine-harness/still_preview.rs",
-    "harness_sha256": "d951fad0e3ae631cde0861815d4adfde474d2fb23e952c6ce68386dfb4a0c61f",
+    "harness_sha256": "0f81ab7d7627fd3b2e7d44dd0e5675a3c3feaf74de34a99fc958d677ff1bb918",
     "packer": {
       "binary": "asciiwall.exe",
       "sha256": "72fcb74804e10512bdd54c0bcfc67ba3b478e1e6403cae0cdf083d6e6b40d3da",
@@ -155,8 +155,8 @@
     },
     {
       "path": "recipe.json",
-      "sha256": "a6cce687e3203b96ae32af805a452bd394706f66443e1bf04317c8301fb2f8c3",
-      "size": 3069
+      "sha256": "c22796195a7d941438a1a5ca6d2132689c71a3630c750f9bba69f401967c0198",
+      "size": 6836
     },
     {
       "path": "rights.json",

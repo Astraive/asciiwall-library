@@ -68,8 +68,12 @@ const MAX_DIMENSION: u32 = 1024;
 /// Largest source side and encoded size the harness decodes (the library budget is stricter).
 const MAX_SOURCE_SIDE: u32 = 8192;
 const MAX_ENCODED_BYTES: u64 = 64 << 20;
-/// Retained bytes of the conversion stage cache, as the scene executor's raster adapter.
-const PIPELINE_RETAINED_BYTES: u64 = 128 << 20;
+/// Retained bytes of the conversion stage cache. The scene executor's raster adapter retains 64 MiB,
+/// which covers its generator frames; a still keeps its normalized source plus the fitted, adjusted
+/// and edge-emphasis stages at the full surface (16 bytes a pixel each), which at a 240 x 68 grid
+/// (1920 x 1088 pixels) from a 1200 x 1200 source is about 125 MiB. 192 MiB bounds that with room
+/// for the matched-cell cache; the measured peak working set is recorded per preset.
+const PIPELINE_RETAINED_BYTES: u64 = 192 << 20;
 /// Most replays `--present` accepts.
 const MAX_PRESENT: u64 = 100_000;
 
