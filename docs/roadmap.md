@@ -70,7 +70,7 @@ These 8 candidates require creating or acquiring original/CC0/authorized media w
 
 ### 3.3 Eight Later-Capability Candidates (`L4`, `AST-029`–`AST-036`)
 
-These 8 candidates remain **unavailable in draft v1** (`AST-038`). Unknown node or signal kinds are rejected by the closed v1 schema and cannot be shipped via library scripts or shims.
+These 8 candidates remain **unavailable in draft v1** (`AST-038`; the per-capability readiness matrix is [future-recipe-capabilities.md](future-recipe-capabilities.md)). Unknown node or signal kinds are rejected by the closed v1 schema and cannot be shipped via library scripts or shims.
 
 | Ticket | Slug | Collection | Required Upstream Feature (`asciiwall`) | Hard Gate Before Authoring | Disposition |
 | --- | --- | --- | --- | --- | --- |
