@@ -1,0 +1,1119 @@
+{
+  "matrix_version": 1,
+  "ticket": "AST-038",
+  "description": "Readiness of the eight later-capability recipe briefs against the reviewed engine pin (AST-038). A capability is available only with its exact engine API, version and a test at the pinned commit proving it; every unimplemented or unrecognized feature is unavailable. No recipe is advertised until upstream support and its own artifact review exist.",
+  "engine_pin": {
+    "name": "reviewed-0.1.0-2f658274",
+    "repository": "Astraive/asciiwall",
+    "commit": "2f6582748345e8af79042f25c0d1d52fd6a8b423",
+    "app_version": "0.1.0",
+    "scene_version": "1.4",
+    "program_feature": "scene-program-v1",
+    "ir_version": 1
+  },
+  "capabilities": [
+    {
+      "id": "scene-program-v1-feature",
+      "title": "Scene 1.4 program feature gate",
+      "status": "available",
+      "summary": "Scene 1.4 adds the program-field, particle-system and overlay-layout node kinds and the compiled program sections. Every use implies the scene-program-v1 engine feature, which the manifest must declare; hosts without it report feature-unknown and offer the fallback, and scene 1.0-1.3 reject the new kinds.",
+      "contract": {
+        "scene_version": "1.4",
+        "feature": "scene-program-v1",
+        "registry_kinds": [
+          "program-field",
+          "particle-system",
+          "overlay-layout"
+        ],
+        "api": [
+          "ascii_package::scene_registry::SCENE_PROGRAM_DESCRIPTORS",
+          "ascii_program::SCENE_PROGRAM_FEATURE",
+          "ascii_package::scene_registry::required_scene_features"
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "test",
+          "path": "crates/ascii-package/tests/scene_extensions_v3.rs",
+          "name": "a_minimal_document_per_new_kind_validates_and_implies_the_feature"
+        },
+        {
+          "kind": "test",
+          "path": "crates/ascii-package/tests/scene_extensions_v3.rs",
+          "name": "scene_1_0_to_1_3_reject_the_new_kinds_and_sections"
+        },
+        {
+          "kind": "test",
+          "path": "crates/ascii-package/tests/scene_extensions_v3.rs",
+          "name": "manifests_must_declare_scene_program_v1"
+        },
+        {
+          "kind": "test",
+          "path": "crates/ascii-package/tests/program_packages.rs",
+          "name": "hosts_without_scene_program_v1_report_feature_unknown_and_offer_the_fallback"
+        }
+      ],
+      "bounds": [],
+      "unavailable": null,
+      "internal_implementation": null
+    },
+    {
+      "id": "program-vm-fixed-point",
+      "title": "Bounded deterministic fixed-point program VM",
+      "status": "available",
+      "summary": "A closed, structured, Q16.16 fixed-point instruction set run by a total, bounded interpreter of verified programs. Packages carry data only (SEC-007): enumerated mnemonics and integer operands, never executable code. Arithmetic saturates, loops have constant trip counts, and static cost, memory and per-frame work are checked before activation.",
+      "contract": {
+        "scene_version": "1.4",
+        "feature": "scene-program-v1",
+        "registry_kinds": [],
+        "api": [
+          "ascii_program::verify",
+          "ascii_program::vm::Vm",
+          "ascii_program::preflight",
+          "ascii_program::opcodes::OPCODES",
+          "ascii_program::opcodes::INTRINSICS",
+          "ascii_program::IR_VERSION"
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "test",
+          "path": "crates/ascii-program/tests/vm_determinism.rs",
+          "name": "verified_programs_are_total_bounded_and_deterministic"
+        },
+        {
+          "kind": "test",
+          "path": "crates/ascii-program/tests/vm_determinism.rs",
+          "name": "edge_case_arithmetic_through_the_vm_is_total"
+        },
+        {
+          "kind": "test",
+          "path": "crates/ascii-program/tests/verifier.rs",
+          "name": "loop_trip_products_and_nesting_are_bounded"
+        },
+        {
+          "kind": "test",
+          "path": "crates/ascii-program/tests/verifier.rs",
+          "name": "static_cost_is_exact_and_bounded"
+        },
+        {
+          "kind": "test",
+          "path": "crates/ascii-scene/tests/program_scenes.rs",
+          "name": "over_budget_scenes_are_rejected_at_preflight_with_typed_errors"
+        },
+        {
+          "kind": "test",
+          "path": "crates/ascii-scene/tests/program_scenes.rs",
+          "name": "fuel_exhaustion_keeps_the_previous_frame"
+        },
+        {
+          "kind": "test",
+          "path": "crates/ascii-scene/tests/program_scenes.rs",
+          "name": "golden_frames_match_exactly_across_runs_and_builds"
+        },
+        {
+          "kind": "test",
+          "path": "crates/ascii-package/tests/program_packages.rs",
+          "name": "archives_carrying_typescript_css_or_source_maps_are_rejected"
+        }
+      ],
+      "bounds": [
+        {
+          "name": "MAX_STATIC_COST",
+          "value": 8192,
+          "source": "crates/ascii-program/src/limits.rs"
+        },
+        {
+          "name": "MAX_OPS_PER_PROGRAM",
+          "value": 4096,
+          "source": "crates/ascii-program/src/limits.rs"
+        },
+        {
+          "name": "MAX_OPS_PER_SCENE",
+          "value": 16384,
+          "source": "crates/ascii-program/src/limits.rs"
+        },
+        {
+          "name": "MAX_REGISTERS",
+          "value": 256,
+          "source": "crates/ascii-program/src/limits.rs"
+        },
+        {
+          "name": "MAX_LOOP_NESTING",
+          "value": 3,
+          "source": "crates/ascii-program/src/limits.rs"
+        },
+        {
+          "name": "MAX_TRIP_PRODUCT",
+          "value": 256,
+          "source": "crates/ascii-program/src/limits.rs"
+        },
+        {
+          "name": "MAX_PROGRAM_MEMORY_BYTES",
+          "value": 4194304,
+          "source": "crates/ascii-program/src/limits.rs"
+        },
+        {
+          "name": "MAX_FRAME_WORK_UNITS",
+          "value": 33554432,
+          "source": "crates/ascii-program/src/limits.rs"
+        }
+      ],
+      "unavailable": null,
+      "internal_implementation": null
+    },
+    {
+      "id": "program-field-per-cell",
+      "title": "Pure per-cell field programs",
+      "status": "available",
+      "summary": "The program-field node evaluates one verified program per grid cell over the MON-004 responsive layout. The program sees its own cell (position, uv, column, row, grid size, pixel centre), parameters, scene time, seeded noise and the consented pointer, and writes only its own cell output. It cannot read another cell or a previous frame.",
+      "contract": {
+        "scene_version": "1.4",
+        "feature": "scene-program-v1",
+        "registry_kinds": [
+          "program-field"
+        ],
+        "api": [
+          "ascii_program::ProgramFieldParams",
+          "ascii_program::vm::Vm::run_field",
+          "ascii_program::opcodes::CellField"
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "test",
+          "path": "crates/ascii-scene/tests/program_scenes.rs",
+          "name": "fields_are_aspect_correct_on_every_display_through_the_layout"
+        },
+        {
+          "kind": "test",
+          "path": "crates/ascii-scene/tests/program_scenes.rs",
+          "name": "a_4k_grid_at_the_frame_cap_stays_within_the_work_budget"
+        },
+        {
+          "kind": "test",
+          "path": "crates/ascii-scene/tests/scene_player.rs",
+          "name": "program_field_scene_is_deterministic_and_animates"
+        }
+      ],
+      "bounds": [
+        {
+          "name": "MAX_FRAME_WORK_UNITS",
+          "value": 33554432,
+          "source": "crates/ascii-program/src/limits.rs"
+        },
+        {
+          "name": "MAX_FBM_OCTAVES",
+          "value": 6,
+          "source": "crates/ascii-program/src/limits.rs"
+        }
+      ],
+      "unavailable": null,
+      "internal_implementation": null
+    },
+    {
+      "id": "particle-per-slot-state",
+      "title": "Particle pools with per-slot fixed-point state",
+      "status": "available",
+      "summary": "The particle-system node owns a pool allocated once at activation. Each slot has up to 16 named fixed-point state fields, initialised by a spawn program, advanced one fixed step at a time by an update program (which may recycle the slot) and projected by a draw program. A program reads and writes only its own slot.",
+      "contract": {
+        "scene_version": "1.4",
+        "feature": "scene-program-v1",
+        "registry_kinds": [
+          "particle-system"
+        ],
+        "api": [
+          "ascii_program::ParticleSystemParams",
+          "ascii_program::vm::Vm::run_spawn",
+          "ascii_program::vm::Vm::run_update",
+          "ascii_program::vm::Vm::run_draw"
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "test",
+          "path": "crates/ascii-scene/tests/program_scenes.rs",
+          "name": "a_full_pool_that_all_dies_respawns_within_the_emit_bound_without_allocating"
+        },
+        {
+          "kind": "test",
+          "path": "crates/ascii-scene/tests/program_scenes.rs",
+          "name": "particle_layers_are_seed_isolated_and_parameters_are_validated"
+        },
+        {
+          "kind": "test",
+          "path": "crates/ascii-scene/tests/program_scenes.rs",
+          "name": "particles_map_world_positions_through_the_layout"
+        },
+        {
+          "kind": "test",
+          "path": "crates/ascii-package/tests/scene_extensions_v3.rs",
+          "name": "program_pools_count_toward_particle_and_memory_budgets"
+        }
+      ],
+      "bounds": [
+        {
+          "name": "MAX_PARTICLE_CAPACITY",
+          "value": 20000,
+          "source": "crates/ascii-program/src/limits.rs"
+        },
+        {
+          "name": "MAX_TOTAL_PARTICLE_CAPACITY",
+          "value": 20000,
+          "source": "crates/ascii-program/src/limits.rs"
+        },
+        {
+          "name": "MAX_STATE_FIELDS",
+          "value": 16,
+          "source": "crates/ascii-program/src/limits.rs"
+        }
+      ],
+      "unavailable": null,
+      "internal_implementation": null
+    },
+    {
+      "id": "fixed-step-scene-clock",
+      "title": "Fixed-step deterministic scene clock",
+      "status": "available",
+      "summary": "Programs see only the fixed-step scene clock (tick, dt, seconds and exact cycle phases), never the wall clock. A frame catches up on a bounded number of fixed steps, so export and goldens are exact.",
+      "contract": {
+        "scene_version": "1.4",
+        "feature": "scene-program-v1",
+        "registry_kinds": [],
+        "api": [
+          "ascii_program::vm::SceneClock",
+          "ascii_program::opcodes::TimeField",
+          "ascii_scene::params::MAX_CATCH_UP_STEPS"
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "test",
+          "path": "crates/ascii-scene/tests/program_scenes.rs",
+          "name": "golden_frames_match_exactly_across_runs_and_builds"
+        },
+        {
+          "kind": "test",
+          "path": "crates/ascii-scene/tests/scene_player.rs",
+          "name": "computed_custom_properties_reach_program_uniforms"
+        }
+      ],
+      "bounds": [
+        {
+          "name": "PREFLIGHT_CATCH_UP_STEPS",
+          "value": 8,
+          "source": "crates/ascii-program/src/limits.rs"
+        },
+        {
+          "name": "MAX_TIME_MS",
+          "value": 86400000,
+          "source": "crates/ascii-program/src/limits.rs"
+        }
+      ],
+      "unavailable": null,
+      "internal_implementation": null
+    },
+    {
+      "id": "seeded-deterministic-random",
+      "title": "Seeded deterministic random and noise",
+      "status": "available",
+      "summary": "The rand.hash, rand.unit and rand.range intrinsics and the noise family are pure functions of the scene seed, layer and slot, so identical seed and settings reproduce the frame. Particle layers are seed-isolated.",
+      "contract": {
+        "scene_version": "1.4",
+        "feature": "scene-program-v1",
+        "registry_kinds": [],
+        "api": [
+          "ascii_program::opcodes::Intrinsic::RandUnit",
+          "ascii_program::opcodes::Intrinsic::RandRange",
+          "ascii_program::noise"
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "test",
+          "path": "crates/ascii-scene/tests/program_scenes.rs",
+          "name": "particle_layers_are_seed_isolated_and_parameters_are_validated"
+        },
+        {
+          "kind": "test",
+          "path": "crates/ascii-program/tests/vm_determinism.rs",
+          "name": "verified_programs_are_total_bounded_and_deterministic"
+        }
+      ],
+      "bounds": [],
+      "unavailable": null,
+      "internal_implementation": null
+    },
+    {
+      "id": "trails-bounded-history",
+      "title": "Bounded trail history node",
+      "status": "available",
+      "summary": "The draft-v1 trails node composes a decaying, bounded history of a frame, frame-rate independent and never immortal, cleared on lock and on incompatible input. It is the only bounded history the pinned registry offers.",
+      "contract": {
+        "scene_version": "1.0",
+        "feature": null,
+        "registry_kinds": [
+          "trails"
+        ],
+        "api": [
+          "ascii_package::scene_registry::SCENE_NODE_DESCRIPTORS"
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "test",
+          "path": "crates/ascii-scene/tests/trails.rs",
+          "name": "decay_is_frame_rate_independent_and_never_immortal"
+        },
+        {
+          "kind": "test",
+          "path": "crates/ascii-scene/tests/trails.rs",
+          "name": "fixtures_are_reproducible_and_bounded"
+        },
+        {
+          "kind": "test",
+          "path": "crates/ascii-scene/tests/trails.rs",
+          "name": "lock_clears_history_and_resume_leaves_no_trace"
+        }
+      ],
+      "bounds": [],
+      "unavailable": null,
+      "internal_implementation": null
+    },
+    {
+      "id": "optional-pointer-influence",
+      "title": "Consent-gated optional pointer influence",
+      "status": "available",
+      "summary": "Programs may read the pointer only when the manifest declares the pointer capability; without consent the pointer reads are zero and inactive, so a recipe stays a neutral simulation with the feed denied.",
+      "contract": {
+        "scene_version": "1.4",
+        "feature": "scene-program-v1",
+        "registry_kinds": [],
+        "api": [
+          "ascii_program::opcodes::PointerField",
+          "ascii_program::vm::PointerUniform"
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "test",
+          "path": "crates/ascii-program/tests/verifier.rs",
+          "name": "pointer_reads_need_the_declared_capability"
+        },
+        {
+          "kind": "test",
+          "path": "crates/ascii-scene/tests/program_scenes.rs",
+          "name": "pointer_reads_need_the_capability_and_consent"
+        },
+        {
+          "kind": "test",
+          "path": "crates/ascii-package/tests/scene_extensions_v3.rs",
+          "name": "programs_that_read_the_pointer_infer_the_pointer_capability"
+        }
+      ],
+      "bounds": [],
+      "unavailable": null,
+      "internal_implementation": null
+    },
+    {
+      "id": "cube-wireframe-projection",
+      "title": "Clipped 3D projection of the closed cube wireframe",
+      "status": "available",
+      "summary": "The draft-v1 cube-wireframe node projects one fixed cube geometry with a bounded perspective, clips every edge to the grid and keeps apparent proportions across cell aspect. It is the only 3D glyph rasteriser in the pinned registry and exposes no other geometry, depth buffer or mesh input.",
+      "contract": {
+        "scene_version": "1.0",
+        "feature": null,
+        "registry_kinds": [
+          "cube-wireframe"
+        ],
+        "api": [
+          "ascii_package::scene_registry::SCENE_NODE_DESCRIPTORS"
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "test",
+          "path": "crates/ascii-scene/tests/cube_wireframe.rs",
+          "name": "every_edge_is_drawn_bounded_and_inside_the_grid"
+        },
+        {
+          "kind": "test",
+          "path": "crates/ascii-scene/tests/cube_wireframe.rs",
+          "name": "tiny_grids_near_plane_maximum_scale_and_rapid_orbit_stay_bounded"
+        },
+        {
+          "kind": "test",
+          "path": "crates/ascii-scene/tests/cube_wireframe.rs",
+          "name": "projection_preserves_apparent_cube_proportions_across_cell_aspect"
+        }
+      ],
+      "bounds": [],
+      "unavailable": null,
+      "internal_implementation": null
+    },
+    {
+      "id": "host-local-schedule-rules",
+      "title": "Host-side local civil time schedule rules with DST semantics",
+      "status": "available",
+      "summary": "The runtime evaluates host-owned assignment schedules against local civil time supplied by a WallClock adapter that owns the timezone database. A DST gap reports one net transition, a DST fold does not retrigger, overnight ranges span midnight and clock jumps select the current state once. This chooses which wallpaper is assigned; a package cannot declare or consume it.",
+      "contract": {
+        "scene_version": null,
+        "feature": null,
+        "registry_kinds": [],
+        "api": [
+          "ascii_runtime::schedule::LocalTime",
+          "ascii_runtime::schedule::WallClock"
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "test",
+          "path": "crates/ascii-runtime/tests/schedules_playlists.rs",
+          "name": "dst_gap_forward_reports_single_net_transition"
+        },
+        {
+          "kind": "test",
+          "path": "crates/ascii-runtime/tests/schedules_playlists.rs",
+          "name": "dst_fold_back_does_not_retrigger"
+        },
+        {
+          "kind": "test",
+          "path": "crates/ascii-runtime/tests/schedules_playlists.rs",
+          "name": "overnight_range_spans_midnight_and_weekday"
+        },
+        {
+          "kind": "test",
+          "path": "crates/ascii-runtime/tests/schedules_playlists.rs",
+          "name": "clock_jumps_and_suspend_select_current_state_once"
+        }
+      ],
+      "bounds": [],
+      "unavailable": null,
+      "internal_implementation": null
+    },
+    {
+      "id": "overlay-clock-widget",
+      "title": "Overlay clock widget with a chosen timestamp and fixed UTC offset",
+      "status": "available",
+      "summary": "The overlay-layout clock widget renders an allowlisted format from a chosen start timestamp and one fixed UTC offset (UTC-12:00 to UTC+14:00) on the fixed-step clock, never the operating-system clock. It displays text only and exposes no time-of-day value to programs; DST is a host-supplied offset.",
+      "contract": {
+        "scene_version": "1.4",
+        "feature": "scene-program-v1",
+        "registry_kinds": [
+          "overlay-layout"
+        ],
+        "api": [
+          "ascii_scene::overlay_layout::OverlayClock",
+          "ascii_program::CLOCK_FORMATS"
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "test",
+          "path": "crates/ascii-scene/tests/overlay_layout.rs",
+          "name": "a_clock_crosses_midnight_and_the_date_line_during_export"
+        },
+        {
+          "kind": "test",
+          "path": "crates/ascii-scene/tests/clock_typography.rs",
+          "name": "timestamp_range_overflow_clamps_and_dst_is_a_host_supplied_offset"
+        },
+        {
+          "kind": "test",
+          "path": "crates/ascii-scene/tests/clock_typography.rs",
+          "name": "export_reproduces_exact_cells_independent_of_wall_clock_and_locale"
+        }
+      ],
+      "bounds": [],
+      "unavailable": null,
+      "internal_implementation": null
+    },
+    {
+      "id": "ode-solver-contract",
+      "title": "Reviewed bounded deterministic ODE solver contract",
+      "status": "unavailable",
+      "summary": "A named fixed-step integrator contract (method, step size, finite clamp, bounded point history) with a deterministic fixture proving an attractor stays finite and bounded in Q16.16. The pinned engine has the primitives (fixed-point arithmetic, per-slot state, trails) but no integrator intrinsic, no ODE node and no attractor conformance fixture.",
+      "contract": null,
+      "evidence": [],
+      "bounds": [],
+      "unavailable": {
+        "reason": "No reviewed ODE contract or fixture exists at the pin: the closed intrinsic table has no integrator and no test integrates a system such as Lorenz, so finiteness and boundedness of an attractor in Q16.16 is unproven.",
+        "absence_evidence": [
+          {
+            "kind": "symbol",
+            "path": "crates/ascii-program/src/opcodes.rs",
+            "name": "pub const INTRINSICS: &[IntrinsicSpec]"
+          },
+          {
+            "kind": "symbol",
+            "path": "crates/ascii-program/src/limits.rs",
+            "name": "MAX_STATIC_COST"
+          }
+        ],
+        "required_upstream": "A reviewed versioned contract: integrator method, fixed step, finite clamp, bounded history, and a golden fixture with budget assertions; or a program-VM conformance fixture that proves the same properties for an integrated system."
+      },
+      "internal_implementation": null
+    },
+    {
+      "id": "neighbor-force-query",
+      "title": "Capped boid neighbor force queries",
+      "status": "unavailable",
+      "summary": "Separation, alignment and cohesion need each agent to read other agents' positions and velocities within a capped radius and neighbor count. A particle program reads only its own slot, and the particle-garden generator has no flocking force.",
+      "contract": null,
+      "evidence": [],
+      "bounds": [],
+      "unavailable": {
+        "reason": "Particle update programs may load only their own state (ld.state) and slot index (ld.slot); there is no spatial query, no neighbor iteration and no cross-slot read, so a neighbor-capped force cannot be expressed or budgeted.",
+        "absence_evidence": [
+          {
+            "kind": "symbol",
+            "path": "crates/ascii-program/src/opcodes.rs",
+            "name": "LdState = \"ld.state\", Load, [Dst, State], 1, UPDATE_DRAW;"
+          },
+          {
+            "kind": "symbol",
+            "path": "crates/ascii-program/src/opcodes.rs",
+            "name": "LdSlot = \"ld.slot\", Load, [Dst], 1, PARTICLES;"
+          },
+          {
+            "kind": "test",
+            "path": "crates/ascii-program/src/opcodes.rs",
+            "name": "role_restricted_ops_match_the_design"
+          }
+        ],
+        "required_upstream": "A reviewed versioned neighbor-query contract with a hard neighbor and radius cap, deterministic ordering and a per-step work bound in the preflight."
+      },
+      "internal_implementation": {
+        "path": "crates/ascii-scene/src/particle_garden.rs",
+        "symbol": "PARTICLE_GARDEN_NODE_ID",
+        "note": "SCN-009 particle-garden is an engine-internal generator with pointer and window forces; it has no neighbor forces and is not a portable node kind.",
+        "tests": [
+          {
+            "kind": "test",
+            "path": "crates/ascii-scene/tests/particle_garden.rs",
+            "name": "package_scene_versions_reject_the_particle_garden_node"
+          }
+        ]
+      }
+    },
+    {
+      "id": "layer-scratch-buffers",
+      "title": "Persistent per-layer grid state with neighbor reads",
+      "status": "unavailable",
+      "summary": "Stencil simulations (reaction-diffusion, cellular automata, depth buffers) need a bounded double-buffered grid that survives between frames and whose cells may read their neighbors. program-field is a pure per-cell function; the engine's own design notes list scratch buffers as an open question needing a separate cost and memory review.",
+      "contract": null,
+      "evidence": [],
+      "bounds": [],
+      "unavailable": {
+        "reason": "ld.cell exposes only the cell's own coordinates and no op reads another cell or the previous frame; no persistent grid, feedback or scratch buffer exists in scene 1.4 (IR version 1).",
+        "absence_evidence": [
+          {
+            "kind": "symbol",
+            "path": "crates/ascii-program/src/opcodes.rs",
+            "name": "Pos = \"pos\","
+          },
+          {
+            "kind": "symbol",
+            "path": "docs/engine/ts-css-authoring.md",
+            "name": "a later IR version should add small fixed-size per-layer scratch buffers"
+          },
+          {
+            "kind": "symbol",
+            "path": "crates/ascii-program/src/opcodes.rs",
+            "name": "A new opcode, intrinsic, table entry or semantic change creates"
+          }
+        ],
+        "required_upstream": "A new IR version behind a new engine feature that defines bounded scratch buffers, their cost and memory preflight, neighbor-read semantics and boundary rules, with golden fixtures."
+      },
+      "internal_implementation": null
+    },
+    {
+      "id": "reaction-diffusion-kernel",
+      "title": "Stable-step reaction-diffusion with compute and grid budgets",
+      "status": "unavailable",
+      "summary": "A reviewed explicit-timestep diffusion and reaction kernel with a stability bound (diffusion number), a grid ceiling and a per-frame compute budget. Nothing in the pinned engine implements or budgets it.",
+      "contract": null,
+      "evidence": [],
+      "bounds": [],
+      "unavailable": {
+        "reason": "No reaction-diffusion generator or node exists at the pin, and the substrate it would run on (layer-scratch-buffers) is unavailable.",
+        "absence_evidence": [
+          {
+            "kind": "symbol",
+            "path": "crates/ascii-package/src/scene_registry.rs",
+            "name": "pub const SCENE_PROGRAM_DESCRIPTORS: [SceneNodeDescriptor; 3]"
+          }
+        ],
+        "required_upstream": "A versioned generator or program contract stating the timestep stability condition, grid and work ceilings and a deterministic fixture."
+      },
+      "internal_implementation": null
+    },
+    {
+      "id": "cellular-automaton-kernel",
+      "title": "Seeded fixed-grid cellular update",
+      "status": "unavailable",
+      "summary": "A deterministic cellular automaton on a fixed grid ceiling with a seeded initial state and defined wrap or edge rules. Nothing in the pinned engine implements it.",
+      "contract": null,
+      "evidence": [],
+      "bounds": [],
+      "unavailable": {
+        "reason": "No cellular-automaton generator or node exists at the pin and the persistent grid it needs (layer-scratch-buffers) is unavailable.",
+        "absence_evidence": [
+          {
+            "kind": "symbol",
+            "path": "crates/ascii-package/src/scene_registry.rs",
+            "name": "pub const SCENE_PROGRAM_DESCRIPTORS: [SceneNodeDescriptor; 3]"
+          }
+        ],
+        "required_upstream": "A versioned generator or program contract with a fixed grid ceiling, seed semantics, boundary rule and deterministic fixture."
+      },
+      "internal_implementation": null
+    },
+    {
+      "id": "fire-portable-node",
+      "title": "No-flash fire as a portable scene node",
+      "status": "unavailable",
+      "summary": "The engine has a first-party bounded fire simulation (SCN-008) with a documented algorithm, a reduced-motion static frame and 60-second limit tests, but it is an internal capability: no scene version names it, so a package cannot use it, and exports of it are baked frames.",
+      "contract": null,
+      "evidence": [],
+      "bounds": [],
+      "unavailable": {
+        "reason": "fire is not a draft-v1 or scene 1.4 node kind in any scene version, and a stateful heat kernel cannot be expressed in the pure per-cell program-field.",
+        "absence_evidence": [
+          {
+            "kind": "test",
+            "path": "crates/ascii-scene/tests/fire.rs",
+            "name": "fire_is_not_a_portable_scene_kind_in_any_scene_version"
+          },
+          {
+            "kind": "symbol",
+            "path": "crates/ascii-scene/src/fire.rs",
+            "name": "Internal engine capability only: `fire` is not a draft-v1 node kind"
+          }
+        ],
+        "required_upstream": "A reviewed registry extension that makes fire a versioned, feature-gated node kind (or the layer-scratch-buffers contract), with its no-flash default and static fallback fixtures."
+      },
+      "internal_implementation": {
+        "path": "crates/ascii-scene/src/fire.rs",
+        "symbol": "FIRE_ALGORITHM",
+        "note": "Internal SCN-008 generator: bounded u16 heat state, per-row SplitMix64 turbulence, no-flash default and a static reduced-motion frame.",
+        "tests": [
+          {
+            "kind": "test",
+            "path": "crates/ascii-scene/tests/fire.rs",
+            "name": "sixty_second_runs_never_exceed_declared_state_or_heat_limits"
+          },
+          {
+            "kind": "test",
+            "path": "crates/ascii-scene/tests/fire.rs",
+            "name": "reduced_motion_and_still_generate_one_identical_static_frame"
+          },
+          {
+            "kind": "test",
+            "path": "crates/ascii-scene/tests/fire.rs",
+            "name": "every_preset_and_boundary_replays_600_steps_in_range_and_matches_the_reference"
+          }
+        ]
+      }
+    },
+    {
+      "id": "torus-glyph-rasterizer",
+      "title": "Clipped depth-bounded 3D torus glyph rasterization",
+      "status": "unavailable",
+      "summary": "Rasterising a torus needs a parametric or implicit surface, hidden-surface removal with a bounded depth range, shading to glyphs and grid clipping. The pinned engine offers only the closed cube-wireframe node.",
+      "contract": null,
+      "evidence": [],
+      "bounds": [],
+      "unavailable": {
+        "reason": "The registry has no torus or general 3D geometry node, no depth buffer and no mesh input; cube-wireframe draws one fixed cube geometry.",
+        "absence_evidence": [
+          {
+            "kind": "symbol",
+            "path": "crates/ascii-package/src/scene_registry.rs",
+            "name": "kind: \"cube-wireframe\","
+          }
+        ],
+        "required_upstream": "A reviewed versioned 3D rasteriser contract (geometry, depth range, clipping, shading, cell-aspect correction) with deterministic golden frames and a work bound; or the layer-scratch-buffers contract plus a program fixture."
+      },
+      "internal_implementation": null
+    },
+    {
+      "id": "audio-analysis-signal",
+      "title": "Chosen-file audio analysis signal without microphone",
+      "status": "unavailable",
+      "summary": "A bounded spectrum or amplitude signal derived from an audio file the user explicitly chose, delivered to the scene on the fixed-step clock, with silence and decay semantics and no microphone or loopback capture. The engine has only research fixtures for the policy; nothing decodes audio or feeds a scene.",
+      "contract": null,
+      "evidence": [],
+      "bounds": [],
+      "unavailable": {
+        "reason": "The manifest capability enum has no audio entry, the VM uniforms carry no audio value, and the optional-signal prototype is research only: no adapter is enabled and capture sources are never available.",
+        "absence_evidence": [
+          {
+            "kind": "symbol",
+            "path": "crates/ascii-package/src/manifest.rs",
+            "name": "LocalClock,"
+          },
+          {
+            "kind": "symbol",
+            "path": "crates/ascii-runtime/src/signals.rs",
+            "name": "Research only: nothing here opens"
+          },
+          {
+            "kind": "symbol",
+            "path": "crates/ascii-program/src/vm.rs",
+            "name": "pub struct Uniforms"
+          },
+          {
+            "kind": "test",
+            "path": "crates/ascii-runtime/tests/optional_signals.rs",
+            "name": "capture_sources_never_available_and_denial_is_silent"
+          },
+          {
+            "kind": "test",
+            "path": "crates/ascii-runtime/tests/optional_signals.rs",
+            "name": "file_analysis_requires_explicit_selection"
+          }
+        ],
+        "required_upstream": "A reviewed versioned audio-file analysis signal: a new manifest capability and consent feature wiring, a bounded analysis contract (window, bins, rate), a scene or program input, and golden fixtures; microphone and loopback capture stay out of scope."
+      },
+      "internal_implementation": {
+        "path": "crates/ascii-runtime/src/signals.rs",
+        "symbol": "SignalSource",
+        "note": "INT-006 prototype fixtures pin normalization, loss and policy for a future adapter; the consent layer already names a file-audio-analysis feature.",
+        "tests": [
+          {
+            "kind": "test",
+            "path": "crates/ascii-runtime/tests/optional_signals.rs",
+            "name": "audio_defaults_muted_and_never_duplicates"
+          },
+          {
+            "kind": "test",
+            "path": "crates/ascii-runtime/tests/optional_signals.rs",
+            "name": "silence_and_extremes_stay_in_range"
+          }
+        ]
+      }
+    },
+    {
+      "id": "time-of-day-program-input",
+      "title": "Local time-of-day input to scene programs",
+      "status": "unavailable",
+      "summary": "A day-night palette needs the local civil time of day inside the scene. The manifest can declare the local-clock capability, but no node or program consumes it, and programs see only the fixed-step scene clock.",
+      "contract": null,
+      "evidence": [],
+      "bounds": [],
+      "unavailable": {
+        "reason": "ld.time offers tick, dt and seconds of the scene clock only; the engine design states that no op reads the wall clock, and no verifier rule maps local-clock to a program input.",
+        "absence_evidence": [
+          {
+            "kind": "symbol",
+            "path": "crates/ascii-program/src/opcodes.rs",
+            "name": "Seconds = \"seconds\","
+          },
+          {
+            "kind": "symbol",
+            "path": "docs/engine/ts-css-authoring.md",
+            "name": "No op performs I/O, reads the wall clock"
+          },
+          {
+            "kind": "symbol",
+            "path": "crates/ascii-package/src/manifest.rs",
+            "name": "LocalClock,"
+          }
+        ],
+        "required_upstream": "A reviewed versioned time-of-day uniform bound to the local-clock capability, with a deterministic substitute for export and goldens."
+      },
+      "internal_implementation": null
+    },
+    {
+      "id": "packaged-timezone-dst-rules",
+      "title": "Package-declared timezone and DST semantics",
+      "status": "unavailable",
+      "summary": "A recipe that changes palette with local time needs defined behaviour at DST gaps and folds, midnight and clock jumps, owned by the package or a reviewed preset. The engine implements those rules host-side for assignments and as a fixed UTC offset for the overlay clock only.",
+      "contract": null,
+      "evidence": [],
+      "bounds": [],
+      "unavailable": {
+        "reason": "Schedule rules are host-owned assignments, not package content; the package format has no rule or schedule preset section, and the portable clock widget takes one fixed UTC offset with DST left to the host.",
+        "absence_evidence": [
+          {
+            "kind": "symbol",
+            "path": "crates/ascii-runtime/src/schedule.rs",
+            "name": "The host adapter owns the timezone database"
+          },
+          {
+            "kind": "test",
+            "path": "crates/ascii-scene/tests/clock_typography.rs",
+            "name": "timestamp_range_overflow_clamps_and_dst_is_a_host_supplied_offset"
+          },
+          {
+            "kind": "test",
+            "path": "crates/ascii-scene/tests/clock_typography.rs",
+            "name": "portable_v1_scenes_reject_text_and_clock_kinds"
+          }
+        ],
+        "required_upstream": "A reviewed versioned rule-preset or time-of-day contract that states timezone, DST gap, fold and clock-jump semantics and ships conformance fixtures."
+      },
+      "internal_implementation": {
+        "path": "crates/ascii-runtime/src/schedule.rs",
+        "symbol": "LocalTime",
+        "note": "The host schedule evaluator already defines DST gap, fold and clock-jump behaviour; it is available only as host policy (host-local-schedule-rules).",
+        "tests": [
+          {
+            "kind": "test",
+            "path": "crates/ascii-runtime/tests/schedules_playlists.rs",
+            "name": "dst_gap_forward_reports_single_net_transition"
+          }
+        ]
+      }
+    }
+  ],
+  "recipes": [
+    {
+      "slug": "lorenz-attractor",
+      "ticket": "AST-029",
+      "collection": "Math",
+      "class": "generator",
+      "brief_capability": "Bounded deterministic ODE integration",
+      "engine_interface": "bounded deterministic ODE solver",
+      "required_capabilities": [
+        "scene-program-v1-feature",
+        "program-vm-fixed-point",
+        "particle-per-slot-state",
+        "fixed-step-scene-clock",
+        "trails-bounded-history",
+        "ode-solver-contract"
+      ],
+      "bounds": [
+        "fixed step: scene clock with at most 8 catch-up steps",
+        "finite clamp: clamp.fx on every state field",
+        "bounded point history: trails node decay, particle capacity at most 20000",
+        "per-step cost at most MAX_STATIC_COST 8192"
+      ],
+      "conformance": "When upstream publishes the contract: pack a scene 1.4 package declaring scene-program-v1, replay 600 fixed steps twice through the pinned engine and require identical frame hashes, assert every state field stays inside the declared clamp, assert preflight accepts the particle pool, and attach the exact test names to the artifact review.",
+      "minimum_version_declaration": null,
+      "program_vm_feasibility": "possible-unproven",
+      "note": "All primitives needed to integrate a system exist (per-slot Q16.16 state, mul.fx, clamp.fx, trails) but no pinned test integrates an attractor, so boundedness and finiteness of Lorenz in Q16.16 is unproven and no contract names the integrator.",
+      "advertised": false,
+      "status": "blocked",
+      "blocking_capabilities": [
+        "ode-solver-contract"
+      ]
+    },
+    {
+      "slug": "boid-garden",
+      "ticket": "AST-030",
+      "collection": "Simulation",
+      "class": "generator",
+      "brief_capability": "Particle cap and pointer influence",
+      "engine_interface": "capped boid neighbor forces",
+      "required_capabilities": [
+        "scene-program-v1-feature",
+        "program-vm-fixed-point",
+        "particle-per-slot-state",
+        "fixed-step-scene-clock",
+        "seeded-deterministic-random",
+        "optional-pointer-influence",
+        "neighbor-force-query"
+      ],
+      "bounds": [
+        "particle count at most 20000 (MAX_PARTICLE_CAPACITY)",
+        "neighbor count and radius capped by the upstream contract (not yet defined)",
+        "pointer optional: the simulation stays neutral with the feed denied"
+      ],
+      "conformance": "When upstream publishes the contract: replay a seeded 600-step timeline twice and compare hashes, assert the neighbor and work caps through preflight, and replay with the pointer capability denied to prove the neutral behaviour.",
+      "minimum_version_declaration": null,
+      "program_vm_feasibility": "impossible",
+      "note": "Particle programs read only their own slot, so no neighbor force can be written. SCN-009 particle-garden is internal and has no flocking force.",
+      "advertised": false,
+      "status": "blocked",
+      "blocking_capabilities": [
+        "neighbor-force-query"
+      ]
+    },
+    {
+      "slug": "reaction-diffusion",
+      "ticket": "AST-031",
+      "collection": "Simulation",
+      "class": "generator",
+      "brief_capability": "Explicit compute budget and stable timestep",
+      "engine_interface": "stable-step reaction-diffusion with compute and grid budgets",
+      "required_capabilities": [
+        "scene-program-v1-feature",
+        "program-vm-fixed-point",
+        "program-field-per-cell",
+        "fixed-step-scene-clock",
+        "seeded-deterministic-random",
+        "layer-scratch-buffers",
+        "reaction-diffusion-kernel"
+      ],
+      "bounds": [
+        "grid ceiling: 65536 cells (MAX_GRID_CELLS) and 1024 per side",
+        "per-frame work at most MAX_FRAME_WORK_UNITS 2^25",
+        "explicit timestep satisfying the upstream stability bound (not yet defined)"
+      ],
+      "conformance": "When upstream publishes the contract: run the stability fixture at the grid ceiling, require byte-identical 600-step replays, and require the preflight to reject an over-budget grid with a typed error.",
+      "minimum_version_declaration": null,
+      "program_vm_feasibility": "impossible",
+      "note": "A pure per-cell program cannot read neighbors or the previous frame, and there is no persistent grid at the pin.",
+      "advertised": false,
+      "status": "blocked",
+      "blocking_capabilities": [
+        "layer-scratch-buffers",
+        "reaction-diffusion-kernel"
+      ]
+    },
+    {
+      "slug": "cellular-life",
+      "ticket": "AST-032",
+      "collection": "Simulation",
+      "class": "generator",
+      "brief_capability": "Fixed grid and deterministic seed",
+      "engine_interface": "seeded fixed-grid cellular update",
+      "required_capabilities": [
+        "scene-program-v1-feature",
+        "program-vm-fixed-point",
+        "program-field-per-cell",
+        "fixed-step-scene-clock",
+        "seeded-deterministic-random",
+        "layer-scratch-buffers",
+        "cellular-automaton-kernel"
+      ],
+      "bounds": [
+        "grid ceiling: 65536 cells and 1024 per side",
+        "deterministic seed from the scene seed",
+        "boundary rule (wrap or clamp) fixed by the upstream contract"
+      ],
+      "conformance": "When upstream publishes the contract: replay a seeded 600-step run twice, compare hashes, and check the documented still-life and oscillator fixtures and the boundary rule at the grid corners.",
+      "minimum_version_declaration": null,
+      "program_vm_feasibility": "impossible",
+      "note": "A cellular update needs each cell to read its neighbors in the previous generation; no such read or persistent grid exists at the pin.",
+      "advertised": false,
+      "status": "blocked",
+      "blocking_capabilities": [
+        "layer-scratch-buffers",
+        "cellular-automaton-kernel"
+      ]
+    },
+    {
+      "slug": "ascii-fire",
+      "ticket": "AST-033",
+      "collection": "Simulation",
+      "class": "generator",
+      "brief_capability": "No flashing default, static fallback",
+      "engine_interface": "no-flash fire",
+      "required_capabilities": [
+        "scene-program-v1-feature",
+        "program-vm-fixed-point",
+        "program-field-per-cell",
+        "seeded-deterministic-random",
+        "fire-portable-node"
+      ],
+      "bounds": [
+        "heat state u16 per cell, grid at most 65536 cells",
+        "no-flash default and an identical static frame for reduced motion",
+        "60-second runs stay inside the declared heat range"
+      ],
+      "conformance": "When upstream exposes the node: pack a scene declaring its feature, replay 600 steps twice and compare hashes, assert the reduced-motion frame is static and the default preset has no full-frame luminance flash, and attach the SCN-008 test names.",
+      "minimum_version_declaration": null,
+      "program_vm_feasibility": "impossible",
+      "note": "The SCN-008 fire generator exists and is tested but is internal; the scene registry never names it and the program-field cannot hold heat state.",
+      "advertised": false,
+      "status": "blocked",
+      "blocking_capabilities": [
+        "fire-portable-node"
+      ]
+    },
+    {
+      "slug": "wireframe-torus",
+      "ticket": "AST-034",
+      "collection": "Geometry",
+      "class": "generator",
+      "brief_capability": "3D glyph rasterization research",
+      "engine_interface": "clipped depth-bounded 3D torus glyph rasterization",
+      "required_capabilities": [
+        "scene-program-v1-feature",
+        "program-vm-fixed-point",
+        "program-field-per-cell",
+        "fixed-step-scene-clock",
+        "cube-wireframe-projection",
+        "torus-glyph-rasterizer"
+      ],
+      "bounds": [
+        "every drawn cell inside the grid (clipping)",
+        "depth range bounded by the upstream contract",
+        "per-frame work at most MAX_FRAME_WORK_UNITS 2^25 at the activation grid"
+      ],
+      "conformance": "When upstream publishes the contract: render a golden torus at three viewports and two cell aspects, assert clipping and depth bounds, require identical 600-step replays and a passing preflight.",
+      "minimum_version_declaration": null,
+      "program_vm_feasibility": "possible-unproven",
+      "note": "cube-wireframe is a closed single-geometry node. A per-cell implicit-surface program is conceivable within the loop bounds but no test proves it and there is no depth contract.",
+      "advertised": false,
+      "status": "blocked",
+      "blocking_capabilities": [
+        "torus-glyph-rasterizer"
+      ]
+    },
+    {
+      "slug": "audio-spectrum",
+      "ticket": "AST-035",
+      "collection": "Audio",
+      "class": "signal",
+      "brief_capability": "Chosen-file analysis; no microphone default",
+      "engine_interface": "chosen-file audio analysis without microphone",
+      "required_capabilities": [
+        "scene-program-v1-feature",
+        "program-vm-fixed-point",
+        "fixed-step-scene-clock",
+        "audio-analysis-signal"
+      ],
+      "bounds": [
+        "input only from a user-chosen local file, never microphone or loopback",
+        "bins, window and update rate bounded by the upstream contract",
+        "silence and missing samples decay to neutral"
+      ],
+      "conformance": "When upstream publishes the contract: replay a fixed audio fixture to identical bin values, assert silence and denial leave a neutral frame, and assert no capture source is ever offered.",
+      "minimum_version_declaration": null,
+      "program_vm_feasibility": "impossible",
+      "note": "No audio capability, uniform or adapter exists; this row is expected to stay unavailable until upstream ships the signal.",
+      "advertised": false,
+      "status": "blocked",
+      "blocking_capabilities": [
+        "audio-analysis-signal"
+      ]
+    },
+    {
+      "slug": "day-night-field",
+      "ticket": "AST-036",
+      "collection": "Schedule",
+      "class": "rule-preset",
+      "brief_capability": "Local clock palette with timezone semantics",
+      "engine_interface": "local-clock timezone and DST rules",
+      "required_capabilities": [
+        "scene-program-v1-feature",
+        "program-vm-fixed-point",
+        "program-field-per-cell",
+        "fixed-step-scene-clock",
+        "host-local-schedule-rules",
+        "overlay-clock-widget",
+        "time-of-day-program-input",
+        "packaged-timezone-dst-rules"
+      ],
+      "bounds": [
+        "time of day delivered as a bounded value with a deterministic export substitute",
+        "DST gap, fold and clock-jump behaviour defined by the upstream contract",
+        "local-clock stays optional with a neutral palette when denied"
+      ],
+      "conformance": "When upstream publishes the contract: replay the DST gap, fold and clock-jump fixtures through the pinned engine, assert a neutral palette with the capability denied, and require identical export replays.",
+      "minimum_version_declaration": null,
+      "program_vm_feasibility": "impossible",
+      "note": "Host schedules and an overlay clock exist, but programs cannot read the time of day and packages cannot carry rule presets.",
+      "advertised": false,
+      "status": "blocked",
+      "blocking_capabilities": [
+        "time-of-day-program-input",
+        "packaged-timezone-dst-rules"
+      ]
+    }
+  ]
+}
