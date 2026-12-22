@@ -47,7 +47,7 @@ DATE = re.compile(r"^20[0-9]{2}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])$")
 SHA256 = re.compile(r"^[0-9a-f]{64}$")
 COMMIT = re.compile(r"^[0-9a-f]{40}$")
 VERSION = re.compile(r"^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$")
-NON_DIRECTORY = {"gates", "compatibility", "moderation", "security"}  # maintainer evidence, never a recipe slug
+NON_DIRECTORY = {"gates", "compatibility", "moderation", "security", "maintenance"}  # maintainer evidence, never a recipe slug
 NON_RECIPE_FILES = {"collection-selection.json", "maintainers.json"}
 
 RECORD_KEYS = {

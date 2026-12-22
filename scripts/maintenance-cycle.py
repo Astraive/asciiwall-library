@@ -72,12 +72,13 @@ MAX_RECORD_BYTES = 4 * 1024 * 1024
 TODO = "TODO: the maintainer names the accountable person; nothing is assumed"
 TARGET = "x86_64-pc-windows-msvc"
 
-DISPOSITIONS = ("receipt-unchanged", "receipt-refreshed", "needs-visual-decision", "blocked")
+DISPOSITIONS = ("receipt-unchanged", "receipt-refresh-pending", "receipt-refreshed", "needs-visual-decision", "blocked")
+HEALTHY = ("receipt-unchanged", "receipt-refresh-pending", "receipt-refreshed")
 BLOCK_CODES = {
     "E-PIN-MISMATCH", "E-PIN-REGRESSION", "E-ENGINE-NOT-REPRODUCIBLE", "E-RECIPE-GATE", "E-RIGHTS",
     "E-LICENSE-TEXT", "E-STILL-SOURCE", "E-ORIGIN-UNVERIFIED", "E-ASSET-DIGEST-CHANGED", "E-ASSET-LOCK",
     "E-NONDETERMINISTIC", "E-BUILD-REFUSED", "E-RENDER", "E-UNSUPPORTED-ENGINE", "E-VISUAL-DECISION",
-    "E-METADATA-EXPIRED", "E-REVIEW-REBIND", "E-ROLE-UNASSIGNED",
+    "E-METADATA-EXPIRED", "E-REVIEW-REBIND", "E-ROLE-UNASSIGNED", "E-VERSION-BYTES-CHANGED",
 }
 
 
@@ -592,6 +593,16 @@ def package_twice(recipe: Path, engine, cache: Path) -> tuple[dict, list[dict]]:
             "package_version": first["package"]["version"]}, blocked
 
 
+_HARNESS: dict[Path, Path] = {}
+
+
+def still_harness_exe(checkout: Path) -> Path:
+    """The library still harness built once per cycle against the pinned checkout."""
+    if checkout not in _HARNESS:
+        _HARNESS[checkout] = _load("still-harness.py").build(checkout, checkout_commit(checkout))
+    return _HARNESS[checkout]
+
+
 def render_previews(recipe: Path, checkout: Path, exe: Path | None) -> list[tuple[dict, bytes, bytes]]:
     """Each preview rendered twice by the pinned engine: (record, first PNG, second PNG)."""
     refresh = _load("refresh-receipt.py")
@@ -600,14 +611,15 @@ def render_previews(recipe: Path, checkout: Path, exe: Path | None) -> list[tupl
     out = []
     if checker.source_kind(recipe) == "image":
         harness = _load("still-harness.py")
+        harness_exe = still_harness_exe(checkout)
         meta = read_json(recipe / "recipe.json")
         manifest = read_json(recipe / "manifest-source.json")
         image = recipe / manifest["source"]["path"]
         settings = {preset["id"]: preset["settings"] for preset in meta["presets"]}
         for record in meta["previews"]:
             args = harness.flags(settings[record["preset"]], record["fit"])
-            first, _ = harness.render(exe, image, record["layout"], args)
-            second, _ = harness.render(exe, image, record["layout"], args)
+            first, _ = harness.render(harness_exe, image, record["layout"], args)
+            second, _ = harness.render(harness_exe, image, record["layout"], args)
             out.append((record, first, second))
     else:
         for record in refresh.preview_records(recipe, receipt):
@@ -678,8 +690,31 @@ def rebind_review(slug: str, root: Path = ROOT) -> dict | None:
     return None
 
 
+def package_history(slug: str, rebuild: dict, previous: dict[str, str] | None, published: dict[tuple[str, str], str]) -> tuple[dict, list[dict]]:
+    """How the rebuilt package bytes relate to the last candidate digest and to anything already published.
+    A published (id, version) must never change bytes: a different digest there is blocked, a new version is the fix."""
+    facts: dict = {}
+    blocked: list[dict] = []
+    digest = (rebuild.get("package_sha256") or [None])[0]
+    if digest is None:
+        return facts, blocked
+    before = (previous or {}).get(slug)
+    facts["package_sha256_previous_candidate"] = before
+    facts["package_bytes_vs_previous_candidate"] = "unknown" if before is None else ("unchanged" if before == digest else "changed")
+    key = (rebuild.get("package_id"), rebuild.get("package_version"))
+    shipped = published.get(key)
+    facts["published_digest"] = shipped
+    if shipped is not None and shipped != digest:
+        blocked.append(block("E-VERSION-BYTES-CHANGED", slug,
+                             f"{key[0]} {key[1]} is published with digest {shipped[:12]} but now builds to {digest[:12]}; a published "
+                             "version never changes: publish the migrated recipe as a new version and a higher catalog sequence",
+                             "release-manager"))
+    return facts, blocked
+
+
 def cycle_recipe(recipe: Path, *, checkout: Path, engine, exe: Path, cache: Path | None, registry: dict | None,
-                 refresh: bool, scratch: Path) -> dict:
+                 refresh: bool, scratch: Path, previous_packages: dict[str, str] | None = None,
+                 published: dict[tuple[str, str], str] | None = None) -> dict:
     checker = _load("check-recipe.py")
     entry: dict = {"slug": recipe.name, "source_kind": checker.source_kind(recipe), "blocked": []}
     manifest = read_json(recipe / "manifest-source.json")
@@ -708,6 +743,9 @@ def cycle_recipe(recipe: Path, *, checkout: Path, engine, exe: Path, cache: Path
         try:
             entry["rebuild"], rebuild_blocked = package_twice(recipe, engine, scratch / "cache")
             entry["blocked"] += rebuild_blocked
+            history, history_blocked = package_history(recipe.name, entry["rebuild"], previous_packages, published or {})
+            entry["package_history"] = history
+            entry["blocked"] += history_blocked
         except Exception as exc:  # noqa: BLE001 - an unexpected tool failure is a blocked entry, never a pass
             entry["rebuild"] = {"runs": 0, "deterministic": None, "error": str(exc)[:600]}
             entry["blocked"].append(block("E-BUILD-REFUSED", recipe.name, str(exc)[:600], "pin-steward"))
@@ -731,8 +769,7 @@ def cycle_recipe(recipe: Path, *, checkout: Path, engine, exe: Path, cache: Path
     elif entry["receipt_commit_before"] == checkout_commit(checkout):
         entry["disposition"] = "receipt-unchanged"
     else:
-        entry["disposition"] = "receipt-refreshed" if refresh else "receipt-unchanged"
-        entry["receipt_refresh_pending"] = not refresh
+        entry["disposition"] = "receipt-refresh-pending"
     entry["refresh_eligible"] = not entry["blocked"] and entry["receipt_commit_before"] != checkout_commit(checkout)
     if refresh and entry["refresh_eligible"]:
         entry["receipt"] = refresh_receipt(recipe, checkout, exe)
@@ -767,8 +804,20 @@ def refresh_receipt(recipe: Path, checkout: Path, exe: Path) -> dict:
 # --------------------------------------------------------------------------------------------------
 # the cycle
 
+def published_identities(catalog: Path | None) -> dict[tuple[str, str], str]:
+    if catalog is None:
+        return {}
+    document = read_json(catalog)
+    entries = document.get("entries") if isinstance(document, dict) else None
+    if not isinstance(entries, list):
+        raise CycleError("E-CATALOG", f"{catalog.name}: no entries")
+    return {(e["id"], e["version"]): e["package"]["sha256"] for e in entries
+            if isinstance(e, dict) and isinstance(e.get("package"), dict) and "sha256" in e["package"]}
+
+
 def run_cycle(*, checkout: Path, builds: list[Path], previous_lock: Path, as_of: datetime.date, cache: Path | None,
-              previous_catalog: Path | None, refresh: bool, slugs: list[str] | None, policy: dict) -> dict:
+              previous_catalog: Path | None, refresh: bool, slugs: list[str] | None, policy: dict,
+              previous_packages: dict[str, str] | None = None) -> dict:
     conformance = _load("app-conformance.py")
     build_library = _load("build-library.py")
     verify = _load("verify-engine.py")
@@ -787,6 +836,7 @@ def run_cycle(*, checkout: Path, builds: list[Path], previous_lock: Path, as_of:
     matrix = _load("check-compatibility.py").load_matrix()
     registry = next((p["registry"] for p in matrix["pins"] if p["commit"] == commit), None)
     recipes = sorted(p for p in WALLPAPERS.iterdir() if p.is_dir() and (not slugs or p.name in slugs))
+    published = published_identities(previous_catalog)
     entries = []
     with tempfile.TemporaryDirectory(prefix="asciiwall-cycle-") as tmp:
         scratch = Path(tmp)
@@ -798,11 +848,12 @@ def run_cycle(*, checkout: Path, builds: list[Path], previous_lock: Path, as_of:
         for recipe in recipes:
             print(f"cycle: {recipe.name}", file=sys.stderr)
             entries.append(cycle_recipe(recipe, checkout=checkout, engine=engine, exe=builds[0], cache=cache,
-                                        registry=registry, refresh=refresh, scratch=scratch))
+                                        registry=registry, refresh=refresh, scratch=scratch,
+                                        previous_packages=previous_packages, published=published))
     for entry in entries:
         blocked += entry["blocked"]
     phases = {"pin": not any(b["subject"] in ("engine pin", "pinned executable") or b["code"] == "E-PIN-REGRESSION" for b in blocked),
-              "recipes": all(e["disposition"] in ("receipt-unchanged", "receipt-refreshed") for e in entries)}
+              "recipes": all(e["disposition"] in HEALTHY for e in entries)}
     metadata, metadata_blocked = settle_metadata(review_metadata(policy, as_of), phases, policy, as_of, previous_cycle(as_of))
     blocked += metadata_blocked
     holds = len(blocked)
@@ -906,7 +957,7 @@ def record_errors(record: object, policy: dict, *, lock: dict | None = None, lat
         previews = entry.get("previews", [])
         rebuild = entry.get("rebuild", {})
         changed = [p for p in previews if p.get("pixels") == "changed"]
-        if entry["disposition"] in ("receipt-unchanged", "receipt-refreshed"):
+        if entry["disposition"] in HEALTHY:
             if own:
                 errors.append(f"{where}: a healthy disposition cannot carry blocked entries")
             if changed:
@@ -1016,6 +1067,8 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("--out", type=Path, required=True)
     run.add_argument("--asset-cache", type=Path)
     run.add_argument("--previous-catalog", type=Path)
+    run.add_argument("--previous-packages", type=Path,
+                     help="JSON object slug -> package SHA-256 of the previous candidate build, to report byte changes")
     run.add_argument("--refresh-receipts", action="store_true")
     run.add_argument("--recipe", action="append", default=None)
     args = parser.parse_args(argv)
@@ -1048,11 +1101,12 @@ def main(argv: list[str] | None = None) -> int:
                            previous_lock=args.previous_lock, as_of=as_of,
                            cache=args.asset_cache.resolve() if args.asset_cache else None,
                            previous_catalog=args.previous_catalog, refresh=args.refresh_receipts, slugs=args.recipe,
-                           policy=load_policy())
+                           policy=load_policy(),
+                           previous_packages=read_json(args.previous_packages) if args.previous_packages else None)
         write_json(args.out, record)
         summary = record["summary"]
         print(f"cycle {record['id']}: {record['status']}; {summary['recipes']} recipe(s), "
-              f"{summary['receipt_unchanged'] + summary['receipt_refreshed']} unchanged, "
+              f"{summary['receipt_unchanged'] + summary['receipt_refresh_pending'] + summary['receipt_refreshed']} with unchanged pixels, "
               f"{summary['needs_visual_decision']} need a visual decision, {summary['blocked']} blocked, "
               f"{summary['blocked_entries']} blocked entr{'y' if summary['blocked_entries'] == 1 else 'ies'}.")
         return 0

@@ -4,7 +4,7 @@
   "note": "Draft recipe evidence only: not a packed, signed or published package. Generated from the recorded engine commit; regenerate after any engine scene change.",
   "engine": {
     "repository": "Astraive/asciiwall",
-    "commit": "01c4030c05307b6c32e24431ea5a683930d6a72e",
+    "commit": "2f6582748345e8af79042f25c0d1d52fd6a8b423",
     "generator": "builtin.event-horizon v2",
     "scene_version": "1.2",
     "feature": "scene-event-horizon-v2",
@@ -161,8 +161,8 @@
     },
     {
       "path": "recipe.json",
-      "sha256": "0eddfffeebd20a93119556ae0e0153362b31062c784ffb8cc6ee568a31ad9bf1",
-      "size": 8809
+      "sha256": "e69a43e11492232b04d8486e66060c66c8eebe74fde76b2dce97f5527d6aadae",
+      "size": 8810
     },
     {
       "path": "rights.json",

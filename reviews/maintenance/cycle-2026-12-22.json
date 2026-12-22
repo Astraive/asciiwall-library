@@ -1,0 +1,1944 @@
+{
+  "cycle_version": 1,
+  "kind": "library-maintenance-cycle",
+  "ticket": "LREL-006",
+  "id": "cycle-2026-12-22",
+  "date": "2026-12-22",
+  "environment": "Windows 11 AMD64, Python 3.12.10, engine toolchain 1.100.0, offline (no origin was contacted)",
+  "status": "blocked",
+  "accountable": [
+    {
+      "role": "pin-steward",
+      "responsibility": "Owns the engine and schema pin: reviews each refresh, the reproducible executable build and any compatibility regression.",
+      "person": null,
+      "todo": "TODO: the maintainer names the accountable person; nothing is assumed"
+    },
+    {
+      "role": "curator",
+      "responsibility": "Owns visual and curation decisions: any recipe whose rendered pixels change under a new pin, and review records bound to a changed receipt.",
+      "person": null,
+      "todo": "TODO: the maintainer names the accountable person; nothing is assumed"
+    },
+    {
+      "role": "rights-reviewer",
+      "responsibility": "Owns assets, licenses and provenance: locked origins, changed upstream bytes, rights ledgers and takedown follow-up.",
+      "person": null,
+      "todo": "TODO: the maintainer names the accountable person; nothing is assumed"
+    },
+    {
+      "role": "security-contact",
+      "responsibility": "Owns key custody and compromised-hash handling: key drills, rotation and authenticated recovery to a retained signed catalog.",
+      "person": null,
+      "todo": "TODO: the maintainer names the accountable person; nothing is assumed"
+    },
+    {
+      "role": "release-manager",
+      "responsibility": "Owns publication: the next catalog sequence, immutable package versions, deprecation and advisory wording and the offline-limitation notice.",
+      "person": null,
+      "todo": "TODO: the maintainer names the accountable person; nothing is assumed"
+    }
+  ],
+  "pin": {
+    "previous": {
+      "commit": "01c4030c05307b6c32e24431ea5a683930d6a72e",
+      "version": "0.1.0",
+      "toolchain": "1.100.0",
+      "target": "x86_64-pc-windows-msvc",
+      "executable_sha256": "72fcb74804e10512bdd54c0bcfc67ba3b478e1e6403cae0cdf083d6e6b40d3da",
+      "executable_size": 17391616,
+      "schemas": [
+        {
+          "id": "manifest-1.0",
+          "sha256": "565595130e508e74fe10caecf5c99ffb41605a309a9ae2fdb8c5892e968a6d85"
+        },
+        {
+          "id": "scene-1.0",
+          "sha256": "6382f97db056bced14c5a9732347f13bdbc6607f2eb812d2036e0618145927ed"
+        },
+        {
+          "id": "scene-1.1",
+          "sha256": "876778274c6485128e026eea16055231351c5a84205e79fed2967b629b602752"
+        },
+        {
+          "id": "scene-1.2",
+          "sha256": "4a423aca189bc25c73f4e371809ccfcded1c65731e091766bcc3fcabc3bab651"
+        }
+      ]
+    },
+    "current": {
+      "commit": "2f6582748345e8af79042f25c0d1d52fd6a8b423",
+      "version": "0.1.0",
+      "toolchain": "1.100.0",
+      "target": "x86_64-pc-windows-msvc",
+      "executable_sha256": "09a0a3439fd2d9144e1ce47c2c113db5b79a1b0dd94282fa4e4aa41198ce11ed",
+      "executable_size": 22941184,
+      "schemas": [
+        {
+          "id": "manifest-1.0",
+          "sha256": "565595130e508e74fe10caecf5c99ffb41605a309a9ae2fdb8c5892e968a6d85"
+        },
+        {
+          "id": "scene-1.0",
+          "sha256": "6382f97db056bced14c5a9732347f13bdbc6607f2eb812d2036e0618145927ed"
+        },
+        {
+          "id": "scene-1.1",
+          "sha256": "876778274c6485128e026eea16055231351c5a84205e79fed2967b629b602752"
+        },
+        {
+          "id": "scene-1.2",
+          "sha256": "4a423aca189bc25c73f4e371809ccfcded1c65731e091766bcc3fcabc3bab651"
+        },
+        {
+          "id": "scene-1.3",
+          "sha256": "d02ce7dd853c50b6dfad333987de07a39ea5596c34da95d5f621962a09c66710"
+        },
+        {
+          "id": "scene-1.4",
+          "sha256": "68ea76e9fda774ab432402a614ed73e0dbe110bffa490eb9fbd1583a8abdd87e"
+        }
+      ]
+    },
+    "engine_commits_ahead": 116,
+    "previous_is_ancestor": true,
+    "schemas": {
+      "added": [
+        "scene-1.3",
+        "scene-1.4"
+      ],
+      "removed": [],
+      "changed": [],
+      "unchanged": [
+        "manifest-1.0",
+        "scene-1.0",
+        "scene-1.1",
+        "scene-1.2"
+      ]
+    },
+    "interface_changes": [],
+    "executable_builds": [
+      {
+        "sha256": "09a0a3439fd2d9144e1ce47c2c113db5b79a1b0dd94282fa4e4aa41198ce11ed",
+        "size": 22941184
+      },
+      {
+        "sha256": "09a0a3439fd2d9144e1ce47c2c113db5b79a1b0dd94282fa4e4aa41198ce11ed",
+        "size": 22941184
+      }
+    ],
+    "executable_reproducible": true
+  },
+  "recipes": [
+    {
+      "slug": "amber-terminal",
+      "source_kind": "scene",
+      "blocked": [],
+      "version": "1.0.0",
+      "receipt_commit_before": "2f6582748345e8af79042f25c0d1d52fd6a8b423",
+      "recipe_gate": {
+        "result": "pass",
+        "errors": []
+      },
+      "rights": {
+        "ledger_findings": 0,
+        "license_texts": [
+          {
+            "path": "licenses/cc0-1.0.txt",
+            "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+            "size": 7048
+          }
+        ],
+        "license_link_hosts": [],
+        "license_link_liveness": "not-checked: the cycle is offline; the committed license text is the evidence"
+      },
+      "assets": {
+        "locked_inputs": 0,
+        "checked": []
+      },
+      "engine_support": "supported",
+      "rebuild": {
+        "runs": 2,
+        "deterministic": true,
+        "package_sha256": [
+          "8015c846750fe1d577d8dea954bf2f0098b11d2eceaab27ab4a73b858564864f",
+          "8015c846750fe1d577d8dea954bf2f0098b11d2eceaab27ab4a73b858564864f"
+        ],
+        "package_size": 50040,
+        "package_id": "org.asciiwall.library.amber-terminal",
+        "package_version": "1.0.0"
+      },
+      "package_history": {
+        "package_sha256_previous_candidate": "a44d4e0a7268665ccdc43baad9ec099babcff182f99852bc03cc4c625c054d4b",
+        "package_bytes_vs_previous_candidate": "changed",
+        "published_digest": null
+      },
+      "previews": [
+        {
+          "path": "preview.png",
+          "committed_scanline_sha256": "33865d87d600b6d6f72bb28f0a31f2cc7544b3b6ea733efdf91c666dafcb1117",
+          "render_1_scanline_sha256": "33865d87d600b6d6f72bb28f0a31f2cc7544b3b6ea733efdf91c666dafcb1117",
+          "render_2_scanline_sha256": "33865d87d600b6d6f72bb28f0a31f2cc7544b3b6ea733efdf91c666dafcb1117",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "preview-portrait.png",
+          "committed_scanline_sha256": "f7e1a131ca24ede2d1b74c6873ccb28ac1510f9d47da0cd1485a1d8cd83cd10a",
+          "render_1_scanline_sha256": "f7e1a131ca24ede2d1b74c6873ccb28ac1510f9d47da0cd1485a1d8cd83cd10a",
+          "render_2_scanline_sha256": "f7e1a131ca24ede2d1b74c6873ccb28ac1510f9d47da0cd1485a1d8cd83cd10a",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "fallback.png",
+          "committed_scanline_sha256": "737ef7e9a1f453dd36131050fc02800dc7482d20f9cafe70bb7ef0ea06732d81",
+          "render_1_scanline_sha256": "737ef7e9a1f453dd36131050fc02800dc7482d20f9cafe70bb7ef0ea06732d81",
+          "render_2_scanline_sha256": "737ef7e9a1f453dd36131050fc02800dc7482d20f9cafe70bb7ef0ea06732d81",
+          "deterministic": true,
+          "pixels": "unchanged"
+        }
+      ],
+      "disposition": "receipt-unchanged",
+      "refresh_eligible": false
+    },
+    {
+      "slug": "blue-hour",
+      "source_kind": "scene",
+      "blocked": [],
+      "version": "1.0.0",
+      "receipt_commit_before": "2f6582748345e8af79042f25c0d1d52fd6a8b423",
+      "recipe_gate": {
+        "result": "pass",
+        "errors": []
+      },
+      "rights": {
+        "ledger_findings": 0,
+        "license_texts": [
+          {
+            "path": "licenses/cc0-1.0.txt",
+            "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+            "size": 7048
+          }
+        ],
+        "license_link_hosts": [],
+        "license_link_liveness": "not-checked: the cycle is offline; the committed license text is the evidence"
+      },
+      "assets": {
+        "locked_inputs": 0,
+        "checked": []
+      },
+      "engine_support": "supported",
+      "rebuild": {
+        "runs": 2,
+        "deterministic": true,
+        "package_sha256": [
+          "c398302d73e49709d116c04f2428e5cf36728942f15af84cf58ae56a725c7aa6",
+          "c398302d73e49709d116c04f2428e5cf36728942f15af84cf58ae56a725c7aa6"
+        ],
+        "package_size": 138100,
+        "package_id": "org.asciiwall.library.blue-hour",
+        "package_version": "1.0.0"
+      },
+      "package_history": {
+        "package_sha256_previous_candidate": "50e980e41fb695c6359d04eb482083901e9dc9b8ae9241dec7053531017ee1c1",
+        "package_bytes_vs_previous_candidate": "changed",
+        "published_digest": null
+      },
+      "previews": [
+        {
+          "path": "preview.png",
+          "committed_scanline_sha256": "71b981f3eaeff836cbcd5ced914f8fdde48ed870f731bc88601bba1c944ed49b",
+          "render_1_scanline_sha256": "71b981f3eaeff836cbcd5ced914f8fdde48ed870f731bc88601bba1c944ed49b",
+          "render_2_scanline_sha256": "71b981f3eaeff836cbcd5ced914f8fdde48ed870f731bc88601bba1c944ed49b",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "preview-portrait.png",
+          "committed_scanline_sha256": "b2ee715b1922af0dc95ac29ce662fd6bab16cc93a509661050287a4b118a399e",
+          "render_1_scanline_sha256": "b2ee715b1922af0dc95ac29ce662fd6bab16cc93a509661050287a4b118a399e",
+          "render_2_scanline_sha256": "b2ee715b1922af0dc95ac29ce662fd6bab16cc93a509661050287a4b118a399e",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "fallback.png",
+          "committed_scanline_sha256": "1551e19653b115b1ef49eae14ff282df4f578c962e056b9b835909fd1e0fcb9a",
+          "render_1_scanline_sha256": "1551e19653b115b1ef49eae14ff282df4f578c962e056b9b835909fd1e0fcb9a",
+          "render_2_scanline_sha256": "1551e19653b115b1ef49eae14ff282df4f578c962e056b9b835909fd1e0fcb9a",
+          "deterministic": true,
+          "pixels": "unchanged"
+        }
+      ],
+      "disposition": "receipt-unchanged",
+      "refresh_eligible": false
+    },
+    {
+      "slug": "botanical-study",
+      "source_kind": "image",
+      "blocked": [],
+      "version": "1.0.0",
+      "receipt_commit_before": "2f6582748345e8af79042f25c0d1d52fd6a8b423",
+      "recipe_gate": {
+        "result": "pass",
+        "errors": []
+      },
+      "rights": {
+        "ledger_findings": 0,
+        "license_texts": [
+          {
+            "path": "licenses/cc0-1.0.txt",
+            "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+            "size": 7048
+          }
+        ],
+        "license_link_hosts": [],
+        "license_link_liveness": "not-checked: the cycle is offline; the committed license text is the evidence"
+      },
+      "still_source": {
+        "regenerated_from_record": true,
+        "findings": []
+      },
+      "assets": {
+        "locked_inputs": 0,
+        "checked": []
+      },
+      "engine_support": "supported",
+      "rebuild": {
+        "runs": 2,
+        "deterministic": true,
+        "package_sha256": [
+          "14728732c609a449f14d55fe27ccd2eb8d30895a8f69bf9b5d755d4cf98b860b",
+          "14728732c609a449f14d55fe27ccd2eb8d30895a8f69bf9b5d755d4cf98b860b"
+        ],
+        "package_size": 167594,
+        "package_id": "org.asciiwall.library.botanical-study",
+        "package_version": "1.0.0"
+      },
+      "package_history": {
+        "package_sha256_previous_candidate": "e5323221537e68895efeea140c30c7de17f6c01435806fcc4b0e646350558c50",
+        "package_bytes_vs_previous_candidate": "changed",
+        "published_digest": null
+      },
+      "previews": [
+        {
+          "path": "preview.png",
+          "committed_scanline_sha256": "7b4c87f0b3406a072a11f78dc400aac6b54baddfbe1b6beef55b1bb7f50456db",
+          "render_1_scanline_sha256": "7b4c87f0b3406a072a11f78dc400aac6b54baddfbe1b6beef55b1bb7f50456db",
+          "render_2_scanline_sha256": "7b4c87f0b3406a072a11f78dc400aac6b54baddfbe1b6beef55b1bb7f50456db",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "preview-portrait.png",
+          "committed_scanline_sha256": "6828c550e69b320b63e6a87c1515feb798520f874866f5cca2a8eec32baa2a1e",
+          "render_1_scanline_sha256": "6828c550e69b320b63e6a87c1515feb798520f874866f5cca2a8eec32baa2a1e",
+          "render_2_scanline_sha256": "6828c550e69b320b63e6a87c1515feb798520f874866f5cca2a8eec32baa2a1e",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "fallback.png",
+          "committed_scanline_sha256": "58ba7bb4a5d48f44ebe97de82a66ff43ee3d8b25819287c06aafc7dc96e0b6ea",
+          "render_1_scanline_sha256": "58ba7bb4a5d48f44ebe97de82a66ff43ee3d8b25819287c06aafc7dc96e0b6ea",
+          "render_2_scanline_sha256": "58ba7bb4a5d48f44ebe97de82a66ff43ee3d8b25819287c06aafc7dc96e0b6ea",
+          "deterministic": true,
+          "pixels": "unchanged"
+        }
+      ],
+      "disposition": "receipt-unchanged",
+      "refresh_eligible": false
+    },
+    {
+      "slug": "city-outline",
+      "source_kind": "image",
+      "blocked": [],
+      "version": "1.0.0",
+      "receipt_commit_before": "2f6582748345e8af79042f25c0d1d52fd6a8b423",
+      "recipe_gate": {
+        "result": "pass",
+        "errors": []
+      },
+      "rights": {
+        "ledger_findings": 0,
+        "license_texts": [
+          {
+            "path": "licenses/cc0-1.0.txt",
+            "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+            "size": 7048
+          }
+        ],
+        "license_link_hosts": [],
+        "license_link_liveness": "not-checked: the cycle is offline; the committed license text is the evidence"
+      },
+      "still_source": {
+        "regenerated_from_record": true,
+        "findings": []
+      },
+      "assets": {
+        "locked_inputs": 0,
+        "checked": []
+      },
+      "engine_support": "supported",
+      "rebuild": {
+        "runs": 2,
+        "deterministic": true,
+        "package_sha256": [
+          "4f9f9573d7ebcfbddca76060db3e0d952216e212fc1fce4a8961aee1825f1f87",
+          "4f9f9573d7ebcfbddca76060db3e0d952216e212fc1fce4a8961aee1825f1f87"
+        ],
+        "package_size": 73984,
+        "package_id": "org.asciiwall.library.city-outline",
+        "package_version": "1.0.0"
+      },
+      "package_history": {
+        "package_sha256_previous_candidate": "0ad0b91647cfe1225a64b153f3997249d669b849c2799f7004b7ba2e9863f6e7",
+        "package_bytes_vs_previous_candidate": "changed",
+        "published_digest": null
+      },
+      "previews": [
+        {
+          "path": "preview.png",
+          "committed_scanline_sha256": "13c2b282dc55a289bb387151583bf293f902c30d66cbce0b36b461353ae445f9",
+          "render_1_scanline_sha256": "13c2b282dc55a289bb387151583bf293f902c30d66cbce0b36b461353ae445f9",
+          "render_2_scanline_sha256": "13c2b282dc55a289bb387151583bf293f902c30d66cbce0b36b461353ae445f9",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "preview-portrait.png",
+          "committed_scanline_sha256": "866c4fd6afb55193934e517c3d4b7427f45f199064cf253fd146b1f37bb1855b",
+          "render_1_scanline_sha256": "866c4fd6afb55193934e517c3d4b7427f45f199064cf253fd146b1f37bb1855b",
+          "render_2_scanline_sha256": "866c4fd6afb55193934e517c3d4b7427f45f199064cf253fd146b1f37bb1855b",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "fallback.png",
+          "committed_scanline_sha256": "6dcd23df6279d1fbe193697aca66cf830e9c68c2fb7376efaac3a7100c825ddf",
+          "render_1_scanline_sha256": "6dcd23df6279d1fbe193697aca66cf830e9c68c2fb7376efaac3a7100c825ddf",
+          "render_2_scanline_sha256": "6dcd23df6279d1fbe193697aca66cf830e9c68c2fb7376efaac3a7100c825ddf",
+          "deterministic": true,
+          "pixels": "unchanged"
+        }
+      ],
+      "disposition": "receipt-unchanged",
+      "refresh_eligible": false
+    },
+    {
+      "slug": "constellation-drift",
+      "source_kind": "scene",
+      "blocked": [],
+      "version": "1.0.0",
+      "receipt_commit_before": "2f6582748345e8af79042f25c0d1d52fd6a8b423",
+      "recipe_gate": {
+        "result": "pass",
+        "errors": []
+      },
+      "rights": {
+        "ledger_findings": 0,
+        "license_texts": [
+          {
+            "path": "licenses/cc0-1.0.txt",
+            "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+            "size": 7048
+          }
+        ],
+        "license_link_hosts": [],
+        "license_link_liveness": "not-checked: the cycle is offline; the committed license text is the evidence"
+      },
+      "assets": {
+        "locked_inputs": 0,
+        "checked": []
+      },
+      "engine_support": "supported",
+      "rebuild": {
+        "runs": 2,
+        "deterministic": true,
+        "package_sha256": [
+          "86f1f2413db748db8c4d6a9f03170b901ba5552fc7e8b800f5e5fbe1dd24fbe9",
+          "86f1f2413db748db8c4d6a9f03170b901ba5552fc7e8b800f5e5fbe1dd24fbe9"
+        ],
+        "package_size": 43683,
+        "package_id": "org.asciiwall.library.constellation-drift",
+        "package_version": "1.0.0"
+      },
+      "package_history": {
+        "package_sha256_previous_candidate": "bc67bfc285c0448b5a9b2c177b482f06869cc965921395327b0e5bb1dc4c9578",
+        "package_bytes_vs_previous_candidate": "changed",
+        "published_digest": null
+      },
+      "previews": [
+        {
+          "path": "preview.png",
+          "committed_scanline_sha256": "db17a50516c877237c6834001da82e78ca7d052dd7a76653e60d3b0deca938dc",
+          "render_1_scanline_sha256": "db17a50516c877237c6834001da82e78ca7d052dd7a76653e60d3b0deca938dc",
+          "render_2_scanline_sha256": "db17a50516c877237c6834001da82e78ca7d052dd7a76653e60d3b0deca938dc",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "preview-portrait.png",
+          "committed_scanline_sha256": "b5a2635eda2ffd1bc062f8fc468e122abfe72f336321b8740fd8048a52b284f8",
+          "render_1_scanline_sha256": "b5a2635eda2ffd1bc062f8fc468e122abfe72f336321b8740fd8048a52b284f8",
+          "render_2_scanline_sha256": "b5a2635eda2ffd1bc062f8fc468e122abfe72f336321b8740fd8048a52b284f8",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "fallback.png",
+          "committed_scanline_sha256": "3ac43551b092e7b3161427db4b9030fe469b1244dc7961826185d46c5e86eef2",
+          "render_1_scanline_sha256": "3ac43551b092e7b3161427db4b9030fe469b1244dc7961826185d46c5e86eef2",
+          "render_2_scanline_sha256": "3ac43551b092e7b3161427db4b9030fe469b1244dc7961826185d46c5e86eef2",
+          "deterministic": true,
+          "pixels": "unchanged"
+        }
+      ],
+      "disposition": "receipt-unchanged",
+      "refresh_eligible": false
+    },
+    {
+      "slug": "deep-starfield",
+      "source_kind": "scene",
+      "blocked": [],
+      "version": "1.0.0",
+      "receipt_commit_before": "2f6582748345e8af79042f25c0d1d52fd6a8b423",
+      "recipe_gate": {
+        "result": "pass",
+        "errors": []
+      },
+      "rights": {
+        "ledger_findings": 0,
+        "license_texts": [
+          {
+            "path": "licenses/cc0-1.0.txt",
+            "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+            "size": 7048
+          }
+        ],
+        "license_link_hosts": [],
+        "license_link_liveness": "not-checked: the cycle is offline; the committed license text is the evidence"
+      },
+      "assets": {
+        "locked_inputs": 0,
+        "checked": []
+      },
+      "engine_support": "supported",
+      "rebuild": {
+        "runs": 2,
+        "deterministic": true,
+        "package_sha256": [
+          "c5b33c5a2aaff9a660e7c4a97d6290e85a6fe2876ebea60e51558174159ae864",
+          "c5b33c5a2aaff9a660e7c4a97d6290e85a6fe2876ebea60e51558174159ae864"
+        ],
+        "package_size": 139608,
+        "package_id": "org.asciiwall.library.deep-starfield",
+        "package_version": "1.0.0"
+      },
+      "package_history": {
+        "package_sha256_previous_candidate": "6b83d2f2874c83e2de2fd9d080661a7b5e3a17042f38d95b5028e284a1f947db",
+        "package_bytes_vs_previous_candidate": "changed",
+        "published_digest": null
+      },
+      "previews": [
+        {
+          "path": "preview.png",
+          "committed_scanline_sha256": "d231444b2f785d5b32b0bc57553105abea41522f4a3bb8ab170bd1f527de1dd4",
+          "render_1_scanline_sha256": "d231444b2f785d5b32b0bc57553105abea41522f4a3bb8ab170bd1f527de1dd4",
+          "render_2_scanline_sha256": "d231444b2f785d5b32b0bc57553105abea41522f4a3bb8ab170bd1f527de1dd4",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "preview-portrait.png",
+          "committed_scanline_sha256": "c7a4c8484e844d0709f3777ebd11cd53f25370b50332c5dc853392a2fb82a7ff",
+          "render_1_scanline_sha256": "c7a4c8484e844d0709f3777ebd11cd53f25370b50332c5dc853392a2fb82a7ff",
+          "render_2_scanline_sha256": "c7a4c8484e844d0709f3777ebd11cd53f25370b50332c5dc853392a2fb82a7ff",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "fallback.png",
+          "committed_scanline_sha256": "57c7636f8bde163b542f85de2a094d030d8c7b6cce215764bc780f77bddc9a1d",
+          "render_1_scanline_sha256": "57c7636f8bde163b542f85de2a094d030d8c7b6cce215764bc780f77bddc9a1d",
+          "render_2_scanline_sha256": "57c7636f8bde163b542f85de2a094d030d8c7b6cce215764bc780f77bddc9a1d",
+          "deterministic": true,
+          "pixels": "unchanged"
+        }
+      ],
+      "disposition": "receipt-unchanged",
+      "refresh_eligible": false
+    },
+    {
+      "slug": "desktop-ripples",
+      "source_kind": "scene",
+      "blocked": [],
+      "version": "1.0.0",
+      "receipt_commit_before": "2f6582748345e8af79042f25c0d1d52fd6a8b423",
+      "recipe_gate": {
+        "result": "pass",
+        "errors": []
+      },
+      "rights": {
+        "ledger_findings": 0,
+        "license_texts": [
+          {
+            "path": "licenses/cc0-1.0.txt",
+            "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+            "size": 7048
+          }
+        ],
+        "license_link_hosts": [],
+        "license_link_liveness": "not-checked: the cycle is offline; the committed license text is the evidence"
+      },
+      "assets": {
+        "locked_inputs": 0,
+        "checked": []
+      },
+      "engine_support": "supported",
+      "rebuild": {
+        "runs": 2,
+        "deterministic": true,
+        "package_sha256": [
+          "967f7dda02cb73965b8e795097ed9b3a92cdb1b46168ca7f0aef0a8b5e8e9f6a",
+          "967f7dda02cb73965b8e795097ed9b3a92cdb1b46168ca7f0aef0a8b5e8e9f6a"
+        ],
+        "package_size": 134141,
+        "package_id": "org.asciiwall.library.desktop-ripples",
+        "package_version": "1.0.0"
+      },
+      "package_history": {
+        "package_sha256_previous_candidate": "03616c67ffc592942827e5348ea01096bbcfd4fdea1d37dd1114f7a7ddf521e9",
+        "package_bytes_vs_previous_candidate": "changed",
+        "published_digest": null
+      },
+      "previews": [
+        {
+          "path": "preview.png",
+          "committed_scanline_sha256": "57cd54adf65f3d530374e89f087f812a2c30408d864550fbdcae5eabac796fc1",
+          "render_1_scanline_sha256": "57cd54adf65f3d530374e89f087f812a2c30408d864550fbdcae5eabac796fc1",
+          "render_2_scanline_sha256": "57cd54adf65f3d530374e89f087f812a2c30408d864550fbdcae5eabac796fc1",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "preview-portrait.png",
+          "committed_scanline_sha256": "c2fd8793f8a33346d6d938551e6edfdfd0d5bcd6d3e319b0c702b99f151e19ea",
+          "render_1_scanline_sha256": "c2fd8793f8a33346d6d938551e6edfdfd0d5bcd6d3e319b0c702b99f151e19ea",
+          "render_2_scanline_sha256": "c2fd8793f8a33346d6d938551e6edfdfd0d5bcd6d3e319b0c702b99f151e19ea",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "fallback.png",
+          "committed_scanline_sha256": "57cd54adf65f3d530374e89f087f812a2c30408d864550fbdcae5eabac796fc1",
+          "render_1_scanline_sha256": "57cd54adf65f3d530374e89f087f812a2c30408d864550fbdcae5eabac796fc1",
+          "render_2_scanline_sha256": "57cd54adf65f3d530374e89f087f812a2c30408d864550fbdcae5eabac796fc1",
+          "deterministic": true,
+          "pixels": "unchanged"
+        }
+      ],
+      "disposition": "receipt-unchanged",
+      "refresh_eligible": false
+    },
+    {
+      "slug": "event-horizon",
+      "source_kind": "scene",
+      "blocked": [],
+      "version": "2.0.1",
+      "receipt_commit_before": "2f6582748345e8af79042f25c0d1d52fd6a8b423",
+      "recipe_gate": {
+        "result": "pass",
+        "errors": []
+      },
+      "rights": {
+        "ledger_findings": 0,
+        "license_texts": [
+          {
+            "path": "licenses/cc0-1.0.txt",
+            "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+            "size": 7048
+          }
+        ],
+        "license_link_hosts": [],
+        "license_link_liveness": "not-checked: the cycle is offline; the committed license text is the evidence"
+      },
+      "assets": {
+        "locked_inputs": 0,
+        "checked": []
+      },
+      "engine_support": "supported",
+      "rebuild": {
+        "runs": 2,
+        "deterministic": true,
+        "package_sha256": [
+          "d106c202b8356d851f5af37675f0890449e2006a4481c0c2d808361cd6876866",
+          "d106c202b8356d851f5af37675f0890449e2006a4481c0c2d808361cd6876866"
+        ],
+        "package_size": 334122,
+        "package_id": "org.asciiwall.library.event-horizon",
+        "package_version": "2.0.1"
+      },
+      "package_history": {
+        "package_sha256_previous_candidate": "9a234ff7fc2ee93b8bc729931a0710e67d7e8de7547dcc5a74146dd43770fef1",
+        "package_bytes_vs_previous_candidate": "changed",
+        "published_digest": null
+      },
+      "previews": [
+        {
+          "path": "preview.png",
+          "committed_scanline_sha256": "c446302b7ebba0972c419ffb13edd77eecf32a28c00bab750314930575673cb4",
+          "render_1_scanline_sha256": "c446302b7ebba0972c419ffb13edd77eecf32a28c00bab750314930575673cb4",
+          "render_2_scanline_sha256": "c446302b7ebba0972c419ffb13edd77eecf32a28c00bab750314930575673cb4",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "preview-portrait.png",
+          "committed_scanline_sha256": "a9a3b796f638ca87d924acc1917ab95bddd0963b4e85cd3b91f07b3b3c103c63",
+          "render_1_scanline_sha256": "a9a3b796f638ca87d924acc1917ab95bddd0963b4e85cd3b91f07b3b3c103c63",
+          "render_2_scanline_sha256": "a9a3b796f638ca87d924acc1917ab95bddd0963b4e85cd3b91f07b3b3c103c63",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "fallback.png",
+          "committed_scanline_sha256": "074780ea65c877d885202e72ea7926d68bcf1cb41c4b947b81a1b1b2f98c6833",
+          "render_1_scanline_sha256": "074780ea65c877d885202e72ea7926d68bcf1cb41c4b947b81a1b1b2f98c6833",
+          "render_2_scanline_sha256": "074780ea65c877d885202e72ea7926d68bcf1cb41c4b947b81a1b1b2f98c6833",
+          "deterministic": true,
+          "pixels": "unchanged"
+        }
+      ],
+      "disposition": "receipt-unchanged",
+      "refresh_eligible": false
+    },
+    {
+      "slug": "forest-rain",
+      "source_kind": "scene",
+      "blocked": [],
+      "version": "1.0.0",
+      "receipt_commit_before": "2f6582748345e8af79042f25c0d1d52fd6a8b423",
+      "recipe_gate": {
+        "result": "pass",
+        "errors": []
+      },
+      "rights": {
+        "ledger_findings": 0,
+        "license_texts": [
+          {
+            "path": "licenses/cc0-1.0.txt",
+            "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+            "size": 7048
+          }
+        ],
+        "license_link_hosts": [],
+        "license_link_liveness": "not-checked: the cycle is offline; the committed license text is the evidence"
+      },
+      "assets": {
+        "locked_inputs": 0,
+        "checked": []
+      },
+      "engine_support": "supported",
+      "rebuild": {
+        "runs": 2,
+        "deterministic": true,
+        "package_sha256": [
+          "c57dac7f26394c6270225dcc6f0f200784b8b664b2b662706e69536e1e3e47d1",
+          "c57dac7f26394c6270225dcc6f0f200784b8b664b2b662706e69536e1e3e47d1"
+        ],
+        "package_size": 169516,
+        "package_id": "org.asciiwall.library.forest-rain",
+        "package_version": "1.0.0"
+      },
+      "package_history": {
+        "package_sha256_previous_candidate": "ce15d577d67b58d1dceac0af07745f0dc882b5348cb465875c163c0db8651039",
+        "package_bytes_vs_previous_candidate": "changed",
+        "published_digest": null
+      },
+      "previews": [
+        {
+          "path": "preview.png",
+          "committed_scanline_sha256": "9ee198c4ccf7ac83eb478b22b3b757470b5f8e318f879ca3dbb1a0a7cdda3c8d",
+          "render_1_scanline_sha256": "9ee198c4ccf7ac83eb478b22b3b757470b5f8e318f879ca3dbb1a0a7cdda3c8d",
+          "render_2_scanline_sha256": "9ee198c4ccf7ac83eb478b22b3b757470b5f8e318f879ca3dbb1a0a7cdda3c8d",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "preview-portrait.png",
+          "committed_scanline_sha256": "8b5627566c9a4244f3d23febb7eb0fd45d80f296386001a1793874b050820120",
+          "render_1_scanline_sha256": "8b5627566c9a4244f3d23febb7eb0fd45d80f296386001a1793874b050820120",
+          "render_2_scanline_sha256": "8b5627566c9a4244f3d23febb7eb0fd45d80f296386001a1793874b050820120",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "fallback.png",
+          "committed_scanline_sha256": "4d7e85bf6b43924683345c693bd2e03e103119434ba35d4cd6e01933f1fd58a6",
+          "render_1_scanline_sha256": "4d7e85bf6b43924683345c693bd2e03e103119434ba35d4cd6e01933f1fd58a6",
+          "render_2_scanline_sha256": "4d7e85bf6b43924683345c693bd2e03e103119434ba35d4cd6e01933f1fd58a6",
+          "deterministic": true,
+          "pixels": "unchanged"
+        }
+      ],
+      "disposition": "receipt-unchanged",
+      "refresh_eligible": false
+    },
+    {
+      "slug": "magnetic-stars",
+      "source_kind": "scene",
+      "blocked": [],
+      "version": "1.0.0",
+      "receipt_commit_before": "2f6582748345e8af79042f25c0d1d52fd6a8b423",
+      "recipe_gate": {
+        "result": "pass",
+        "errors": []
+      },
+      "rights": {
+        "ledger_findings": 0,
+        "license_texts": [
+          {
+            "path": "licenses/cc0-1.0.txt",
+            "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+            "size": 7048
+          }
+        ],
+        "license_link_hosts": [],
+        "license_link_liveness": "not-checked: the cycle is offline; the committed license text is the evidence"
+      },
+      "assets": {
+        "locked_inputs": 0,
+        "checked": []
+      },
+      "engine_support": "supported",
+      "rebuild": {
+        "runs": 2,
+        "deterministic": true,
+        "package_sha256": [
+          "e868ebf213811ea8691c24775bb9d874e650277e4d0a53e8cde3bc0ea763bdba",
+          "e868ebf213811ea8691c24775bb9d874e650277e4d0a53e8cde3bc0ea763bdba"
+        ],
+        "package_size": 142290,
+        "package_id": "org.asciiwall.library.magnetic-stars",
+        "package_version": "1.0.0"
+      },
+      "package_history": {
+        "package_sha256_previous_candidate": "3a1205107943bad8a709847c32f3ecdf0fba68528b30c9421c4134f3d85c410f",
+        "package_bytes_vs_previous_candidate": "changed",
+        "published_digest": null
+      },
+      "previews": [
+        {
+          "path": "preview.png",
+          "committed_scanline_sha256": "6e93e46b96ac83616d213eff0f9f863b0e6787ef0da74506ee6864a5cfe936fa",
+          "render_1_scanline_sha256": "6e93e46b96ac83616d213eff0f9f863b0e6787ef0da74506ee6864a5cfe936fa",
+          "render_2_scanline_sha256": "6e93e46b96ac83616d213eff0f9f863b0e6787ef0da74506ee6864a5cfe936fa",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "preview-portrait.png",
+          "committed_scanline_sha256": "9ed4d846f823f343a61954ea77ffb882a5919cb332ba9b00bce8c51160eef054",
+          "render_1_scanline_sha256": "9ed4d846f823f343a61954ea77ffb882a5919cb332ba9b00bce8c51160eef054",
+          "render_2_scanline_sha256": "9ed4d846f823f343a61954ea77ffb882a5919cb332ba9b00bce8c51160eef054",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "fallback.png",
+          "committed_scanline_sha256": "063d122d6e72df4c512c72c3ca9776c271c84914e97960e0709fd74802b07896",
+          "render_1_scanline_sha256": "063d122d6e72df4c512c72c3ca9776c271c84914e97960e0709fd74802b07896",
+          "render_2_scanline_sha256": "063d122d6e72df4c512c72c3ca9776c271c84914e97960e0709fd74802b07896",
+          "deterministic": true,
+          "pixels": "unchanged"
+        }
+      ],
+      "disposition": "receipt-unchanged",
+      "refresh_eligible": false
+    },
+    {
+      "slug": "matrix-rain",
+      "source_kind": "scene",
+      "blocked": [],
+      "version": "1.0.0",
+      "receipt_commit_before": "2f6582748345e8af79042f25c0d1d52fd6a8b423",
+      "recipe_gate": {
+        "result": "pass",
+        "errors": []
+      },
+      "rights": {
+        "ledger_findings": 0,
+        "license_texts": [
+          {
+            "path": "licenses/cc0-1.0.txt",
+            "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+            "size": 7048
+          }
+        ],
+        "license_link_hosts": [],
+        "license_link_liveness": "not-checked: the cycle is offline; the committed license text is the evidence"
+      },
+      "assets": {
+        "locked_inputs": 0,
+        "checked": []
+      },
+      "engine_support": "supported",
+      "rebuild": {
+        "runs": 2,
+        "deterministic": true,
+        "package_sha256": [
+          "f73940e5bc7a21ed52a44bcb0d5f24956d35a7e04c2b5494603ca370ab917269",
+          "f73940e5bc7a21ed52a44bcb0d5f24956d35a7e04c2b5494603ca370ab917269"
+        ],
+        "package_size": 145295,
+        "package_id": "org.asciiwall.library.matrix-rain",
+        "package_version": "1.0.0"
+      },
+      "package_history": {
+        "package_sha256_previous_candidate": "cb49d5228a1da37c8008f1436da0f78eeeb11b3b9ff74849eec08cbc6bfeec76",
+        "package_bytes_vs_previous_candidate": "changed",
+        "published_digest": null
+      },
+      "previews": [
+        {
+          "path": "preview.png",
+          "committed_scanline_sha256": "48a6b3b184b677dbb108b549c78454f8224d75dd9b9aa599f5d6c640859097fd",
+          "render_1_scanline_sha256": "48a6b3b184b677dbb108b549c78454f8224d75dd9b9aa599f5d6c640859097fd",
+          "render_2_scanline_sha256": "48a6b3b184b677dbb108b549c78454f8224d75dd9b9aa599f5d6c640859097fd",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "preview-portrait.png",
+          "committed_scanline_sha256": "623e013b14703c8e3b6ed9e7c9d3e0ad796bdf1dd81a9e321dada9e491dcc74d",
+          "render_1_scanline_sha256": "623e013b14703c8e3b6ed9e7c9d3e0ad796bdf1dd81a9e321dada9e491dcc74d",
+          "render_2_scanline_sha256": "623e013b14703c8e3b6ed9e7c9d3e0ad796bdf1dd81a9e321dada9e491dcc74d",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "fallback.png",
+          "committed_scanline_sha256": "8b0c58fa433632081a226fe040b46d60dcd0679d8bd5bbd51d19587a4351f253",
+          "render_1_scanline_sha256": "8b0c58fa433632081a226fe040b46d60dcd0679d8bd5bbd51d19587a4351f253",
+          "render_2_scanline_sha256": "8b0c58fa433632081a226fe040b46d60dcd0679d8bd5bbd51d19587a4351f253",
+          "deterministic": true,
+          "pixels": "unchanged"
+        }
+      ],
+      "disposition": "receipt-unchanged",
+      "refresh_eligible": false
+    },
+    {
+      "slug": "mist-field",
+      "source_kind": "scene",
+      "blocked": [],
+      "version": "1.0.0",
+      "receipt_commit_before": "2f6582748345e8af79042f25c0d1d52fd6a8b423",
+      "recipe_gate": {
+        "result": "pass",
+        "errors": []
+      },
+      "rights": {
+        "ledger_findings": 0,
+        "license_texts": [
+          {
+            "path": "licenses/cc0-1.0.txt",
+            "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+            "size": 7048
+          }
+        ],
+        "license_link_hosts": [],
+        "license_link_liveness": "not-checked: the cycle is offline; the committed license text is the evidence"
+      },
+      "assets": {
+        "locked_inputs": 0,
+        "checked": []
+      },
+      "engine_support": "supported",
+      "rebuild": {
+        "runs": 2,
+        "deterministic": true,
+        "package_sha256": [
+          "e98dbbbd050e93d7005cac63cf91cc1fca826f1f84db123355ef93fb20a66d45",
+          "e98dbbbd050e93d7005cac63cf91cc1fca826f1f84db123355ef93fb20a66d45"
+        ],
+        "package_size": 283806,
+        "package_id": "org.asciiwall.library.mist-field",
+        "package_version": "1.0.0"
+      },
+      "package_history": {
+        "package_sha256_previous_candidate": "bbe8a356793223e18bd22c2c362c0715337fde364c59303c99479592b779f281",
+        "package_bytes_vs_previous_candidate": "changed",
+        "published_digest": null
+      },
+      "previews": [
+        {
+          "path": "preview.png",
+          "committed_scanline_sha256": "691227a9bbc182d4402044f7e0861c5e1876f04a4497832c9e67115bcf7a0631",
+          "render_1_scanline_sha256": "691227a9bbc182d4402044f7e0861c5e1876f04a4497832c9e67115bcf7a0631",
+          "render_2_scanline_sha256": "691227a9bbc182d4402044f7e0861c5e1876f04a4497832c9e67115bcf7a0631",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "preview-portrait.png",
+          "committed_scanline_sha256": "ff943f800fdc1adfe5870dff2696bb5c5caa4c2912b7eaa1d05d6ed9c570fb12",
+          "render_1_scanline_sha256": "ff943f800fdc1adfe5870dff2696bb5c5caa4c2912b7eaa1d05d6ed9c570fb12",
+          "render_2_scanline_sha256": "ff943f800fdc1adfe5870dff2696bb5c5caa4c2912b7eaa1d05d6ed9c570fb12",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "fallback.png",
+          "committed_scanline_sha256": "daf1dfeb70006c7cf9b88e5e78a20bd8bedeb44ff18fd9b5d16739ce6cd9f385",
+          "render_1_scanline_sha256": "daf1dfeb70006c7cf9b88e5e78a20bd8bedeb44ff18fd9b5d16739ce6cd9f385",
+          "render_2_scanline_sha256": "daf1dfeb70006c7cf9b88e5e78a20bd8bedeb44ff18fd9b5d16739ce6cd9f385",
+          "deterministic": true,
+          "pixels": "unchanged"
+        }
+      ],
+      "disposition": "receipt-unchanged",
+      "refresh_eligible": false
+    },
+    {
+      "slug": "monochrome-orbit",
+      "source_kind": "scene",
+      "blocked": [],
+      "version": "1.0.0",
+      "receipt_commit_before": "2f6582748345e8af79042f25c0d1d52fd6a8b423",
+      "recipe_gate": {
+        "result": "pass",
+        "errors": []
+      },
+      "rights": {
+        "ledger_findings": 0,
+        "license_texts": [
+          {
+            "path": "licenses/cc0-1.0.txt",
+            "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+            "size": 7048
+          }
+        ],
+        "license_link_hosts": [],
+        "license_link_liveness": "not-checked: the cycle is offline; the committed license text is the evidence"
+      },
+      "assets": {
+        "locked_inputs": 0,
+        "checked": []
+      },
+      "engine_support": "supported",
+      "rebuild": {
+        "runs": 2,
+        "deterministic": true,
+        "package_sha256": [
+          "3254378a572bc0dadf100da77fa5b3e22515d9e7377cfa367ed9d36f2520917c",
+          "3254378a572bc0dadf100da77fa5b3e22515d9e7377cfa367ed9d36f2520917c"
+        ],
+        "package_size": 27049,
+        "package_id": "org.asciiwall.library.monochrome-orbit",
+        "package_version": "1.0.0"
+      },
+      "package_history": {
+        "package_sha256_previous_candidate": "2b0373cb78efd6856a11137ac351a26654747a352f56cebb7a10bb6daca14722",
+        "package_bytes_vs_previous_candidate": "changed",
+        "published_digest": null
+      },
+      "previews": [
+        {
+          "path": "preview.png",
+          "committed_scanline_sha256": "b66b3de3b11963749b0afab9ec7f09e742bac720071041524d0dc6d5efa08b97",
+          "render_1_scanline_sha256": "b66b3de3b11963749b0afab9ec7f09e742bac720071041524d0dc6d5efa08b97",
+          "render_2_scanline_sha256": "b66b3de3b11963749b0afab9ec7f09e742bac720071041524d0dc6d5efa08b97",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "preview-portrait.png",
+          "committed_scanline_sha256": "a6879bb67ccf9c54da388c934e4ce6c666eda33874a7374a7259c7a485fda971",
+          "render_1_scanline_sha256": "a6879bb67ccf9c54da388c934e4ce6c666eda33874a7374a7259c7a485fda971",
+          "render_2_scanline_sha256": "a6879bb67ccf9c54da388c934e4ce6c666eda33874a7374a7259c7a485fda971",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "fallback.png",
+          "committed_scanline_sha256": "f2716473381a592e5923dbae040a1727d3f6562c430f47a78b12b7b43508f39f",
+          "render_1_scanline_sha256": "f2716473381a592e5923dbae040a1727d3f6562c430f47a78b12b7b43508f39f",
+          "render_2_scanline_sha256": "f2716473381a592e5923dbae040a1727d3f6562c430f47a78b12b7b43508f39f",
+          "deterministic": true,
+          "pixels": "unchanged"
+        }
+      ],
+      "disposition": "receipt-unchanged",
+      "refresh_eligible": false
+    },
+    {
+      "slug": "mountain-study",
+      "source_kind": "image",
+      "blocked": [],
+      "version": "1.0.0",
+      "receipt_commit_before": "2f6582748345e8af79042f25c0d1d52fd6a8b423",
+      "recipe_gate": {
+        "result": "pass",
+        "errors": []
+      },
+      "rights": {
+        "ledger_findings": 0,
+        "license_texts": [
+          {
+            "path": "licenses/cc0-1.0.txt",
+            "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+            "size": 7048
+          }
+        ],
+        "license_link_hosts": [],
+        "license_link_liveness": "not-checked: the cycle is offline; the committed license text is the evidence"
+      },
+      "still_source": {
+        "regenerated_from_record": true,
+        "findings": []
+      },
+      "assets": {
+        "locked_inputs": 0,
+        "checked": []
+      },
+      "engine_support": "supported",
+      "rebuild": {
+        "runs": 2,
+        "deterministic": true,
+        "package_sha256": [
+          "3f2c09c57314d924d55589225263ad7a03b3e289b2cb93799b94b731e9e39088",
+          "3f2c09c57314d924d55589225263ad7a03b3e289b2cb93799b94b731e9e39088"
+        ],
+        "package_size": 97684,
+        "package_id": "org.asciiwall.library.mountain-study",
+        "package_version": "1.0.0"
+      },
+      "package_history": {
+        "package_sha256_previous_candidate": "80764d77517bdf5de170fc4c8c0a048301ebdc7779b5c492fe9d9295269f94e5",
+        "package_bytes_vs_previous_candidate": "changed",
+        "published_digest": null
+      },
+      "previews": [
+        {
+          "path": "preview.png",
+          "committed_scanline_sha256": "c5dfc4f4ab226e1a2e7a9fd3fec7076ddc88b23d54a9886a5115b051b7849170",
+          "render_1_scanline_sha256": "c5dfc4f4ab226e1a2e7a9fd3fec7076ddc88b23d54a9886a5115b051b7849170",
+          "render_2_scanline_sha256": "c5dfc4f4ab226e1a2e7a9fd3fec7076ddc88b23d54a9886a5115b051b7849170",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "preview-portrait.png",
+          "committed_scanline_sha256": "3032e0dff08e5abdb7f33bd207ffbb3028aff3dd64a26e45bba6243fbc8078a5",
+          "render_1_scanline_sha256": "3032e0dff08e5abdb7f33bd207ffbb3028aff3dd64a26e45bba6243fbc8078a5",
+          "render_2_scanline_sha256": "3032e0dff08e5abdb7f33bd207ffbb3028aff3dd64a26e45bba6243fbc8078a5",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "fallback.png",
+          "committed_scanline_sha256": "1ff097f106b8c8af9dd0abecec006eded44b0e0563f97aede37b39e8f270ff2a",
+          "render_1_scanline_sha256": "1ff097f106b8c8af9dd0abecec006eded44b0e0563f97aede37b39e8f270ff2a",
+          "render_2_scanline_sha256": "1ff097f106b8c8af9dd0abecec006eded44b0e0563f97aede37b39e8f270ff2a",
+          "deterministic": true,
+          "pixels": "unchanged"
+        }
+      ],
+      "disposition": "receipt-unchanged",
+      "refresh_eligible": false
+    },
+    {
+      "slug": "ocean-lines",
+      "source_kind": "scene",
+      "blocked": [],
+      "version": "1.0.0",
+      "receipt_commit_before": "2f6582748345e8af79042f25c0d1d52fd6a8b423",
+      "recipe_gate": {
+        "result": "pass",
+        "errors": []
+      },
+      "rights": {
+        "ledger_findings": 0,
+        "license_texts": [
+          {
+            "path": "licenses/cc0-1.0.txt",
+            "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+            "size": 7048
+          }
+        ],
+        "license_link_hosts": [],
+        "license_link_liveness": "not-checked: the cycle is offline; the committed license text is the evidence"
+      },
+      "assets": {
+        "locked_inputs": 0,
+        "checked": []
+      },
+      "engine_support": "supported",
+      "rebuild": {
+        "runs": 2,
+        "deterministic": true,
+        "package_sha256": [
+          "babe963b78cd445b1bab75ec6cc689f258e5d46721729f13c77b2c3c59f37f1d",
+          "babe963b78cd445b1bab75ec6cc689f258e5d46721729f13c77b2c3c59f37f1d"
+        ],
+        "package_size": 201204,
+        "package_id": "org.asciiwall.library.ocean-lines",
+        "package_version": "1.0.0"
+      },
+      "package_history": {
+        "package_sha256_previous_candidate": "8459ad65f139bb33f51d731782aac80ef7bb35d56972850903b84130d81d577a",
+        "package_bytes_vs_previous_candidate": "changed",
+        "published_digest": null
+      },
+      "previews": [
+        {
+          "path": "preview.png",
+          "committed_scanline_sha256": "b5fd7ef4c53f786d6b099e3a4f32ed04b2d1dd3fc79a7e492fa20a0ac1dd6f32",
+          "render_1_scanline_sha256": "b5fd7ef4c53f786d6b099e3a4f32ed04b2d1dd3fc79a7e492fa20a0ac1dd6f32",
+          "render_2_scanline_sha256": "b5fd7ef4c53f786d6b099e3a4f32ed04b2d1dd3fc79a7e492fa20a0ac1dd6f32",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "preview-portrait.png",
+          "committed_scanline_sha256": "6c0c2ea2ec025283632e463fa43ed5c0b5e5f581fe0144cdb30d8e1b3e9d92f6",
+          "render_1_scanline_sha256": "6c0c2ea2ec025283632e463fa43ed5c0b5e5f581fe0144cdb30d8e1b3e9d92f6",
+          "render_2_scanline_sha256": "6c0c2ea2ec025283632e463fa43ed5c0b5e5f581fe0144cdb30d8e1b3e9d92f6",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "fallback.png",
+          "committed_scanline_sha256": "e5cb093cfe251a9830203a35a8d9cfee9c0c8ff13ec5d9e7185bf79f6fa0ed1a",
+          "render_1_scanline_sha256": "e5cb093cfe251a9830203a35a8d9cfee9c0c8ff13ec5d9e7185bf79f6fa0ed1a",
+          "render_2_scanline_sha256": "e5cb093cfe251a9830203a35a8d9cfee9c0c8ff13ec5d9e7185bf79f6fa0ed1a",
+          "deterministic": true,
+          "pixels": "unchanged"
+        }
+      ],
+      "disposition": "receipt-unchanged",
+      "refresh_eligible": false
+    },
+    {
+      "slug": "paper-cube",
+      "source_kind": "scene",
+      "blocked": [],
+      "version": "1.0.0",
+      "receipt_commit_before": "2f6582748345e8af79042f25c0d1d52fd6a8b423",
+      "recipe_gate": {
+        "result": "pass",
+        "errors": []
+      },
+      "rights": {
+        "ledger_findings": 0,
+        "license_texts": [
+          {
+            "path": "licenses/cc0-1.0.txt",
+            "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+            "size": 7048
+          }
+        ],
+        "license_link_hosts": [],
+        "license_link_liveness": "not-checked: the cycle is offline; the committed license text is the evidence"
+      },
+      "assets": {
+        "locked_inputs": 0,
+        "checked": []
+      },
+      "engine_support": "supported",
+      "rebuild": {
+        "runs": 2,
+        "deterministic": true,
+        "package_sha256": [
+          "c948aadcba396a55bf496a9d674c8e5c7262171fd44110cacbda837915b9c40d",
+          "c948aadcba396a55bf496a9d674c8e5c7262171fd44110cacbda837915b9c40d"
+        ],
+        "package_size": 24025,
+        "package_id": "org.asciiwall.library.paper-cube",
+        "package_version": "1.0.0"
+      },
+      "package_history": {
+        "package_sha256_previous_candidate": "2e9d3329d58cd028460effd9062f38937be08dbfdba31e4a43100dbd2912ebf5",
+        "package_bytes_vs_previous_candidate": "changed",
+        "published_digest": null
+      },
+      "previews": [
+        {
+          "path": "preview.png",
+          "committed_scanline_sha256": "6309cc1b2f9b1ba1c9537741e5b269812b4abd6e0031c9ac64463a57803cab28",
+          "render_1_scanline_sha256": "6309cc1b2f9b1ba1c9537741e5b269812b4abd6e0031c9ac64463a57803cab28",
+          "render_2_scanline_sha256": "6309cc1b2f9b1ba1c9537741e5b269812b4abd6e0031c9ac64463a57803cab28",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "preview-portrait.png",
+          "committed_scanline_sha256": "062189297337cdc501bcdd9ea8f921e8b8b4f927be1d8c631ea760073de6553d",
+          "render_1_scanline_sha256": "062189297337cdc501bcdd9ea8f921e8b8b4f927be1d8c631ea760073de6553d",
+          "render_2_scanline_sha256": "062189297337cdc501bcdd9ea8f921e8b8b4f927be1d8c631ea760073de6553d",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "fallback.png",
+          "committed_scanline_sha256": "6309cc1b2f9b1ba1c9537741e5b269812b4abd6e0031c9ac64463a57803cab28",
+          "render_1_scanline_sha256": "6309cc1b2f9b1ba1c9537741e5b269812b4abd6e0031c9ac64463a57803cab28",
+          "render_2_scanline_sha256": "6309cc1b2f9b1ba1c9537741e5b269812b4abd6e0031c9ac64463a57803cab28",
+          "deterministic": true,
+          "pixels": "unchanged"
+        }
+      ],
+      "disposition": "receipt-unchanged",
+      "refresh_eligible": false
+    },
+    {
+      "slug": "paper-waves",
+      "source_kind": "scene",
+      "blocked": [],
+      "version": "1.0.0",
+      "receipt_commit_before": "2f6582748345e8af79042f25c0d1d52fd6a8b423",
+      "recipe_gate": {
+        "result": "pass",
+        "errors": []
+      },
+      "rights": {
+        "ledger_findings": 0,
+        "license_texts": [
+          {
+            "path": "licenses/cc0-1.0.txt",
+            "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+            "size": 7048
+          }
+        ],
+        "license_link_hosts": [],
+        "license_link_liveness": "not-checked: the cycle is offline; the committed license text is the evidence"
+      },
+      "assets": {
+        "locked_inputs": 0,
+        "checked": []
+      },
+      "engine_support": "supported",
+      "rebuild": {
+        "runs": 2,
+        "deterministic": true,
+        "package_sha256": [
+          "63d90e804a2cd558e1c09b0e2972e875518d79791b9d1f3fcafde91bc994d0b2",
+          "63d90e804a2cd558e1c09b0e2972e875518d79791b9d1f3fcafde91bc994d0b2"
+        ],
+        "package_size": 160821,
+        "package_id": "org.asciiwall.library.paper-waves",
+        "package_version": "1.0.0"
+      },
+      "package_history": {
+        "package_sha256_previous_candidate": "b2f9e8998733b8867a363267d268d7cdbb58e200f4aef67f7a72e66f17e39f51",
+        "package_bytes_vs_previous_candidate": "changed",
+        "published_digest": null
+      },
+      "previews": [
+        {
+          "path": "preview.png",
+          "committed_scanline_sha256": "cfc3016c1970e0b152e1f5f28cab2d39791fae0caec0496bc753a7332e1b71e7",
+          "render_1_scanline_sha256": "cfc3016c1970e0b152e1f5f28cab2d39791fae0caec0496bc753a7332e1b71e7",
+          "render_2_scanline_sha256": "cfc3016c1970e0b152e1f5f28cab2d39791fae0caec0496bc753a7332e1b71e7",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "preview-portrait.png",
+          "committed_scanline_sha256": "030c471db71d5c3a402589159ce1599bc87f69cf38da9781ab37c844e53109e0",
+          "render_1_scanline_sha256": "030c471db71d5c3a402589159ce1599bc87f69cf38da9781ab37c844e53109e0",
+          "render_2_scanline_sha256": "030c471db71d5c3a402589159ce1599bc87f69cf38da9781ab37c844e53109e0",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "fallback.png",
+          "committed_scanline_sha256": "689cf2cc8d4d3cc3d651a46a6d298fcf7f620264f60884a0324b9bb953826b77",
+          "render_1_scanline_sha256": "689cf2cc8d4d3cc3d651a46a6d298fcf7f620264f60884a0324b9bb953826b77",
+          "render_2_scanline_sha256": "689cf2cc8d4d3cc3d651a46a6d298fcf7f620264f60884a0324b9bb953826b77",
+          "deterministic": true,
+          "pixels": "unchanged"
+        }
+      ],
+      "disposition": "receipt-unchanged",
+      "refresh_eligible": false
+    },
+    {
+      "slug": "quiet-waves",
+      "source_kind": "scene",
+      "blocked": [],
+      "version": "1.0.0",
+      "receipt_commit_before": "2f6582748345e8af79042f25c0d1d52fd6a8b423",
+      "recipe_gate": {
+        "result": "pass",
+        "errors": []
+      },
+      "rights": {
+        "ledger_findings": 0,
+        "license_texts": [
+          {
+            "path": "licenses/cc0-1.0.txt",
+            "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+            "size": 7048
+          }
+        ],
+        "license_link_hosts": [],
+        "license_link_liveness": "not-checked: the cycle is offline; the committed license text is the evidence"
+      },
+      "assets": {
+        "locked_inputs": 0,
+        "checked": []
+      },
+      "engine_support": "supported",
+      "rebuild": {
+        "runs": 2,
+        "deterministic": true,
+        "package_sha256": [
+          "340f6f862bd797955ad20ca46796a894a9ef0a3d5ddf9875d4548153c2d71dcb",
+          "340f6f862bd797955ad20ca46796a894a9ef0a3d5ddf9875d4548153c2d71dcb"
+        ],
+        "package_size": 124246,
+        "package_id": "org.asciiwall.library.quiet-waves",
+        "package_version": "1.0.0"
+      },
+      "package_history": {
+        "package_sha256_previous_candidate": "401296b9afe9e0db006982b1638d2eb60fab6788152ff2c13cca8894b53efce5",
+        "package_bytes_vs_previous_candidate": "changed",
+        "published_digest": null
+      },
+      "previews": [
+        {
+          "path": "preview.png",
+          "committed_scanline_sha256": "2c045caa5526b82d524e7b6fa277e1a20aa1f3ceef51eefad97b3ffd97659807",
+          "render_1_scanline_sha256": "2c045caa5526b82d524e7b6fa277e1a20aa1f3ceef51eefad97b3ffd97659807",
+          "render_2_scanline_sha256": "2c045caa5526b82d524e7b6fa277e1a20aa1f3ceef51eefad97b3ffd97659807",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "preview-portrait.png",
+          "committed_scanline_sha256": "491b8421000a4edbe9d8170e6d1f2983703be0575bc393a63d2d9afd67a2a97b",
+          "render_1_scanline_sha256": "491b8421000a4edbe9d8170e6d1f2983703be0575bc393a63d2d9afd67a2a97b",
+          "render_2_scanline_sha256": "491b8421000a4edbe9d8170e6d1f2983703be0575bc393a63d2d9afd67a2a97b",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "fallback.png",
+          "committed_scanline_sha256": "870a11f10f50473f2217110b7dbf7eca80e227f7d23b6f0168b4dadf28510693",
+          "render_1_scanline_sha256": "870a11f10f50473f2217110b7dbf7eca80e227f7d23b6f0168b4dadf28510693",
+          "render_2_scanline_sha256": "870a11f10f50473f2217110b7dbf7eca80e227f7d23b6f0168b4dadf28510693",
+          "deterministic": true,
+          "pixels": "unchanged"
+        }
+      ],
+      "disposition": "receipt-unchanged",
+      "refresh_eligible": false
+    },
+    {
+      "slug": "rain-duet",
+      "source_kind": "scene",
+      "blocked": [],
+      "version": "1.0.0",
+      "receipt_commit_before": "2f6582748345e8af79042f25c0d1d52fd6a8b423",
+      "recipe_gate": {
+        "result": "pass",
+        "errors": []
+      },
+      "rights": {
+        "ledger_findings": 0,
+        "license_texts": [
+          {
+            "path": "licenses/cc0-1.0.txt",
+            "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+            "size": 7048
+          }
+        ],
+        "license_link_hosts": [],
+        "license_link_liveness": "not-checked: the cycle is offline; the committed license text is the evidence"
+      },
+      "assets": {
+        "locked_inputs": 0,
+        "checked": []
+      },
+      "engine_support": "supported",
+      "rebuild": {
+        "runs": 2,
+        "deterministic": true,
+        "package_sha256": [
+          "bec5760794e27195a410f0b3a0362e8a13b44120edf6b60fe25c56882bffb547",
+          "bec5760794e27195a410f0b3a0362e8a13b44120edf6b60fe25c56882bffb547"
+        ],
+        "package_size": 164492,
+        "package_id": "org.asciiwall.library.rain-duet",
+        "package_version": "1.0.0"
+      },
+      "package_history": {
+        "package_sha256_previous_candidate": "44760cb632c8ee551007d769ae1e12d80392fd84612ac6a490a7eaf239fafcd0",
+        "package_bytes_vs_previous_candidate": "changed",
+        "published_digest": null
+      },
+      "previews": [
+        {
+          "path": "preview.png",
+          "committed_scanline_sha256": "a9193cf3e61a42b2ae5720ca53437f3ad7798c1691229a3237b197a2cabc9b27",
+          "render_1_scanline_sha256": "a9193cf3e61a42b2ae5720ca53437f3ad7798c1691229a3237b197a2cabc9b27",
+          "render_2_scanline_sha256": "a9193cf3e61a42b2ae5720ca53437f3ad7798c1691229a3237b197a2cabc9b27",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "preview-portrait.png",
+          "committed_scanline_sha256": "653ce508dc5d826ef5bd35ab30f0e6801e380195db04257d5a7a1a157a592a0f",
+          "render_1_scanline_sha256": "653ce508dc5d826ef5bd35ab30f0e6801e380195db04257d5a7a1a157a592a0f",
+          "render_2_scanline_sha256": "653ce508dc5d826ef5bd35ab30f0e6801e380195db04257d5a7a1a157a592a0f",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "fallback.png",
+          "committed_scanline_sha256": "b33505013e6182c640c2a81d08bd642e3fc2234df9f9edf5d79e78970633e785",
+          "render_1_scanline_sha256": "b33505013e6182c640c2a81d08bd642e3fc2234df9f9edf5d79e78970633e785",
+          "render_2_scanline_sha256": "b33505013e6182c640c2a81d08bd642e3fc2234df9f9edf5d79e78970633e785",
+          "deterministic": true,
+          "pixels": "unchanged"
+        }
+      ],
+      "disposition": "receipt-unchanged",
+      "refresh_eligible": false
+    },
+    {
+      "slug": "slow-tide",
+      "source_kind": "scene",
+      "blocked": [],
+      "version": "1.0.0",
+      "receipt_commit_before": "2f6582748345e8af79042f25c0d1d52fd6a8b423",
+      "recipe_gate": {
+        "result": "pass",
+        "errors": []
+      },
+      "rights": {
+        "ledger_findings": 0,
+        "license_texts": [
+          {
+            "path": "licenses/cc0-1.0.txt",
+            "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+            "size": 7048
+          }
+        ],
+        "license_link_hosts": [],
+        "license_link_liveness": "not-checked: the cycle is offline; the committed license text is the evidence"
+      },
+      "assets": {
+        "locked_inputs": 0,
+        "checked": []
+      },
+      "engine_support": "supported",
+      "rebuild": {
+        "runs": 2,
+        "deterministic": true,
+        "package_sha256": [
+          "4cc58c23c2a73c08dc86e7935afad6a554a11a966852572e3eae9fc6b0530098",
+          "4cc58c23c2a73c08dc86e7935afad6a554a11a966852572e3eae9fc6b0530098"
+        ],
+        "package_size": 160665,
+        "package_id": "org.asciiwall.library.slow-tide",
+        "package_version": "1.0.0"
+      },
+      "package_history": {
+        "package_sha256_previous_candidate": "3e3a5e7c227a7abb2b350cc17660756359af3dd77a47a4099371516571cd6b02",
+        "package_bytes_vs_previous_candidate": "changed",
+        "published_digest": null
+      },
+      "previews": [
+        {
+          "path": "preview.png",
+          "committed_scanline_sha256": "131c157a086e4f94d6fc6051e9c789518bfb4401680793c8294921f8a7ccc184",
+          "render_1_scanline_sha256": "131c157a086e4f94d6fc6051e9c789518bfb4401680793c8294921f8a7ccc184",
+          "render_2_scanline_sha256": "131c157a086e4f94d6fc6051e9c789518bfb4401680793c8294921f8a7ccc184",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "preview-portrait.png",
+          "committed_scanline_sha256": "117fe28628ce2ec43623372d74445be5edf804d192a7bf0d537f6d99d891736c",
+          "render_1_scanline_sha256": "117fe28628ce2ec43623372d74445be5edf804d192a7bf0d537f6d99d891736c",
+          "render_2_scanline_sha256": "117fe28628ce2ec43623372d74445be5edf804d192a7bf0d537f6d99d891736c",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "fallback.png",
+          "committed_scanline_sha256": "9eaa8dda9cb96e7230cdb52502686013bb81e6ef325cf236454642fcde5f7c8a",
+          "render_1_scanline_sha256": "9eaa8dda9cb96e7230cdb52502686013bb81e6ef325cf236454642fcde5f7c8a",
+          "render_2_scanline_sha256": "9eaa8dda9cb96e7230cdb52502686013bb81e6ef325cf236454642fcde5f7c8a",
+          "deterministic": true,
+          "pixels": "unchanged"
+        }
+      ],
+      "disposition": "receipt-unchanged",
+      "refresh_eligible": false
+    },
+    {
+      "slug": "solar-haze",
+      "source_kind": "scene",
+      "blocked": [],
+      "version": "1.0.0",
+      "receipt_commit_before": "2f6582748345e8af79042f25c0d1d52fd6a8b423",
+      "recipe_gate": {
+        "result": "pass",
+        "errors": []
+      },
+      "rights": {
+        "ledger_findings": 0,
+        "license_texts": [
+          {
+            "path": "licenses/cc0-1.0.txt",
+            "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+            "size": 7048
+          }
+        ],
+        "license_link_hosts": [],
+        "license_link_liveness": "not-checked: the cycle is offline; the committed license text is the evidence"
+      },
+      "assets": {
+        "locked_inputs": 0,
+        "checked": []
+      },
+      "engine_support": "supported",
+      "rebuild": {
+        "runs": 2,
+        "deterministic": true,
+        "package_sha256": [
+          "a4e4260cc1f2f7b340df2038f80af14e4b95f5db92d0a5b88b057ad26bdc7dcd",
+          "a4e4260cc1f2f7b340df2038f80af14e4b95f5db92d0a5b88b057ad26bdc7dcd"
+        ],
+        "package_size": 485855,
+        "package_id": "org.asciiwall.library.solar-haze",
+        "package_version": "1.0.0"
+      },
+      "package_history": {
+        "package_sha256_previous_candidate": "5a13344e4fae4f4202034208cde782c93a5aa3181997b725810eac93fb7ddd94",
+        "package_bytes_vs_previous_candidate": "changed",
+        "published_digest": null
+      },
+      "previews": [
+        {
+          "path": "preview.png",
+          "committed_scanline_sha256": "581ed7c5054e1e4adab4257efbd1be8d37846f5d691e1d3f902599784e9ae242",
+          "render_1_scanline_sha256": "581ed7c5054e1e4adab4257efbd1be8d37846f5d691e1d3f902599784e9ae242",
+          "render_2_scanline_sha256": "581ed7c5054e1e4adab4257efbd1be8d37846f5d691e1d3f902599784e9ae242",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "preview-portrait.png",
+          "committed_scanline_sha256": "cef4173b0611b8f6e97a61a6fbe52f73670b01e1ba4701eb62d193018f69ef15",
+          "render_1_scanline_sha256": "cef4173b0611b8f6e97a61a6fbe52f73670b01e1ba4701eb62d193018f69ef15",
+          "render_2_scanline_sha256": "cef4173b0611b8f6e97a61a6fbe52f73670b01e1ba4701eb62d193018f69ef15",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "fallback.png",
+          "committed_scanline_sha256": "1d4fdca3ce54add8d4d7a11fef3e1c2555eb65231fa3957810250d7a1bb57c7e",
+          "render_1_scanline_sha256": "1d4fdca3ce54add8d4d7a11fef3e1c2555eb65231fa3957810250d7a1bb57c7e",
+          "render_2_scanline_sha256": "1d4fdca3ce54add8d4d7a11fef3e1c2555eb65231fa3957810250d7a1bb57c7e",
+          "deterministic": true,
+          "pixels": "unchanged"
+        }
+      ],
+      "disposition": "receipt-unchanged",
+      "refresh_eligible": false
+    },
+    {
+      "slug": "still-night",
+      "source_kind": "scene",
+      "blocked": [],
+      "version": "1.0.0",
+      "receipt_commit_before": "2f6582748345e8af79042f25c0d1d52fd6a8b423",
+      "recipe_gate": {
+        "result": "pass",
+        "errors": []
+      },
+      "rights": {
+        "ledger_findings": 0,
+        "license_texts": [
+          {
+            "path": "licenses/cc0-1.0.txt",
+            "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+            "size": 7048
+          }
+        ],
+        "license_link_hosts": [],
+        "license_link_liveness": "not-checked: the cycle is offline; the committed license text is the evidence"
+      },
+      "assets": {
+        "locked_inputs": 0,
+        "checked": []
+      },
+      "engine_support": "supported",
+      "rebuild": {
+        "runs": 2,
+        "deterministic": true,
+        "package_sha256": [
+          "f74cdb2eb7987d939fc0708e71fa71d47ecb375bc28bccf0847d212fb4cb6410",
+          "f74cdb2eb7987d939fc0708e71fa71d47ecb375bc28bccf0847d212fb4cb6410"
+        ],
+        "package_size": 117319,
+        "package_id": "org.asciiwall.library.still-night",
+        "package_version": "1.0.0"
+      },
+      "package_history": {
+        "package_sha256_previous_candidate": "c3198d0e6b097f6482806f98a1ef7f06a9f639c62b603743b3faacc992318434",
+        "package_bytes_vs_previous_candidate": "changed",
+        "published_digest": null
+      },
+      "previews": [
+        {
+          "path": "preview.png",
+          "committed_scanline_sha256": "edd794291ecca198d39b5d6598fd83336c63f03cb20c93dcc690f698a7128016",
+          "render_1_scanline_sha256": "edd794291ecca198d39b5d6598fd83336c63f03cb20c93dcc690f698a7128016",
+          "render_2_scanline_sha256": "edd794291ecca198d39b5d6598fd83336c63f03cb20c93dcc690f698a7128016",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "preview-portrait.png",
+          "committed_scanline_sha256": "c3e88b9456744dc18fa2b655154a5bb41589b396602edc5ba13b4310bbfe1c30",
+          "render_1_scanline_sha256": "c3e88b9456744dc18fa2b655154a5bb41589b396602edc5ba13b4310bbfe1c30",
+          "render_2_scanline_sha256": "c3e88b9456744dc18fa2b655154a5bb41589b396602edc5ba13b4310bbfe1c30",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "fallback.png",
+          "committed_scanline_sha256": "edd794291ecca198d39b5d6598fd83336c63f03cb20c93dcc690f698a7128016",
+          "render_1_scanline_sha256": "edd794291ecca198d39b5d6598fd83336c63f03cb20c93dcc690f698a7128016",
+          "render_2_scanline_sha256": "edd794291ecca198d39b5d6598fd83336c63f03cb20c93dcc690f698a7128016",
+          "deterministic": true,
+          "pixels": "unchanged"
+        }
+      ],
+      "disposition": "receipt-unchanged",
+      "refresh_eligible": false
+    },
+    {
+      "slug": "window-wake",
+      "source_kind": "scene",
+      "blocked": [],
+      "version": "1.0.0",
+      "receipt_commit_before": "2f6582748345e8af79042f25c0d1d52fd6a8b423",
+      "recipe_gate": {
+        "result": "pass",
+        "errors": []
+      },
+      "rights": {
+        "ledger_findings": 0,
+        "license_texts": [
+          {
+            "path": "licenses/cc0-1.0.txt",
+            "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+            "size": 7048
+          }
+        ],
+        "license_link_hosts": [],
+        "license_link_liveness": "not-checked: the cycle is offline; the committed license text is the evidence"
+      },
+      "assets": {
+        "locked_inputs": 0,
+        "checked": []
+      },
+      "engine_support": "supported",
+      "rebuild": {
+        "runs": 2,
+        "deterministic": true,
+        "package_sha256": [
+          "bbfa5bad1086bb261963eb8fd3dca93dbda90f0a579c77fcd3253e320dbfa472",
+          "bbfa5bad1086bb261963eb8fd3dca93dbda90f0a579c77fcd3253e320dbfa472"
+        ],
+        "package_size": 455109,
+        "package_id": "org.asciiwall.library.window-wake",
+        "package_version": "1.0.0"
+      },
+      "package_history": {
+        "package_sha256_previous_candidate": "fc7a0c039759bf4424ada5ed079e9782686028f1adcec9661c817c11344939a5",
+        "package_bytes_vs_previous_candidate": "changed",
+        "published_digest": null
+      },
+      "previews": [
+        {
+          "path": "preview.png",
+          "committed_scanline_sha256": "2683d6aae67d46e02bea781f197edd6e38bce2a170a720ad735780d48b1603de",
+          "render_1_scanline_sha256": "2683d6aae67d46e02bea781f197edd6e38bce2a170a720ad735780d48b1603de",
+          "render_2_scanline_sha256": "2683d6aae67d46e02bea781f197edd6e38bce2a170a720ad735780d48b1603de",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "preview-portrait.png",
+          "committed_scanline_sha256": "719c82c83594789ca81339da5ead1ef9153cd99ca1ac97c746cf4427ab44cc09",
+          "render_1_scanline_sha256": "719c82c83594789ca81339da5ead1ef9153cd99ca1ac97c746cf4427ab44cc09",
+          "render_2_scanline_sha256": "719c82c83594789ca81339da5ead1ef9153cd99ca1ac97c746cf4427ab44cc09",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "fallback.png",
+          "committed_scanline_sha256": "343e3d1a8cf417a1352f1274a3b07485de37d0414e50d9ca04c8077fae491404",
+          "render_1_scanline_sha256": "343e3d1a8cf417a1352f1274a3b07485de37d0414e50d9ca04c8077fae491404",
+          "render_2_scanline_sha256": "343e3d1a8cf417a1352f1274a3b07485de37d0414e50d9ca04c8077fae491404",
+          "deterministic": true,
+          "pixels": "unchanged"
+        }
+      ],
+      "disposition": "receipt-unchanged",
+      "refresh_eligible": false
+    },
+    {
+      "slug": "wireframe-cube",
+      "source_kind": "scene",
+      "blocked": [],
+      "version": "1.0.0",
+      "receipt_commit_before": "2f6582748345e8af79042f25c0d1d52fd6a8b423",
+      "recipe_gate": {
+        "result": "pass",
+        "errors": []
+      },
+      "rights": {
+        "ledger_findings": 0,
+        "license_texts": [
+          {
+            "path": "licenses/cc0-1.0.txt",
+            "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+            "size": 7048
+          }
+        ],
+        "license_link_hosts": [],
+        "license_link_liveness": "not-checked: the cycle is offline; the committed license text is the evidence"
+      },
+      "assets": {
+        "locked_inputs": 0,
+        "checked": []
+      },
+      "engine_support": "supported",
+      "rebuild": {
+        "runs": 2,
+        "deterministic": true,
+        "package_sha256": [
+          "5439610dacc67180d3cf84d0be4c068b313a3bfb293135dd754432b551e1e746",
+          "5439610dacc67180d3cf84d0be4c068b313a3bfb293135dd754432b551e1e746"
+        ],
+        "package_size": 24506,
+        "package_id": "org.asciiwall.library.wireframe-cube",
+        "package_version": "1.0.0"
+      },
+      "package_history": {
+        "package_sha256_previous_candidate": "85cf470e909898bfd85bc8cc96bd4779788721cbf0514944936623a39e359b71",
+        "package_bytes_vs_previous_candidate": "changed",
+        "published_digest": null
+      },
+      "previews": [
+        {
+          "path": "preview.png",
+          "committed_scanline_sha256": "f96cab57db8d53cda20bedfcfaca355c425eae999961fca8e7d1e970f7c6428e",
+          "render_1_scanline_sha256": "f96cab57db8d53cda20bedfcfaca355c425eae999961fca8e7d1e970f7c6428e",
+          "render_2_scanline_sha256": "f96cab57db8d53cda20bedfcfaca355c425eae999961fca8e7d1e970f7c6428e",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "preview-portrait.png",
+          "committed_scanline_sha256": "1f18a279d894d02c943f38819ee313ab593055952ee272cb5e4c1b18b7bf7121",
+          "render_1_scanline_sha256": "1f18a279d894d02c943f38819ee313ab593055952ee272cb5e4c1b18b7bf7121",
+          "render_2_scanline_sha256": "1f18a279d894d02c943f38819ee313ab593055952ee272cb5e4c1b18b7bf7121",
+          "deterministic": true,
+          "pixels": "unchanged"
+        },
+        {
+          "path": "fallback.png",
+          "committed_scanline_sha256": "d6c84e8d9af04cb75ec71f1c11e64972536f1602774905867fbf04eb5eac1ec5",
+          "render_1_scanline_sha256": "d6c84e8d9af04cb75ec71f1c11e64972536f1602774905867fbf04eb5eac1ec5",
+          "render_2_scanline_sha256": "d6c84e8d9af04cb75ec71f1c11e64972536f1602774905867fbf04eb5eac1ec5",
+          "deterministic": true,
+          "pixels": "unchanged"
+        }
+      ],
+      "disposition": "receipt-unchanged",
+      "refresh_eligible": false
+    }
+  ],
+  "metadata": {
+    "as_of": "2026-12-22",
+    "items": [
+      {
+        "id": "key-drill",
+        "path": "reviews/security/key-drill-2026-12-15.json",
+        "kind": "age",
+        "role": "security-contact",
+        "renewal": "human",
+        "renews_with": null,
+        "limit_days": 90,
+        "date": "2026-12-15",
+        "days": 7,
+        "state": "current"
+      },
+      {
+        "id": "moderation-tabletop",
+        "path": "reviews/moderation/tabletop-2026-12-15.json",
+        "kind": "age",
+        "role": "release-manager",
+        "renewal": "human",
+        "renews_with": null,
+        "limit_days": 90,
+        "date": "2026-12-15",
+        "days": 7,
+        "state": "current"
+      },
+      {
+        "id": "rights-tabletop-catalog",
+        "path": "reviews/moderation/rights-tabletop-2026-12-15.json",
+        "kind": "expiry",
+        "role": "rights-reviewer",
+        "renewal": "human",
+        "renews_with": null,
+        "limit_days": 0,
+        "date": "2027-01-14",
+        "days": 23,
+        "state": "due-soon"
+      }
+    ],
+    "cadence": {
+      "id": "maintenance-cycle",
+      "role": "pin-steward",
+      "limit_days": 30,
+      "previous": null,
+      "state": "initial",
+      "detail": "no earlier cycle record exists"
+    },
+    "renewed": [],
+    "due_soon": [
+      "rights-tabletop-catalog"
+    ]
+  },
+  "catalog": {
+    "previous_sequence": null,
+    "next_sequence": 1,
+    "previous_state": "none-published",
+    "decision": "none-needed",
+    "reason": "no signed catalog has been published (the first release needs the maintainer decisions in docs/release-runbook.md); sequence 1 is the next sequence at first publication"
+  },
+  "blocked": [],
+  "summary": {
+    "recipes": 24,
+    "receipt_unchanged": 24,
+    "receipt_refresh_pending": 0,
+    "receipt_refreshed": 0,
+    "needs_visual_decision": 0,
+    "blocked": 0,
+    "blocked_entries": 0,
+    "roles_without_person": 5
+  }
+}

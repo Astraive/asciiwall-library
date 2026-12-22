@@ -60,7 +60,7 @@ def base_record() -> dict:
         "metadata": {"as_of": "2026-12-22", "items": [], "cadence": {}, "renewed": [], "due_soon": []},
         "catalog": {"previous_sequence": None, "next_sequence": 1, "previous_state": "none-published", "decision": "hold", "reason": "x"},
         "blocked": [],
-        "summary": {"recipes": 2, "receipt_unchanged": 0, "receipt_refreshed": 2, "needs_visual_decision": 0,
+        "summary": {"recipes": 2, "receipt_unchanged": 0, "receipt_refresh_pending": 0, "receipt_refreshed": 2, "needs_visual_decision": 0,
                     "blocked": 0, "blocked_entries": 0, "roles_without_person": len(POLICY["roles"])},
     }
 
@@ -410,6 +410,76 @@ class RecordRuleTests(unittest.TestCase):
         record["blocked"] = [{"code": "E-FINE", "subject": "x", "action": "none", "role": "nobody"}]
         record["summary"]["blocked_entries"] = 1
         self.assertTrue(any("known code" in e for e in self.errors(record)))
+
+
+class PackageHistoryTests(unittest.TestCase):
+    REBUILD = {"package_sha256": [SHA_A, SHA_A], "package_id": "org.x.alpha", "package_version": "1.0.0"}
+
+    def test_a_changed_digest_for_an_unpublished_candidate_is_reported_not_blocked(self) -> None:
+        facts, blocked = cycle.package_history("alpha", self.REBUILD, {"alpha": SHA_B}, {})
+        self.assertEqual((facts["package_bytes_vs_previous_candidate"], blocked), ("changed", []))
+        facts, _ = cycle.package_history("alpha", self.REBUILD, {"alpha": SHA_A}, {})
+        self.assertEqual(facts["package_bytes_vs_previous_candidate"], "unchanged")
+        facts, _ = cycle.package_history("alpha", self.REBUILD, None, {})
+        self.assertEqual(facts["package_bytes_vs_previous_candidate"], "unknown")
+
+    def test_a_published_version_never_changes_bytes(self) -> None:
+        _, blocked = cycle.package_history("alpha", self.REBUILD, None, {("org.x.alpha", "1.0.0"): SHA_B})
+        self.assertEqual([(b["code"], b["role"]) for b in blocked], [("E-VERSION-BYTES-CHANGED", "release-manager")])
+        self.assertIn("new version", blocked[0]["action"])
+        _, blocked = cycle.package_history("alpha", self.REBUILD, None, {("org.x.alpha", "1.0.0"): SHA_A})
+        self.assertEqual(blocked, [])
+        _, blocked = cycle.package_history("alpha", self.REBUILD, None, {("org.x.alpha", "1.0.1"): SHA_B})
+        self.assertEqual(blocked, [], "a different version is a different identity")
+
+
+class MaintenanceRehearsalTests(unittest.TestCase):
+    """Issue #78 test plan: change a schema pin, remove an asset origin, expire metadata and report a
+    compromised hash; each failure is identified with its disposition and nothing is reported healthy."""
+
+    def test_every_failure_is_a_blocked_entry_and_the_record_stays_blocked(self) -> None:
+        previous, current = lock_pair()
+        altered = copy.deepcopy(current)
+        altered["schemas"][0]["sha256"] = SHA_B
+        exe = current["executables"][0]
+        _, pin_blocked = cycle.compare_pins(previous, altered, checkout=None, builds=[(exe["sha256"], exe["size"])] * 2)
+        record = base_record()
+        entry = record["recipes"][0]
+        origin = cycle.block("E-ORIGIN-UNVERIFIED", "alpha/assets/a.png", "restore the origin", "rights-reviewer")
+        entry["assets"] = {"locked_inputs": 1, "checked": [{"path": "assets/a.png", "state": "origin-unverified"}]}
+        entry["disposition"], entry["blocked"] = "blocked", [origin]
+        entry.pop("receipt")
+        entry["rebuild"] = {"runs": 0, "deterministic": None, "skipped": "an earlier check blocked this recipe"}
+        entry["previews"] = []
+        tampered = base_record()["recipes"][1]
+        digest = cycle.block("E-ASSET-DIGEST-CHANGED", "beta/assets/b.png", "treat as changed upstream", "rights-reviewer")
+        tampered["disposition"], tampered["blocked"] = "blocked", [digest]
+        tampered.pop("receipt")
+        record["recipes"][1] = tampered
+        tampered["slug"] = "beta"
+        root = Path(tempfile.mkdtemp(prefix="asciiwall-rehearsal-"))
+        self.addCleanup(shutil.rmtree, root, True)
+        (root / "reviews").mkdir()
+        (root / "reviews" / "drill.json").write_text(json.dumps({"date": "2026-01-01"}), encoding="utf-8")
+        policy = copy.deepcopy(POLICY)
+        policy["metadata"] = [{"id": "drill", "path": "reviews/drill.json", "field": ["date"], "kind": "age", "limit_days": 90,
+                               "role": "security-contact", "renewal": "human", "renews_with": None, "action": "rerun the drill"}]
+        metadata, meta_blocked = cycle.settle_metadata(cycle.review_metadata(policy, DATE, root), {"pin": False, "recipes": False},
+                                                       policy, DATE, None)
+        hash_report = cycle.block("E-ASSET-DIGEST-CHANGED", "alpha", "a reported compromised hash is withheld by the next advisory-driven catalog",
+                                  "security-contact")
+        blocked = pin_blocked + [origin, digest] + meta_blocked + [hash_report]
+        record["blocked"], record["metadata"] = blocked, metadata
+        record["pin"]["executable_reproducible"] = True
+        record["summary"].update(receipt_refreshed=0, blocked=2, blocked_entries=len(blocked))
+        self.assertEqual({b["code"] for b in blocked},
+                         {"E-PIN-REGRESSION", "E-ORIGIN-UNVERIFIED", "E-ASSET-DIGEST-CHANGED", "E-METADATA-EXPIRED"})
+        self.assertEqual(cycle.record_errors(record, POLICY, lock=verify_engine.load_lock(), latest=True), [])
+        self.assertEqual(record["status"], "blocked")
+        record["blocked"] = [b for b in blocked if b["code"] != "E-METADATA-EXPIRED"]
+        record["summary"]["blocked_entries"] = len(record["blocked"])
+        self.assertTrue(any("without a blocked entry" in e for e in cycle.record_errors(record, POLICY, lock=verify_engine.load_lock())),
+                        "an expired record cannot be dropped from the blocked list")
 
 
 class CommittedRecordTests(unittest.TestCase):

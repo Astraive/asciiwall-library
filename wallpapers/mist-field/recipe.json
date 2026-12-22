@@ -101,18 +101,18 @@
         "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
         "gpu": "Intel(R) UHD Graphics + NVIDIA GeForce RTX 3050 6GB Laptop GPU",
         "gpu_driver": "32.0.101.7026 + 32.0.16.2124",
-        "engine_commit": "01c4030c05307b6c32e24431ea5a683930d6a72e",
+        "engine_commit": "2f6582748345e8af79042f25c0d1d52fd6a8b423",
         "preset": "default",
         "layout": "200x57",
         "columns": 200,
         "rows": 57,
         "fps": 20,
-        "cpu_percent": 1.19,
-        "memory_mib": 63.8,
+        "cpu_percent": 1.28,
+        "memory_mib": 64.5,
         "gpu_percent": null,
         "idle_redraw": "animated: frame changes across 600 steps; identical runs reproduce frame 2dedb82b3c1e0cd6",
-        "measured_at": "2026-12-15",
-        "procedure": "python scripts/measure-recipe.py wallpapers/mist-field --machine astraive-ref-win-01: pinned scene_preview executor at 200x57 cells and 20 FPS from step 3600, 9 runs of 1s and 10s presentation; CPU = median cycle difference / 9s as % of one logical processor (noise floor 0.578%); memory = peak working set incl. PNG rasterization; optional feeds and network off; headless CPU rasterizer, GPU not exercised"
+        "measured_at": "2026-12-22",
+        "procedure": "python scripts/measure-recipe.py wallpapers/mist-field --machine astraive-ref-win-01: pinned scene_preview executor at 200x57 cells and 20 FPS from step 3600, 9 runs of 1s and 10s presentation; CPU = median cycle difference / 9s as % of one logical processor (noise floor 0.602%); memory = peak working set incl. PNG rasterization; optional feeds and network off; headless CPU rasterizer, GPU not exercised"
       },
       {
         "machine": "astraive-ref-win-01",
@@ -120,18 +120,18 @@
         "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
         "gpu": "Intel(R) UHD Graphics + NVIDIA GeForce RTX 3050 6GB Laptop GPU",
         "gpu_driver": "32.0.101.7026 + 32.0.16.2124",
-        "engine_commit": "01c4030c05307b6c32e24431ea5a683930d6a72e",
+        "engine_commit": "2f6582748345e8af79042f25c0d1d52fd6a8b423",
         "preset": "low-power",
         "layout": "100x29",
         "columns": 100,
         "rows": 29,
         "fps": 10,
-        "cpu_percent": 0.146,
-        "memory_mib": 53.2,
+        "cpu_percent": 0.158,
+        "memory_mib": 53.9,
         "gpu_percent": null,
         "idle_redraw": "animated: frame changes across 600 steps; identical runs reproduce frame 1ef37eeb3ec647f2",
-        "measured_at": "2026-12-15",
-        "procedure": "python scripts/measure-recipe.py wallpapers/mist-field --machine astraive-ref-win-01: pinned scene_preview executor at 100x29 cells and 10 FPS from step 3600, 9 runs of 1s and 10s presentation; CPU = median cycle difference / 9s as % of one logical processor (noise floor 0.072%); memory = peak working set incl. PNG rasterization; optional feeds and network off; headless CPU rasterizer, GPU not exercised"
+        "measured_at": "2026-12-22",
+        "procedure": "python scripts/measure-recipe.py wallpapers/mist-field --machine astraive-ref-win-01: pinned scene_preview executor at 100x29 cells and 10 FPS from step 3600, 9 runs of 1s and 10s presentation; CPU = median cycle difference / 9s as % of one logical processor (noise floor 0.08%); memory = peak working set incl. PNG rasterization; optional feeds and network off; headless CPU rasterizer, GPU not exercised"
       },
       {
         "machine": "astraive-ref-win-01",
@@ -139,18 +139,18 @@
         "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
         "gpu": "Intel(R) UHD Graphics + NVIDIA GeForce RTX 3050 6GB Laptop GPU",
         "gpu_driver": "32.0.101.7026 + 32.0.16.2124",
-        "engine_commit": "01c4030c05307b6c32e24431ea5a683930d6a72e",
+        "engine_commit": "2f6582748345e8af79042f25c0d1d52fd6a8b423",
         "preset": "reduced-motion",
         "layout": "200x57",
         "columns": 200,
         "rows": 57,
         "fps": 1,
-        "cpu_percent": 0.0,
-        "memory_mib": 63.7,
+        "cpu_percent": 0.003,
+        "memory_mib": 64.4,
         "gpu_percent": null,
         "idle_redraw": "frame unchanged across 600 steps (103777b544c6fc4a); host redraw suppression is not observable headless",
-        "measured_at": "2026-12-15",
-        "procedure": "python scripts/measure-recipe.py wallpapers/mist-field --machine astraive-ref-win-01: pinned scene_preview executor at 200x57 cells and 1 FPS from step 3600, 9 runs of 1s and 10s presentation; CPU = median cycle difference / 9s as % of one logical processor (noise floor 0.05%); memory = peak working set incl. PNG rasterization; optional feeds and network off; headless CPU rasterizer, GPU not exercised"
+        "measured_at": "2026-12-22",
+        "procedure": "python scripts/measure-recipe.py wallpapers/mist-field --machine astraive-ref-win-01: pinned scene_preview executor at 200x57 cells and 1 FPS from step 3600, 9 runs of 1s and 10s presentation; CPU = median cycle difference / 9s as % of one logical processor (noise floor 0.009%); memory = peak working set incl. PNG rasterization; optional feeds and network off; headless CPU rasterizer, GPU not exercised"
       }
     ]
   }
