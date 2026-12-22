@@ -4,7 +4,7 @@
   "note": "Draft recipe evidence only: not a published package. The pinned packer packed and validated this recipe and its presets; previews were rendered by the pinned engine crates through the library still harness. Regenerate after any engine pin, harness or recipe change.",
   "engine": {
     "repository": "Astraive/asciiwall",
-    "commit": "01c4030c05307b6c32e24431ea5a683930d6a72e",
+    "commit": "2f6582748345e8af79042f25c0d1d52fd6a8b423",
     "source_kind": "image",
     "feature": "image-v1",
     "generator": "pinned ascii-media decode_image, ascii-convert ConversionPipeline and ascii-render rasterize_static with the source-generated v2 cell font",
@@ -12,7 +12,7 @@
     "harness_sha256": "0f81ab7d7627fd3b2e7d44dd0e5675a3c3feaf74de34a99fc958d677ff1bb918",
     "packer": {
       "binary": "asciiwall.exe",
-      "sha256": "72fcb74804e10512bdd54c0bcfc67ba3b478e1e6403cae0cdf083d6e6b40d3da",
+      "sha256": "09a0a3439fd2d9144e1ce47c2c113db5b79a1b0dd94282fa4e4aa41198ce11ed",
       "identity": "reviewed-digest"
     },
     "validator": "asciiwall --json --no-color package pack wallpapers/botanical-study (twice, byte-identical) and package validate, with the independent archive inspection of build-library.py"
@@ -21,16 +21,16 @@
     "result": "pass",
     "report": [
       "PASS org.asciiwall.library.botanical-study 1.0.0",
-      "package_sha256 e5323221537e68895efeea140c30c7de17f6c01435806fcc4b0e646350558c50",
-      "package_size 202359",
+      "package_sha256 14728732c609a449f14d55fe27ccd2eb8d30895a8f69bf9b5d755d4cf98b860b",
+      "package_size 167594",
       "deterministic two byte-identical packs"
     ],
     "features_declared": [
       "image-v1"
     ],
     "package": {
-      "sha256": "e5323221537e68895efeea140c30c7de17f6c01435806fcc4b0e646350558c50",
-      "size": 202359,
+      "sha256": "14728732c609a449f14d55fe27ccd2eb8d30895a8f69bf9b5d755d4cf98b860b",
+      "size": 167594,
       "entries": 6,
       "assets": 5
     },
@@ -38,12 +38,12 @@
       "presets/low-power.json": [
         "PASS org.asciiwall.library.botanical-study 1.0.0",
         "settings presets/low-power.json packed twice byte-identically and validated",
-        "package_sha256 a210c661c771af76a4ee12a8eb8ae665fb11af97fcd287b622fb6bde31fa90e8"
+        "package_sha256 ede44d9d4f2f880f127ee4d164ff746449c793a9a7f0260c80156909d9f83ee1"
       ],
       "presets/reduced-motion.json": [
         "PASS org.asciiwall.library.botanical-study 1.0.0",
         "settings presets/reduced-motion.json packed twice byte-identically and validated",
-        "package_sha256 6e8802d5b6811d92fb4a4ae30a30eff2991f62fe7f647ab2d6162c257608014d"
+        "package_sha256 cfce5f0548f25d072766d96ede925f5249c70796e8e1934c4c9af971ee1ba6a1"
       ]
     }
   },
@@ -155,8 +155,8 @@
     },
     {
       "path": "recipe.json",
-      "sha256": "b755e6b95f9262880b756d6f2cba139f437b133a5ce02cf94493b505a8ea2e49",
-      "size": 6846
+      "sha256": "a9def2779a7298110367d5f86813375849cf1611267d34564a38bfc447d30220",
+      "size": 6844
     },
     {
       "path": "rights.json",

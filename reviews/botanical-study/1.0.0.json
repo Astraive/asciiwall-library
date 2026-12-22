@@ -5,8 +5,8 @@
     "version": "1.0.0"
   },
   "source": {
-    "engine_receipt_sha256": "38d2450640c6e0ec78a13212c62d1d40cd1a63c6f8a68b99180e33465aaed7c2",
-    "engine_commit": "01c4030c05307b6c32e24431ea5a683930d6a72e"
+    "engine_receipt_sha256": "39296bbee8c4831d56d4ff2a649f8cd70847ce23a21e1833a9580fd90da9a14e",
+    "engine_commit": "2f6582748345e8af79042f25c0d1d52fd6a8b423"
   },
   "status": "pending",
   "status_reason": "Awaiting a named human curation reviewer. Automated recipe, generator reproducibility, rights, budget and pinned-engine pack/validate checks passed; they are not curation.",

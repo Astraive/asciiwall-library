@@ -207,7 +207,7 @@ class RepositoryLockTests(unittest.TestCase):
         statuses = {entry["command"]: entry["status"] for entry in lock["interfaces"]}
         self.assertEqual(set(statuses), set(verify_engine.INTERFACES))
         self.assertEqual({entry["id"] for entry in lock["schemas"]},
-                         {"manifest-1.0", "scene-1.0", "scene-1.1", "scene-1.2"})
+                         {"manifest-1.0", "scene-1.0", "scene-1.1", "scene-1.2", "scene-1.3", "scene-1.4"})
 
     def test_cli_verifies_committed_lock_structure(self) -> None:
         env = {key: value for key, value in os.environ.items() if not key.startswith("ASCIIWALL_")}

@@ -1,0 +1,70 @@
+{
+  "policy_version": 1,
+  "description": "Maintenance cycle policy (LREL-006): cadence, accountable roles and the dated records a cycle must keep current. Roles are job functions; a cycle record names a person for each only when the maintainer sets one.",
+  "cycle_cadence_days": 30,
+  "expiry_warning_days": 30,
+  "roles": [
+    {
+      "id": "pin-steward",
+      "responsibility": "Owns the engine and schema pin: reviews each refresh, the reproducible executable build and any compatibility regression."
+    },
+    {
+      "id": "curator",
+      "responsibility": "Owns visual and curation decisions: any recipe whose rendered pixels change under a new pin, and review records bound to a changed receipt."
+    },
+    {
+      "id": "rights-reviewer",
+      "responsibility": "Owns assets, licenses and provenance: locked origins, changed upstream bytes, rights ledgers and takedown follow-up."
+    },
+    {
+      "id": "security-contact",
+      "responsibility": "Owns key custody and compromised-hash handling: key drills, rotation and authenticated recovery to a retained signed catalog."
+    },
+    {
+      "id": "release-manager",
+      "responsibility": "Owns publication: the next catalog sequence, immutable package versions, deprecation and advisory wording and the offline-limitation notice."
+    }
+  ],
+  "metadata": [
+    {
+      "id": "key-drill",
+      "path": "reviews/security/key-drill-2026-12-15.json",
+      "field": [
+        "date"
+      ],
+      "kind": "age",
+      "limit_days": 90,
+      "role": "security-contact",
+      "renewal": "human",
+      "renews_with": null,
+      "action": "rerun the key custody drill (docs/key-management-runbook.md) and commit a new dated drill record"
+    },
+    {
+      "id": "moderation-tabletop",
+      "path": "reviews/moderation/tabletop-2026-12-15.json",
+      "field": [
+        "date"
+      ],
+      "kind": "age",
+      "limit_days": 90,
+      "role": "release-manager",
+      "renewal": "human",
+      "renews_with": null,
+      "action": "replay the moderation tabletop (check-moderation.py next-catalog) and commit a new dated record"
+    },
+    {
+      "id": "rights-tabletop-catalog",
+      "path": "reviews/moderation/rights-tabletop-2026-12-15.json",
+      "field": [
+        "next_catalog",
+        "expires_at"
+      ],
+      "kind": "expiry",
+      "limit_days": 0,
+      "role": "rights-reviewer",
+      "renewal": "human",
+      "renews_with": null,
+      "action": "replay the rights tabletop (check-rights-disputes.py tabletop) with a fresh published_at and expires_at window"
+    }
+  ]
+}

@@ -4,8 +4,8 @@
   "engine": {
     "target": "x86_64-pc-windows-msvc",
     "binary": "asciiwall.exe",
-    "sha256": "72fcb74804e10512bdd54c0bcfc67ba3b478e1e6403cae0cdf083d6e6b40d3da",
-    "size": 17391616
+    "sha256": "09a0a3439fd2d9144e1ce47c2c113db5b79a1b0dd94282fa4e4aa41198ce11ed",
+    "size": 22941184
   },
   "cases_sha256": "25ed6986dd8202064283019e4bf82cb40640d43e20518145d967e584adaf5827",
   "results": [
@@ -14,22 +14,9 @@
       "decision": "approved",
       "codes": [],
       "face": "package-font",
-      "engine": "accepted",
-      "archive_sha256": "4718c216f8e25f14d9a2fff8adf161493073768817a9521876f5595b0ae07995",
-      "entries": [
-        "fallback.png",
-        "fonts/asciiwall-fixture-mono.ttf",
-        "licenses/cc0-1.0.txt",
-        "manifest.json",
-        "preview-portrait.png",
-        "preview.png",
-        "scene.json"
-      ],
-      "font": {
-        "path": "fonts/asciiwall-fixture-mono.ttf"
-      },
-      "font_face": "package-font",
-      "font_embedded": true,
+      "engine": "refused-package-font-host-unsupported",
+      "detail": "r\":{\"category\":\"validation\",\"code\":\"pack.verification_failed\",\"message\":\"the exported package failed import validation before publication; nothing was committed: pack.verification_failed: import validation failed: import.manifest\",\"retryable\":false},\"result\":null,\"schema_version\":1,\"status\":\"error\"}",
+      "font_embedded": false,
       "ok": true
     },
     {
@@ -41,7 +28,7 @@
       ],
       "face": "builtin-mono",
       "engine": "accepted",
-      "archive_sha256": "cae400878a1344706e2a7514bfa3fa67e3169b735f30b8de08200a7fe2fbe2aa",
+      "archive_sha256": "07b9686cb3f2099cbcb962c5c8f5d372ee2a307f5ddd07587cdb02a2cbc1e8ad",
       "entries": [
         "fallback.png",
         "licenses/cc0-1.0.txt",
@@ -63,7 +50,7 @@
       ],
       "face": "builtin-mono",
       "engine": "accepted",
-      "archive_sha256": "cae400878a1344706e2a7514bfa3fa67e3169b735f30b8de08200a7fe2fbe2aa",
+      "archive_sha256": "07b9686cb3f2099cbcb962c5c8f5d372ee2a307f5ddd07587cdb02a2cbc1e8ad",
       "entries": [
         "fallback.png",
         "licenses/cc0-1.0.txt",
@@ -85,21 +72,8 @@
     },
     {
       "case": "truncated-font",
-      "engine": "accepted",
-      "archive_sha256": "adb236f80d67609b7e8e668d1caf40e16aa4568064dcca3a8ddd2ae61d572640",
-      "entries": [
-        "fallback.png",
-        "fonts/broken.ttf",
-        "licenses/cc0-1.0.txt",
-        "manifest.json",
-        "preview-portrait.png",
-        "preview.png",
-        "scene.json"
-      ],
-      "font": {
-        "path": "fonts/broken.ttf"
-      },
-      "font_face": "package-font",
+      "engine": "refused",
+      "detail": "r\":{\"category\":\"validation\",\"code\":\"pack.verification_failed\",\"message\":\"the exported package failed import validation before publication; nothing was committed: pack.verification_failed: import validation failed: import.manifest\",\"retryable\":false},\"result\":null,\"schema_version\":1,\"status\":\"error\"}",
       "library_review": "blocked",
       "library_codes": [
         "L-FONT-MALFORMED"

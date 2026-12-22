@@ -168,6 +168,17 @@
           "activation": "live",
           "reasons": [],
           "scene_valid": true
+        },
+        "reviewed-0.1.0-2f658274/windows-default": {
+          "stored": "valid",
+          "activation": "live",
+          "reasons": []
+        },
+        "reviewed-0.1.0-2f658274/desktop-live": {
+          "stored": "valid",
+          "activation": "live",
+          "reasons": [],
+          "scene_valid": true
         }
       }
     },
@@ -188,6 +199,11 @@
           "reasons": []
         },
         "candidate-0.1.0-ec3a265a/desktop-live": {
+          "stored": "valid",
+          "activation": "live",
+          "reasons": []
+        },
+        "reviewed-0.1.0-2f658274/desktop-live": {
           "stored": "valid",
           "activation": "live",
           "reasons": []
@@ -230,6 +246,18 @@
           "activation": "live",
           "reasons": [],
           "scene_valid": true
+        },
+        "reviewed-0.1.0-2f658274/conformance-full": {
+          "stored": "valid",
+          "activation": "live",
+          "reasons": [],
+          "scene_valid": true
+        },
+        "reviewed-0.1.0-2f658274/desktop-live": {
+          "stored": "valid",
+          "activation": "live",
+          "reasons": [],
+          "scene_valid": true
         }
       }
     },
@@ -256,6 +284,13 @@
           "reasons": [
             "scene-version-unsupported"
           ]
+        },
+        "reviewed-0.1.0-2f658274/windows-default": {
+          "scene_valid": false,
+          "activation": "blocked",
+          "reasons": [
+            "scene-version-unsupported"
+          ]
         }
       }
     },
@@ -274,6 +309,12 @@
           ]
         },
         "candidate-0.1.0-ec3a265a/desktop-live": {
+          "activation": "blocked",
+          "reasons": [
+            "engine-too-old"
+          ]
+        },
+        "reviewed-0.1.0-2f658274/desktop-live": {
           "activation": "blocked",
           "reasons": [
             "engine-too-old"
@@ -361,6 +402,12 @@
           "reasons": [
             "feature-unknown"
           ]
+        },
+        "reviewed-0.1.0-2f658274/conformance-full": {
+          "activation": "blocked",
+          "reasons": [
+            "feature-unknown"
+          ]
         }
       }
     },
@@ -382,6 +429,13 @@
           "scene_valid": null
         },
         "candidate-0.1.0-ec3a265a/desktop-live": {
+          "activation": "blocked",
+          "reasons": [
+            "feature-unknown",
+            "codec-disabled"
+          ]
+        },
+        "reviewed-0.1.0-2f658274/desktop-live": {
           "activation": "blocked",
           "reasons": [
             "feature-unknown",
@@ -419,6 +473,12 @@
           }
         },
         "candidate-0.1.0-ec3a265a/windows-default": {
+          "activation": "blocked",
+          "reasons": [
+            "codec-disabled"
+          ]
+        },
+        "reviewed-0.1.0-2f658274/windows-default": {
           "activation": "blocked",
           "reasons": [
             "codec-disabled"
@@ -476,6 +536,13 @@
             "clip-version-unsupported"
           ],
           "clip_parser_invocable": false
+        },
+        "reviewed-0.1.0-2f658274/conformance-full": {
+          "activation": "blocked",
+          "reasons": [
+            "clip-version-unsupported"
+          ],
+          "clip_parser_invocable": false
         }
       }
     },
@@ -500,6 +567,10 @@
           }
         },
         "candidate-0.1.0-ec3a265a/desktop-live": {
+          "stored": "metadata-only",
+          "activation": "blocked"
+        },
+        "reviewed-0.1.0-2f658274/desktop-live": {
           "stored": "metadata-only",
           "activation": "blocked"
         }
@@ -529,6 +600,12 @@
           "notes": []
         },
         "candidate-0.1.0-ec3a265a/desktop-live": {
+          "activation": "live",
+          "notes": [
+            "optional-effect-pass-through"
+          ]
+        },
+        "reviewed-0.1.0-2f658274/desktop-live": {
           "activation": "live",
           "notes": [
             "optional-effect-pass-through"
@@ -638,6 +715,12 @@
           "reasons": [
             "font-unavailable"
           ]
+        },
+        "reviewed-0.1.0-2f658274/desktop-live": {
+          "activation": "blocked",
+          "reasons": [
+            "font-unavailable"
+          ]
         }
       }
     },
@@ -681,6 +764,12 @@
           ]
         },
         "candidate-0.1.0-ec3a265a/desktop-live": {
+          "activation": "live",
+          "notes": [
+            "setting-capped"
+          ]
+        },
+        "reviewed-0.1.0-2f658274/desktop-live": {
           "activation": "live",
           "notes": [
             "setting-capped"

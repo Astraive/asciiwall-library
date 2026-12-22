@@ -8,7 +8,7 @@ None yet. A wallpaper appears here only after its exact version has an approved 
 
 ## Candidates Awaiting Review
 
-These 21 recipes are implemented as original, engine-generated `scene` packages: the 20 procedural starter briefs and the Event Horizon recipe. Each was built twice with byte identity by the reviewed engine (`01c4030c0530`), validated, and imported offline on Windows. They are candidates, not releases:
+These 21 recipes are implemented as original, engine-generated `scene` packages: the 20 procedural starter briefs and the Event Horizon recipe. Each was built twice with byte identity by the reviewed engine (`2f6582748345`), validated, and imported offline on Windows. They are candidates, not releases:
 
 - `org.asciiwall.library.amber-terminal` 1.0.0 (Amber Terminal)
 - `org.asciiwall.library.blue-hour` 1.0.0 (Blue Hour)

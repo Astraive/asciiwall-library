@@ -2,7 +2,7 @@
   "lock_version": 1,
   "engine": {
     "repository": "Astraive/asciiwall",
-    "commit": "01c4030c05307b6c32e24431ea5a683930d6a72e",
+    "commit": "2f6582748345e8af79042f25c0d1d52fd6a8b423",
     "version": "0.1.0",
     "toolchain": "1.100.0",
     "packer": {
@@ -38,14 +38,28 @@
       "sha256": "4a423aca189bc25c73f4e371809ccfcded1c65731e091766bcc3fcabc3bab651",
       "size": 26637,
       "git_blob": "2a572aca36348f67c3536fa4aec464cdc75aaf45"
+    },
+    {
+      "id": "scene-1.3",
+      "path": "crates/ascii-package/schemas/scene-1.3.json",
+      "sha256": "d02ce7dd853c50b6dfad333987de07a39ea5596c34da95d5f621962a09c66710",
+      "size": 29954,
+      "git_blob": "a4d819c48556dd482a8140fe78a7e74ff2d7d6ba"
+    },
+    {
+      "id": "scene-1.4",
+      "path": "crates/ascii-package/schemas/scene-1.4.json",
+      "sha256": "68ea76e9fda774ab432402a614ed73e0dbe110bffa490eb9fbd1583a8abdd87e",
+      "size": 442266,
+      "git_blob": "4cafe572e9a2e142af0e4382e6ed370c6a1f5390"
     }
   ],
   "executables": [
     {
       "target": "x86_64-pc-windows-msvc",
       "binary": "asciiwall.exe",
-      "sha256": "72fcb74804e10512bdd54c0bcfc67ba3b478e1e6403cae0cdf083d6e6b40d3da",
-      "size": 17391616,
+      "sha256": "09a0a3439fd2d9144e1ce47c2c113db5b79a1b0dd94282fa4e4aa41198ce11ed",
+      "size": 22941184,
       "build": {
         "command": "python scripts/build-engine.py --engine-checkout <Astraive/asciiwall at the pinned commit> --check (cargo rustc --release --locked -p asciiwall-cli --bin asciiwall -- -C link-arg=/Brepro, with RUSTFLAGS remapping the checkout, target directory, CARGO_HOME and RUSTUP_HOME prefixes)",
         "toolchain": "1.100.0",
@@ -57,12 +71,12 @@
     {
       "command": "package pack",
       "status": "conformant",
-      "evidence": "LIB-003 conformance at the pinned commit: scripts/build-library.py build packed wallpapers/event-horizon (scene) and an engine-rendered image fixture twice each with byte-identical archives through the reviewed executable; tests/test_build_release.py RealEngineTests and the scripted negative matrix (nondeterminism, undeclared entries, creator paths, dropped credits, build hooks) pass"
+      "evidence": "LIB-003 conformance, rerun at the LREL-006 pin 2f658274: scripts/build-library.py packs scene and image recipes twice with byte-identical archives through the reviewed executable (the engine now deflates entries; the independent inspector admits Store and Deflate like the engine and verifies every inflated byte against the plan); tests/test_build_release.py RealEngineTests pass. Packages with a package-font face are refused at pack time because no host renders one (tests/license-fixtures/fonts/engine-receipt.json)"
     },
     {
       "command": "package validate",
       "status": "conformant",
-      "evidence": "LIB-003 conformance at the pinned commit: package validate accepted every built archive (valid, network false) and refused a media-type lie (image bytes declared as video/webm); library builds also inspect each archive independently"
+      "evidence": "LIB-003 conformance, rerun at the LREL-006 pin 2f658274: package validate accepted every built archive (valid, network false) and library builds also inspect each archive independently"
     },
     {
       "command": "bake",
@@ -71,32 +85,32 @@
     }
   ],
   "review": {
-    "change": "LIB-003 reproducible packer re-pin and package pack/validate conformance",
-    "reason": "Same engine commit as the LIB-002 pin; the executable digest is re-pinned to a byte-reproducible build (remapped paths, /Brepro) so any maintainer can rebuild and verify it, and the packer interfaces passed the LIB-003 conformance run",
+    "change": "LREL-006 engine and schema pin refresh to Astraive/asciiwall main 2f658274 (includes SDK-010 program packaging)",
+    "reason": "First maintenance cycle: the pin moves 116 engine commits (scene 1.3 and 1.4 schemas, scene programs, SDK-010 program packaging and compiled-program verification, deflated reproducible archives). The executable is the byte-identical result of two independent builds; schema bytes for the earlier versions are unchanged",
     "compatibility": [
       {
-        "check": "manifest and scene schema bytes match git objects at the pinned commit",
+        "check": "schema bytes match git objects at the pinned commit (scene-1.3 and scene-1.4 added, no earlier schema changed)",
         "command": "python scripts/verify-engine.py --engine-checkout ../asciiwall",
         "result": "pass"
       },
       {
-        "check": "reviewed x86_64-pc-windows-msvc asciiwall.exe matches its digest and exposes package pack, package validate and bake",
-        "command": "python scripts/verify-engine.py --engine-bin <asciiwall.exe> --probe-interfaces",
+        "check": "two independent builds with separate target directories reproduce one executable digest",
+        "command": "python scripts/build-engine.py --engine-checkout <checkout> --candidate --target-dir <dir> (twice)",
         "result": "pass"
       },
       {
-        "check": "wallpapers/event-horizon validates with the pinned engine",
-        "command": "cargo run --release --locked -p ascii-package --example validate_recipe -- <library>/wallpapers/event-horizon",
-        "result": "pass"
-      },
-      {
-        "check": "two independent checkouts and target directories reproduce the reviewed x86_64-pc-windows-msvc asciiwall.exe byte for byte",
-        "command": "python scripts/build-engine.py --engine-checkout <checkout> --target-dir <dir> --check",
+        "check": "the engine's registry equals the matrix record and every compatibility corpus case replays through ascii_package::evaluate_compatibility",
+        "command": "python scripts/app-conformance.py --engine-checkout <checkout> --compatibility",
         "result": "pass"
       },
       {
         "check": "scene and image recipes pack reproducibly, validate and pass independent archive inspection",
-        "command": "python -m unittest tests.test_build_release (LIBRARY_ENGINE_BIN=<reviewed asciiwall.exe>)",
+        "command": "python -m unittest tests.test_build_release (LIBRARY_ENGINE_BIN=<pinned asciiwall.exe>)",
+        "result": "pass"
+      },
+      {
+        "check": "the trust-root rotation corpus replays through ascii_library::trust_root",
+        "command": "python scripts/app-conformance.py --engine-checkout <checkout> --rotation tests/catalog-fixtures/rotation/cases.json",
         "result": "pass"
       }
     ]

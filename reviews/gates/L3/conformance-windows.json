@@ -6,18 +6,18 @@
   "result_reason": "source kinds ascii-clip, rendered-video, video are blocked on this host and engine pin",
   "library": {
     "repository": "Astraive/asciiwall-library",
-    "revision": "515a0af80095b8a70826f45f44f3e8c30f1ba7b2",
+    "revision": "39ab928676da05234ce8531fd0778f88b5397a84",
     "clean": true
   },
   "engine": {
     "repository": "Astraive/asciiwall",
-    "commit": "01c4030c05307b6c32e24431ea5a683930d6a72e",
+    "commit": "2f6582748345e8af79042f25c0d1d52fd6a8b423",
     "version": "0.1.0",
     "toolchain": "1.100.0",
-    "executable_sha256": "72fcb74804e10512bdd54c0bcfc67ba3b478e1e6403cae0cdf083d6e6b40d3da",
-    "executable_size": 17391616,
+    "executable_sha256": "09a0a3439fd2d9144e1ce47c2c113db5b79a1b0dd94282fa4e4aa41198ce11ed",
+    "executable_size": 22941184,
     "identity": "reviewed-digest",
-    "lock_sha256": "fe3a6f6c56e0ceabeef8c6e2bf01db21ccb0fa2ece0e561298c9b87368690480"
+    "lock_sha256": "491ea93260b412bdb1a55a702212143f6900d33396c2f70f4599a69b3a0987a8"
   },
   "host": {
     "os": "Windows-11-10.0.26300-SP0",
@@ -37,133 +37,133 @@
         {
           "id": "org.asciiwall.library.amber-terminal",
           "version": "1.0.0",
-          "sha256": "a44d4e0a7268665ccdc43baad9ec099babcff182f99852bc03cc4c625c054d4b",
+          "sha256": "8015c846750fe1d577d8dea954bf2f0098b11d2eceaab27ab4a73b858564864f",
           "curated": true
         },
         {
           "id": "org.asciiwall.library.blue-hour",
           "version": "1.0.0",
-          "sha256": "50e980e41fb695c6359d04eb482083901e9dc9b8ae9241dec7053531017ee1c1",
+          "sha256": "c398302d73e49709d116c04f2428e5cf36728942f15af84cf58ae56a725c7aa6",
           "curated": true
         },
         {
           "id": "org.asciiwall.library.constellation-drift",
           "version": "1.0.0",
-          "sha256": "bc67bfc285c0448b5a9b2c177b482f06869cc965921395327b0e5bb1dc4c9578",
+          "sha256": "86f1f2413db748db8c4d6a9f03170b901ba5552fc7e8b800f5e5fbe1dd24fbe9",
           "curated": true
         },
         {
           "id": "org.asciiwall.library.deep-starfield",
           "version": "1.0.0",
-          "sha256": "6b83d2f2874c83e2de2fd9d080661a7b5e3a17042f38d95b5028e284a1f947db",
+          "sha256": "c5b33c5a2aaff9a660e7c4a97d6290e85a6fe2876ebea60e51558174159ae864",
           "curated": true
         },
         {
           "id": "org.asciiwall.library.desktop-ripples",
           "version": "1.0.0",
-          "sha256": "03616c67ffc592942827e5348ea01096bbcfd4fdea1d37dd1114f7a7ddf521e9",
+          "sha256": "967f7dda02cb73965b8e795097ed9b3a92cdb1b46168ca7f0aef0a8b5e8e9f6a",
           "curated": true
         },
         {
           "id": "org.asciiwall.library.event-horizon",
           "version": "2.0.1",
-          "sha256": "9a234ff7fc2ee93b8bc729931a0710e67d7e8de7547dcc5a74146dd43770fef1",
+          "sha256": "d106c202b8356d851f5af37675f0890449e2006a4481c0c2d808361cd6876866",
           "curated": true
         },
         {
           "id": "org.asciiwall.library.forest-rain",
           "version": "1.0.0",
-          "sha256": "ce15d577d67b58d1dceac0af07745f0dc882b5348cb465875c163c0db8651039",
+          "sha256": "c57dac7f26394c6270225dcc6f0f200784b8b664b2b662706e69536e1e3e47d1",
           "curated": true
         },
         {
           "id": "org.asciiwall.library.magnetic-stars",
           "version": "1.0.0",
-          "sha256": "3a1205107943bad8a709847c32f3ecdf0fba68528b30c9421c4134f3d85c410f",
+          "sha256": "e868ebf213811ea8691c24775bb9d874e650277e4d0a53e8cde3bc0ea763bdba",
           "curated": true
         },
         {
           "id": "org.asciiwall.library.matrix-rain",
           "version": "1.0.0",
-          "sha256": "cb49d5228a1da37c8008f1436da0f78eeeb11b3b9ff74849eec08cbc6bfeec76",
+          "sha256": "f73940e5bc7a21ed52a44bcb0d5f24956d35a7e04c2b5494603ca370ab917269",
           "curated": true
         },
         {
           "id": "org.asciiwall.library.mist-field",
           "version": "1.0.0",
-          "sha256": "bbe8a356793223e18bd22c2c362c0715337fde364c59303c99479592b779f281",
+          "sha256": "e98dbbbd050e93d7005cac63cf91cc1fca826f1f84db123355ef93fb20a66d45",
           "curated": true
         },
         {
           "id": "org.asciiwall.library.monochrome-orbit",
           "version": "1.0.0",
-          "sha256": "2b0373cb78efd6856a11137ac351a26654747a352f56cebb7a10bb6daca14722",
+          "sha256": "3254378a572bc0dadf100da77fa5b3e22515d9e7377cfa367ed9d36f2520917c",
           "curated": true
         },
         {
           "id": "org.asciiwall.library.ocean-lines",
           "version": "1.0.0",
-          "sha256": "8459ad65f139bb33f51d731782aac80ef7bb35d56972850903b84130d81d577a",
+          "sha256": "babe963b78cd445b1bab75ec6cc689f258e5d46721729f13c77b2c3c59f37f1d",
           "curated": true
         },
         {
           "id": "org.asciiwall.library.paper-cube",
           "version": "1.0.0",
-          "sha256": "2e9d3329d58cd028460effd9062f38937be08dbfdba31e4a43100dbd2912ebf5",
+          "sha256": "c948aadcba396a55bf496a9d674c8e5c7262171fd44110cacbda837915b9c40d",
           "curated": true
         },
         {
           "id": "org.asciiwall.library.paper-waves",
           "version": "1.0.0",
-          "sha256": "b2f9e8998733b8867a363267d268d7cdbb58e200f4aef67f7a72e66f17e39f51",
+          "sha256": "63d90e804a2cd558e1c09b0e2972e875518d79791b9d1f3fcafde91bc994d0b2",
           "curated": true
         },
         {
           "id": "org.asciiwall.library.quiet-waves",
           "version": "1.0.0",
-          "sha256": "401296b9afe9e0db006982b1638d2eb60fab6788152ff2c13cca8894b53efce5",
+          "sha256": "340f6f862bd797955ad20ca46796a894a9ef0a3d5ddf9875d4548153c2d71dcb",
           "curated": true
         },
         {
           "id": "org.asciiwall.library.rain-duet",
           "version": "1.0.0",
-          "sha256": "44760cb632c8ee551007d769ae1e12d80392fd84612ac6a490a7eaf239fafcd0",
+          "sha256": "bec5760794e27195a410f0b3a0362e8a13b44120edf6b60fe25c56882bffb547",
           "curated": true
         },
         {
           "id": "org.asciiwall.library.slow-tide",
           "version": "1.0.0",
-          "sha256": "3e3a5e7c227a7abb2b350cc17660756359af3dd77a47a4099371516571cd6b02",
+          "sha256": "4cc58c23c2a73c08dc86e7935afad6a554a11a966852572e3eae9fc6b0530098",
           "curated": true
         },
         {
           "id": "org.asciiwall.library.solar-haze",
           "version": "1.0.0",
-          "sha256": "5a13344e4fae4f4202034208cde782c93a5aa3181997b725810eac93fb7ddd94",
+          "sha256": "a4e4260cc1f2f7b340df2038f80af14e4b95f5db92d0a5b88b057ad26bdc7dcd",
           "curated": true
         },
         {
           "id": "org.asciiwall.library.still-night",
           "version": "1.0.0",
-          "sha256": "c3198d0e6b097f6482806f98a1ef7f06a9f639c62b603743b3faacc992318434",
+          "sha256": "f74cdb2eb7987d939fc0708e71fa71d47ecb375bc28bccf0847d212fb4cb6410",
           "curated": true
         },
         {
           "id": "org.asciiwall.library.window-wake",
           "version": "1.0.0",
-          "sha256": "fc7a0c039759bf4424ada5ed079e9782686028f1adcec9661c817c11344939a5",
+          "sha256": "bbfa5bad1086bb261963eb8fd3dca93dbda90f0a579c77fcd3253e320dbfa472",
           "curated": true
         },
         {
           "id": "org.asciiwall.library.wireframe-cube",
           "version": "1.0.0",
-          "sha256": "85cf470e909898bfd85bc8cc96bd4779788721cbf0514944936623a39e359b71",
+          "sha256": "5439610dacc67180d3cf84d0be4c068b313a3bfb293135dd754432b551e1e746",
           "curated": true
         },
         {
           "id": "org.asciiwall.library.conformance-still-scene",
           "version": "1.0.0",
-          "sha256": "4a5116ed381d178d44a10aaf3f7018d00a462fe33a037677d95314f504b20fcc",
+          "sha256": "c310964d444781c625dd2582ce8ed47bde1371cc8e2ed7dea71fd1793728b85b",
           "curated": false
         }
       ],
@@ -175,9 +175,27 @@
       "status": "pass",
       "packages": [
         {
+          "id": "org.asciiwall.library.botanical-study",
+          "version": "1.0.0",
+          "sha256": "14728732c609a449f14d55fe27ccd2eb8d30895a8f69bf9b5d755d4cf98b860b",
+          "curated": true
+        },
+        {
+          "id": "org.asciiwall.library.city-outline",
+          "version": "1.0.0",
+          "sha256": "4f9f9573d7ebcfbddca76060db3e0d952216e212fc1fce4a8961aee1825f1f87",
+          "curated": true
+        },
+        {
+          "id": "org.asciiwall.library.mountain-study",
+          "version": "1.0.0",
+          "sha256": "3f2c09c57314d924d55589225263ad7a03b3e289b2cb93799b94b731e9e39088",
+          "curated": true
+        },
+        {
           "id": "org.asciiwall.library.conformance-still",
           "version": "1.0.0",
-          "sha256": "273375b1c2b0c4efd3c33d33c76d508d65a63dd922b63e6cb7217ffa319e5452",
+          "sha256": "58c3a5a73b9e2b4b46b4709579a336af2875308840e9202ea214dfa83021ff3b",
           "curated": false
         }
       ]
@@ -250,10 +268,10 @@
     "curated": {
       "runs": 2,
       "packs_per_run": 2,
-      "files": 126,
+      "files": 144,
       "identical": true,
       "differing": [],
-      "set_sha256": "a32c62f04a78e6d6bee604983af9c75a3b453368aaf9dcab0896dee6387e7b21"
+      "set_sha256": "1d39dbbdce31f09282aac59646bdad596d7d110e3ba889c37c8e17172e556a59"
     },
     "fixtures": {
       "runs": 2,
@@ -261,22 +279,22 @@
       "files": 8,
       "identical": true,
       "differing": [],
-      "set_sha256": "1deadabbc2e16825e639013a18756da9fda64f67ecfca7d0a4cadde440522331"
+      "set_sha256": "3688863c4d2e6e1986cf0c00db44900fb4bded4bcf8e32c3bad26f6332be5654"
     }
   },
   "clean_import": {
-    "offline_kit_files": 63,
-    "kit_sums_sha256": "c1017100c7721b76419a0653b51d87516962c213068a8ccd69aeae363a80609e",
+    "offline_kit_files": 72,
+    "kit_sums_sha256": "7ddcd888e9932824c98cde8e062c40011ce710eed161c6a4f940f9286f9ed421",
     "network": "--offline on every engine run; package validate reports network false",
-    "imports": 23,
+    "imports": 26,
     "compatibility": "the CLI importer stores compatibility as not evaluated; activation-time feature and codec decisions are the LIB-005 matrix",
     "packages": [
       {
         "id": "org.asciiwall.library.amber-terminal",
         "version": "1.0.0",
         "source_kind": "scene",
-        "sha256": "a44d4e0a7268665ccdc43baad9ec099babcff182f99852bc03cc4c625c054d4b",
-        "size": 76049,
+        "sha256": "8015c846750fe1d577d8dea954bf2f0098b11d2eceaab27ab4a73b858564864f",
+        "size": 50040,
         "installed_files": 6,
         "font_face": "builtin (default)",
         "active": false,
@@ -287,8 +305,32 @@
         "id": "org.asciiwall.library.blue-hour",
         "version": "1.0.0",
         "source_kind": "scene",
-        "sha256": "50e980e41fb695c6359d04eb482083901e9dc9b8ae9241dec7053531017ee1c1",
-        "size": 188056,
+        "sha256": "c398302d73e49709d116c04f2428e5cf36728942f15af84cf58ae56a725c7aa6",
+        "size": 138100,
+        "installed_files": 6,
+        "font_face": "builtin (default)",
+        "active": false,
+        "result": "pass",
+        "problems": []
+      },
+      {
+        "id": "org.asciiwall.library.botanical-study",
+        "version": "1.0.0",
+        "source_kind": "image",
+        "sha256": "14728732c609a449f14d55fe27ccd2eb8d30895a8f69bf9b5d755d4cf98b860b",
+        "size": 167594,
+        "installed_files": 6,
+        "font_face": "builtin (default)",
+        "active": false,
+        "result": "pass",
+        "problems": []
+      },
+      {
+        "id": "org.asciiwall.library.city-outline",
+        "version": "1.0.0",
+        "source_kind": "image",
+        "sha256": "4f9f9573d7ebcfbddca76060db3e0d952216e212fc1fce4a8961aee1825f1f87",
+        "size": 73984,
         "installed_files": 6,
         "font_face": "builtin (default)",
         "active": false,
@@ -299,8 +341,8 @@
         "id": "org.asciiwall.library.constellation-drift",
         "version": "1.0.0",
         "source_kind": "scene",
-        "sha256": "bc67bfc285c0448b5a9b2c177b482f06869cc965921395327b0e5bb1dc4c9578",
-        "size": 69050,
+        "sha256": "86f1f2413db748db8c4d6a9f03170b901ba5552fc7e8b800f5e5fbe1dd24fbe9",
+        "size": 43683,
         "installed_files": 6,
         "font_face": "builtin (default)",
         "active": false,
@@ -311,8 +353,8 @@
         "id": "org.asciiwall.library.deep-starfield",
         "version": "1.0.0",
         "source_kind": "scene",
-        "sha256": "6b83d2f2874c83e2de2fd9d080661a7b5e3a17042f38d95b5028e284a1f947db",
-        "size": 172313,
+        "sha256": "c5b33c5a2aaff9a660e7c4a97d6290e85a6fe2876ebea60e51558174159ae864",
+        "size": 139608,
         "installed_files": 6,
         "font_face": "builtin (default)",
         "active": false,
@@ -323,8 +365,8 @@
         "id": "org.asciiwall.library.desktop-ripples",
         "version": "1.0.0",
         "source_kind": "scene",
-        "sha256": "03616c67ffc592942827e5348ea01096bbcfd4fdea1d37dd1114f7a7ddf521e9",
-        "size": 255244,
+        "sha256": "967f7dda02cb73965b8e795097ed9b3a92cdb1b46168ca7f0aef0a8b5e8e9f6a",
+        "size": 134141,
         "installed_files": 6,
         "font_face": "builtin (default)",
         "active": false,
@@ -335,8 +377,8 @@
         "id": "org.asciiwall.library.event-horizon",
         "version": "2.0.1",
         "source_kind": "scene",
-        "sha256": "9a234ff7fc2ee93b8bc729931a0710e67d7e8de7547dcc5a74146dd43770fef1",
-        "size": 363197,
+        "sha256": "d106c202b8356d851f5af37675f0890449e2006a4481c0c2d808361cd6876866",
+        "size": 334122,
         "installed_files": 6,
         "font_face": "builtin (default)",
         "active": false,
@@ -347,8 +389,8 @@
         "id": "org.asciiwall.library.forest-rain",
         "version": "1.0.0",
         "source_kind": "scene",
-        "sha256": "ce15d577d67b58d1dceac0af07745f0dc882b5348cb465875c163c0db8651039",
-        "size": 201047,
+        "sha256": "c57dac7f26394c6270225dcc6f0f200784b8b664b2b662706e69536e1e3e47d1",
+        "size": 169516,
         "installed_files": 6,
         "font_face": "builtin (default)",
         "active": false,
@@ -359,8 +401,8 @@
         "id": "org.asciiwall.library.magnetic-stars",
         "version": "1.0.0",
         "source_kind": "scene",
-        "sha256": "3a1205107943bad8a709847c32f3ecdf0fba68528b30c9421c4134f3d85c410f",
-        "size": 175366,
+        "sha256": "e868ebf213811ea8691c24775bb9d874e650277e4d0a53e8cde3bc0ea763bdba",
+        "size": 142290,
         "installed_files": 6,
         "font_face": "builtin (default)",
         "active": false,
@@ -371,8 +413,8 @@
         "id": "org.asciiwall.library.matrix-rain",
         "version": "1.0.0",
         "source_kind": "scene",
-        "sha256": "cb49d5228a1da37c8008f1436da0f78eeeb11b3b9ff74849eec08cbc6bfeec76",
-        "size": 176272,
+        "sha256": "f73940e5bc7a21ed52a44bcb0d5f24956d35a7e04c2b5494603ca370ab917269",
+        "size": 145295,
         "installed_files": 6,
         "font_face": "builtin (default)",
         "active": false,
@@ -383,8 +425,8 @@
         "id": "org.asciiwall.library.mist-field",
         "version": "1.0.0",
         "source_kind": "scene",
-        "sha256": "bbe8a356793223e18bd22c2c362c0715337fde364c59303c99479592b779f281",
-        "size": 335144,
+        "sha256": "e98dbbbd050e93d7005cac63cf91cc1fca826f1f84db123355ef93fb20a66d45",
+        "size": 283806,
         "installed_files": 6,
         "font_face": "builtin (default)",
         "active": false,
@@ -395,8 +437,20 @@
         "id": "org.asciiwall.library.monochrome-orbit",
         "version": "1.0.0",
         "source_kind": "scene",
-        "sha256": "2b0373cb78efd6856a11137ac351a26654747a352f56cebb7a10bb6daca14722",
-        "size": 60129,
+        "sha256": "3254378a572bc0dadf100da77fa5b3e22515d9e7377cfa367ed9d36f2520917c",
+        "size": 27049,
+        "installed_files": 6,
+        "font_face": "builtin (default)",
+        "active": false,
+        "result": "pass",
+        "problems": []
+      },
+      {
+        "id": "org.asciiwall.library.mountain-study",
+        "version": "1.0.0",
+        "source_kind": "image",
+        "sha256": "3f2c09c57314d924d55589225263ad7a03b3e289b2cb93799b94b731e9e39088",
+        "size": 97684,
         "installed_files": 6,
         "font_face": "builtin (default)",
         "active": false,
@@ -407,8 +461,8 @@
         "id": "org.asciiwall.library.ocean-lines",
         "version": "1.0.0",
         "source_kind": "scene",
-        "sha256": "8459ad65f139bb33f51d731782aac80ef7bb35d56972850903b84130d81d577a",
-        "size": 355818,
+        "sha256": "babe963b78cd445b1bab75ec6cc689f258e5d46721729f13c77b2c3c59f37f1d",
+        "size": 201204,
         "installed_files": 6,
         "font_face": "builtin (default)",
         "active": false,
@@ -419,8 +473,8 @@
         "id": "org.asciiwall.library.paper-cube",
         "version": "1.0.0",
         "source_kind": "scene",
-        "sha256": "2e9d3329d58cd028460effd9062f38937be08dbfdba31e4a43100dbd2912ebf5",
-        "size": 58784,
+        "sha256": "c948aadcba396a55bf496a9d674c8e5c7262171fd44110cacbda837915b9c40d",
+        "size": 24025,
         "installed_files": 6,
         "font_face": "builtin (default)",
         "active": false,
@@ -431,8 +485,8 @@
         "id": "org.asciiwall.library.paper-waves",
         "version": "1.0.0",
         "source_kind": "scene",
-        "sha256": "b2f9e8998733b8867a363267d268d7cdbb58e200f4aef67f7a72e66f17e39f51",
-        "size": 312223,
+        "sha256": "63d90e804a2cd558e1c09b0e2972e875518d79791b9d1f3fcafde91bc994d0b2",
+        "size": 160821,
         "installed_files": 6,
         "font_face": "builtin (default)",
         "active": false,
@@ -443,8 +497,8 @@
         "id": "org.asciiwall.library.quiet-waves",
         "version": "1.0.0",
         "source_kind": "scene",
-        "sha256": "401296b9afe9e0db006982b1638d2eb60fab6788152ff2c13cca8894b53efce5",
-        "size": 247001,
+        "sha256": "340f6f862bd797955ad20ca46796a894a9ef0a3d5ddf9875d4548153c2d71dcb",
+        "size": 124246,
         "installed_files": 6,
         "font_face": "builtin (default)",
         "active": false,
@@ -455,8 +509,8 @@
         "id": "org.asciiwall.library.rain-duet",
         "version": "1.0.0",
         "source_kind": "scene",
-        "sha256": "44760cb632c8ee551007d769ae1e12d80392fd84612ac6a490a7eaf239fafcd0",
-        "size": 192715,
+        "sha256": "bec5760794e27195a410f0b3a0362e8a13b44120edf6b60fe25c56882bffb547",
+        "size": 164492,
         "installed_files": 6,
         "font_face": "builtin (default)",
         "active": false,
@@ -467,8 +521,8 @@
         "id": "org.asciiwall.library.slow-tide",
         "version": "1.0.0",
         "source_kind": "scene",
-        "sha256": "3e3a5e7c227a7abb2b350cc17660756359af3dd77a47a4099371516571cd6b02",
-        "size": 294025,
+        "sha256": "4cc58c23c2a73c08dc86e7935afad6a554a11a966852572e3eae9fc6b0530098",
+        "size": 160665,
         "installed_files": 6,
         "font_face": "builtin (default)",
         "active": false,
@@ -479,8 +533,8 @@
         "id": "org.asciiwall.library.solar-haze",
         "version": "1.0.0",
         "source_kind": "scene",
-        "sha256": "5a13344e4fae4f4202034208cde782c93a5aa3181997b725810eac93fb7ddd94",
-        "size": 529110,
+        "sha256": "a4e4260cc1f2f7b340df2038f80af14e4b95f5db92d0a5b88b057ad26bdc7dcd",
+        "size": 485855,
         "installed_files": 6,
         "font_face": "builtin (default)",
         "active": false,
@@ -491,8 +545,8 @@
         "id": "org.asciiwall.library.still-night",
         "version": "1.0.0",
         "source_kind": "scene",
-        "sha256": "c3198d0e6b097f6482806f98a1ef7f06a9f639c62b603743b3faacc992318434",
-        "size": 144217,
+        "sha256": "f74cdb2eb7987d939fc0708e71fa71d47ecb375bc28bccf0847d212fb4cb6410",
+        "size": 117319,
         "installed_files": 6,
         "font_face": "builtin (default)",
         "active": false,
@@ -503,8 +557,8 @@
         "id": "org.asciiwall.library.window-wake",
         "version": "1.0.0",
         "source_kind": "scene",
-        "sha256": "fc7a0c039759bf4424ada5ed079e9782686028f1adcec9661c817c11344939a5",
-        "size": 501104,
+        "sha256": "bbfa5bad1086bb261963eb8fd3dca93dbda90f0a579c77fcd3253e320dbfa472",
+        "size": 455109,
         "installed_files": 6,
         "font_face": "builtin (default)",
         "active": false,
@@ -515,8 +569,8 @@
         "id": "org.asciiwall.library.wireframe-cube",
         "version": "1.0.0",
         "source_kind": "scene",
-        "sha256": "85cf470e909898bfd85bc8cc96bd4779788721cbf0514944936623a39e359b71",
-        "size": 56565,
+        "sha256": "5439610dacc67180d3cf84d0be4c068b313a3bfb293135dd754432b551e1e746",
+        "size": 24506,
         "installed_files": 6,
         "font_face": "builtin (default)",
         "active": false,
@@ -527,8 +581,8 @@
         "id": "org.asciiwall.library.conformance-still",
         "version": "1.0.0",
         "source_kind": "image",
-        "sha256": "273375b1c2b0c4efd3c33d33c76d508d65a63dd922b63e6cb7217ffa319e5452",
-        "size": 157263,
+        "sha256": "58c3a5a73b9e2b4b46b4709579a336af2875308840e9202ea214dfa83021ff3b",
+        "size": 74188,
         "installed_files": 4,
         "font_face": "builtin (default)",
         "active": false,
@@ -539,8 +593,8 @@
         "id": "org.asciiwall.library.conformance-still-scene",
         "version": "1.0.0",
         "source_kind": "scene",
-        "sha256": "4a5116ed381d178d44a10aaf3f7018d00a462fe33a037677d95314f504b20fcc",
-        "size": 157953,
+        "sha256": "c310964d444781c625dd2582ce8ed47bde1371cc8e2ed7dea71fd1793728b85b",
+        "size": 74527,
         "installed_files": 5,
         "font_face": "builtin (default)",
         "active": false,
@@ -555,8 +609,8 @@
     "cases": [
       {
         "case": "traversal",
-        "sha256": "1a19bc3fc13e511287301a4160a833be36e2668990d8993c2ff020cbf0f5046a",
-        "size": 247100,
+        "sha256": "6fe9f4951acec1c5b92727bc7e619f54cb16079654ee949e809995f3783a54c3",
+        "size": 246985,
         "expected": {
           "validate": "archive.invalid_path",
           "import": "archive.invalid_path"
@@ -571,8 +625,8 @@
       },
       {
         "case": "absolute-path",
-        "sha256": "3e3d66042ded1869c885f5a4734f781eeddc45cd453aa8bc8798cdb826854f79",
-        "size": 247094,
+        "sha256": "1a533bdfd64a2937eaad468b5a71c1db972b7cf09a3029647352cafc5748b10a",
+        "size": 246979,
         "expected": {
           "validate": "archive.invalid_path",
           "import": "archive.invalid_path"
@@ -587,8 +641,8 @@
       },
       {
         "case": "drive-prefix",
-        "sha256": "f326a9c295ef385e4732651aa6134d622cdd5d500d032801cb82dcb89078be1c",
-        "size": 247094,
+        "sha256": "c5e3d66d8f18a0e5710a0d7121edef7ec308d6c01ababce7b254e4ed130804b8",
+        "size": 246979,
         "expected": {
           "validate": "archive.invalid_path",
           "import": "archive.invalid_path"
@@ -603,8 +657,8 @@
       },
       {
         "case": "backslash-separator",
-        "sha256": "77ff7db9a3891c1c3672de86c3ea4e29b32e577ffcca3dc67ee2e3d19d45fd2c",
-        "size": 247106,
+        "sha256": "b344df5b4cc58aa6ec15e5de235e1bbee343138464ebc06762f487c91e48916f",
+        "size": 246991,
         "expected": {
           "validate": "package.inventory-mismatch",
           "import": "package.inventory-mismatch"
@@ -619,8 +673,8 @@
       },
       {
         "case": "reserved-device-con",
-        "sha256": "aee73e4f46fa81c720c9865644ded4583ad3e488dc5ae62726199c7e02fe76b2",
-        "size": 247292,
+        "sha256": "dd791f569d907c2c453d0964b6b2a7899af61cc8d5031bb593a151d355556de8",
+        "size": 247177,
         "expected": {
           "validate": "archive.invalid_path",
           "import": "archive.invalid_path"
@@ -635,8 +689,8 @@
       },
       {
         "case": "reserved-device-aux",
-        "sha256": "6ebd4ce45560c79821d3ae69b65c2ac88081f674f4f7a30149940a6b4ef25029",
-        "size": 247292,
+        "sha256": "7414eabc9a38156b92a442034afe826a9788a40ffffe79ebee936e9eba18d32b",
+        "size": 247177,
         "expected": {
           "validate": "archive.invalid_path",
           "import": "archive.invalid_path"
@@ -651,8 +705,8 @@
       },
       {
         "case": "trailing-dot",
-        "sha256": "b7d33441349e7a09fbaefb0060a537bf56f680b4a9a8164d06f90f5bc610c6ab",
-        "size": 247301,
+        "sha256": "60f3c98b1d6c5a162b727eb91e0dd7ba44d151d82187653273a59c96dbbcc36e",
+        "size": 247186,
         "expected": {
           "validate": "archive.invalid_path",
           "import": "archive.invalid_path"
@@ -667,8 +721,8 @@
       },
       {
         "case": "alternate-data-stream",
-        "sha256": "8b7d8604f4a40668ad0e4a365ce8a2181b72a5679564b9b372345a7c6e407268",
-        "size": 247319,
+        "sha256": "b59b10147d58e0d4b98c3a7f7c9934ccd506f0e29812c92f451ab7866f74c428",
+        "size": 247204,
         "expected": {
           "validate": "archive.invalid_path",
           "import": "archive.invalid_path"
@@ -683,8 +737,8 @@
       },
       {
         "case": "uppercase-name",
-        "sha256": "acb2cf22a7b8104799d5ca270cabb76b2f97bddf968721e3d28a9906986e4974",
-        "size": 247298,
+        "sha256": "dc9190b99bc1db5334a659e3308056a97cc6b4d0411cdc50f4ea012e45257025",
+        "size": 247183,
         "expected": {
           "validate": "archive.invalid_path",
           "import": "archive.invalid_path"
@@ -699,8 +753,8 @@
       },
       {
         "case": "case-collision",
-        "sha256": "38fe6efd5fc1f52ff79e9ada53be6a9af1d390e319bf0e1fe94044d6647fdfb0",
-        "size": 247571,
+        "sha256": "41d630ebba5818df1e130458ffa22b4676c72949b4abbdbb0d2ba1cae0aa55cf",
+        "size": 247456,
         "expected": {
           "validate": "archive.case_collision",
           "import": "archive.case_collision"
@@ -715,8 +769,8 @@
       },
       {
         "case": "duplicate-entry",
-        "sha256": "c95f54895c0e1ef15fdf67140a6b05a85fc64f25d8af2fca0b7e684caf97c2f3",
-        "size": 249551,
+        "sha256": "cc2e6b9e9d74c21af8636527b65d6ca749e9ac63d0ef4f0433e0ef02c5d57c6e",
+        "size": 249321,
         "expected": {
           "validate": "archive.duplicate_entry",
           "import": "archive.duplicate_entry"
@@ -731,8 +785,8 @@
       },
       {
         "case": "undeclared-entry",
-        "sha256": "b96c137a8f7b34d383dbbc55fcaead55cad7ac79ee33ec648b1486708876b7ce",
-        "size": 247096,
+        "sha256": "aeda0fd82286e6827639a3268255150e1c7590921ee2e2816b9fe5c735e5722a",
+        "size": 246981,
         "expected": {
           "validate": "package.inventory-mismatch",
           "import": "package.inventory-mismatch"
@@ -747,8 +801,8 @@
       },
       {
         "case": "digest-mismatch",
-        "sha256": "11651b455cc2045547c2f78103f192759a5856223bf458b4a04ad2019b049624",
-        "size": 247001,
+        "sha256": "ae3ab31c5752323c1feefb4336f194b4296e2b3593d26138375b1a06b2ad1b6d",
+        "size": 246886,
         "expected": {
           "validate": "package.inventory-mismatch",
           "import": "package.inventory-mismatch"
@@ -756,15 +810,15 @@
         "observed": {
           "validate": "package.inventory-mismatch",
           "import": "package.inventory-mismatch",
-          "import_message": "$.assets[4]: declared asset size or digest differs from inventory",
+          "import_message": "$.assets[1]: declared asset size or digest differs from inventory",
           "installed": 0
         },
         "result": "pass"
       },
       {
         "case": "truncated-archive",
-        "sha256": "4881a5541e678102c51cbf363b17e942ba94d7ac1ceff9c8a8da8ef47ae85ca4",
-        "size": 123500,
+        "sha256": "2e421c37e28934df0beebc383949ad63ce9ae9d56a38c7af7e449126d138910b",
+        "size": 62123,
         "expected": {
           "validate": "archive.not_zip",
           "import": "archive.not_zip"
@@ -811,8 +865,8 @@
       },
       {
         "case": "future-format",
-        "sha256": "06d786439864d9bab0d61fd2fcd9836cd020f34779717ab11ea060d743031f83",
-        "size": 247001,
+        "sha256": "8c97e8b4543facb7a1b589cf2759a533ffa0ccde575c624b543b786f2066de88",
+        "size": 246886,
         "expected": {
           "validate": "package.unsupported-format",
           "import": "package.unsupported-format"
@@ -827,8 +881,8 @@
       },
       {
         "case": "video-codec-unavailable",
-        "sha256": "9fee04c7345ca17beaf647d9a4092942c7b7507d7c4103736124b730866cdfb8",
-        "size": 247361,
+        "sha256": "f460bfb48a6e48ac24845610e867b600d7ed8ee59168716908c26ebc15232b3b",
+        "size": 247246,
         "expected": {
           "validate": "ok",
           "import": "import.resources"
@@ -843,8 +897,8 @@
       },
       {
         "case": "rendered-video-codec-unavailable",
-        "sha256": "589bb2e94107c61af331db726d56f608d7b3a8d9ac34669c32fedec09dd51743",
-        "size": 247370,
+        "sha256": "15b0c2a0f58283fa08a9c627995d4625f075985819c965892c7594221af78a0c",
+        "size": 247255,
         "expected": {
           "validate": "ok",
           "import": "import.resources"
@@ -859,8 +913,8 @@
       },
       {
         "case": "unknown-feature",
-        "sha256": "4f066e5e4bf8f1ce152d11e8c9fa46321262ea725371ae0d1538e818c27be614",
-        "size": 247022,
+        "sha256": "13cdcb8805d5222848c6fb7009e26a50166a01aa4b0bca00ff3c9c353a8afa74",
+        "size": 246907,
         "expected": {
           "validate": "ok",
           "import": "ok-unevaluated"
@@ -875,8 +929,8 @@
       },
       {
         "case": "future-engine",
-        "sha256": "93a4cb4c8ad85c89414811ff31b208ed6eceee28efb06002f6a6004a2b6b1113",
-        "size": 247002,
+        "sha256": "1afb4b9be88a6038bbc85ea6b6801f8d72ae8a188c5cdd2f806630511b93b93f",
+        "size": 246887,
         "expected": {
           "validate": "ok",
           "import": "ok-unevaluated"
@@ -891,8 +945,8 @@
       },
       {
         "case": "deflate-control",
-        "sha256": "986ba426a4b146d928ba650dd49abb1f71422e97ad16d056a8b3991d7278b946",
-        "size": 124402,
+        "sha256": "62f6c27fdb5b96c104aea8f4e0e2622b83ddd3b27f9b0d5547fd231ef7ca2153",
+        "size": 124387,
         "expected": {
           "validate": "ok",
           "import": "ok-unevaluated"
@@ -908,14 +962,14 @@
     ]
   },
   "signed_catalog": {
-    "catalog_sha256": "0a819873cb3a9199ed729bbc8ad990550e3b7864364c6723ddab7f7c5f68722b",
-    "size": 26823,
-    "entries": 21,
-    "signature_sha256": "c60ac5d2a5622b8447c880c1f775e371fa91162607339655bfa9453bab6cb6ea",
+    "catalog_sha256": "b2a76422d58d6f4d6f2a99695f68a3e35a547e8f5ce96f896efe04ec72a83cb5",
+    "size": 30808,
+    "entries": 24,
+    "signature_sha256": "76dc11f01c0e3d2ff68a059e7925fb09bc6b813ac51e127bddf8168f2d2932dc",
     "key_id": "org.asciiwall.library.test-catalog-1",
     "key_status": "nonproduction",
     "verified": true,
-    "release_files_reverified": 42,
+    "release_files_reverified": 48,
     "one_byte_change": "signature_invalid",
     "result": "pass"
   },

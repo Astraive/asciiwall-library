@@ -5,8 +5,8 @@
     "version": "2.0.1"
   },
   "source": {
-    "engine_receipt_sha256": "fe0478d71a3e2a2e6d5bb5f71d7bde434d1011825cf2702d5d436be6dd58eaca",
-    "engine_commit": "01c4030c05307b6c32e24431ea5a683930d6a72e"
+    "engine_receipt_sha256": "d81322bab887b69e9ea7c9f91af9bc0caf9d838a371604f13bdc7c5061c79c79",
+    "engine_commit": "2f6582748345e8af79042f25c0d1d52fd6a8b423"
   },
   "status": "pending",
   "status_reason": "Awaiting a named human reviewer. Automated recipe, rights and budget checks passed; they are not curation.",
