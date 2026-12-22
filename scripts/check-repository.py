@@ -484,6 +484,9 @@ def check_foundation_contracts(errors: list[str]) -> list[str]:
     notes.extend(font_notes)
     notes.extend(check_l2_curation(errors))
     notes.extend(check_l3_release_evidence(errors))
+    maintenance_errors, maintenance_notes = load_script("maintenance-cycle.py").check()
+    errors.extend(f"maintenance cycles: {error}" for error in maintenance_errors)
+    notes.extend(maintenance_notes)
     return notes
 
 

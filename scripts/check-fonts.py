@@ -369,6 +369,14 @@ def engine_evidence(engine_bin: Path, work: Path) -> dict:
         outcome = pack(source, manifest, case["name"])
         embedded = any(n.startswith("fonts/") for n in outcome.get("entries", []))
         ok = outcome["engine"] == "accepted" and embedded == review["embed"] and outcome["font_face"] == review["face"]
+        # Pins from LREL-006 on verify every exported package with the engine's own import validator, and no
+        # host renders a package font (docs/compatibility-matrix.md): an approved font is then refused at pack
+        # time with ``pack.verification_failed``. That is recorded as the engine's answer, never as an embed.
+        host_refusal = (review["embed"] and outcome["engine"] == "refused"
+                        and "pack.verification_failed" in outcome.get("detail", ""))
+        if host_refusal:
+            outcome["engine"] = "refused-package-font-host-unsupported"
+            ok = not embedded
         results.append({"case": case["name"], "decision": review["decision"], "codes": review["codes"],
                         "face": review["face"], **outcome, "font_embedded": embedded, "ok": ok})
 

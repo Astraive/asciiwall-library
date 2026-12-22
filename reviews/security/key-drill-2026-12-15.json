@@ -449,6 +449,31 @@
     "kind": "library-app-rotation-conformance",
     "engine": {
       "repository": "Astraive/asciiwall",
+      "commit": "2f6582748345e8af79042f25c0d1d52fd6a8b423",
+      "crate": "ascii-library",
+      "entry_points": [
+        "TrustRoot::load_pinned",
+        "TrustRoot::verify_rotation",
+        "verify_catalog_with_root"
+      ]
+    },
+    "inputs": {
+      "scripts/trust-root.py": "294673f583041bd2834fa38574b09d1f6ca08f7fe26e4ef98c6d90ab53d1cb67",
+      "tests/app-conformance/src/rotation.rs": "5c545603d598821f68a181b5fa07302632b21ecfb7c2336e1c61acb6472ef43e"
+    },
+    "cases": 30,
+    "accepted": 11,
+    "cases_sha256": "3bf20f9d759df55158e58683a60c15361342eb2be37b8a46309ae0bdddbe8262",
+    "results_sha256": "578f0555c27c9519e4aa4bd4cc26485ff047c229b4fcfab74813181f2312446f",
+    "mismatches": [],
+    "result": "pass"
+  },
+  "result": "pass",
+  "application_replay_at_drill": {
+    "receipt_version": 1,
+    "kind": "library-app-rotation-conformance",
+    "engine": {
+      "repository": "Astraive/asciiwall",
       "commit": "01c4030c05307b6c32e24431ea5a683930d6a72e",
       "crate": "ascii-library",
       "entry_points": [
@@ -468,5 +493,5 @@
     "mismatches": [],
     "result": "pass"
   },
-  "result": "pass"
+  "application_replay_refreshed": "2026-12-22 (LREL-006 pin refresh): the same 30-case drill corpus (cases_sha256 unchanged) replayed through the refreshed engine pin; the drill itself (keys, custodians, recovery) was not rerun"
 }

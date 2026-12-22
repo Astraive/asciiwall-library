@@ -328,7 +328,7 @@ def pin_lock(checkout: Path, builds: list[tuple[str, int]], reviewed: dict, targ
     if git(checkout, "status", "--porcelain", "--untracked-files=no"):
         raise CycleError("E-PIN-MISMATCH", "the engine checkout has modified tracked files")
     commit = git(checkout, "rev-parse", "HEAD")
-    lock = copy.deepcopy(reviewed)
+    lock = {key: copy.deepcopy(value) for key, value in reviewed.items() if not key.startswith("_")}
     lock["engine"]["commit"] = commit
     version = None
     in_section = False
@@ -576,7 +576,7 @@ def package_twice(recipe: Path, engine, cache: Path) -> tuple[dict, list[dict]]:
             try:
                 receipts.append(build_library.build_one(recipe, engine, work, cache, False))
             except build_library.BuildRefused as exc:
-                code = "E-NONDETERMINISTIC" if any(f.as_tuple()[0] == "E-NONDETERMINISTIC" for f in exc.findings) else "E-BUILD-REFUSED"
+                code = "E-NONDETERMINISTIC" if any(f.code == "E-NONDETERMINISTIC" for f in exc.findings) else "E-BUILD-REFUSED"
                 blocked.append(block(code, recipe.name, f"run {run}: {exc}"[:600], "pin-steward"))
                 return {"runs": run, "deterministic": None, "error": str(exc)[:600]}, blocked
             finally:

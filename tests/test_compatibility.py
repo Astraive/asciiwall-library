@@ -66,11 +66,15 @@ class MatrixTests(unittest.TestCase):
 
     def test_reviewed_pin_must_equal_the_lock(self) -> None:
         doc = matrix()
-        doc["pins"][0]["commit"] = "1" * 40
+        reviewed = next(p for p in doc["pins"] if p["status"] == "reviewed")
+        reviewed["commit"] = "1" * 40
         self.assertTrue(any("must equal schemas/engine-schema-lock.json" in e for e in compat.matrix_errors(doc, lock())))
         doc = matrix()
         doc["pins"][1]["commit"] = lock()["engine"]["commit"]
         self.assertTrue(any("candidate pin must differ" in e for e in compat.matrix_errors(doc, lock())))
+        doc = matrix()
+        doc["pins"][0]["commit"] = lock()["engine"]["commit"]
+        self.assertTrue(any("superseded pin must differ" in e for e in compat.matrix_errors(doc, lock())))
         doc = matrix()
         doc["pins"][1]["status"] = "reviewed"
         self.assertTrue(any("exactly one reviewed pin" in e for e in compat.matrix_errors(doc, lock())))
@@ -219,7 +223,8 @@ class RehearsalEvidenceTests(unittest.TestCase):
         self.assertEqual(rehearsal["result"], "pass")
         self.assertEqual(rehearsal["findings"], [])
         self.assertEqual(rehearsal["identities"]["coexisting"]["org.asciiwall.library.event-horizon"], ["2.0.0", "2.0.1", "3.0.0"])
-        self.assertEqual({r["engine_commit"] for r in rehearsal["old"]}, {lock()["engine"]["commit"]})
+        self.assertEqual({r["engine_commit"] for r in rehearsal["old"]}, {evidence["reviewed_pin"]["commit"]})
+        self.assertIn(evidence["reviewed_pin"]["commit"], {p["commit"] for p in compat.load_matrix()["pins"]})
         self.assertEqual({r["engine_commit"] for r in rehearsal["new"]}, {evidence["candidate_pin"]["commit"]})
         doc = compat.load_matrix()
         self.assertIn(evidence["candidate_pin"]["commit"], {p["commit"] for p in doc["pins"]})
