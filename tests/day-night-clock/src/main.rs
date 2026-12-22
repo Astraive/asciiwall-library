@@ -53,11 +53,15 @@ fn minute(value: &Value, what: &str) -> Result<u16, String> {
 }
 
 fn text<'a>(value: &'a Value, what: &str) -> Result<&'a str, String> {
-    value.as_str().ok_or_else(|| format!("{what} is not a string"))
+    value
+        .as_str()
+        .ok_or_else(|| format!("{what} is not a string"))
 }
 
 fn list<'a>(value: &'a Value, what: &str) -> Result<&'a Vec<Value>, String> {
-    value.as_array().ok_or_else(|| format!("{what} is not a list"))
+    value
+        .as_array()
+        .ok_or_else(|| format!("{what} is not a list"))
 }
 
 fn schedule(table: &Value, name: &str) -> Result<Schedule, String> {
