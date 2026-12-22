@@ -20,6 +20,7 @@ Roles are job functions. A cycle record lists every role with `"person": null` a
 
 ## 2. The Cycle, Step by Step
 
+0. **Readiness matrix.** A pin refresh changes `schemas/future-recipe-readiness.json` in the same change: `check-future-features.py check` fails when the matrix pin differs from the lock or when the new engine names one of the eight later recipes as a node kind, and `--engine-checkout` re-verifies every cited test, symbol and bound at the new commit ([future recipe capabilities](future-recipe-capabilities.md)).
 1. **Pin comparison** (`maintenance-cycle.py pin`). Against a clean checkout of `Astraive/asciiwall` at the candidate commit, with two or more executables built independently (separate `--target-dir`, `build-engine.py --candidate`):
    - commits ahead of the reviewed pin and whether the reviewed pin is an ancestor;
    - schema bytes added, changed or removed (a changed or removed schema, or a regressed interface status, is `E-PIN-REGRESSION`: schema versions are immutable);

@@ -1,0 +1,123 @@
+{
+  "cases_version": 1,
+  "description": "AST-038 negative corpus: every later-recipe capability stays unrecognized by the draft-v1 recipe validator. Each case mutates a copy of wallpapers/event-horizon and must produce the expected error.",
+  "base_recipe": "event-horizon",
+  "cases": [
+    {
+      "id": "lorenz-attractor-node-kind",
+      "recipe": "lorenz-attractor",
+      "description": "the brief's ODE generator is not a registry kind",
+      "mutation": "scene-node-kind",
+      "value": "lorenz-attractor",
+      "expect": "unknown node kind 'lorenz-attractor' fails closed"
+    },
+    {
+      "id": "boid-garden-node-kind",
+      "recipe": "boid-garden",
+      "description": "the brief's boid generator is not a registry kind",
+      "mutation": "scene-node-kind",
+      "value": "boid-garden",
+      "expect": "unknown node kind 'boid-garden' fails closed"
+    },
+    {
+      "id": "reaction-diffusion-node-kind",
+      "recipe": "reaction-diffusion",
+      "description": "the brief's reaction-diffusion generator is not a registry kind",
+      "mutation": "scene-node-kind",
+      "value": "reaction-diffusion",
+      "expect": "unknown node kind 'reaction-diffusion' fails closed"
+    },
+    {
+      "id": "cellular-life-node-kind",
+      "recipe": "cellular-life",
+      "description": "the brief's cellular automaton is not a registry kind",
+      "mutation": "scene-node-kind",
+      "value": "cellular-life",
+      "expect": "unknown node kind 'cellular-life' fails closed"
+    },
+    {
+      "id": "ascii-fire-node-kind",
+      "recipe": "ascii-fire",
+      "description": "the brief's fire generator is not a registry kind",
+      "mutation": "scene-node-kind",
+      "value": "ascii-fire",
+      "expect": "unknown node kind 'ascii-fire' fails closed"
+    },
+    {
+      "id": "ascii-fire-node-kind",
+      "recipe": "ascii-fire",
+      "description": "the engine-internal SCN-008 name is not a portable kind in any scene version",
+      "mutation": "scene-node-kind",
+      "value": "fire",
+      "expect": "unknown node kind 'fire' fails closed"
+    },
+    {
+      "id": "boid-garden-node-kind",
+      "recipe": "boid-garden",
+      "description": "the engine-internal SCN-009 name is not a portable kind in any scene version",
+      "mutation": "scene-node-kind",
+      "value": "particle-garden",
+      "expect": "unknown node kind 'particle-garden' fails closed"
+    },
+    {
+      "id": "wireframe-torus-node-kind",
+      "recipe": "wireframe-torus",
+      "description": "the brief's torus rasteriser is not a registry kind",
+      "mutation": "scene-node-kind",
+      "value": "wireframe-torus",
+      "expect": "unknown node kind 'wireframe-torus' fails closed"
+    },
+    {
+      "id": "audio-spectrum-node-kind",
+      "recipe": "audio-spectrum",
+      "description": "the brief's audio signal is not a registry kind",
+      "mutation": "scene-node-kind",
+      "value": "audio-spectrum",
+      "expect": "unknown node kind 'audio-spectrum' fails closed"
+    },
+    {
+      "id": "day-night-field-node-kind",
+      "recipe": "day-night-field",
+      "description": "the brief's rule preset is not a registry kind",
+      "mutation": "scene-node-kind",
+      "value": "day-night-field",
+      "expect": "unknown node kind 'day-night-field' fails closed"
+    },
+    {
+      "id": "scene-1-4-is-not-draft-v1",
+      "recipe": "lorenz-attractor",
+      "description": "scene 1.4 program documents are outside the draft-v1 recipe contract until a reviewed library change extends it",
+      "mutation": "scene-version",
+      "value": "1.4",
+      "expect": "unsupported scene_version '1.4'"
+    },
+    {
+      "id": "unknown-rules-section",
+      "recipe": "day-night-field",
+      "description": "a rule or schedule preset section is not a scene key",
+      "mutation": "scene-key",
+      "value": {
+        "rules": []
+      },
+      "expect": "scene keys must be"
+    },
+    {
+      "id": "unknown-signals-section",
+      "recipe": "audio-spectrum",
+      "description": "a signal section is not a scene key",
+      "mutation": "scene-key",
+      "value": {
+        "signals": []
+      },
+      "expect": "scene keys must be"
+    },
+    {
+      "id": "audio-capture-capability",
+      "recipe": "audio-spectrum",
+      "description": "an audio capture capability is outside the reviewed capability set and consumed by no scene",
+      "mutation": "manifest-optional-capability",
+      "value": "audio-capture",
+      "expect": "declares audio-capture but no scene consumes it"
+    }
+  ]
+}

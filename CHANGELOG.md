@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Added the AST-038 readiness matrix for the eight later-capability recipes (`schemas/future-recipe-readiness.json` with its closed schema, `scripts/check-future-features.py`, `docs/future-recipe-capabilities.md`, `tests/catalog-fixtures/future-features/`): every needed engine capability at the reviewed pin is available with exact API, version and tests, or unavailable with proof of absence; all eight recipes are blocked and none is advertised.
 - Established independent repository foundations (`README.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `SUPPORT.md`, `GOVERNANCE.md`, `CHANGELOG.md`) preserving the root MIT `LICENSE` and `.gitignore`.
 - Added `.editorconfig` and `.gitattributes` enforcing UTF-8, LF line endings for source/docs/scripts, and binary attributes for future media/package extensions.
 - Added `.github/CODEOWNERS`, `.github/release.yml`, weekly GitHub Actions `.github/dependabot.yml`, default & art PR templates, structured issue forms (`wallpaper-submission`, `bug-report`, `feature-request`, `research-spike`, `qa-evidence`), and least-privileged SHA-pinned workflows (`repository-checks.yml`, `security-analysis.yml`).

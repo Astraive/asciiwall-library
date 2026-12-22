@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Astraive/asciiwall-library/schemas/future-recipe-readiness.schema.json",
+  "title": "Later-capability recipe readiness matrix (AST-038)",
+  "description": "Closed schema for schemas/future-recipe-readiness.json. scripts/check-future-features.py enforces it with a stdlib validator, adds the cross-field rules a schema cannot express (derived recipe status, engine-pin agreement, evidence per status, no advertised recipe) and, given an engine checkout, verifies every cited test, symbol and bound at the pinned commit.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["matrix_version", "ticket", "description", "engine_pin", "capabilities", "recipes"],
+  "properties": {
+    "matrix_version": {"const": 1},
+    "ticket": {"const": "AST-038"},
+    "description": {"type": "string", "minLength": 1, "maxLength": 2000},
+    "engine_pin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "repository", "commit", "app_version", "scene_version", "program_feature", "ir_version"],
+      "properties": {
+        "name": {"type": "string", "pattern": "^[a-z0-9][a-z0-9.-]{0,62}$"},
+        "repository": {"const": "Astraive/asciiwall"},
+        "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "app_version": {"type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"},
+        "scene_version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+$"},
+        "program_feature": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"},
+        "ir_version": {"type": "integer", "minimum": 1}
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": {"$ref": "#/$defs/capability"}
+    },
+    "recipes": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "items": {"$ref": "#/$defs/recipe"}
+    }
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$", "maxLength": 64},
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "path", "name"],
+      "properties": {
+        "kind": {"enum": ["test", "symbol"]},
+        "path": {"type": "string", "pattern": "^[a-z0-9_./-]+$", "maxLength": 200},
+        "name": {"type": "string", "minLength": 1, "maxLength": 300}
+      }
+    },
+    "bound": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "value", "source"],
+      "properties": {
+        "name": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]*$"},
+        "value": {"type": "integer", "minimum": 0},
+        "source": {"type": "string", "pattern": "^[a-z0-9_./-]+$", "maxLength": 200}
+      }
+    },
+    "capability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "status", "summary", "contract", "evidence", "bounds", "unavailable", "internal_implementation"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "title": {"type": "string", "minLength": 1, "maxLength": 160},
+        "status": {"enum": ["available", "unavailable"]},
+        "summary": {"type": "string", "minLength": 1, "maxLength": 1200},
+        "contract": {
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["scene_version", "feature", "registry_kinds", "api"],
+              "properties": {
+                "scene_version": {"type": ["string", "null"], "pattern": "^[0-9]+\\.[0-9]+$"},
+                "feature": {"type": ["string", "null"], "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"},
+                "registry_kinds": {"type": "array", "items": {"$ref": "#/$defs/id"}, "uniqueItems": true},
+                "api": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^[A-Za-z0-9_:]+$"}, "uniqueItems": true}
+              }
+            }
+          ]
+        },
+        "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
+        "bounds": {"type": "array", "items": {"$ref": "#/$defs/bound"}},
+        "unavailable": {
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["reason", "absence_evidence", "required_upstream"],
+              "properties": {
+                "reason": {"type": "string", "minLength": 1, "maxLength": 1200},
+                "absence_evidence": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/evidence"}},
+                "required_upstream": {"type": "string", "minLength": 1, "maxLength": 1200}
+              }
+            }
+          ]
+        },
+        "internal_implementation": {
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["path", "symbol", "note", "tests"],
+              "properties": {
+                "path": {"type": "string", "pattern": "^[a-z0-9_./-]+$"},
+                "symbol": {"type": "string", "minLength": 1},
+                "note": {"type": "string", "minLength": 1, "maxLength": 1200},
+                "tests": {"type": "array", "items": {"$ref": "#/$defs/evidence"}}
+              }
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"const": "available"}}},
+          "then": {
+            "properties": {
+              "contract": {"type": "object"},
+              "evidence": {"minItems": 1},
+              "unavailable": {"type": "null"}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"status": {"const": "unavailable"}}},
+          "then": {
+            "properties": {
+              "contract": {"type": "null"},
+              "evidence": {"maxItems": 0},
+              "bounds": {"maxItems": 0},
+              "unavailable": {"type": "object"}
+            }
+          }
+        }
+      ]
+    },
+    "recipe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["slug", "ticket", "collection", "class", "brief_capability", "engine_interface", "required_capabilities", "bounds", "conformance", "minimum_version_declaration", "program_vm_feasibility", "note", "advertised", "status", "blocking_capabilities"],
+      "properties": {
+        "slug": {"enum": ["lorenz-attractor", "boid-garden", "reaction-diffusion", "cellular-life", "ascii-fire", "wireframe-torus", "audio-spectrum", "day-night-field"]},
+        "ticket": {"type": "string", "pattern": "^AST-0(29|3[0-6])$"},
+        "collection": {"type": "string", "minLength": 1, "maxLength": 64},
+        "class": {"enum": ["generator", "signal", "rule-preset"]},
+        "brief_capability": {"type": "string", "minLength": 1, "maxLength": 200},
+        "engine_interface": {"type": "string", "minLength": 1, "maxLength": 200},
+        "required_capabilities": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/id"}, "uniqueItems": true},
+        "bounds": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1, "maxLength": 300}},
+        "conformance": {"type": "string", "minLength": 1, "maxLength": 1200},
+        "minimum_version_declaration": {
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["scene_version", "features", "min_engine"],
+              "properties": {
+                "scene_version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+$"},
+                "features": {"type": "array", "minItems": 1, "items": {"type": "string"}, "uniqueItems": true},
+                "min_engine": {"type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"}
+              }
+            }
+          ]
+        },
+        "program_vm_feasibility": {"enum": ["possible-unproven", "impossible"]},
+        "note": {"type": "string", "minLength": 1, "maxLength": 1200},
+        "advertised": {"const": false},
+        "status": {"enum": ["blocked", "ready-for-artifact-review"]},
+        "blocking_capabilities": {"type": "array", "items": {"$ref": "#/$defs/id"}, "uniqueItems": true}
+      }
+    }
+  }
+}
