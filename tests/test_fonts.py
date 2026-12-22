@@ -97,8 +97,13 @@ class EngineReceiptTests(unittest.TestCase):
         self.assertEqual(receipt["cases_sha256"], hashlib.sha256((FIXTURES / "cases.json").read_bytes()).hexdigest().replace("\r", ""))
         self.assertEqual(receipt["engine"]["sha256"], lock["executables"][0]["sha256"])
         by_case = {r["case"]: r for r in receipt["results"]}
-        self.assertTrue(by_case["approved-original-cc0-font"]["font_embedded"])
-        self.assertEqual(by_case["approved-original-cc0-font"]["face"], "package-font")
+        approved = by_case["approved-original-cc0-font"]
+        self.assertEqual(approved["decision"], "approved")
+        self.assertEqual(approved["face"], "package-font")
+        # The refreshed pin verifies exports with the host's import validator and no host renders a package font.
+        self.assertEqual(approved["engine"], "refused-package-font-host-unsupported")
+        self.assertIn("pack.verification_failed", approved["detail"])
+        self.assertFalse(approved["font_embedded"])
         for name in ("modified-ofl-font-keeps-reserved-name", "restricted-embedding-font"):
             self.assertFalse(by_case[name]["font_embedded"], name)
             self.assertEqual(by_case[name]["face"], "builtin-mono", name)

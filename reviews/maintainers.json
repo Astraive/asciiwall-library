@@ -47,336 +47,336 @@
       "slug": "event-horizon",
       "package_id": "org.asciiwall.library.event-horizon",
       "version": "2.0.1",
-      "package_sha256": "9a234ff7fc2ee93b8bc729931a0710e67d7e8de7547dcc5a74146dd43770fef1",
+      "package_sha256": "d106c202b8356d851f5af37675f0890449e2006a4481c0c2d808361cd6876866",
       "maintainer": "@NeerajCodz",
       "review_owner": "@NeerajCodz",
       "authors": [
         "AsciiWall contributors"
       ],
       "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
-      "compatibility": "live on 10/10 recorded pin profiles",
+      "compatibility": "live on 15/15 recorded pin profiles",
       "report_route": "quality"
     },
     {
       "slug": "matrix-rain",
       "package_id": "org.asciiwall.library.matrix-rain",
       "version": "1.0.0",
-      "package_sha256": "cb49d5228a1da37c8008f1436da0f78eeeb11b3b9ff74849eec08cbc6bfeec76",
+      "package_sha256": "f73940e5bc7a21ed52a44bcb0d5f24956d35a7e04c2b5494603ca370ab917269",
       "maintainer": "@NeerajCodz",
       "review_owner": "@NeerajCodz",
       "authors": [
         "AsciiWall contributors"
       ],
       "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
-      "compatibility": "live on 10/10 recorded pin profiles",
+      "compatibility": "live on 15/15 recorded pin profiles",
       "report_route": "quality"
     },
     {
       "slug": "paper-waves",
       "package_id": "org.asciiwall.library.paper-waves",
       "version": "1.0.0",
-      "package_sha256": "b2f9e8998733b8867a363267d268d7cdbb58e200f4aef67f7a72e66f17e39f51",
+      "package_sha256": "63d90e804a2cd558e1c09b0e2972e875518d79791b9d1f3fcafde91bc994d0b2",
       "maintainer": "@NeerajCodz",
       "review_owner": "@NeerajCodz",
       "authors": [
         "AsciiWall contributors"
       ],
       "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
-      "compatibility": "live on 10/10 recorded pin profiles",
+      "compatibility": "live on 15/15 recorded pin profiles",
       "report_route": "quality"
     },
     {
       "slug": "blue-hour",
       "package_id": "org.asciiwall.library.blue-hour",
       "version": "1.0.0",
-      "package_sha256": "50e980e41fb695c6359d04eb482083901e9dc9b8ae9241dec7053531017ee1c1",
+      "package_sha256": "c398302d73e49709d116c04f2428e5cf36728942f15af84cf58ae56a725c7aa6",
       "maintainer": "@NeerajCodz",
       "review_owner": "@NeerajCodz",
       "authors": [
         "AsciiWall contributors"
       ],
       "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
-      "compatibility": "live on 10/10 recorded pin profiles",
+      "compatibility": "live on 15/15 recorded pin profiles",
       "report_route": "quality"
     },
     {
       "slug": "quiet-waves",
       "package_id": "org.asciiwall.library.quiet-waves",
       "version": "1.0.0",
-      "package_sha256": "401296b9afe9e0db006982b1638d2eb60fab6788152ff2c13cca8894b53efce5",
+      "package_sha256": "340f6f862bd797955ad20ca46796a894a9ef0a3d5ddf9875d4548153c2d71dcb",
       "maintainer": "@NeerajCodz",
       "review_owner": "@NeerajCodz",
       "authors": [
         "AsciiWall contributors"
       ],
       "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
-      "compatibility": "live on 10/10 recorded pin profiles",
+      "compatibility": "live on 15/15 recorded pin profiles",
       "report_route": "quality"
     },
     {
       "slug": "deep-starfield",
       "package_id": "org.asciiwall.library.deep-starfield",
       "version": "1.0.0",
-      "package_sha256": "6b83d2f2874c83e2de2fd9d080661a7b5e3a17042f38d95b5028e284a1f947db",
+      "package_sha256": "c5b33c5a2aaff9a660e7c4a97d6290e85a6fe2876ebea60e51558174159ae864",
       "maintainer": "@NeerajCodz",
       "review_owner": "@NeerajCodz",
       "authors": [
         "AsciiWall contributors"
       ],
       "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
-      "compatibility": "live on 10/10 recorded pin profiles",
+      "compatibility": "live on 15/15 recorded pin profiles",
       "report_route": "quality"
     },
     {
       "slug": "wireframe-cube",
       "package_id": "org.asciiwall.library.wireframe-cube",
       "version": "1.0.0",
-      "package_sha256": "85cf470e909898bfd85bc8cc96bd4779788721cbf0514944936623a39e359b71",
+      "package_sha256": "5439610dacc67180d3cf84d0be4c068b313a3bfb293135dd754432b551e1e746",
       "maintainer": "@NeerajCodz",
       "review_owner": "@NeerajCodz",
       "authors": [
         "AsciiWall contributors"
       ],
       "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
-      "compatibility": "live on 10/10 recorded pin profiles",
+      "compatibility": "live on 15/15 recorded pin profiles",
       "report_route": "quality"
     },
     {
       "slug": "mist-field",
       "package_id": "org.asciiwall.library.mist-field",
       "version": "1.0.0",
-      "package_sha256": "bbe8a356793223e18bd22c2c362c0715337fde364c59303c99479592b779f281",
+      "package_sha256": "e98dbbbd050e93d7005cac63cf91cc1fca826f1f84db123355ef93fb20a66d45",
       "maintainer": "@NeerajCodz",
       "review_owner": "@NeerajCodz",
       "authors": [
         "AsciiWall contributors"
       ],
       "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
-      "compatibility": "live on 10/10 recorded pin profiles",
+      "compatibility": "live on 15/15 recorded pin profiles",
       "report_route": "quality"
     },
     {
       "slug": "amber-terminal",
       "package_id": "org.asciiwall.library.amber-terminal",
       "version": "1.0.0",
-      "package_sha256": "a44d4e0a7268665ccdc43baad9ec099babcff182f99852bc03cc4c625c054d4b",
+      "package_sha256": "8015c846750fe1d577d8dea954bf2f0098b11d2eceaab27ab4a73b858564864f",
       "maintainer": "@NeerajCodz",
       "review_owner": "@NeerajCodz",
       "authors": [
         "AsciiWall contributors"
       ],
       "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
-      "compatibility": "live on 10/10 recorded pin profiles",
+      "compatibility": "live on 15/15 recorded pin profiles",
       "report_route": "quality"
     },
     {
       "slug": "magnetic-stars",
       "package_id": "org.asciiwall.library.magnetic-stars",
       "version": "1.0.0",
-      "package_sha256": "3a1205107943bad8a709847c32f3ecdf0fba68528b30c9421c4134f3d85c410f",
+      "package_sha256": "e868ebf213811ea8691c24775bb9d874e650277e4d0a53e8cde3bc0ea763bdba",
       "maintainer": "@NeerajCodz",
       "review_owner": "@NeerajCodz",
       "authors": [
         "AsciiWall contributors"
       ],
       "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
-      "compatibility": "live on 10/10 recorded pin profiles",
+      "compatibility": "live on 15/15 recorded pin profiles",
       "report_route": "quality"
     },
     {
       "slug": "constellation-drift",
       "package_id": "org.asciiwall.library.constellation-drift",
       "version": "1.0.0",
-      "package_sha256": "bc67bfc285c0448b5a9b2c177b482f06869cc965921395327b0e5bb1dc4c9578",
+      "package_sha256": "86f1f2413db748db8c4d6a9f03170b901ba5552fc7e8b800f5e5fbe1dd24fbe9",
       "maintainer": "@NeerajCodz",
       "review_owner": "@NeerajCodz",
       "authors": [
         "AsciiWall contributors"
       ],
       "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
-      "compatibility": "live on 10/10 recorded pin profiles",
+      "compatibility": "live on 15/15 recorded pin profiles",
       "report_route": "quality"
     },
     {
       "slug": "forest-rain",
       "package_id": "org.asciiwall.library.forest-rain",
       "version": "1.0.0",
-      "package_sha256": "ce15d577d67b58d1dceac0af07745f0dc882b5348cb465875c163c0db8651039",
+      "package_sha256": "c57dac7f26394c6270225dcc6f0f200784b8b664b2b662706e69536e1e3e47d1",
       "maintainer": "@NeerajCodz",
       "review_owner": "@NeerajCodz",
       "authors": [
         "AsciiWall contributors"
       ],
       "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
-      "compatibility": "live on 10/10 recorded pin profiles",
+      "compatibility": "live on 15/15 recorded pin profiles",
       "report_route": "quality"
     },
     {
       "slug": "rain-duet",
       "package_id": "org.asciiwall.library.rain-duet",
       "version": "1.0.0",
-      "package_sha256": "44760cb632c8ee551007d769ae1e12d80392fd84612ac6a490a7eaf239fafcd0",
+      "package_sha256": "bec5760794e27195a410f0b3a0362e8a13b44120edf6b60fe25c56882bffb547",
       "maintainer": "@NeerajCodz",
       "review_owner": "@NeerajCodz",
       "authors": [
         "AsciiWall contributors"
       ],
       "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
-      "compatibility": "live on 10/10 recorded pin profiles",
+      "compatibility": "live on 15/15 recorded pin profiles",
       "report_route": "quality"
     },
     {
       "slug": "still-night",
       "package_id": "org.asciiwall.library.still-night",
       "version": "1.0.0",
-      "package_sha256": "c3198d0e6b097f6482806f98a1ef7f06a9f639c62b603743b3faacc992318434",
+      "package_sha256": "f74cdb2eb7987d939fc0708e71fa71d47ecb375bc28bccf0847d212fb4cb6410",
       "maintainer": "@NeerajCodz",
       "review_owner": "@NeerajCodz",
       "authors": [
         "AsciiWall contributors"
       ],
       "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
-      "compatibility": "live on 10/10 recorded pin profiles",
+      "compatibility": "live on 15/15 recorded pin profiles",
       "report_route": "quality"
     },
     {
       "slug": "paper-cube",
       "package_id": "org.asciiwall.library.paper-cube",
       "version": "1.0.0",
-      "package_sha256": "2e9d3329d58cd028460effd9062f38937be08dbfdba31e4a43100dbd2912ebf5",
+      "package_sha256": "c948aadcba396a55bf496a9d674c8e5c7262171fd44110cacbda837915b9c40d",
       "maintainer": "@NeerajCodz",
       "review_owner": "@NeerajCodz",
       "authors": [
         "AsciiWall contributors"
       ],
       "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
-      "compatibility": "live on 10/10 recorded pin profiles",
+      "compatibility": "live on 15/15 recorded pin profiles",
       "report_route": "quality"
     },
     {
       "slug": "slow-tide",
       "package_id": "org.asciiwall.library.slow-tide",
       "version": "1.0.0",
-      "package_sha256": "3e3a5e7c227a7abb2b350cc17660756359af3dd77a47a4099371516571cd6b02",
+      "package_sha256": "4cc58c23c2a73c08dc86e7935afad6a554a11a966852572e3eae9fc6b0530098",
       "maintainer": "@NeerajCodz",
       "review_owner": "@NeerajCodz",
       "authors": [
         "AsciiWall contributors"
       ],
       "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
-      "compatibility": "live on 10/10 recorded pin profiles",
+      "compatibility": "live on 15/15 recorded pin profiles",
       "report_route": "quality"
     },
     {
       "slug": "desktop-ripples",
       "package_id": "org.asciiwall.library.desktop-ripples",
       "version": "1.0.0",
-      "package_sha256": "03616c67ffc592942827e5348ea01096bbcfd4fdea1d37dd1114f7a7ddf521e9",
+      "package_sha256": "967f7dda02cb73965b8e795097ed9b3a92cdb1b46168ca7f0aef0a8b5e8e9f6a",
       "maintainer": "@NeerajCodz",
       "review_owner": "@NeerajCodz",
       "authors": [
         "AsciiWall contributors"
       ],
       "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
-      "compatibility": "live on 10/10 recorded pin profiles",
+      "compatibility": "live on 15/15 recorded pin profiles",
       "report_route": "quality"
     },
     {
       "slug": "window-wake",
       "package_id": "org.asciiwall.library.window-wake",
       "version": "1.0.0",
-      "package_sha256": "fc7a0c039759bf4424ada5ed079e9782686028f1adcec9661c817c11344939a5",
+      "package_sha256": "bbfa5bad1086bb261963eb8fd3dca93dbda90f0a579c77fcd3253e320dbfa472",
       "maintainer": "@NeerajCodz",
       "review_owner": "@NeerajCodz",
       "authors": [
         "AsciiWall contributors"
       ],
       "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
-      "compatibility": "live on 10/10 recorded pin profiles",
+      "compatibility": "live on 15/15 recorded pin profiles",
       "report_route": "quality"
     },
     {
       "slug": "monochrome-orbit",
       "package_id": "org.asciiwall.library.monochrome-orbit",
       "version": "1.0.0",
-      "package_sha256": "2b0373cb78efd6856a11137ac351a26654747a352f56cebb7a10bb6daca14722",
+      "package_sha256": "3254378a572bc0dadf100da77fa5b3e22515d9e7377cfa367ed9d36f2520917c",
       "maintainer": "@NeerajCodz",
       "review_owner": "@NeerajCodz",
       "authors": [
         "AsciiWall contributors"
       ],
       "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
-      "compatibility": "live on 10/10 recorded pin profiles",
+      "compatibility": "live on 15/15 recorded pin profiles",
       "report_route": "quality"
     },
     {
       "slug": "solar-haze",
       "package_id": "org.asciiwall.library.solar-haze",
       "version": "1.0.0",
-      "package_sha256": "5a13344e4fae4f4202034208cde782c93a5aa3181997b725810eac93fb7ddd94",
+      "package_sha256": "a4e4260cc1f2f7b340df2038f80af14e4b95f5db92d0a5b88b057ad26bdc7dcd",
       "maintainer": "@NeerajCodz",
       "review_owner": "@NeerajCodz",
       "authors": [
         "AsciiWall contributors"
       ],
       "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
-      "compatibility": "live on 10/10 recorded pin profiles",
+      "compatibility": "live on 15/15 recorded pin profiles",
       "report_route": "quality"
     },
     {
       "slug": "ocean-lines",
       "package_id": "org.asciiwall.library.ocean-lines",
       "version": "1.0.0",
-      "package_sha256": "8459ad65f139bb33f51d731782aac80ef7bb35d56972850903b84130d81d577a",
+      "package_sha256": "babe963b78cd445b1bab75ec6cc689f258e5d46721729f13c77b2c3c59f37f1d",
       "maintainer": "@NeerajCodz",
       "review_owner": "@NeerajCodz",
       "authors": [
         "AsciiWall contributors"
       ],
       "credit": "an original procedural wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
-      "compatibility": "live on 10/10 recorded pin profiles",
+      "compatibility": "live on 15/15 recorded pin profiles",
       "report_route": "quality"
     },
     {
       "slug": "mountain-study",
       "package_id": "org.asciiwall.library.mountain-study",
       "version": "1.0.0",
-      "package_sha256": "80764d77517bdf5de170fc4c8c0a048301ebdc7779b5c492fe9d9295269f94e5",
+      "package_sha256": "3f2c09c57314d924d55589225263ad7a03b3e289b2cb93799b94b731e9e39088",
       "maintainer": "@NeerajCodz",
       "review_owner": "@NeerajCodz",
       "authors": [
         "AsciiWall contributors"
       ],
       "credit": "an original still-image wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
-      "compatibility": "live on 8/10 recorded pin profiles; blocked by codec-disabled, feature-unknown",
+      "compatibility": "live on 12/15 recorded pin profiles; blocked by codec-disabled, feature-unknown",
       "report_route": "quality"
     },
     {
       "slug": "botanical-study",
       "package_id": "org.asciiwall.library.botanical-study",
       "version": "1.0.0",
-      "package_sha256": "e5323221537e68895efeea140c30c7de17f6c01435806fcc4b0e646350558c50",
+      "package_sha256": "14728732c609a449f14d55fe27ccd2eb8d30895a8f69bf9b5d755d4cf98b860b",
       "maintainer": "@NeerajCodz",
       "review_owner": "@NeerajCodz",
       "authors": [
         "AsciiWall contributors"
       ],
       "credit": "an original still-image wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
-      "compatibility": "live on 8/10 recorded pin profiles; blocked by codec-disabled, feature-unknown",
+      "compatibility": "live on 12/15 recorded pin profiles; blocked by codec-disabled, feature-unknown",
       "report_route": "quality"
     },
     {
       "slug": "city-outline",
       "package_id": "org.asciiwall.library.city-outline",
       "version": "1.0.0",
-      "package_sha256": "0ad0b91647cfe1225a64b153f3997249d669b849c2799f7004b7ba2e9863f6e7",
+      "package_sha256": "4f9f9573d7ebcfbddca76060db3e0d952216e212fc1fce4a8961aee1825f1f87",
       "maintainer": "@NeerajCodz",
       "review_owner": "@NeerajCodz",
       "authors": [
         "AsciiWall contributors"
       ],
       "credit": "an original still-image wallpaper by AsciiWall contributors, dedicated to the public domain under CC0 1.0",
-      "compatibility": "live on 8/10 recorded pin profiles; blocked by codec-disabled, feature-unknown",
+      "compatibility": "live on 12/15 recorded pin profiles; blocked by codec-disabled, feature-unknown",
       "report_route": "quality"
     }
   ]

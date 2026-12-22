@@ -4,7 +4,7 @@
   "note": "Draft recipe evidence only: not a published package. The pinned packer packed and validated this recipe and its presets; previews were rendered by the pinned engine crates through the library still harness. Regenerate after any engine pin, harness or recipe change.",
   "engine": {
     "repository": "Astraive/asciiwall",
-    "commit": "01c4030c05307b6c32e24431ea5a683930d6a72e",
+    "commit": "2f6582748345e8af79042f25c0d1d52fd6a8b423",
     "source_kind": "image",
     "feature": "image-v1",
     "generator": "pinned ascii-media decode_image, ascii-convert ConversionPipeline and ascii-render rasterize_static with the source-generated v2 cell font",
@@ -12,7 +12,7 @@
     "harness_sha256": "0f81ab7d7627fd3b2e7d44dd0e5675a3c3feaf74de34a99fc958d677ff1bb918",
     "packer": {
       "binary": "asciiwall.exe",
-      "sha256": "72fcb74804e10512bdd54c0bcfc67ba3b478e1e6403cae0cdf083d6e6b40d3da",
+      "sha256": "09a0a3439fd2d9144e1ce47c2c113db5b79a1b0dd94282fa4e4aa41198ce11ed",
       "identity": "reviewed-digest"
     },
     "validator": "asciiwall --json --no-color package pack wallpapers/city-outline (twice, byte-identical) and package validate, with the independent archive inspection of build-library.py"
@@ -21,16 +21,16 @@
     "result": "pass",
     "report": [
       "PASS org.asciiwall.library.city-outline 1.0.0",
-      "package_sha256 0ad0b91647cfe1225a64b153f3997249d669b849c2799f7004b7ba2e9863f6e7",
-      "package_size 107576",
+      "package_sha256 4f9f9573d7ebcfbddca76060db3e0d952216e212fc1fce4a8961aee1825f1f87",
+      "package_size 73984",
       "deterministic two byte-identical packs"
     ],
     "features_declared": [
       "image-v1"
     ],
     "package": {
-      "sha256": "0ad0b91647cfe1225a64b153f3997249d669b849c2799f7004b7ba2e9863f6e7",
-      "size": 107576,
+      "sha256": "4f9f9573d7ebcfbddca76060db3e0d952216e212fc1fce4a8961aee1825f1f87",
+      "size": 73984,
       "entries": 6,
       "assets": 5
     },
@@ -38,12 +38,12 @@
       "presets/low-power.json": [
         "PASS org.asciiwall.library.city-outline 1.0.0",
         "settings presets/low-power.json packed twice byte-identically and validated",
-        "package_sha256 678b7ce260f0b33a463d3fd5345c2815d37a72dbea8d3c9860a6ca4f34b4cf7f"
+        "package_sha256 2d654d98d00256085cde41338b0d4190849384fe70943d462271c688feb15c06"
       ],
       "presets/reduced-motion.json": [
         "PASS org.asciiwall.library.city-outline 1.0.0",
         "settings presets/reduced-motion.json packed twice byte-identically and validated",
-        "package_sha256 faeb45c473ec1ce0d27e47afa1bc8fb72899ccb3904f80de5ce6459f9f9e96d6"
+        "package_sha256 a7c999505bd245e89b2b08e01cd38b263e1eae5fa5364379437e62faa70b7756"
       ]
     }
   },
@@ -155,8 +155,8 @@
     },
     {
       "path": "recipe.json",
-      "sha256": "c22796195a7d941438a1a5ca6d2132689c71a3630c750f9bba69f401967c0198",
-      "size": 6836
+      "sha256": "ec730466a4611e7f6ea9a8f6bbd27c481eaba468f70ccba87f4d09715cfd3dce",
+      "size": 6838
     },
     {
       "path": "rights.json",

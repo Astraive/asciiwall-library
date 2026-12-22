@@ -601,8 +601,15 @@ def inspect_archive(archive: Path, plan: dict, desc: dict, recipe: Path) -> dict
                 if (name.startswith("/") or "\\" in name or ".." in name.split("/") or ":" in name
                         or not SAFE_REL.match(name)):
                     findings.append(Finding("E-ARCHIVE", name, "entry name is not a portable relative path"))
-                if info.compress_type != zipfile.ZIP_STORED or info.compress_size != info.file_size:
-                    findings.append(Finding("E-ARCHIVE", name, "entries must be stored uncompressed"))
+                # The engine admits Store and Deflate only (ascii_package::archive); anything else, or a stored
+                # entry whose sizes disagree, is refused. Deflated bytes are verified by decompressing below,
+                # bounded by the declared (planned) size.
+                if info.compress_type not in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED):
+                    findings.append(Finding("E-ARCHIVE", name, "entries must be stored or deflated"))
+                elif info.compress_type == zipfile.ZIP_STORED and info.compress_size != info.file_size:
+                    findings.append(Finding("E-ARCHIVE", name, "a stored entry's sizes disagree"))
+                elif name in planned and info.file_size != planned[name]["size"]:
+                    findings.append(Finding("E-INVENTORY", name, "declared size differs from the planned input"))
             if "manifest.json" not in names:
                 raise BuildRefused([Finding("E-ARCHIVE", archive.name, "manifest.json is missing")])
             manifest_info = bundle.getinfo("manifest.json")
@@ -615,6 +622,8 @@ def inspect_archive(archive: Path, plan: dict, desc: dict, recipe: Path) -> dict
                 missing = sorted(set(planned) - set(names))
                 findings.append(Finding("E-INVENTORY", archive.name, f"undeclared {extra}, missing {missing}"))
             for name in sorted(set(names) & set(planned)):
+                if bundle.getinfo(name).file_size != planned[name]["size"]:
+                    continue  # already reported above; never inflate an entry whose declared size is wrong
                 data = bundle.read(name)
                 if hashlib.sha256(data).hexdigest() != planned[name]["sha256"] or len(data) != planned[name]["size"]:
                     findings.append(Finding("E-INVENTORY", name, "archive bytes differ from the planned input"))

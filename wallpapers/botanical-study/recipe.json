@@ -120,18 +120,18 @@
         "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
         "gpu": "Intel(R) UHD Graphics + NVIDIA GeForce RTX 3050 6GB Laptop GPU",
         "gpu_driver": "32.0.101.7026 + 32.0.16.2124",
-        "engine_commit": "01c4030c05307b6c32e24431ea5a683930d6a72e",
+        "engine_commit": "2f6582748345e8af79042f25c0d1d52fd6a8b423",
         "preset": "default",
         "layout": "240x68",
         "columns": 240,
         "rows": 68,
         "fps": 1,
-        "cpu_percent": 0.049,
-        "memory_mib": 212.4,
+        "cpu_percent": 0.0,
+        "memory_mib": 213.0,
         "gpu_percent": null,
         "idle_redraw": "frame unchanged across 10 replays (87b913e6a0901650): a still converted once, each replay a matched-cell cache hit; host redraw suppression is not observable headless",
-        "measured_at": "2026-12-21",
-        "procedure": "python scripts/measure-recipe.py wallpapers/botanical-study --machine astraive-ref-win-01: pinned library still harness (pinned decoder, conversion pipeline and rasterizer) at 240x68 cells and 1 FPS, 9 runs of 1s and 10s presentation; CPU = median cycle difference / 9s as % of one logical processor (noise floor 0.036%); memory = peak working set incl. PNG rasterization; optional feeds and network off; headless CPU rasterizer, GPU not exercised"
+        "measured_at": "2026-12-22",
+        "procedure": "python scripts/measure-recipe.py wallpapers/botanical-study --machine astraive-ref-win-01: pinned library still harness (pinned decoder, conversion pipeline and rasterizer) at 240x68 cells and 1 FPS, 9 runs of 1s and 10s presentation; CPU = median cycle difference / 9s as % of one logical processor (noise floor 0.12%); memory = peak working set incl. PNG rasterization; optional feeds and network off; headless CPU rasterizer, GPU not exercised"
       },
       {
         "machine": "astraive-ref-win-01",
@@ -139,18 +139,18 @@
         "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
         "gpu": "Intel(R) UHD Graphics + NVIDIA GeForce RTX 3050 6GB Laptop GPU",
         "gpu_driver": "32.0.101.7026 + 32.0.16.2124",
-        "engine_commit": "01c4030c05307b6c32e24431ea5a683930d6a72e",
+        "engine_commit": "2f6582748345e8af79042f25c0d1d52fd6a8b423",
         "preset": "low-power",
         "layout": "120x34",
         "columns": 120,
         "rows": 34,
         "fps": 1,
-        "cpu_percent": 0.0,
-        "memory_mib": 58.2,
+        "cpu_percent": 0.01,
+        "memory_mib": 58.9,
         "gpu_percent": null,
         "idle_redraw": "frame unchanged across 10 replays (4ef37a3554b026fe): a still converted once, each replay a matched-cell cache hit; host redraw suppression is not observable headless",
-        "measured_at": "2026-12-21",
-        "procedure": "python scripts/measure-recipe.py wallpapers/botanical-study --machine astraive-ref-win-01: pinned library still harness (pinned decoder, conversion pipeline and rasterizer) at 120x34 cells and 1 FPS, 9 runs of 1s and 10s presentation; CPU = median cycle difference / 9s as % of one logical processor (noise floor 0.006%); memory = peak working set incl. PNG rasterization; optional feeds and network off; headless CPU rasterizer, GPU not exercised"
+        "measured_at": "2026-12-22",
+        "procedure": "python scripts/measure-recipe.py wallpapers/botanical-study --machine astraive-ref-win-01: pinned library still harness (pinned decoder, conversion pipeline and rasterizer) at 120x34 cells and 1 FPS, 9 runs of 1s and 10s presentation; CPU = median cycle difference / 9s as % of one logical processor (noise floor 0.01%); memory = peak working set incl. PNG rasterization; optional feeds and network off; headless CPU rasterizer, GPU not exercised"
       },
       {
         "machine": "astraive-ref-win-01",
@@ -158,18 +158,18 @@
         "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
         "gpu": "Intel(R) UHD Graphics + NVIDIA GeForce RTX 3050 6GB Laptop GPU",
         "gpu_driver": "32.0.101.7026 + 32.0.16.2124",
-        "engine_commit": "01c4030c05307b6c32e24431ea5a683930d6a72e",
+        "engine_commit": "2f6582748345e8af79042f25c0d1d52fd6a8b423",
         "preset": "reduced-motion",
         "layout": "240x68",
         "columns": 240,
         "rows": 68,
         "fps": 1,
-        "cpu_percent": 0.014,
-        "memory_mib": 212.4,
+        "cpu_percent": 0.106,
+        "memory_mib": 213.1,
         "gpu_percent": null,
         "idle_redraw": "frame unchanged across 10 replays (87b913e6a0901650): a still converted once, each replay a matched-cell cache hit; host redraw suppression is not observable headless",
-        "measured_at": "2026-12-21",
-        "procedure": "python scripts/measure-recipe.py wallpapers/botanical-study --machine astraive-ref-win-01: pinned library still harness (pinned decoder, conversion pipeline and rasterizer) at 240x68 cells and 1 FPS, 9 runs of 1s and 10s presentation; CPU = median cycle difference / 9s as % of one logical processor (noise floor 0.04%); memory = peak working set incl. PNG rasterization; optional feeds and network off; headless CPU rasterizer, GPU not exercised"
+        "measured_at": "2026-12-22",
+        "procedure": "python scripts/measure-recipe.py wallpapers/botanical-study --machine astraive-ref-win-01: pinned library still harness (pinned decoder, conversion pipeline and rasterizer) at 240x68 cells and 1 FPS, 9 runs of 1s and 10s presentation; CPU = median cycle difference / 9s as % of one logical processor (noise floor 0.055%); memory = peak working set incl. PNG rasterization; optional feeds and network off; headless CPU rasterizer, GPU not exercised"
       }
     ]
   }

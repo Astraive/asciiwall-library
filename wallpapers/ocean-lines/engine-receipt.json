@@ -4,7 +4,7 @@
   "note": "Draft recipe evidence only: not a packed, signed or published package. Generated from the recorded engine commit; regenerate after any engine scene change.",
   "engine": {
     "repository": "Astraive/asciiwall",
-    "commit": "01c4030c05307b6c32e24431ea5a683930d6a72e",
+    "commit": "2f6582748345e8af79042f25c0d1d52fd6a8b423",
     "generator": "draft-v1 graph: builtin.waves",
     "scene_version": "1.0",
     "feature": "scene-v1",
@@ -148,7 +148,7 @@
     },
     {
       "path": "recipe.json",
-      "sha256": "fba219de2937825fe06f396d45fb8ef5aaef71d25d9fb891a230f50a64cc79fa",
+      "sha256": "4dd576a78ce0e8839e992c121d4f8fc2071d7026eae8223b743e673b22339b16",
       "size": 7226
     },
     {

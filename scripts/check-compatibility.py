@@ -62,7 +62,7 @@ SOURCE_FEATURES = {"scene": "scene-v1", "image": "image-v1", "video": "video-v1"
 PROGRAM_SECTIONS = ("authoring", "params", "style", "programs")
 INTERACTION = {"pointer-position", "pointer-buttons"}
 TRACKS = ("application", "package-format", "scene", "clip-binary", "catalog-schema", "settings", "package-version")
-PIN_STATUSES = ("reviewed", "candidate")
+PIN_STATUSES = ("reviewed", "candidate", "superseded")
 COMMIT = re.compile(r"^[0-9a-f]{40}$")
 NAME = re.compile(r"^[a-z0-9][a-z0-9.-]{0,62}$")
 SHA256 = re.compile(r"^[0-9a-f]{64}$")
@@ -475,8 +475,8 @@ def matrix_errors(matrix: object, lock: dict) -> list[str]:
             errors.append(f"{where}: Astraive/asciiwall 40-hex commit required")
         if pin["status"] == "reviewed" and pin["commit"] != lock["engine"]["commit"]:
             errors.append(f"{where}.commit: the reviewed pin must equal schemas/engine-schema-lock.json ({lock['engine']['commit'][:12]})")
-        if pin["status"] == "candidate" and pin["commit"] == lock["engine"]["commit"]:
-            errors.append(f"{where}.commit: a candidate pin must differ from the reviewed pin")
+        if pin["status"] in ("candidate", "superseded") and pin["commit"] == lock["engine"]["commit"]:
+            errors.append(f"{where}.commit: a {pin['status']} pin must differ from the reviewed pin")
         try:
             parse_semver(pin["app_version"])
         except VersionError:

@@ -4,7 +4,7 @@
   "note": "Draft recipe evidence only: not a published package. The pinned packer packed and validated this recipe and its presets; previews were rendered by the pinned engine crates through the library still harness. Regenerate after any engine pin, harness or recipe change.",
   "engine": {
     "repository": "Astraive/asciiwall",
-    "commit": "01c4030c05307b6c32e24431ea5a683930d6a72e",
+    "commit": "2f6582748345e8af79042f25c0d1d52fd6a8b423",
     "source_kind": "image",
     "feature": "image-v1",
     "generator": "pinned ascii-media decode_image, ascii-convert ConversionPipeline and ascii-render rasterize_static with the source-generated v2 cell font",
@@ -12,7 +12,7 @@
     "harness_sha256": "0f81ab7d7627fd3b2e7d44dd0e5675a3c3feaf74de34a99fc958d677ff1bb918",
     "packer": {
       "binary": "asciiwall.exe",
-      "sha256": "72fcb74804e10512bdd54c0bcfc67ba3b478e1e6403cae0cdf083d6e6b40d3da",
+      "sha256": "09a0a3439fd2d9144e1ce47c2c113db5b79a1b0dd94282fa4e4aa41198ce11ed",
       "identity": "reviewed-digest"
     },
     "validator": "asciiwall --json --no-color package pack wallpapers/mountain-study (twice, byte-identical) and package validate, with the independent archive inspection of build-library.py"
@@ -21,16 +21,16 @@
     "result": "pass",
     "report": [
       "PASS org.asciiwall.library.mountain-study 1.0.0",
-      "package_sha256 80764d77517bdf5de170fc4c8c0a048301ebdc7779b5c492fe9d9295269f94e5",
-      "package_size 128389",
+      "package_sha256 3f2c09c57314d924d55589225263ad7a03b3e289b2cb93799b94b731e9e39088",
+      "package_size 97684",
       "deterministic two byte-identical packs"
     ],
     "features_declared": [
       "image-v1"
     ],
     "package": {
-      "sha256": "80764d77517bdf5de170fc4c8c0a048301ebdc7779b5c492fe9d9295269f94e5",
-      "size": 128389,
+      "sha256": "3f2c09c57314d924d55589225263ad7a03b3e289b2cb93799b94b731e9e39088",
+      "size": 97684,
       "entries": 6,
       "assets": 5
     },
@@ -38,12 +38,12 @@
       "presets/low-power.json": [
         "PASS org.asciiwall.library.mountain-study 1.0.0",
         "settings presets/low-power.json packed twice byte-identically and validated",
-        "package_sha256 000cb5dc73b5642249eab59fe6dd2942c51a6cff71f4cb0836be7326fc2d11b9"
+        "package_sha256 af723d327e1b5739177addb24e94ff2ba01be6ab5ba90499c83a0a11fab55702"
       ],
       "presets/reduced-motion.json": [
         "PASS org.asciiwall.library.mountain-study 1.0.0",
         "settings presets/reduced-motion.json packed twice byte-identically and validated",
-        "package_sha256 2f499b3e1ea5beec2def2a54d4de256e31d61678b76b604b83fb4e1ed9c86a16"
+        "package_sha256 dcca592767e61cdf8244459644aa446335f7e6456b5719deb4a9246d294f6359"
       ]
     }
   },
@@ -155,7 +155,7 @@
     },
     {
       "path": "recipe.json",
-      "sha256": "b209926808c35f547f4c5edb12632bdd5c35563e035699af9b37049c04b3e796",
+      "sha256": "f4e40a3cc097c90ada3df2dd9a8fb9216fe3f7d64ad514dbfbaad9d9a2fd9e70",
       "size": 6842
     },
     {

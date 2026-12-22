@@ -5,23 +5,23 @@
   "status": "candidate",
   "library": {
     "repository": "Astraive/asciiwall-library",
-    "revision": "6c57f934d2f8993cd83048ad9991c9256e7e5591"
+    "revision": "39ab928676da05234ce8531fd0778f88b5397a84"
   },
   "engine": {
-    "commit": "01c4030c05307b6c32e24431ea5a683930d6a72e",
+    "commit": "2f6582748345e8af79042f25c0d1d52fd6a8b423",
     "version": "0.1.0",
     "toolchain": "1.100.0",
-    "lock_sha256": "fe3a6f6c56e0ceabeef8c6e2bf01db21ccb0fa2ece0e561298c9b87368690480",
+    "lock_sha256": "491ea93260b412bdb1a55a702212143f6900d33396c2f70f4599a69b3a0987a8",
     "executables": [
       {
         "target": "x86_64-pc-windows-msvc",
-        "sha256": "72fcb74804e10512bdd54c0bcfc67ba3b478e1e6403cae0cdf083d6e6b40d3da"
+        "sha256": "09a0a3439fd2d9144e1ce47c2c113db5b79a1b0dd94282fa4e4aa41198ce11ed"
       }
     ]
   },
   "scope": {
     "briefs": 36,
-    "implemented_as_candidates": 21,
+    "implemented_as_candidates": 24,
     "not_implemented": "the 8 rights-cleared media briefs and the 8 later-capability briefs are not implemented; they are not part of this candidate and are not downloadable"
   },
   "packages": [
@@ -33,10 +33,10 @@
       "license": "CC0-1.0",
       "package": {
         "name": "amber-terminal-1.0.0.asciiwall",
-        "sha256": "a44d4e0a7268665ccdc43baad9ec099babcff182f99852bc03cc4c625c054d4b",
-        "size": 76049
+        "sha256": "8015c846750fe1d577d8dea954bf2f0098b11d2eceaab27ab4a73b858564864f",
+        "size": 50040
       },
-      "receipt_sha256": "0d872c5196f27a71082facd986e865ad2e5fcea971000c7c0a283071f914243e",
+      "receipt_sha256": "255e8daef045a425712bab2725f3685b0aa05d909449e2cc037c72cda47177e2",
       "previews": {
         "preview": {
           "sha256": "200bcab6fc10caaac0382a6eded300713bfdadb19192dedf15969280e6e281a2",
@@ -62,7 +62,7 @@
       "review": {
         "status": "pending",
         "reviewer": null,
-        "record_sha256": "6bf114a847a8cba91e149414cd9563e1aa5f44e9b6832aca6d3fd5d8fcd87714"
+        "record_sha256": "10cd23edc06fca71253fad6ee1deabd99bc22b16e9c15a307d99a6ebcd9d9c1d"
       },
       "resources": {
         "budget_findings": [],
@@ -79,10 +79,10 @@
       "license": "CC0-1.0",
       "package": {
         "name": "blue-hour-1.0.0.asciiwall",
-        "sha256": "50e980e41fb695c6359d04eb482083901e9dc9b8ae9241dec7053531017ee1c1",
-        "size": 188056
+        "sha256": "c398302d73e49709d116c04f2428e5cf36728942f15af84cf58ae56a725c7aa6",
+        "size": 138100
       },
-      "receipt_sha256": "6af7e6e90e947d9ca48a19b3d4e7bdddd5ee72df5d64e1463097b0fc9fcd8313",
+      "receipt_sha256": "08f5e1fcf55235b3b0eff915d1226e394943dc24b66c9d9a9ff7d1bdd338f377",
       "previews": {
         "preview": {
           "sha256": "d20b340c4d995bdbe65cfcffd324a256e4fb1e07e68ea5bc207bb6af94346898",
@@ -108,12 +108,104 @@
       "review": {
         "status": "pending",
         "reviewer": null,
-        "record_sha256": "1fa12711f57190cd1742319e5c28fcf76ecc9c81ee5a0d8e574ed44228382c06"
+        "record_sha256": "c2b34c1dbb9fcca2b71df931c5b1ac98a4d51e43d8130c58ef7a2508b0c07388"
       },
       "resources": {
         "budget_findings": [],
         "measured": "measured",
         "measurements": 4
+      },
+      "conformance": "imported-windows"
+    },
+    {
+      "id": "org.asciiwall.library.botanical-study",
+      "version": "1.0.0",
+      "name": "Botanical Study",
+      "source_kind": "image",
+      "license": "CC0-1.0",
+      "package": {
+        "name": "botanical-study-1.0.0.asciiwall",
+        "sha256": "14728732c609a449f14d55fe27ccd2eb8d30895a8f69bf9b5d755d4cf98b860b",
+        "size": 167594
+      },
+      "receipt_sha256": "c9c7cf1d229a9c66ce4fc936816775c43aee9e138ae5f900a1fba2b7c6d5afb5",
+      "previews": {
+        "preview": {
+          "sha256": "fa11e2719448c85f4de2bf73beda9c4b9a18920e8f049f5559e003095d6c9bc5",
+          "size": 52145,
+          "width": 1600,
+          "height": 896
+        },
+        "preview-portrait": {
+          "sha256": "8dfce98589f80b1b8ff237e05a5124dab9087f7f405dfcdbf29327827282ffe5",
+          "size": 33161,
+          "width": 544,
+          "height": 1920
+        },
+        "fallback": {
+          "sha256": "bfaba51df799b1d0d1965af5d2b629cec0d4c1751037daac054c9df79f2f28ab",
+          "size": 31367,
+          "width": 1600,
+          "height": 896
+        }
+      },
+      "attribution_sha256": "60ad28ab6d832f9dda2fb62d5bc9cb9482c8c165b016f0e07c5fbc3317c2d5f6",
+      "rights_ledger_sha256": "b84ba14e39066a21728bd1d15c5c305dddd8a2f592e3854184070c2493a1b43d",
+      "review": {
+        "status": "pending",
+        "reviewer": null,
+        "record_sha256": "7189776d1de2538ac8f2ef3ef146716ee80105fc0f6dc4b4e9bf9d67bce2c359"
+      },
+      "resources": {
+        "budget_findings": [],
+        "measured": "measured",
+        "measurements": 3
+      },
+      "conformance": "imported-windows"
+    },
+    {
+      "id": "org.asciiwall.library.city-outline",
+      "version": "1.0.0",
+      "name": "City Outline",
+      "source_kind": "image",
+      "license": "CC0-1.0",
+      "package": {
+        "name": "city-outline-1.0.0.asciiwall",
+        "sha256": "4f9f9573d7ebcfbddca76060db3e0d952216e212fc1fce4a8961aee1825f1f87",
+        "size": 73984
+      },
+      "receipt_sha256": "f49be4e929e1e65a8c2bb360d6f8a101fe7a6573dd498d88a14132c5aaf116a9",
+      "previews": {
+        "preview": {
+          "sha256": "31cd168d3c0bd4e44f360c7d021ee8c67117e426f767c80304c0744e2dcc3625",
+          "size": 31224,
+          "width": 1600,
+          "height": 896
+        },
+        "preview-portrait": {
+          "sha256": "b0c620250e9b996f53501d5bac068a7517f66a1002957c7716da8fc6bd59dc74",
+          "size": 28182,
+          "width": 544,
+          "height": 1920
+        },
+        "fallback": {
+          "sha256": "b3d25b9d8276998c2ed1ca1395ff15d73011aed53ebfb56ff0b62ff3dd96654e",
+          "size": 19688,
+          "width": 1600,
+          "height": 896
+        }
+      },
+      "attribution_sha256": "8832d6276f725fb82c83f6775cd6a86c3cc40f61b3be603379354e751e5be238",
+      "rights_ledger_sha256": "e89149a1427927dd31a35dca618f2a922d6a3824fe253e5b221771db366b2bc7",
+      "review": {
+        "status": "pending",
+        "reviewer": null,
+        "record_sha256": "f14a49dea961d9c780ab18483475e031c4e66f3fc574b28a5625dde63f4ae07a"
+      },
+      "resources": {
+        "budget_findings": [],
+        "measured": "measured",
+        "measurements": 3
       },
       "conformance": "imported-windows"
     },
@@ -125,10 +217,10 @@
       "license": "CC0-1.0",
       "package": {
         "name": "constellation-drift-1.0.0.asciiwall",
-        "sha256": "bc67bfc285c0448b5a9b2c177b482f06869cc965921395327b0e5bb1dc4c9578",
-        "size": 69050
+        "sha256": "86f1f2413db748db8c4d6a9f03170b901ba5552fc7e8b800f5e5fbe1dd24fbe9",
+        "size": 43683
       },
-      "receipt_sha256": "5e3b5cbea8a33c2a014721d18f34adbbc3914a6525a7efa43e629c73d89bac76",
+      "receipt_sha256": "d1ae9df48b066772ef6571680e9ddc0a79e70433175061e65b9fe0116704f3b6",
       "previews": {
         "preview": {
           "sha256": "533968133f73cb1ae1ca64908db88a961430a100366933b8f25bc3b4d3734a83",
@@ -154,7 +246,7 @@
       "review": {
         "status": "pending",
         "reviewer": null,
-        "record_sha256": "16cff35f9a7d18059e53d317cbf5508526d2560587056258f914947c575a8d34"
+        "record_sha256": "bffa8a090bc970d18f67f59cb81a106959b900a48891394c539d6c419e917985"
       },
       "resources": {
         "budget_findings": [],
@@ -171,10 +263,10 @@
       "license": "CC0-1.0",
       "package": {
         "name": "deep-starfield-1.0.0.asciiwall",
-        "sha256": "6b83d2f2874c83e2de2fd9d080661a7b5e3a17042f38d95b5028e284a1f947db",
-        "size": 172313
+        "sha256": "c5b33c5a2aaff9a660e7c4a97d6290e85a6fe2876ebea60e51558174159ae864",
+        "size": 139608
       },
-      "receipt_sha256": "7c3ec2de90135e43dcad9384ad9849ca04a5156cfe5bf0823b6b80ee8867293e",
+      "receipt_sha256": "b525691b8880117f424d201ba0dde1d710fbb2df6307e99c7507282e84a4fd1f",
       "previews": {
         "preview": {
           "sha256": "c07a6d40197118421b47e3400a37db701978a5ec912460f65c6730ead6ac14a5",
@@ -200,7 +292,7 @@
       "review": {
         "status": "pending",
         "reviewer": null,
-        "record_sha256": "9d41f7b2783466bbee5cecbc632988a482b1ffa9397d11846c81fd4b9d02afca"
+        "record_sha256": "68935f6355c41f5f44ed901097cf18981bc72df0929a157b4dc923ebd1fe707e"
       },
       "resources": {
         "budget_findings": [],
@@ -217,10 +309,10 @@
       "license": "CC0-1.0",
       "package": {
         "name": "desktop-ripples-1.0.0.asciiwall",
-        "sha256": "03616c67ffc592942827e5348ea01096bbcfd4fdea1d37dd1114f7a7ddf521e9",
-        "size": 255244
+        "sha256": "967f7dda02cb73965b8e795097ed9b3a92cdb1b46168ca7f0aef0a8b5e8e9f6a",
+        "size": 134141
       },
-      "receipt_sha256": "4a30b1e703bd7c896a018ae0276a6842e5ddb359f489f13d50ea0b30baea61e5",
+      "receipt_sha256": "88303b27a66ce452c44d0f2913009bf9aaebc55e3f3a2e8fed1974198ecd2777",
       "previews": {
         "preview": {
           "sha256": "94942db08181707cd44118c834808ac470e5f049bc05a44c9b29366a79832aba",
@@ -246,7 +338,7 @@
       "review": {
         "status": "pending",
         "reviewer": null,
-        "record_sha256": "34354099a71fea063bd2e3433d920c281df585ab2d4e963800f0d926f4f84330"
+        "record_sha256": "1f4f239c5c1ecc90c429ae650856b35d3b1d77a2c09b8c3ae6b2f37479d7ae72"
       },
       "resources": {
         "budget_findings": [],
@@ -263,10 +355,10 @@
       "license": "CC0-1.0",
       "package": {
         "name": "event-horizon-2.0.1.asciiwall",
-        "sha256": "9a234ff7fc2ee93b8bc729931a0710e67d7e8de7547dcc5a74146dd43770fef1",
-        "size": 363197
+        "sha256": "d106c202b8356d851f5af37675f0890449e2006a4481c0c2d808361cd6876866",
+        "size": 334122
       },
-      "receipt_sha256": "1bac70654ce61d533e35ed0c0e0deb0f49b728be5979e04c211b8d0e378e5dad",
+      "receipt_sha256": "17c638a5b04708ceb691e9598e3d4ee3d24e8a226552df255995872d7cf75976",
       "previews": {
         "preview": {
           "sha256": "48673cd5737ad693c5c6b773e861f5821cc1535605de59d31c3f642acc44e3b4",
@@ -292,7 +384,7 @@
       "review": {
         "status": "pending",
         "reviewer": null,
-        "record_sha256": "82a4f4f3a86d48d89b73dfb83b984288a6c754eff528b73513c92fea577ca53e"
+        "record_sha256": "f0e90d4e11550e0177cc33a537a3a7c70aa1059466e84241bdd8f59ec3f20c4f"
       },
       "resources": {
         "budget_findings": [],
@@ -309,10 +401,10 @@
       "license": "CC0-1.0",
       "package": {
         "name": "forest-rain-1.0.0.asciiwall",
-        "sha256": "ce15d577d67b58d1dceac0af07745f0dc882b5348cb465875c163c0db8651039",
-        "size": 201047
+        "sha256": "c57dac7f26394c6270225dcc6f0f200784b8b664b2b662706e69536e1e3e47d1",
+        "size": 169516
       },
-      "receipt_sha256": "97d46a6be3cebbf387b73ba280aa7d5b03206f6406bc8a2624ca1fe9437a9de8",
+      "receipt_sha256": "5c8ade79bad4973444ebf4837ff82d68c67f4199e8b599408719cb208032bf6b",
       "previews": {
         "preview": {
           "sha256": "135b31529501740b770169d90f60f987afeaaf9208840ded36657a1a19e94e6a",
@@ -338,7 +430,7 @@
       "review": {
         "status": "pending",
         "reviewer": null,
-        "record_sha256": "24629823525b2758395c471e8bc22f4911b828bf755862bcc1a5c8dd2457fa5f"
+        "record_sha256": "b44b596783ff12bcc731724eb3f0381025ce201ad0c9001076744fa375426fbb"
       },
       "resources": {
         "budget_findings": [],
@@ -355,10 +447,10 @@
       "license": "CC0-1.0",
       "package": {
         "name": "magnetic-stars-1.0.0.asciiwall",
-        "sha256": "3a1205107943bad8a709847c32f3ecdf0fba68528b30c9421c4134f3d85c410f",
-        "size": 175366
+        "sha256": "e868ebf213811ea8691c24775bb9d874e650277e4d0a53e8cde3bc0ea763bdba",
+        "size": 142290
       },
-      "receipt_sha256": "3b155cfb8159ebeb3f7c9fac9d3a225288208469b318cb187d5b80e57c0a24f6",
+      "receipt_sha256": "01e6e20a9c923887da57b880e1d5503f9b8ed46c10904b0c11bf74d0945b723c",
       "previews": {
         "preview": {
           "sha256": "43522bde1ef25f575af7ff1f1dfcd4a7d0393f57104941b51dd24b42adddb126",
@@ -384,7 +476,7 @@
       "review": {
         "status": "pending",
         "reviewer": null,
-        "record_sha256": "1ae9f42d406ed9a356182f06768f30939c6889c946a5604201f93705fed4bf12"
+        "record_sha256": "9f5c90e4682add0add6903d52e019d071045cb30b17993dfdea0e52cb85fc05b"
       },
       "resources": {
         "budget_findings": [],
@@ -401,10 +493,10 @@
       "license": "CC0-1.0",
       "package": {
         "name": "matrix-rain-1.0.0.asciiwall",
-        "sha256": "cb49d5228a1da37c8008f1436da0f78eeeb11b3b9ff74849eec08cbc6bfeec76",
-        "size": 176272
+        "sha256": "f73940e5bc7a21ed52a44bcb0d5f24956d35a7e04c2b5494603ca370ab917269",
+        "size": 145295
       },
-      "receipt_sha256": "c5c22dea9c8e45e17f24d413f35ae96d4943a766d58e707184e45dbef66685b2",
+      "receipt_sha256": "26b29e6238e86b88ef76c43fe30908b5bf5df3a01ff204659d81886a37d9ed1d",
       "previews": {
         "preview": {
           "sha256": "06f010d7e195aed056d8645e382ff1aef90fa6e9d831eed822d58616774ea863",
@@ -430,7 +522,7 @@
       "review": {
         "status": "pending",
         "reviewer": null,
-        "record_sha256": "8371cce149e393ffa71d32da0539813294f61aca757b0bf0e979a82ba62704c7"
+        "record_sha256": "87ee0a367d56f6cddb0433c9b48c24f74481283522f41e697f1b82d47a992a4a"
       },
       "resources": {
         "budget_findings": [],
@@ -447,10 +539,10 @@
       "license": "CC0-1.0",
       "package": {
         "name": "mist-field-1.0.0.asciiwall",
-        "sha256": "bbe8a356793223e18bd22c2c362c0715337fde364c59303c99479592b779f281",
-        "size": 335144
+        "sha256": "e98dbbbd050e93d7005cac63cf91cc1fca826f1f84db123355ef93fb20a66d45",
+        "size": 283806
       },
-      "receipt_sha256": "5d0eaebcb4eeda568e6e4423872a5cc17dca28fb146bcb013e0623010755321a",
+      "receipt_sha256": "93896ce25a1093965c589c30b85587657a9c44663bc5b01f395ec2b1d32015c4",
       "previews": {
         "preview": {
           "sha256": "f8ba58985b1fbdde7d7ca06f58e914677041044eefed8c5201131e3610202a46",
@@ -476,7 +568,7 @@
       "review": {
         "status": "pending",
         "reviewer": null,
-        "record_sha256": "b12d491642eaf2b5b5f54b0f2d49365e1644c60c48446edf2f365f1296d2f9c0"
+        "record_sha256": "a0495eb7d511fe87d743eea8576e4a189289384b24ebaf271a0552f9dbbf2ee1"
       },
       "resources": {
         "budget_findings": [],
@@ -493,10 +585,10 @@
       "license": "CC0-1.0",
       "package": {
         "name": "monochrome-orbit-1.0.0.asciiwall",
-        "sha256": "2b0373cb78efd6856a11137ac351a26654747a352f56cebb7a10bb6daca14722",
-        "size": 60129
+        "sha256": "3254378a572bc0dadf100da77fa5b3e22515d9e7377cfa367ed9d36f2520917c",
+        "size": 27049
       },
-      "receipt_sha256": "08f5790f0033a68d8adb1101a59d897b27ad34ecc9643d672466737209e19c0c",
+      "receipt_sha256": "4d077283d5ddbdb95ca7d13a58428b68da6f90dd7845dc6dd1fb682710ecd31c",
       "previews": {
         "preview": {
           "sha256": "232319e873a82c94da9b46b078a0204e42af7c475841358c659eb4f3a74ce5e6",
@@ -522,12 +614,58 @@
       "review": {
         "status": "pending",
         "reviewer": null,
-        "record_sha256": "940d0b88636c3a528ddfb58b5eb88168a2d902f9be62f92ba910e7886ec5a813"
+        "record_sha256": "5f2059b1c0193f6efeae7973b8bfc3e06cb5979eb50a44432a0801afbc44eb92"
       },
       "resources": {
         "budget_findings": [],
         "measured": "measured",
         "measurements": 4
+      },
+      "conformance": "imported-windows"
+    },
+    {
+      "id": "org.asciiwall.library.mountain-study",
+      "version": "1.0.0",
+      "name": "Mountain Study",
+      "source_kind": "image",
+      "license": "CC0-1.0",
+      "package": {
+        "name": "mountain-study-1.0.0.asciiwall",
+        "sha256": "3f2c09c57314d924d55589225263ad7a03b3e289b2cb93799b94b731e9e39088",
+        "size": 97684
+      },
+      "receipt_sha256": "c8e55e4702ee29b474549cb6f2994e37d68f7821c80d9980737d9621efacb75b",
+      "previews": {
+        "preview": {
+          "sha256": "8cbc4c21d163d569756fc4f438eefeae4a0e0e9afe27eaa4e7f0d0792491da41",
+          "size": 33769,
+          "width": 1600,
+          "height": 896
+        },
+        "preview-portrait": {
+          "sha256": "09aa9563f9978e8542a3be09f05b7f17f3dc0975e3538fbfbfbf97839c151ed4",
+          "size": 26811,
+          "width": 544,
+          "height": 1920
+        },
+        "fallback": {
+          "sha256": "0adf731d169a3c85193318049074cd9e3721831ddc36038f90bae0d49b1cad6e",
+          "size": 21922,
+          "width": 1600,
+          "height": 896
+        }
+      },
+      "attribution_sha256": "fe00c86ae4759f88facced10a5e36987431e00544d51e1eee16be2cf244765e9",
+      "rights_ledger_sha256": "dcadec35d72fa41115cbad902c8d4ec9a68494d5022d648b42040a690b062726",
+      "review": {
+        "status": "pending",
+        "reviewer": null,
+        "record_sha256": "852d04c16538f99bfeec6003fdebdae28469d8dfadf876ccae3d215fd99835c5"
+      },
+      "resources": {
+        "budget_findings": [],
+        "measured": "measured",
+        "measurements": 3
       },
       "conformance": "imported-windows"
     },
@@ -539,10 +677,10 @@
       "license": "CC0-1.0",
       "package": {
         "name": "ocean-lines-1.0.0.asciiwall",
-        "sha256": "8459ad65f139bb33f51d731782aac80ef7bb35d56972850903b84130d81d577a",
-        "size": 355818
+        "sha256": "babe963b78cd445b1bab75ec6cc689f258e5d46721729f13c77b2c3c59f37f1d",
+        "size": 201204
       },
-      "receipt_sha256": "6f080dc4fddcfa855fb44331ac2d05c2f3e9cf3ac0375bf53081c202cf39fecd",
+      "receipt_sha256": "1bceffe83a04f7a182f5a68078ad3c2032b78faa636d7627adb3e98403696987",
       "previews": {
         "preview": {
           "sha256": "4dfb5b1b835fafaa4a10815f1fb35bce443fadda9dcceefb05409780887965fd",
@@ -568,7 +706,7 @@
       "review": {
         "status": "pending",
         "reviewer": null,
-        "record_sha256": "0f8ae937edc3230b87274364c2cc5391b3758ae6f15cc2d0af8f6ac48f27eda5"
+        "record_sha256": "d6fd2600e883a38fdb0d777d0045b9ad0c28f7867ebb83ab31cb80f263fc8fce"
       },
       "resources": {
         "budget_findings": [],
@@ -585,10 +723,10 @@
       "license": "CC0-1.0",
       "package": {
         "name": "paper-cube-1.0.0.asciiwall",
-        "sha256": "2e9d3329d58cd028460effd9062f38937be08dbfdba31e4a43100dbd2912ebf5",
-        "size": 58784
+        "sha256": "c948aadcba396a55bf496a9d674c8e5c7262171fd44110cacbda837915b9c40d",
+        "size": 24025
       },
-      "receipt_sha256": "6c6b5d2f45347c278b3e24c4f838c1015bc02609cc841c9dc58ab3eeadf76617",
+      "receipt_sha256": "194003b1d1eba1a3e6aa2e0599de020f725d13b48cd962b0a418217276054b9f",
       "previews": {
         "preview": {
           "sha256": "3d15c9ddd91dada50d66c4795b34f0a9cce2c25beefce60035acc9179f21cfd4",
@@ -614,7 +752,7 @@
       "review": {
         "status": "pending",
         "reviewer": null,
-        "record_sha256": "c9aaceb4a57485b0474c0d03922e0704868ee036664e3fc9ae5c51cbe5eb490e"
+        "record_sha256": "2b50849e2bf6a24ba5bfb45563a0a306f2bd6ac40aa511d39e7189a07c595ce1"
       },
       "resources": {
         "budget_findings": [],
@@ -631,10 +769,10 @@
       "license": "CC0-1.0",
       "package": {
         "name": "paper-waves-1.0.0.asciiwall",
-        "sha256": "b2f9e8998733b8867a363267d268d7cdbb58e200f4aef67f7a72e66f17e39f51",
-        "size": 312223
+        "sha256": "63d90e804a2cd558e1c09b0e2972e875518d79791b9d1f3fcafde91bc994d0b2",
+        "size": 160821
       },
-      "receipt_sha256": "7b174f1e2992012049e0c15c281c910bdeb42d186fdd686f852a23e59d91f756",
+      "receipt_sha256": "0113fdde5062cbe814ffef9abe5620b0b3e117935467a2c3b884d9e23de4edec",
       "previews": {
         "preview": {
           "sha256": "49db1f2933c060ecc66e491b1cb3e1cecdd3eeaebebb078cecc2c5aacfab4453",
@@ -660,7 +798,7 @@
       "review": {
         "status": "pending",
         "reviewer": null,
-        "record_sha256": "0c1b18dcaa0997e4db2610a205d66dd34ac887ce2289fc74699cb3f4d8be1960"
+        "record_sha256": "9ecbd12505e7115e9799925ecd63abeea5215583efd50e20c8d21c7beffaa1f9"
       },
       "resources": {
         "budget_findings": [],
@@ -677,10 +815,10 @@
       "license": "CC0-1.0",
       "package": {
         "name": "quiet-waves-1.0.0.asciiwall",
-        "sha256": "401296b9afe9e0db006982b1638d2eb60fab6788152ff2c13cca8894b53efce5",
-        "size": 247001
+        "sha256": "340f6f862bd797955ad20ca46796a894a9ef0a3d5ddf9875d4548153c2d71dcb",
+        "size": 124246
       },
-      "receipt_sha256": "f57d145cfabf17f7ddce6c1137390b356a9f81f6d8f1b91359b053664fdbaa7a",
+      "receipt_sha256": "a053840ce6d63f7dd69fbdfc052f77db54f7ba606b0b47e2e91de7275dac6c37",
       "previews": {
         "preview": {
           "sha256": "f5e2ee4d4a4433b9936a92a8558140ffa56d3c69e2db90e83694ec71902b471f",
@@ -706,7 +844,7 @@
       "review": {
         "status": "pending",
         "reviewer": null,
-        "record_sha256": "188e5a7efc916ae95b5afe9400acb4431830ca97aa4646c85db976c8df728cbf"
+        "record_sha256": "755ed9f21a35dec633f6f666e632332da6264f01406ef63741c8333413e34b7c"
       },
       "resources": {
         "budget_findings": [],
@@ -723,10 +861,10 @@
       "license": "CC0-1.0",
       "package": {
         "name": "rain-duet-1.0.0.asciiwall",
-        "sha256": "44760cb632c8ee551007d769ae1e12d80392fd84612ac6a490a7eaf239fafcd0",
-        "size": 192715
+        "sha256": "bec5760794e27195a410f0b3a0362e8a13b44120edf6b60fe25c56882bffb547",
+        "size": 164492
       },
-      "receipt_sha256": "eb2047ada2753c4a7d83af498620d52579e116b49e64e7fd88484bcc9c6aadf7",
+      "receipt_sha256": "e6f2ced3cf2b04b2ed446a4ea77be3f3178b9361b7f7cde0b53ffe858c9923c2",
       "previews": {
         "preview": {
           "sha256": "c63c238be0ae06c0d2e2d7f6b368668dffe019f857f8e73df95d451ee41b51df",
@@ -752,7 +890,7 @@
       "review": {
         "status": "pending",
         "reviewer": null,
-        "record_sha256": "dc19c047b13a13691624f54eb68ff5aa0c64a3b2b35bb38f48b312078d9cac0b"
+        "record_sha256": "08fc6ceeb547ca58f97473b1811e2c9c6fe59d1f527acdd74e495d79fe710b87"
       },
       "resources": {
         "budget_findings": [],
@@ -769,10 +907,10 @@
       "license": "CC0-1.0",
       "package": {
         "name": "slow-tide-1.0.0.asciiwall",
-        "sha256": "3e3a5e7c227a7abb2b350cc17660756359af3dd77a47a4099371516571cd6b02",
-        "size": 294025
+        "sha256": "4cc58c23c2a73c08dc86e7935afad6a554a11a966852572e3eae9fc6b0530098",
+        "size": 160665
       },
-      "receipt_sha256": "f22b7fa7a950a9eca72e5bcd68a2785e532765f52649de6335ad827b59f9cd94",
+      "receipt_sha256": "2784a97c4b9a1e58649db7eae4bfab4df961789f5a072571906b601d80b5a849",
       "previews": {
         "preview": {
           "sha256": "0f52104446c13cbe5bc5886c5e308141492a8467ad0650416618c5ffe41c4efe",
@@ -798,7 +936,7 @@
       "review": {
         "status": "pending",
         "reviewer": null,
-        "record_sha256": "a0d6a46a80790a404892fca01a242eb488e9f24999e331067b7f8a30e36a2340"
+        "record_sha256": "ee673d014742fbf5a244cfd83e390c06c51877cbdde92a2ba972f3ee05fc2657"
       },
       "resources": {
         "budget_findings": [],
@@ -815,10 +953,10 @@
       "license": "CC0-1.0",
       "package": {
         "name": "solar-haze-1.0.0.asciiwall",
-        "sha256": "5a13344e4fae4f4202034208cde782c93a5aa3181997b725810eac93fb7ddd94",
-        "size": 529110
+        "sha256": "a4e4260cc1f2f7b340df2038f80af14e4b95f5db92d0a5b88b057ad26bdc7dcd",
+        "size": 485855
       },
-      "receipt_sha256": "1cef7b618cf36a126d6fce2e114eb8206170a4abbbf78eea5e855ecff9f43bd9",
+      "receipt_sha256": "a6b622a6a89da8d7e020ba0fa28caffb8d0af588713cc5612498002bf3f9f3e5",
       "previews": {
         "preview": {
           "sha256": "bab2e924842ee617b86e437fe253d4e74348c9662cbee5365f05ae5348cfb8f5",
@@ -844,7 +982,7 @@
       "review": {
         "status": "pending",
         "reviewer": null,
-        "record_sha256": "cad0dd1428e0385f7b07c790ab3c9f2c802786c722b5a98653c238a035ef07b9"
+        "record_sha256": "4145d1cad2f4aa964f47fd3105bbfb7ca7e955a7ab4bbe80f798ef078a73f05c"
       },
       "resources": {
         "budget_findings": [],
@@ -861,10 +999,10 @@
       "license": "CC0-1.0",
       "package": {
         "name": "still-night-1.0.0.asciiwall",
-        "sha256": "c3198d0e6b097f6482806f98a1ef7f06a9f639c62b603743b3faacc992318434",
-        "size": 144217
+        "sha256": "f74cdb2eb7987d939fc0708e71fa71d47ecb375bc28bccf0847d212fb4cb6410",
+        "size": 117319
       },
-      "receipt_sha256": "52a24bec7edf6d89fa1ed3b30124bf0ed6de773382413ea623ca14e4213f562d",
+      "receipt_sha256": "6d8ce1921b52d8a8ceab1e38f99cd37fff7cdfcdb0affeabc1f769dc7c667ad4",
       "previews": {
         "preview": {
           "sha256": "379802a0137d7ac7a4f9ca9364dd3d04bdd4ea5e5592e0d157d75a0311ac1525",
@@ -890,7 +1028,7 @@
       "review": {
         "status": "pending",
         "reviewer": null,
-        "record_sha256": "9ed3a827afb87eaddd866976241fc186000cf4d55a1ecc094eae9b78668ed709"
+        "record_sha256": "aea5ea1bff2ed8e68693f67dc9e15f68f73f12a985dada25302ea94e49c96975"
       },
       "resources": {
         "budget_findings": [],
@@ -907,10 +1045,10 @@
       "license": "CC0-1.0",
       "package": {
         "name": "window-wake-1.0.0.asciiwall",
-        "sha256": "fc7a0c039759bf4424ada5ed079e9782686028f1adcec9661c817c11344939a5",
-        "size": 501104
+        "sha256": "bbfa5bad1086bb261963eb8fd3dca93dbda90f0a579c77fcd3253e320dbfa472",
+        "size": 455109
       },
-      "receipt_sha256": "63aad19a61143830486f84b79b9bfed9c4ffc2bf17e0bf541a439c6d19443e72",
+      "receipt_sha256": "f11cf574f029ef2c53906646dafca9101aad617bb15360190b8f30a58b60f315",
       "previews": {
         "preview": {
           "sha256": "df0ddae81c292682e1bc601a8b79982f4378669526a41f378cb09086fc60ed7c",
@@ -936,7 +1074,7 @@
       "review": {
         "status": "pending",
         "reviewer": null,
-        "record_sha256": "ecfb58c7a94dbe5fb79dd766af338bdaa064508a64169db20eb728207d7e923d"
+        "record_sha256": "ab52d69af910bf8c57281ccc3d6e57c6f51517fe0c8cb5dec6c135724e368a35"
       },
       "resources": {
         "budget_findings": [],
@@ -953,10 +1091,10 @@
       "license": "CC0-1.0",
       "package": {
         "name": "wireframe-cube-1.0.0.asciiwall",
-        "sha256": "85cf470e909898bfd85bc8cc96bd4779788721cbf0514944936623a39e359b71",
-        "size": 56565
+        "sha256": "5439610dacc67180d3cf84d0be4c068b313a3bfb293135dd754432b551e1e746",
+        "size": 24506
       },
-      "receipt_sha256": "d59483d2ff5116b922a98d4e18b5354faccff25383659b82cf4739d5013381c9",
+      "receipt_sha256": "4917ec15bb38f81499b5a48c0122f0ade3684ef65381c01e21c2506a3d35f666",
       "previews": {
         "preview": {
           "sha256": "b444e617a65b6776c05cc83a5a8b725da9569df01d2fe3e5a8f2a56c0ca669ce",
@@ -982,7 +1120,7 @@
       "review": {
         "status": "pending",
         "reviewer": null,
-        "record_sha256": "5d627663868855e6f5f0b18adcb5bdb32694ab910405da344308b4dbe75514f6"
+        "record_sha256": "1ac9d49be0decf6224ed784af309dc1d4caf2cc438bd20a4716963d36d61abcf"
       },
       "resources": {
         "budget_findings": [],
@@ -1024,14 +1162,14 @@
     }
   },
   "offline_kit": {
-    "files": 63,
-    "packages": 21,
-    "sha256sums_sha256": "c1017100c7721b76419a0653b51d87516962c213068a8ccd69aeae363a80609e",
+    "files": 72,
+    "packages": 24,
+    "sha256sums_sha256": "7ddcd888e9932824c98cde8e062c40011ce710eed161c6a4f940f9286f9ed421",
     "verified": true
   },
   "conformance": {
     "result": "partial",
-    "library_revision": "515a0af80095b8a70826f45f44f3e8c30f1ba7b2",
+    "library_revision": "39ab928676da05234ce8531fd0778f88b5397a84",
     "source_kinds": {
       "scene": "pass",
       "image": "pass",
@@ -1040,7 +1178,7 @@
       "rendered-video": "blocked"
     },
     "malformed_cases": 22,
-    "signed_catalog_sha256": "0a819873cb3a9199ed729bbc8ad990550e3b7864364c6723ddab7f7c5f68722b"
+    "signed_catalog_sha256": "b2a76422d58d6f4d6f2a99695f68a3e35a547e8f5ce96f896efe04ec72a83cb5"
   },
   "rehearsal": {
     "result": "pass",
@@ -1067,7 +1205,7 @@
       "path": "reviews/gates/L3/conformance-windows.json",
       "ticket": "LQA-004",
       "what": "Windows source-kind, malformed-package, clean-import and signed-catalog conformance",
-      "sha256": "6b84422b8923faf4b3be812310bf4055673b56e232fba1230071b5ae935b51f5"
+      "sha256": "7b464dd9996515548fd775a7f42f5013b7fd59110892cc52e21754a352f2e519"
     },
     {
       "path": "reviews/gates/L3/release-rehearsal.json",
@@ -1079,7 +1217,7 @@
       "path": "schemas/compatibility-matrix.json",
       "ticket": "LIB-005",
       "what": "compatibility matrix replayed through the engine at each pin",
-      "sha256": "0947671db928d848b58ed78585b90e2dcea47d0de14b723634603e139e708d9f"
+      "sha256": "8e5eba4dbb185fbfbb0e3c36c49395757c595a3c9ee84f3846f73936c442d19b"
     },
     {
       "path": "reviews/compatibility/pin-upgrade-rehearsal-ec3a265a.json",
@@ -1091,7 +1229,7 @@
       "path": "reviews/security/key-drill-2026-12-15.json",
       "ticket": "LREL-003",
       "what": "nonproduction key rotation and recovery drill",
-      "sha256": "c8fdab92189a800b976ae26887a72dfb0e3f32c06b40c6686f507f42a34300aa"
+      "sha256": "21c197eae18299d263ec8034f767daf00e2dd99f2140374e625dc440dac5919d"
     },
     {
       "path": "reviews/moderation/tabletop-2026-12-15.json",
@@ -1121,7 +1259,7 @@
       "path": "schemas/engine-schema-lock.json",
       "ticket": "LIB-002",
       "what": "reviewed engine and schema pin",
-      "sha256": "fe3a6f6c56e0ceabeef8c6e2bf01db21ccb0fa2ece0e561298c9b87368690480"
+      "sha256": "491ea93260b412bdb1a55a702212143f6900d33396c2f70f4599a69b3a0987a8"
     }
   ],
   "unsupported": [
@@ -1132,7 +1270,7 @@
   "blockers": [
     {
       "code": "B-REVIEW",
-      "summary": "21 of 21 candidate packages have no approved human review; only approved packages can be staged for production",
+      "summary": "24 of 24 candidate packages have no approved human review; only approved packages can be staged for production",
       "owner": "@NeerajCodz",
       "evidence": [
         "reviews/<slug>/<version>.json",
@@ -1141,6 +1279,8 @@
       "items": [
         "org.asciiwall.library.amber-terminal 1.0.0 (pending)",
         "org.asciiwall.library.blue-hour 1.0.0 (pending)",
+        "org.asciiwall.library.botanical-study 1.0.0 (pending)",
+        "org.asciiwall.library.city-outline 1.0.0 (pending)",
         "org.asciiwall.library.constellation-drift 1.0.0 (pending)",
         "org.asciiwall.library.deep-starfield 1.0.0 (pending)",
         "org.asciiwall.library.desktop-ripples 1.0.0 (pending)",
@@ -1150,6 +1290,7 @@
         "org.asciiwall.library.matrix-rain 1.0.0 (pending)",
         "org.asciiwall.library.mist-field 1.0.0 (pending)",
         "org.asciiwall.library.monochrome-orbit 1.0.0 (pending)",
+        "org.asciiwall.library.mountain-study 1.0.0 (pending)",
         "org.asciiwall.library.ocean-lines 1.0.0 (pending)",
         "org.asciiwall.library.paper-cube 1.0.0 (pending)",
         "org.asciiwall.library.paper-waves 1.0.0 (pending)",
@@ -1201,7 +1342,7 @@
     },
     {
       "code": "B-ENVIRONMENT",
-      "summary": "the protected library-release environment is not configured (GET /repos/Astraive/asciiwall-library/environments/library-release returned 404 on 2026-12-15); the release workflow stops at preflight",
+      "summary": "the protected library-release environment is not configured (observed 2026-12-15: GET /repos/Astraive/asciiwall-library/environments/library-release returned 404; not rechecked by LREL-006); the release workflow stops at preflight",
       "owner": "@NeerajCodz",
       "evidence": [
         "docs/ci-and-release.md#maintainer-setup-one-time-repository-admin"

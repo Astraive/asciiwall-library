@@ -129,10 +129,14 @@ class ScriptedEngine(build_library.Engine):
             manifest["summary"] += f" build {self.counter}"
         if self.faults.get("absolute_path"):
             manifest["summary"] = "built in C:\\Users\\builder\\wallpapers"
-        def entry(name: str) -> zipfile.ZipInfo:
-            return zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+        method = {"deflate": zipfile.ZIP_DEFLATED, "bzip2": zipfile.ZIP_BZIP2}.get(str(self.faults.get("compression")), zipfile.ZIP_STORED)
 
-        with zipfile.ZipFile(output, "w", zipfile.ZIP_STORED) as bundle:
+        def entry(name: str) -> zipfile.ZipInfo:
+            info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+            info.compress_type = method
+            return info
+
+        with zipfile.ZipFile(output, "w", method) as bundle:
             bundle.writestr(entry("manifest.json"), json.dumps(manifest, indent=2))
             for name in names:
                 bundle.writestr(entry(name), files[name])
@@ -209,6 +213,11 @@ class ReleaseBuildTests(ReleaseCase):
 
     def test_nondeterministic_packer_output_is_refused(self) -> None:
         self.assertEqual(self.refused([EVENT_HORIZON], ScriptedEngine(nondeterministic=True)), ["E-NONDETERMINISTIC"])
+
+    def test_deflated_entries_are_admitted_like_the_engine_and_other_methods_are_not(self) -> None:
+        [receipt] = build_library.build_release([EVENT_HORIZON], self.tmp / "deflated", ScriptedEngine(compression="deflate"))
+        self.assertTrue(receipt["validation"]["independent"]["inventory_match"])
+        self.assertIn("E-ARCHIVE", self.refused([EVENT_HORIZON], ScriptedEngine(compression="bzip2")))
 
     def test_engine_failure_or_invalid_archive_fails_the_set(self) -> None:
         self.assertEqual(self.refused([EVENT_HORIZON], ScriptedEngine(pack_fails=True)), ["E-ENGINE-RUN"])
