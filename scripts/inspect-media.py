@@ -36,13 +36,23 @@ What is checked (mirroring the engine's restricted decoders in ``ascii-media`` a
 * **Budgets:** at most 64,000,000 pixels and a 256 MiB decoded RGBA canvas per image (the engine's
   ``MAX_DECODED_IMAGE_PIXELS``/``MAX_DECODED_IMAGE_BYTES``), bounded chunk, segment and scan counts.
 
-``video/webm`` and ``application/vnd.asciiwall.ascii-clip`` are refused as **uninspectable**: the
-restricted FFmpeg video worker and a conformant ``bake`` are not available to library builds, and a
-file that cannot be inspected is never packed.
+* **ASCII clip** (``application/vnd.asciiwall.ascii-clip``, LQA-004): the draft-v1 complete-frame
+  layout of ``docs/engine/ascii-clip-format.md``. The 64-byte header (magic, version 1, zero flags,
+  the 1/1,000,000 time base, zero reserved word), the glyph table (1-32 byte UTF-8 glyphs with no
+  control characters, at most 4096, exactly the declared count), the 40-byte frame index (complete
+  frames, ``codec=0``, ``raw_length == columns * rows * 12``, positive durations, strictly increasing
+  timestamps) and the payload regions must lie inside the file without overlap or trailing bytes. Every
+  payload CRC-32 is verified and every cell's glyph index is checked against the glyph table. The
+  engine's caps apply (1,048,576 cells per frame, 65,536 frames, 64 MiB of decoded payload). zstd clips
+  (header flag bit 0) are refused: library builds only package the raw baseline that ``bake`` writes.
+
+``video/webm`` is refused as **uninspectable**: the restricted FFmpeg video worker is not available to
+library builds, and a file that cannot be inspected is never packed.
 """
 from __future__ import annotations
 
 import argparse
+import array
 import hashlib
 import json
 from pathlib import Path
@@ -68,11 +78,10 @@ MEDIA_EXTENSIONS = {
     "application/vnd.asciiwall.ascii-clip": ("ascii-clip",),
 }
 IMAGE_TYPES = ("image/png", "image/jpeg")
+CLIP_TYPE = "application/vnd.asciiwall.ascii-clip"
 UNINSPECTABLE = {
     "video/webm": "video/webm needs the restricted FFmpeg video worker, which library builds do not have "
                   "(the pinned engine also refuses to validate WebM without it)",
-    "application/vnd.asciiwall.ascii-clip": "ascii-clip media must come from a conformant engine 'bake', "
-                                            "and the pinned engine has no conformant ascii-clip writer",
 }
 
 
@@ -408,10 +417,114 @@ def skip_entropy(data: bytes, position: int, restart_interval: int) -> int:
             return index
 
 
+# ------------------------------------------------------------------------------------------- ascii clip
+
+CLIP_HEADER = 64
+CLIP_INDEX_ENTRY = 40
+CLIP_CELL_BYTES = 12
+CLIP_MAX_CELLS = 1_048_576
+CLIP_MAX_GLYPHS = 4096
+CLIP_MAX_FRAMES = 65_536
+CLIP_MAX_DECODED = 64 * 1024 * 1024
+
+
+def _clip_error(message: str) -> MediaError:
+    return MediaError("E-MEDIA-CLIP", message)
+
+
+def inspect_clip(data: bytes) -> dict:
+    """Independent structural decode of an ``ASCIICL1`` clip (raw complete frames), mirroring the
+    engine's ``ClipReader`` limits. Verifies every region, CRC and glyph reference."""
+    if len(data) < CLIP_HEADER:
+        raise _clip_error("shorter than the 64-byte header")
+    (magic, version, flags, header_len, columns, rows, glyph_count, base_num, base_den, frame_count,
+     glyph_offset, index_offset, reserved) = struct.unpack_from("<8sHHIIIIIIQQQI", data, 0)
+    if magic != b"ASCIICL1" or version != 1:
+        raise _clip_error("not an ASCIICL1 version 1 clip")
+    if flags != 0:
+        raise _clip_error(f"flags {flags:#06x}: only the raw baseline (no zstd) is packaged by library builds")
+    if header_len != CLIP_HEADER or reserved != 0:
+        raise _clip_error("header length must be 64 and the reserved word zero")
+    if (base_num, base_den) != (1, 1_000_000):
+        raise _clip_error("time base must be 1/1000000")
+    if columns == 0 or rows == 0 or columns * rows > CLIP_MAX_CELLS:
+        raise _clip_error(f"grid {columns}x{rows} is outside 1..{CLIP_MAX_CELLS} cells")
+    if not 0 < glyph_count <= CLIP_MAX_GLYPHS:
+        raise _clip_error(f"glyph count {glyph_count} is outside 1..{CLIP_MAX_GLYPHS}")
+    if not 0 < frame_count <= CLIP_MAX_FRAMES:
+        raise _clip_error(f"frame count {frame_count} is outside 1..{CLIP_MAX_FRAMES}")
+    cells = columns * rows
+    raw_length = cells * CLIP_CELL_BYTES
+    if raw_length * frame_count > CLIP_MAX_DECODED:
+        raise _clip_error(f"decoded payload {raw_length * frame_count} bytes exceeds {CLIP_MAX_DECODED}")
+    regions = [("header", 0, CLIP_HEADER)]
+
+    position = glyph_offset
+    if position < CLIP_HEADER or position > len(data):
+        raise _clip_error("glyph table offset is outside the file")
+    seen = set()
+    for _ in range(glyph_count):
+        if position + 2 > len(data):
+            raise _clip_error("glyph table is truncated")
+        (length,) = struct.unpack_from("<H", data, position)
+        position += 2
+        if not 1 <= length <= 32 or position + length > len(data):
+            raise _clip_error("glyph entry length must be 1-32 bytes inside the file")
+        try:
+            glyph = data[position:position + length].decode("utf-8")
+        except UnicodeDecodeError:
+            raise _clip_error("glyph is not UTF-8") from None
+        if any(ord(c) < 32 or 127 <= ord(c) < 160 for c in glyph):
+            raise _clip_error("glyph holds a control character")
+        seen.add(glyph)
+        position += length
+    regions.append(("glyph table", glyph_offset, position))
+
+    index_end = index_offset + frame_count * CLIP_INDEX_ENTRY
+    if index_offset < CLIP_HEADER or index_end > len(data):
+        raise _clip_error("frame index is outside the file")
+    regions.append(("frame index", index_offset, index_end))
+    entries = []
+    previous_pts = None
+    last_end = 0
+    for number in range(frame_count):
+        (pts, duration, offset, stored, raw, codec, kind, entry_reserved, crc) = struct.unpack_from(
+            "<qQQIIBBHI", data, index_offset + number * CLIP_INDEX_ENTRY)
+        if codec != 0 or kind != 0 or entry_reserved != 0:
+            raise _clip_error(f"frame {number}: only raw complete frames are accepted")
+        if raw != raw_length or stored != raw:
+            raise _clip_error(f"frame {number}: raw and stored length must equal columns * rows * 12")
+        if duration == 0 or pts < 0 or (previous_pts is not None and pts <= previous_pts):
+            raise _clip_error(f"frame {number}: timestamps must increase and durations be positive")
+        previous_pts = pts
+        last_end = pts + duration
+        if offset + stored > len(data):
+            raise _clip_error(f"frame {number}: payload is outside the file")
+        regions.append((f"frame {number}", offset, offset + stored))
+        entries.append((offset, stored, crc))
+    ordered = sorted(regions, key=lambda region: (region[1], region[2]))
+    for (name_a, _, end_a), (name_b, start_b, _) in zip(ordered, ordered[1:]):
+        if start_b < end_a:
+            raise _clip_error(f"{name_a} overlaps {name_b}")
+    if max(end for _, _, end in regions) != len(data):
+        raise _clip_error("bytes follow the last region")
+    for number, (offset, stored, crc) in enumerate(entries):
+        payload = data[offset:offset + stored]
+        if zlib.crc32(payload) != crc:
+            raise _clip_error(f"frame {number}: payload CRC-32 mismatch")
+        indices = array.array("I", payload)
+        if sys.byteorder == "big":
+            indices.byteswap()
+        if cells and max(indices[0::3]) >= glyph_count:
+            raise _clip_error(f"frame {number}: a cell references a glyph outside the table")
+    return {"columns": columns, "rows": rows, "glyphs": glyph_count, "distinct_glyphs": len(seen),
+            "frames": frame_count, "duration_us": last_end, "codec": "raw", "version": 1}
+
+
 # ------------------------------------------------------------------------------------------- entry
 
 def inspect(path: str, media_type: str, data: bytes) -> dict | None:
-    """Checks one asset. Returns the image report for image media, ``None`` for other permitted types,
+    """Checks one asset. Returns the image or clip report for that media, ``None`` for other permitted types,
     and raises :class:`MediaError` on any refusal."""
     if len(data) > MAX_INPUT_BYTES:
         raise MediaError("E-MEDIA-BUDGET", f"{len(data)} bytes exceeds {MAX_INPUT_BYTES}")
@@ -422,6 +535,8 @@ def inspect(path: str, media_type: str, data: bytes) -> dict | None:
         return inspect_png(data)
     if media_type == "image/jpeg":
         return inspect_jpeg(data)
+    if media_type == CLIP_TYPE:
+        return inspect_clip(data)
     return None
 
 

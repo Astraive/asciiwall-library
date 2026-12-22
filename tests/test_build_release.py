@@ -314,7 +314,6 @@ class MediaSourceKindTests(ReleaseCase):
         cases = {
             "video": ("assets/clip.webm", b"\x1a\x45\xdf\xa3" + bytes(64), "video/webm"),
             "rendered-video": ("assets/clip.webm", b"\x1a\x45\xdf\xa3" + bytes(64), "video/webm"),
-            "ascii-clip": ("assets/clip.ascii-clip", b"ASCIICL1" + bytes(64), "application/vnd.asciiwall.ascii-clip"),
         }
         for kind, still in cases.items():
             with self.subTest(kind=kind):
@@ -327,7 +326,7 @@ class MediaSourceKindTests(ReleaseCase):
                     build_library.build_release([recipe], self.tmp / f"out-{kind}", engine, allow_fixture=True)
                 codes = {finding.code for finding in caught.exception.findings}
                 self.assertEqual(codes, {"E-SOURCE-BLOCKED", "E-MEDIA-BLOCKED"})
-                self.assertIn("FFmpeg" if "video" in kind else "bake", str(caught.exception))
+                self.assertIn("FFmpeg", str(caught.exception))
                 self.assertEqual(engine.calls, [])
                 self.assertFalse(any((self.tmp / f"out-{kind}").rglob("*.asciiwall")))
         scene = image_fixture(self.tmp / "video-node", scene={**image_scene("assets/still.png"), "nodes": [
