@@ -108,3 +108,34 @@ Per `AST-037` and [Starter wallpaper catalog](https://github.com/Astraive/asciiw
   - `window-wake` must disclose that plain Wayland compositors may not provide `window-rectangles`.
   - `ink-loop` (`rendered-video`) must not expose glyph controls that cannot affect baked pixels.
   - `still-night` must stop continuous redraw when unchanged.
+
+## 8. Scenes written in TypeScript and CSS (scene 1.4, `SDK-013`)
+
+Contributors can write a scene as readable TypeScript and CSS instead of hand-writing `scene.json`. The engine's `asciiwall build` compiles the sources to a scene 1.4 document of data only: style tables and bounded programs for the engine's sandboxed VM, which the engine verifies at import and again at activation. No TypeScript, CSS or other source text is ever packaged (SEC-007). The authoring language, its limits and its diagnostic codes are documented where they are implemented, in the engine repository:
+
+- [Creator guide: authoring scenes in TypeScript and CSS](https://github.com/Astraive/asciiwall/blob/main/docs/engine/authoring-guide.md), with a starfield walkthrough from `asciiwall init` to an imported package. Every command and snippet in it is executed in the engine's CI.
+- [Scene program review checklist](https://github.com/Astraive/asciiwall/blob/main/docs/security/scene-program-review-checklist.md): why verified programs are data, the evidence, and the reviewer steps.
+
+### Directory layout
+
+A TypeScript and CSS recipe keeps its sources next to the build descriptor. `scene.json` is a build output, not an input you edit:
+
+```text
+wallpapers/<slug>/
+  asciiwall.scene.json    # engine project file: id, entry (src/scene.ts), stylesheet (src/style.css), out, package
+  src/scene.ts            # the entry module: defineScene(...) from "@asciiwall/sdk"
+  src/style.css           # the stylesheet (the CSS visual subset)
+  manifest-source.json    # as for every recipe (see section 2)
+  scene.json              # build output of `asciiwall build`; committed, and rebuilt by intake
+  ...                     # preview.png, fallback.png, licenses/, rights.json, recipe.json and the rest as in section 2
+```
+
+Do not commit `scene.map.json` (the source map) or generated `sdk/` type declarations: neither is packaged, and `package pack` refuses TypeScript, CSS and source maps under any name.
+
+### The reproducible rebuild gate
+
+Reviewers read `src/`, not compiled operations. Intake therefore requires that a clean rebuild of the sources with the pinned engine reproduces the committed `scene.json` byte for byte, which is what `asciiwall build <project> --check --reproduce <archive>` checks against a packed archive and `asciiwall build <project> --check` against the committed output. A recipe whose `scene.json` does not match its sources is rejected, and so is any archive that carries a source file. The compiler is deterministic: the `authoring` block of `scene.json` records the compiler version and a hash of the inputs for provenance, and unchanged sources rebuild to identical bytes.
+
+### Current status
+
+This section describes the contract authors can prepare for. It is not yet an accepted intake path: the engine pin recorded in `schemas/engine-schema-lock.json` predates scene 1.4, its packer refuses scene 1.4 documents (`package.unsupported-scene-version`), and the [compatibility matrix](compatibility-matrix.md) reports scene 1.4 recipes as `blocked` on every reviewed-pin profile. TypeScript and CSS recipes become acceptable when the pin moves, in a reviewed maintenance change, to an engine build that includes `asciiwall build` and `scene-program-v1`, and the recipe gate (`scripts/check-recipe.py`) learns the `src/` layout and the rebuild check. Until then, local authoring works with any engine build that has them: `asciiwall init`, `build`, `scene test` and `package pack` need no network and no library submission.
