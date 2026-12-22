@@ -85,6 +85,7 @@ A recipe leaves `blocked` only through a reviewed change that, for each blocking
 
 ## Related
 
+- [day-night-field clock contract](day-night-field-clock-contract.md): the time-zone, DST gap and fold, midnight and clock-change semantics that the missing `day-night-field` upstream contract must meet, with fixed-instant fixtures replayed through the pinned host schedule evaluator.
 - [Roadmap, section 3.3](roadmap.md): the eight later-capability candidates and their gates.
 - [Compatibility matrix](compatibility-matrix.md): engine pins and host profiles.
 - [Maintenance runbook](maintenance-runbook.md): refresh this matrix in the same change as an engine pin refresh.

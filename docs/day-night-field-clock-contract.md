@@ -1,6 +1,6 @@
 # day-night-field Clock Contract (AST-036)
 
-This page defines how the `day-night-field` recipe must follow local time: which time zone it uses, what happens at a DST gap and a DST fold, at midnight, after a manual clock change, a time-zone change or a resume, and what it shows when the `local-clock` capability is denied. The fixed-instant fixtures in `tests/catalog-fixtures/future-features/day-night-field-clock.json` make every rule checkable, and `scripts/check-day-night-clock.py` checks them.
+This page defines how the `day-night-field` recipe must follow local time: which time zone it uses, what happens at a DST gap and a DST fold, at midnight, after a manual clock change, a time-zone change or a resume, and what it shows when the `local-clock` capability is denied. The fixed-instant fixtures in [`tests/catalog-fixtures/future-features/day-night-field-clock.json`](../tests/catalog-fixtures/future-features/day-night-field-clock.json) make every rule checkable, and [`scripts/check-day-night-clock.py`](../scripts/check-day-night-clock.py) checks them.
 
 **The recipe stays blocked.** The [readiness matrix](future-recipe-capabilities.md) marks `time-of-day-program-input` and `packaged-timezone-dst-rules` unavailable at the reviewed pin: a scene program cannot read the time of day, and a package cannot carry a rule preset. This contract is the library's requirement for that missing upstream contract. It is not a recipe, it adds no node or script, and nothing under `wallpapers/` or `reviews/` exists for `day-night-field`. The only clock behaviour available today is the host one, and the fixtures are replayed through it.
 
@@ -42,16 +42,16 @@ The intervals cover all 1440 minutes exactly once, so with the clock granted the
 
 ## The fixtures
 
-[`day-night-field-clock.json` holds:
+[`day-night-field-clock.json`](../tests/catalog-fixtures/future-features/day-night-field-clock.json) holds:
 
 - **Phase tables.** The `day-night` table above, plus a `boundary-probe` table whose boundaries (00:30, 01:30 and 02:30) fall inside real DST gaps and folds, so rules 3 and 4 are exercised at a boundary.
 - **Zone offset tables** for the fixture period 2026-01-01 to 2027-03-01 UTC: `Europe/London`, `America/New_York`, `America/Havana` (midnight transitions), `America/Nuuk` (a 23:00 gap that swallows midnight and a 23:00 fold), `Australia/Sydney` (southern hemisphere), `Australia/Lord_Howe` (30-minute DST), plus `Pacific/Kiritimati`, `Pacific/Pago_Pago` and `Asia/Kolkata` for date-line and half-hour zone changes. The tables are copied from IANA tzdata `2026b`.
 - **Scenarios** of fixed UTC clock readings. For each step they give the host event, the zone, and the expected civil date and time, weekday, minute of day, UTC offset, occurrence (2 on the second pass of a fold), phase and transition.
 
-`python scripts/check-day-night-clock.py check` recomputes every expected value from the zone tables and the phase table, simulates the net-change evaluator, and verifies that each coverage claim (`dst-gap`, `dst-fold`, `boundary-in-gap`, `boundary-in-fold`, `gap-crosses-midnight`, `fold-repeats-midnight`, `half-hour-offset`, `southern-hemisphere`, `midnight`, `manual-clock-change`, `zone-change`, `date-line`, `resume`, `denied`) is demonstrated by the steps that carry it. `check-repository.py` runs it. Two optional replays add evidence:
+`python scripts/check-day-night-clock.py check` recomputes every expected value from the zone tables and the phase table, simulates the net-change evaluator, and verifies that each coverage claim (`dst-gap`, `dst-fold`, `boundary-in-gap`, `boundary-in-fold`, `gap-crosses-midnight`, `fold-repeats-midnight`, `half-hour-offset`, `southern-hemisphere`, `midnight`, `clock-set-back`, `clock-set-forward`, `zone-change`, `date-line`, `resume`, `denied`) is demonstrated by the steps that carry it. `check-repository.py` runs it. Two optional replays add evidence:
 
 - `--tzdata` compares every zone table with the IANA database that Python's `zoneinfo` loads (`tzdata` package or system database). The version it reports must match the one the fixtures name.
-- `--engine-checkout <Astraive/asciiwall checkout at the reviewed pin>` builds [`tests/day-night-clock`, a small Rust harness that feeds every step's `LocalTime` to the pinned `ascii_runtime::schedule::ScheduleEvaluator` through a fixture `WallClock`. It then requires the engine's phase and transition to equal the fixture's at every step. It builds offline in its own target directory and never modifies the checkout.
+- `--engine-checkout <Astraive/asciiwall checkout at the reviewed pin>` builds [`tests/day-night-clock`](../tests/day-night-clock/src/main.rs), a small Rust harness that feeds every step's `LocalTime` to the pinned `ascii_runtime::schedule::ScheduleEvaluator` through a fixture `WallClock`. It then requires the engine's phase and transition to equal the fixture's at every step. It builds offline in its own target directory and never modifies the checkout.
 
 ## What upstream must still deliver
 

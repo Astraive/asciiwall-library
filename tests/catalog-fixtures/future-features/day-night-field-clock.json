@@ -1,0 +1,1522 @@
+{
+  "fixture_version": 1,
+  "ticket": "AST-036",
+  "recipe": "day-night-field",
+  "description": "Fixed-instant fixtures for the day-night-field clock contract (docs/day-night-field-clock-contract.md). Each step is one host evaluation at a fixed UTC clock reading; the expected civil time, offset, fold occurrence, palette phase and net transition follow the engine's ascii_runtime::schedule semantics. Zone tables copy IANA tzdata for the fixture period.",
+  "tzdata_version": "2026b",
+  "period": {
+    "from_utc": "2026-01-01T00:00:00Z",
+    "until_utc": "2027-03-01T00:00:00Z"
+  },
+  "engine_api": [
+    "ascii_runtime::schedule::LocalTime",
+    "ascii_runtime::schedule::WallClock",
+    "ascii_runtime::schedule::Schedule",
+    "ascii_runtime::schedule::ScheduleEvaluator"
+  ],
+  "denied_palette": "neutral",
+  "export_substitute": {
+    "table": "day-night",
+    "weekday": "Wed",
+    "minute_of_day": 1080,
+    "phase": "dusk"
+  },
+  "tables": {
+    "day-night": {
+      "default": "neutral",
+      "rules": [
+        {
+          "phase": "night",
+          "start": 1260,
+          "end": 300
+        },
+        {
+          "phase": "dawn",
+          "start": 300,
+          "end": 420
+        },
+        {
+          "phase": "day",
+          "start": 420,
+          "end": 1020
+        },
+        {
+          "phase": "dusk",
+          "start": 1020,
+          "end": 1260
+        }
+      ]
+    },
+    "boundary-probe": {
+      "default": "neutral",
+      "rules": [
+        {
+          "phase": "a",
+          "start": 30,
+          "end": 90
+        },
+        {
+          "phase": "b",
+          "start": 90,
+          "end": 150
+        },
+        {
+          "phase": "c",
+          "start": 150,
+          "end": 30
+        }
+      ]
+    }
+  },
+  "zones": {
+    "Europe/London": [
+      {
+        "from_utc": "2026-01-01T00:00:00Z",
+        "offset_minutes": 0
+      },
+      {
+        "from_utc": "2026-03-29T01:00:00Z",
+        "offset_minutes": 60
+      },
+      {
+        "from_utc": "2026-10-25T01:00:00Z",
+        "offset_minutes": 0
+      }
+    ],
+    "America/New_York": [
+      {
+        "from_utc": "2026-01-01T00:00:00Z",
+        "offset_minutes": -300
+      },
+      {
+        "from_utc": "2026-03-08T07:00:00Z",
+        "offset_minutes": -240
+      },
+      {
+        "from_utc": "2026-11-01T06:00:00Z",
+        "offset_minutes": -300
+      }
+    ],
+    "America/Havana": [
+      {
+        "from_utc": "2026-01-01T00:00:00Z",
+        "offset_minutes": -300
+      },
+      {
+        "from_utc": "2026-03-08T05:00:00Z",
+        "offset_minutes": -240
+      },
+      {
+        "from_utc": "2026-11-01T05:00:00Z",
+        "offset_minutes": -300
+      }
+    ],
+    "America/Nuuk": [
+      {
+        "from_utc": "2026-01-01T00:00:00Z",
+        "offset_minutes": -120
+      },
+      {
+        "from_utc": "2026-03-29T01:00:00Z",
+        "offset_minutes": -60
+      },
+      {
+        "from_utc": "2026-10-25T01:00:00Z",
+        "offset_minutes": -120
+      }
+    ],
+    "Australia/Sydney": [
+      {
+        "from_utc": "2026-01-01T00:00:00Z",
+        "offset_minutes": 660
+      },
+      {
+        "from_utc": "2026-04-04T16:00:00Z",
+        "offset_minutes": 600
+      },
+      {
+        "from_utc": "2026-10-03T16:00:00Z",
+        "offset_minutes": 660
+      }
+    ],
+    "Australia/Lord_Howe": [
+      {
+        "from_utc": "2026-01-01T00:00:00Z",
+        "offset_minutes": 660
+      },
+      {
+        "from_utc": "2026-04-04T15:00:00Z",
+        "offset_minutes": 630
+      },
+      {
+        "from_utc": "2026-10-03T15:30:00Z",
+        "offset_minutes": 660
+      }
+    ],
+    "Pacific/Kiritimati": [
+      {
+        "from_utc": "2026-01-01T00:00:00Z",
+        "offset_minutes": 840
+      }
+    ],
+    "Pacific/Pago_Pago": [
+      {
+        "from_utc": "2026-01-01T00:00:00Z",
+        "offset_minutes": -660
+      }
+    ],
+    "Asia/Kolkata": [
+      {
+        "from_utc": "2026-01-01T00:00:00Z",
+        "offset_minutes": 330
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "name": "london-spring-gap",
+      "table": "day-night",
+      "local_clock": "granted",
+      "covers": [
+        "dst-gap"
+      ],
+      "summary": "London springs forward at 01:00 UTC: civil time jumps from 00:59 to 02:00 inside the night phase, so the gap reports no transition.",
+      "steps": [
+        {
+          "event": "start",
+          "zone": "Europe/London",
+          "utc": "2026-03-29T00:30:00Z",
+          "local": "2026-03-29T00:30",
+          "weekday": "Sun",
+          "minute_of_day": 30,
+          "offset_minutes": 0,
+          "occurrence": 1,
+          "phase": "night",
+          "transition": "night"
+        },
+        {
+          "event": "tick",
+          "zone": "Europe/London",
+          "utc": "2026-03-29T00:59:00Z",
+          "local": "2026-03-29T00:59",
+          "weekday": "Sun",
+          "minute_of_day": 59,
+          "offset_minutes": 0,
+          "occurrence": 1,
+          "phase": "night",
+          "transition": null
+        },
+        {
+          "event": "tick",
+          "zone": "Europe/London",
+          "utc": "2026-03-29T01:00:00Z",
+          "local": "2026-03-29T02:00",
+          "weekday": "Sun",
+          "minute_of_day": 120,
+          "offset_minutes": 60,
+          "occurrence": 1,
+          "phase": "night",
+          "transition": null
+        },
+        {
+          "event": "tick",
+          "zone": "Europe/London",
+          "utc": "2026-03-29T01:30:00Z",
+          "local": "2026-03-29T02:30",
+          "weekday": "Sun",
+          "minute_of_day": 150,
+          "offset_minutes": 60,
+          "occurrence": 1,
+          "phase": "night",
+          "transition": null
+        }
+      ]
+    },
+    {
+      "name": "london-autumn-fold",
+      "table": "day-night",
+      "local_clock": "granted",
+      "covers": [
+        "dst-fold"
+      ],
+      "summary": "London falls back at 01:00 UTC: civil 01:00 to 01:59 repeats inside the night phase; the second pass produces no transition.",
+      "steps": [
+        {
+          "event": "start",
+          "zone": "Europe/London",
+          "utc": "2026-10-25T00:30:00Z",
+          "local": "2026-10-25T01:30",
+          "weekday": "Sun",
+          "minute_of_day": 90,
+          "offset_minutes": 60,
+          "occurrence": 1,
+          "phase": "night",
+          "transition": "night"
+        },
+        {
+          "event": "tick",
+          "zone": "Europe/London",
+          "utc": "2026-10-25T00:59:00Z",
+          "local": "2026-10-25T01:59",
+          "weekday": "Sun",
+          "minute_of_day": 119,
+          "offset_minutes": 60,
+          "occurrence": 1,
+          "phase": "night",
+          "transition": null
+        },
+        {
+          "event": "tick",
+          "zone": "Europe/London",
+          "utc": "2026-10-25T01:00:00Z",
+          "local": "2026-10-25T01:00",
+          "weekday": "Sun",
+          "minute_of_day": 60,
+          "offset_minutes": 0,
+          "occurrence": 2,
+          "phase": "night",
+          "transition": null
+        },
+        {
+          "event": "tick",
+          "zone": "Europe/London",
+          "utc": "2026-10-25T01:30:00Z",
+          "local": "2026-10-25T01:30",
+          "weekday": "Sun",
+          "minute_of_day": 90,
+          "offset_minutes": 0,
+          "occurrence": 2,
+          "phase": "night",
+          "transition": null
+        },
+        {
+          "event": "tick",
+          "zone": "Europe/London",
+          "utc": "2026-10-25T02:00:00Z",
+          "local": "2026-10-25T02:00",
+          "weekday": "Sun",
+          "minute_of_day": 120,
+          "offset_minutes": 0,
+          "occurrence": 1,
+          "phase": "night",
+          "transition": null
+        }
+      ]
+    },
+    {
+      "name": "new-york-autumn-fold",
+      "table": "day-night",
+      "local_clock": "granted",
+      "covers": [
+        "dst-fold"
+      ],
+      "summary": "New York falls back at 06:00 UTC: civil 01:00 to 01:59 repeats inside the night phase; no transition.",
+      "steps": [
+        {
+          "event": "start",
+          "zone": "America/New_York",
+          "utc": "2026-11-01T05:30:00Z",
+          "local": "2026-11-01T01:30",
+          "weekday": "Sun",
+          "minute_of_day": 90,
+          "offset_minutes": -240,
+          "occurrence": 1,
+          "phase": "night",
+          "transition": "night"
+        },
+        {
+          "event": "tick",
+          "zone": "America/New_York",
+          "utc": "2026-11-01T05:59:00Z",
+          "local": "2026-11-01T01:59",
+          "weekday": "Sun",
+          "minute_of_day": 119,
+          "offset_minutes": -240,
+          "occurrence": 1,
+          "phase": "night",
+          "transition": null
+        },
+        {
+          "event": "tick",
+          "zone": "America/New_York",
+          "utc": "2026-11-01T06:00:00Z",
+          "local": "2026-11-01T01:00",
+          "weekday": "Sun",
+          "minute_of_day": 60,
+          "offset_minutes": -300,
+          "occurrence": 2,
+          "phase": "night",
+          "transition": null
+        },
+        {
+          "event": "tick",
+          "zone": "America/New_York",
+          "utc": "2026-11-01T06:30:00Z",
+          "local": "2026-11-01T01:30",
+          "weekday": "Sun",
+          "minute_of_day": 90,
+          "offset_minutes": -300,
+          "occurrence": 2,
+          "phase": "night",
+          "transition": null
+        },
+        {
+          "event": "tick",
+          "zone": "America/New_York",
+          "utc": "2026-11-01T07:00:00Z",
+          "local": "2026-11-01T02:00",
+          "weekday": "Sun",
+          "minute_of_day": 120,
+          "offset_minutes": -300,
+          "occurrence": 1,
+          "phase": "night",
+          "transition": null
+        }
+      ]
+    },
+    {
+      "name": "new-york-spring-gap-probe",
+      "table": "boundary-probe",
+      "local_clock": "granted",
+      "covers": [
+        "dst-gap",
+        "boundary-in-gap"
+      ],
+      "summary": "New York springs forward at 07:00 UTC: civil time jumps from 01:59 to 03:00; the 02:30 boundary lies in the gap, so phase c is already active at 03:00 with one transition.",
+      "steps": [
+        {
+          "event": "start",
+          "zone": "America/New_York",
+          "utc": "2026-03-08T06:30:00Z",
+          "local": "2026-03-08T01:30",
+          "weekday": "Sun",
+          "minute_of_day": 90,
+          "offset_minutes": -300,
+          "occurrence": 1,
+          "phase": "b",
+          "transition": "b"
+        },
+        {
+          "event": "tick",
+          "zone": "America/New_York",
+          "utc": "2026-03-08T06:59:00Z",
+          "local": "2026-03-08T01:59",
+          "weekday": "Sun",
+          "minute_of_day": 119,
+          "offset_minutes": -300,
+          "occurrence": 1,
+          "phase": "b",
+          "transition": null
+        },
+        {
+          "event": "tick",
+          "zone": "America/New_York",
+          "utc": "2026-03-08T07:00:00Z",
+          "local": "2026-03-08T03:00",
+          "weekday": "Sun",
+          "minute_of_day": 180,
+          "offset_minutes": -240,
+          "occurrence": 1,
+          "phase": "c",
+          "transition": "c"
+        },
+        {
+          "event": "tick",
+          "zone": "America/New_York",
+          "utc": "2026-03-08T07:01:00Z",
+          "local": "2026-03-08T03:01",
+          "weekday": "Sun",
+          "minute_of_day": 181,
+          "offset_minutes": -240,
+          "occurrence": 1,
+          "phase": "c",
+          "transition": null
+        }
+      ]
+    },
+    {
+      "name": "london-autumn-fold-probe",
+      "table": "boundary-probe",
+      "local_clock": "granted",
+      "covers": [
+        "dst-fold",
+        "boundary-in-fold"
+      ],
+      "summary": "London falls back while the 01:30 boundary lies in the repeated hour: the phase follows the civil clock back to a at the fold and forward to b again at the second 01:30, one transition each.",
+      "steps": [
+        {
+          "event": "start",
+          "zone": "Europe/London",
+          "utc": "2026-10-25T00:15:00Z",
+          "local": "2026-10-25T01:15",
+          "weekday": "Sun",
+          "minute_of_day": 75,
+          "offset_minutes": 60,
+          "occurrence": 1,
+          "phase": "a",
+          "transition": "a"
+        },
+        {
+          "event": "tick",
+          "zone": "Europe/London",
+          "utc": "2026-10-25T00:45:00Z",
+          "local": "2026-10-25T01:45",
+          "weekday": "Sun",
+          "minute_of_day": 105,
+          "offset_minutes": 60,
+          "occurrence": 1,
+          "phase": "b",
+          "transition": "b"
+        },
+        {
+          "event": "tick",
+          "zone": "Europe/London",
+          "utc": "2026-10-25T01:00:00Z",
+          "local": "2026-10-25T01:00",
+          "weekday": "Sun",
+          "minute_of_day": 60,
+          "offset_minutes": 0,
+          "occurrence": 2,
+          "phase": "a",
+          "transition": "a"
+        },
+        {
+          "event": "tick",
+          "zone": "Europe/London",
+          "utc": "2026-10-25T01:15:00Z",
+          "local": "2026-10-25T01:15",
+          "weekday": "Sun",
+          "minute_of_day": 75,
+          "offset_minutes": 0,
+          "occurrence": 2,
+          "phase": "a",
+          "transition": null
+        },
+        {
+          "event": "tick",
+          "zone": "Europe/London",
+          "utc": "2026-10-25T01:30:00Z",
+          "local": "2026-10-25T01:30",
+          "weekday": "Sun",
+          "minute_of_day": 90,
+          "offset_minutes": 0,
+          "occurrence": 2,
+          "phase": "b",
+          "transition": "b"
+        },
+        {
+          "event": "tick",
+          "zone": "Europe/London",
+          "utc": "2026-10-25T02:00:00Z",
+          "local": "2026-10-25T02:00",
+          "weekday": "Sun",
+          "minute_of_day": 120,
+          "offset_minutes": 0,
+          "occurrence": 1,
+          "phase": "b",
+          "transition": null
+        },
+        {
+          "event": "tick",
+          "zone": "Europe/London",
+          "utc": "2026-10-25T02:30:00Z",
+          "local": "2026-10-25T02:30",
+          "weekday": "Sun",
+          "minute_of_day": 150,
+          "offset_minutes": 0,
+          "occurrence": 1,
+          "phase": "c",
+          "transition": "c"
+        }
+      ]
+    },
+    {
+      "name": "havana-spring-gap-midnight-probe",
+      "table": "boundary-probe",
+      "local_clock": "granted",
+      "covers": [
+        "dst-gap",
+        "boundary-in-gap",
+        "gap-crosses-midnight",
+        "midnight"
+      ],
+      "summary": "Havana springs forward at local midnight: civil time jumps from Saturday 23:59 to Sunday 01:00, skipping the 00:30 boundary; phase a is active at 01:00 with one transition.",
+      "steps": [
+        {
+          "event": "start",
+          "zone": "America/Havana",
+          "utc": "2026-03-08T04:00:00Z",
+          "local": "2026-03-07T23:00",
+          "weekday": "Sat",
+          "minute_of_day": 1380,
+          "offset_minutes": -300,
+          "occurrence": 1,
+          "phase": "c",
+          "transition": "c"
+        },
+        {
+          "event": "tick",
+          "zone": "America/Havana",
+          "utc": "2026-03-08T04:59:00Z",
+          "local": "2026-03-07T23:59",
+          "weekday": "Sat",
+          "minute_of_day": 1439,
+          "offset_minutes": -300,
+          "occurrence": 1,
+          "phase": "c",
+          "transition": null
+        },
+        {
+          "event": "tick",
+          "zone": "America/Havana",
+          "utc": "2026-03-08T05:00:00Z",
+          "local": "2026-03-08T01:00",
+          "weekday": "Sun",
+          "minute_of_day": 60,
+          "offset_minutes": -240,
+          "occurrence": 1,
+          "phase": "a",
+          "transition": "a"
+        },
+        {
+          "event": "tick",
+          "zone": "America/Havana",
+          "utc": "2026-03-08T05:30:00Z",
+          "local": "2026-03-08T01:30",
+          "weekday": "Sun",
+          "minute_of_day": 90,
+          "offset_minutes": -240,
+          "occurrence": 1,
+          "phase": "b",
+          "transition": "b"
+        }
+      ]
+    },
+    {
+      "name": "havana-autumn-fold-midnight-probe",
+      "table": "boundary-probe",
+      "local_clock": "granted",
+      "covers": [
+        "dst-fold",
+        "boundary-in-fold",
+        "fold-repeats-midnight"
+      ],
+      "summary": "Havana falls back from 00:59 to 00:00, repeating midnight and the 00:30 boundary: the phase returns to c at the fold and advances to a again at the second 00:30.",
+      "steps": [
+        {
+          "event": "start",
+          "zone": "America/Havana",
+          "utc": "2026-11-01T04:15:00Z",
+          "local": "2026-11-01T00:15",
+          "weekday": "Sun",
+          "minute_of_day": 15,
+          "offset_minutes": -240,
+          "occurrence": 1,
+          "phase": "c",
+          "transition": "c"
+        },
+        {
+          "event": "tick",
+          "zone": "America/Havana",
+          "utc": "2026-11-01T04:45:00Z",
+          "local": "2026-11-01T00:45",
+          "weekday": "Sun",
+          "minute_of_day": 45,
+          "offset_minutes": -240,
+          "occurrence": 1,
+          "phase": "a",
+          "transition": "a"
+        },
+        {
+          "event": "tick",
+          "zone": "America/Havana",
+          "utc": "2026-11-01T05:00:00Z",
+          "local": "2026-11-01T00:00",
+          "weekday": "Sun",
+          "minute_of_day": 0,
+          "offset_minutes": -300,
+          "occurrence": 2,
+          "phase": "c",
+          "transition": "c"
+        },
+        {
+          "event": "tick",
+          "zone": "America/Havana",
+          "utc": "2026-11-01T05:15:00Z",
+          "local": "2026-11-01T00:15",
+          "weekday": "Sun",
+          "minute_of_day": 15,
+          "offset_minutes": -300,
+          "occurrence": 2,
+          "phase": "c",
+          "transition": null
+        },
+        {
+          "event": "tick",
+          "zone": "America/Havana",
+          "utc": "2026-11-01T05:30:00Z",
+          "local": "2026-11-01T00:30",
+          "weekday": "Sun",
+          "minute_of_day": 30,
+          "offset_minutes": -300,
+          "occurrence": 2,
+          "phase": "a",
+          "transition": "a"
+        },
+        {
+          "event": "tick",
+          "zone": "America/Havana",
+          "utc": "2026-11-01T06:00:00Z",
+          "local": "2026-11-01T01:00",
+          "weekday": "Sun",
+          "minute_of_day": 60,
+          "offset_minutes": -300,
+          "occurrence": 1,
+          "phase": "a",
+          "transition": null
+        }
+      ]
+    },
+    {
+      "name": "nuuk-gap-swallows-midnight",
+      "table": "day-night",
+      "local_clock": "granted",
+      "covers": [
+        "dst-gap",
+        "gap-crosses-midnight",
+        "midnight"
+      ],
+      "summary": "Nuuk springs forward at 01:00 UTC: civil time jumps from Saturday 22:59 to Sunday 00:00, so Saturday 23:00 to 23:59 never occurs; night throughout, no transition.",
+      "steps": [
+        {
+          "event": "start",
+          "zone": "America/Nuuk",
+          "utc": "2026-03-29T00:30:00Z",
+          "local": "2026-03-28T22:30",
+          "weekday": "Sat",
+          "minute_of_day": 1350,
+          "offset_minutes": -120,
+          "occurrence": 1,
+          "phase": "night",
+          "transition": "night"
+        },
+        {
+          "event": "tick",
+          "zone": "America/Nuuk",
+          "utc": "2026-03-29T00:59:00Z",
+          "local": "2026-03-28T22:59",
+          "weekday": "Sat",
+          "minute_of_day": 1379,
+          "offset_minutes": -120,
+          "occurrence": 1,
+          "phase": "night",
+          "transition": null
+        },
+        {
+          "event": "tick",
+          "zone": "America/Nuuk",
+          "utc": "2026-03-29T01:00:00Z",
+          "local": "2026-03-29T00:00",
+          "weekday": "Sun",
+          "minute_of_day": 0,
+          "offset_minutes": -60,
+          "occurrence": 1,
+          "phase": "night",
+          "transition": null
+        },
+        {
+          "event": "tick",
+          "zone": "America/Nuuk",
+          "utc": "2026-03-29T01:30:00Z",
+          "local": "2026-03-29T00:30",
+          "weekday": "Sun",
+          "minute_of_day": 30,
+          "offset_minutes": -60,
+          "occurrence": 1,
+          "phase": "night",
+          "transition": null
+        }
+      ]
+    },
+    {
+      "name": "nuuk-autumn-fold-before-midnight",
+      "table": "day-night",
+      "local_clock": "granted",
+      "covers": [
+        "dst-fold",
+        "midnight"
+      ],
+      "summary": "Nuuk falls back at 01:00 UTC: Saturday 23:00 to 23:59 repeats, then Sunday begins; night throughout, no transition.",
+      "steps": [
+        {
+          "event": "start",
+          "zone": "America/Nuuk",
+          "utc": "2026-10-25T00:30:00Z",
+          "local": "2026-10-24T23:30",
+          "weekday": "Sat",
+          "minute_of_day": 1410,
+          "offset_minutes": -60,
+          "occurrence": 1,
+          "phase": "night",
+          "transition": "night"
+        },
+        {
+          "event": "tick",
+          "zone": "America/Nuuk",
+          "utc": "2026-10-25T00:59:00Z",
+          "local": "2026-10-24T23:59",
+          "weekday": "Sat",
+          "minute_of_day": 1439,
+          "offset_minutes": -60,
+          "occurrence": 1,
+          "phase": "night",
+          "transition": null
+        },
+        {
+          "event": "tick",
+          "zone": "America/Nuuk",
+          "utc": "2026-10-25T01:00:00Z",
+          "local": "2026-10-24T23:00",
+          "weekday": "Sat",
+          "minute_of_day": 1380,
+          "offset_minutes": -120,
+          "occurrence": 2,
+          "phase": "night",
+          "transition": null
+        },
+        {
+          "event": "tick",
+          "zone": "America/Nuuk",
+          "utc": "2026-10-25T01:30:00Z",
+          "local": "2026-10-24T23:30",
+          "weekday": "Sat",
+          "minute_of_day": 1410,
+          "offset_minutes": -120,
+          "occurrence": 2,
+          "phase": "night",
+          "transition": null
+        },
+        {
+          "event": "tick",
+          "zone": "America/Nuuk",
+          "utc": "2026-10-25T02:00:00Z",
+          "local": "2026-10-25T00:00",
+          "weekday": "Sun",
+          "minute_of_day": 0,
+          "offset_minutes": -120,
+          "occurrence": 1,
+          "phase": "night",
+          "transition": null
+        }
+      ]
+    },
+    {
+      "name": "sydney-autumn-fold",
+      "table": "day-night",
+      "local_clock": "granted",
+      "covers": [
+        "dst-fold",
+        "southern-hemisphere"
+      ],
+      "summary": "Sydney falls back in April at 16:00 UTC: civil 02:00 to 02:59 repeats inside the night phase; no transition.",
+      "steps": [
+        {
+          "event": "start",
+          "zone": "Australia/Sydney",
+          "utc": "2026-04-04T15:30:00Z",
+          "local": "2026-04-05T02:30",
+          "weekday": "Sun",
+          "minute_of_day": 150,
+          "offset_minutes": 660,
+          "occurrence": 1,
+          "phase": "night",
+          "transition": "night"
+        },
+        {
+          "event": "tick",
+          "zone": "Australia/Sydney",
+          "utc": "2026-04-04T15:59:00Z",
+          "local": "2026-04-05T02:59",
+          "weekday": "Sun",
+          "minute_of_day": 179,
+          "offset_minutes": 660,
+          "occurrence": 1,
+          "phase": "night",
+          "transition": null
+        },
+        {
+          "event": "tick",
+          "zone": "Australia/Sydney",
+          "utc": "2026-04-04T16:00:00Z",
+          "local": "2026-04-05T02:00",
+          "weekday": "Sun",
+          "minute_of_day": 120,
+          "offset_minutes": 600,
+          "occurrence": 2,
+          "phase": "night",
+          "transition": null
+        },
+        {
+          "event": "tick",
+          "zone": "Australia/Sydney",
+          "utc": "2026-04-04T16:30:00Z",
+          "local": "2026-04-05T02:30",
+          "weekday": "Sun",
+          "minute_of_day": 150,
+          "offset_minutes": 600,
+          "occurrence": 2,
+          "phase": "night",
+          "transition": null
+        },
+        {
+          "event": "tick",
+          "zone": "Australia/Sydney",
+          "utc": "2026-04-04T17:00:00Z",
+          "local": "2026-04-05T03:00",
+          "weekday": "Sun",
+          "minute_of_day": 180,
+          "offset_minutes": 600,
+          "occurrence": 1,
+          "phase": "night",
+          "transition": null
+        }
+      ]
+    },
+    {
+      "name": "sydney-spring-gap-probe",
+      "table": "boundary-probe",
+      "local_clock": "granted",
+      "covers": [
+        "dst-gap",
+        "boundary-in-gap",
+        "southern-hemisphere"
+      ],
+      "summary": "Sydney springs forward in October at 16:00 UTC: civil time jumps from 01:59 to 03:00 over the 02:30 boundary; one transition to c.",
+      "steps": [
+        {
+          "event": "start",
+          "zone": "Australia/Sydney",
+          "utc": "2026-10-03T15:30:00Z",
+          "local": "2026-10-04T01:30",
+          "weekday": "Sun",
+          "minute_of_day": 90,
+          "offset_minutes": 600,
+          "occurrence": 1,
+          "phase": "b",
+          "transition": "b"
+        },
+        {
+          "event": "tick",
+          "zone": "Australia/Sydney",
+          "utc": "2026-10-03T15:59:00Z",
+          "local": "2026-10-04T01:59",
+          "weekday": "Sun",
+          "minute_of_day": 119,
+          "offset_minutes": 600,
+          "occurrence": 1,
+          "phase": "b",
+          "transition": null
+        },
+        {
+          "event": "tick",
+          "zone": "Australia/Sydney",
+          "utc": "2026-10-03T16:00:00Z",
+          "local": "2026-10-04T03:00",
+          "weekday": "Sun",
+          "minute_of_day": 180,
+          "offset_minutes": 660,
+          "occurrence": 1,
+          "phase": "c",
+          "transition": "c"
+        },
+        {
+          "event": "tick",
+          "zone": "Australia/Sydney",
+          "utc": "2026-10-03T16:30:00Z",
+          "local": "2026-10-04T03:30",
+          "weekday": "Sun",
+          "minute_of_day": 210,
+          "offset_minutes": 660,
+          "occurrence": 1,
+          "phase": "c",
+          "transition": null
+        }
+      ]
+    },
+    {
+      "name": "lord-howe-half-hour-gap-probe",
+      "table": "boundary-probe",
+      "local_clock": "granted",
+      "covers": [
+        "dst-gap",
+        "half-hour-offset",
+        "southern-hemisphere"
+      ],
+      "summary": "Lord Howe springs forward by 30 minutes: civil time jumps from 01:59 to 02:30, which is exactly the boundary; c starts at the first civil time after the gap.",
+      "steps": [
+        {
+          "event": "start",
+          "zone": "Australia/Lord_Howe",
+          "utc": "2026-10-03T15:00:00Z",
+          "local": "2026-10-04T01:30",
+          "weekday": "Sun",
+          "minute_of_day": 90,
+          "offset_minutes": 630,
+          "occurrence": 1,
+          "phase": "b",
+          "transition": "b"
+        },
+        {
+          "event": "tick",
+          "zone": "Australia/Lord_Howe",
+          "utc": "2026-10-03T15:29:00Z",
+          "local": "2026-10-04T01:59",
+          "weekday": "Sun",
+          "minute_of_day": 119,
+          "offset_minutes": 630,
+          "occurrence": 1,
+          "phase": "b",
+          "transition": null
+        },
+        {
+          "event": "tick",
+          "zone": "Australia/Lord_Howe",
+          "utc": "2026-10-03T15:30:00Z",
+          "local": "2026-10-04T02:30",
+          "weekday": "Sun",
+          "minute_of_day": 150,
+          "offset_minutes": 660,
+          "occurrence": 1,
+          "phase": "c",
+          "transition": "c"
+        },
+        {
+          "event": "tick",
+          "zone": "Australia/Lord_Howe",
+          "utc": "2026-10-03T16:00:00Z",
+          "local": "2026-10-04T03:00",
+          "weekday": "Sun",
+          "minute_of_day": 180,
+          "offset_minutes": 660,
+          "occurrence": 1,
+          "phase": "c",
+          "transition": null
+        }
+      ]
+    },
+    {
+      "name": "lord-howe-half-hour-fold-probe",
+      "table": "boundary-probe",
+      "local_clock": "granted",
+      "covers": [
+        "dst-fold",
+        "half-hour-offset",
+        "southern-hemisphere"
+      ],
+      "summary": "Lord Howe falls back by 30 minutes: civil 01:30 to 01:59 repeats wholly inside phase b, so the second pass produces no transition.",
+      "steps": [
+        {
+          "event": "start",
+          "zone": "Australia/Lord_Howe",
+          "utc": "2026-04-04T14:45:00Z",
+          "local": "2026-04-05T01:45",
+          "weekday": "Sun",
+          "minute_of_day": 105,
+          "offset_minutes": 660,
+          "occurrence": 1,
+          "phase": "b",
+          "transition": "b"
+        },
+        {
+          "event": "tick",
+          "zone": "Australia/Lord_Howe",
+          "utc": "2026-04-04T14:59:00Z",
+          "local": "2026-04-05T01:59",
+          "weekday": "Sun",
+          "minute_of_day": 119,
+          "offset_minutes": 660,
+          "occurrence": 1,
+          "phase": "b",
+          "transition": null
+        },
+        {
+          "event": "tick",
+          "zone": "Australia/Lord_Howe",
+          "utc": "2026-04-04T15:00:00Z",
+          "local": "2026-04-05T01:30",
+          "weekday": "Sun",
+          "minute_of_day": 90,
+          "offset_minutes": 630,
+          "occurrence": 2,
+          "phase": "b",
+          "transition": null
+        },
+        {
+          "event": "tick",
+          "zone": "Australia/Lord_Howe",
+          "utc": "2026-04-04T15:15:00Z",
+          "local": "2026-04-05T01:45",
+          "weekday": "Sun",
+          "minute_of_day": 105,
+          "offset_minutes": 630,
+          "occurrence": 2,
+          "phase": "b",
+          "transition": null
+        },
+        {
+          "event": "tick",
+          "zone": "Australia/Lord_Howe",
+          "utc": "2026-04-04T15:30:00Z",
+          "local": "2026-04-05T02:00",
+          "weekday": "Sun",
+          "minute_of_day": 120,
+          "offset_minutes": 630,
+          "occurrence": 1,
+          "phase": "b",
+          "transition": null
+        },
+        {
+          "event": "tick",
+          "zone": "Australia/Lord_Howe",
+          "utc": "2026-04-04T16:00:00Z",
+          "local": "2026-04-05T02:30",
+          "weekday": "Sun",
+          "minute_of_day": 150,
+          "offset_minutes": 630,
+          "occurrence": 1,
+          "phase": "c",
+          "transition": "c"
+        }
+      ]
+    },
+    {
+      "name": "london-new-year-midnight",
+      "table": "day-night",
+      "local_clock": "granted",
+      "covers": [
+        "midnight"
+      ],
+      "summary": "Midnight into 2027 passes inside the night phase: the date and weekday change, the phase does not.",
+      "steps": [
+        {
+          "event": "start",
+          "zone": "Europe/London",
+          "utc": "2026-12-31T23:58:00Z",
+          "local": "2026-12-31T23:58",
+          "weekday": "Thu",
+          "minute_of_day": 1438,
+          "offset_minutes": 0,
+          "occurrence": 1,
+          "phase": "night",
+          "transition": "night"
+        },
+        {
+          "event": "tick",
+          "zone": "Europe/London",
+          "utc": "2026-12-31T23:59:00Z",
+          "local": "2026-12-31T23:59",
+          "weekday": "Thu",
+          "minute_of_day": 1439,
+          "offset_minutes": 0,
+          "occurrence": 1,
+          "phase": "night",
+          "transition": null
+        },
+        {
+          "event": "tick",
+          "zone": "Europe/London",
+          "utc": "2027-01-01T00:00:00Z",
+          "local": "2027-01-01T00:00",
+          "weekday": "Fri",
+          "minute_of_day": 0,
+          "offset_minutes": 0,
+          "occurrence": 1,
+          "phase": "night",
+          "transition": null
+        },
+        {
+          "event": "tick",
+          "zone": "Europe/London",
+          "utc": "2027-01-01T00:01:00Z",
+          "local": "2027-01-01T00:01",
+          "weekday": "Fri",
+          "minute_of_day": 1,
+          "offset_minutes": 0,
+          "occurrence": 1,
+          "phase": "night",
+          "transition": null
+        }
+      ]
+    },
+    {
+      "name": "london-manual-clock-changes",
+      "table": "day-night",
+      "local_clock": "granted",
+      "covers": [
+        "clock-set-back",
+        "clock-set-forward"
+      ],
+      "summary": "The user sets the clock back eight hours (one transition to night), then forward 30 hours across six phase boundaries (one net transition to day), then nudges it forward and back within the day phase (no transition).",
+      "steps": [
+        {
+          "event": "start",
+          "zone": "Europe/London",
+          "utc": "2026-06-15T11:00:00Z",
+          "local": "2026-06-15T12:00",
+          "weekday": "Mon",
+          "minute_of_day": 720,
+          "offset_minutes": 60,
+          "occurrence": 1,
+          "phase": "day",
+          "transition": "day"
+        },
+        {
+          "event": "tick",
+          "zone": "Europe/London",
+          "utc": "2026-06-15T11:01:00Z",
+          "local": "2026-06-15T12:01",
+          "weekday": "Mon",
+          "minute_of_day": 721,
+          "offset_minutes": 60,
+          "occurrence": 1,
+          "phase": "day",
+          "transition": null
+        },
+        {
+          "event": "time-change",
+          "zone": "Europe/London",
+          "utc": "2026-06-15T03:01:00Z",
+          "local": "2026-06-15T04:01",
+          "weekday": "Mon",
+          "minute_of_day": 241,
+          "offset_minutes": 60,
+          "occurrence": 1,
+          "phase": "night",
+          "transition": "night"
+        },
+        {
+          "event": "tick",
+          "zone": "Europe/London",
+          "utc": "2026-06-15T03:30:00Z",
+          "local": "2026-06-15T04:30",
+          "weekday": "Mon",
+          "minute_of_day": 270,
+          "offset_minutes": 60,
+          "occurrence": 1,
+          "phase": "night",
+          "transition": null
+        },
+        {
+          "event": "time-change",
+          "zone": "Europe/London",
+          "utc": "2026-06-16T09:30:00Z",
+          "local": "2026-06-16T10:30",
+          "weekday": "Tue",
+          "minute_of_day": 630,
+          "offset_minutes": 60,
+          "occurrence": 1,
+          "phase": "day",
+          "transition": "day"
+        },
+        {
+          "event": "time-change",
+          "zone": "Europe/London",
+          "utc": "2026-06-16T09:32:00Z",
+          "local": "2026-06-16T10:32",
+          "weekday": "Tue",
+          "minute_of_day": 632,
+          "offset_minutes": 60,
+          "occurrence": 1,
+          "phase": "day",
+          "transition": null
+        },
+        {
+          "event": "time-change",
+          "zone": "Europe/London",
+          "utc": "2026-06-16T08:00:00Z",
+          "local": "2026-06-16T09:00",
+          "weekday": "Tue",
+          "minute_of_day": 540,
+          "offset_minutes": 60,
+          "occurrence": 1,
+          "phase": "day",
+          "transition": null
+        }
+      ]
+    },
+    {
+      "name": "london-clock-set-across-dst",
+      "table": "day-night",
+      "local_clock": "granted",
+      "covers": [
+        "clock-set-back",
+        "clock-set-forward"
+      ],
+      "summary": "The user sets the clock from a summer evening to a winter evening in the same phase (no transition), then back to summer dawn (one transition).",
+      "steps": [
+        {
+          "event": "start",
+          "zone": "Europe/London",
+          "utc": "2026-07-01T17:30:00Z",
+          "local": "2026-07-01T18:30",
+          "weekday": "Wed",
+          "minute_of_day": 1110,
+          "offset_minutes": 60,
+          "occurrence": 1,
+          "phase": "dusk",
+          "transition": "dusk"
+        },
+        {
+          "event": "time-change",
+          "zone": "Europe/London",
+          "utc": "2026-12-01T19:30:00Z",
+          "local": "2026-12-01T19:30",
+          "weekday": "Tue",
+          "minute_of_day": 1170,
+          "offset_minutes": 0,
+          "occurrence": 1,
+          "phase": "dusk",
+          "transition": null
+        },
+        {
+          "event": "time-change",
+          "zone": "Europe/London",
+          "utc": "2026-07-02T04:30:00Z",
+          "local": "2026-07-02T05:30",
+          "weekday": "Thu",
+          "minute_of_day": 330,
+          "offset_minutes": 60,
+          "occurrence": 1,
+          "phase": "dawn",
+          "transition": "dawn"
+        },
+        {
+          "event": "tick",
+          "zone": "Europe/London",
+          "utc": "2026-07-02T05:00:00Z",
+          "local": "2026-07-02T06:00",
+          "weekday": "Thu",
+          "minute_of_day": 360,
+          "offset_minutes": 60,
+          "occurrence": 1,
+          "phase": "dawn",
+          "transition": null
+        }
+      ]
+    },
+    {
+      "name": "date-line-zone-changes",
+      "table": "day-night",
+      "local_clock": "granted",
+      "covers": [
+        "zone-change",
+        "date-line",
+        "half-hour-offset"
+      ],
+      "summary": "The host zone changes from Kiritimati (UTC+14) to Pago Pago (UTC-11): the civil date goes back a day while the phase stays dusk (no transition); then to Kolkata (UTC+05:30), which lands in day (one transition).",
+      "steps": [
+        {
+          "event": "start",
+          "zone": "Pacific/Kiritimati",
+          "utc": "2026-07-01T05:30:00Z",
+          "local": "2026-07-01T19:30",
+          "weekday": "Wed",
+          "minute_of_day": 1170,
+          "offset_minutes": 840,
+          "occurrence": 1,
+          "phase": "dusk",
+          "transition": "dusk"
+        },
+        {
+          "event": "zone-change",
+          "zone": "Pacific/Pago_Pago",
+          "utc": "2026-07-01T05:31:00Z",
+          "local": "2026-06-30T18:31",
+          "weekday": "Tue",
+          "minute_of_day": 1111,
+          "offset_minutes": -660,
+          "occurrence": 1,
+          "phase": "dusk",
+          "transition": null
+        },
+        {
+          "event": "zone-change",
+          "zone": "Asia/Kolkata",
+          "utc": "2026-07-01T05:32:00Z",
+          "local": "2026-07-01T11:02",
+          "weekday": "Wed",
+          "minute_of_day": 662,
+          "offset_minutes": 330,
+          "occurrence": 1,
+          "phase": "day",
+          "transition": "day"
+        },
+        {
+          "event": "tick",
+          "zone": "Asia/Kolkata",
+          "utc": "2026-07-01T05:45:00Z",
+          "local": "2026-07-01T11:15",
+          "weekday": "Wed",
+          "minute_of_day": 675,
+          "offset_minutes": 330,
+          "occurrence": 1,
+          "phase": "day",
+          "transition": null
+        }
+      ]
+    },
+    {
+      "name": "london-resume-after-suspend",
+      "table": "day-night",
+      "local_clock": "granted",
+      "covers": [
+        "resume"
+      ],
+      "summary": "The machine suspends at dusk and resumes 34 hours later at dawn; the phases it slept through are not replayed, one transition to dawn.",
+      "steps": [
+        {
+          "event": "start",
+          "zone": "Europe/London",
+          "utc": "2026-12-21T20:30:00Z",
+          "local": "2026-12-21T20:30",
+          "weekday": "Mon",
+          "minute_of_day": 1230,
+          "offset_minutes": 0,
+          "occurrence": 1,
+          "phase": "dusk",
+          "transition": "dusk"
+        },
+        {
+          "event": "resume",
+          "zone": "Europe/London",
+          "utc": "2026-12-23T06:30:00Z",
+          "local": "2026-12-23T06:30",
+          "weekday": "Wed",
+          "minute_of_day": 390,
+          "offset_minutes": 0,
+          "occurrence": 1,
+          "phase": "dawn",
+          "transition": "dawn"
+        },
+        {
+          "event": "tick",
+          "zone": "Europe/London",
+          "utc": "2026-12-23T06:45:00Z",
+          "local": "2026-12-23T06:45",
+          "weekday": "Wed",
+          "minute_of_day": 405,
+          "offset_minutes": 0,
+          "occurrence": 1,
+          "phase": "dawn",
+          "transition": null
+        }
+      ]
+    },
+    {
+      "name": "new-york-resume-across-fold",
+      "table": "day-night",
+      "local_clock": "granted",
+      "covers": [
+        "resume"
+      ],
+      "summary": "The machine suspends on Saturday night before the November fold and resumes on Monday morning after it; one transition to day.",
+      "steps": [
+        {
+          "event": "start",
+          "zone": "America/New_York",
+          "utc": "2026-11-01T02:00:00Z",
+          "local": "2026-10-31T22:00",
+          "weekday": "Sat",
+          "minute_of_day": 1320,
+          "offset_minutes": -240,
+          "occurrence": 1,
+          "phase": "night",
+          "transition": "night"
+        },
+        {
+          "event": "resume",
+          "zone": "America/New_York",
+          "utc": "2026-11-02T12:30:00Z",
+          "local": "2026-11-02T07:30",
+          "weekday": "Mon",
+          "minute_of_day": 450,
+          "offset_minutes": -300,
+          "occurrence": 1,
+          "phase": "day",
+          "transition": "day"
+        },
+        {
+          "event": "tick",
+          "zone": "America/New_York",
+          "utc": "2026-11-02T13:00:00Z",
+          "local": "2026-11-02T08:00",
+          "weekday": "Mon",
+          "minute_of_day": 480,
+          "offset_minutes": -300,
+          "occurrence": 1,
+          "phase": "day",
+          "transition": null
+        }
+      ]
+    },
+    {
+      "name": "denied-clock-is-neutral",
+      "table": "day-night",
+      "local_clock": "denied",
+      "covers": [
+        "denied"
+      ],
+      "summary": "With local-clock denied the recipe never reads the clock: across a DST gap, a manual clock change and a zone change it shows the fixed neutral palette and reports no transition.",
+      "steps": [
+        {
+          "event": "start",
+          "zone": "Europe/London",
+          "utc": "2026-03-29T00:59:00Z",
+          "local": "2026-03-29T00:59",
+          "weekday": "Sun",
+          "minute_of_day": 59,
+          "offset_minutes": 0,
+          "occurrence": 1,
+          "phase": "neutral",
+          "transition": null
+        },
+        {
+          "event": "tick",
+          "zone": "Europe/London",
+          "utc": "2026-03-29T01:00:00Z",
+          "local": "2026-03-29T02:00",
+          "weekday": "Sun",
+          "minute_of_day": 120,
+          "offset_minutes": 60,
+          "occurrence": 1,
+          "phase": "neutral",
+          "transition": null
+        },
+        {
+          "event": "time-change",
+          "zone": "Europe/London",
+          "utc": "2026-06-15T12:00:00Z",
+          "local": "2026-06-15T13:00",
+          "weekday": "Mon",
+          "minute_of_day": 780,
+          "offset_minutes": 60,
+          "occurrence": 1,
+          "phase": "neutral",
+          "transition": null
+        },
+        {
+          "event": "zone-change",
+          "zone": "Asia/Kolkata",
+          "utc": "2026-06-15T12:01:00Z",
+          "local": "2026-06-15T17:31",
+          "weekday": "Mon",
+          "minute_of_day": 1051,
+          "offset_minutes": 330,
+          "occurrence": 1,
+          "phase": "neutral",
+          "transition": null
+        }
+      ]
+    }
+  ]
+}
