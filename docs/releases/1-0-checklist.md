@@ -2,7 +2,7 @@
 
 This is the release-candidate audit for the compatible library 1.0. It is generated evidence plus decisions. Every row links to the record that substantiates it.
 
-The machine-readable bill of materials is [`reviews/gates/L3/release-candidate-1.0.json`](../../reviews/gates/L3/release-candidate-1.0.json). `scripts/release-candidate.py` derives it from a build at library revision `39ab928676da`, engine `2f6582748345` (refreshed by the `LREL-006` maintenance cycle; every package digest changed because the pinned packer now deflates entries). Its blockers are computed, never typed by hand.
+The machine-readable bill of materials is [`reviews/gates/L3/release-candidate-1.0.json`](../../reviews/gates/L3/release-candidate-1.0.json). `scripts/release-candidate.py` derives it from a build at library revision `5b139f587a9b`, engine `dc4f593276b8` (refreshed for `LQA-004`; the package digests are the same as at the previous pin `2f6582748345`). Its blockers are computed, never typed by hand.
 
 **Status: candidate, not ready for release.** Five blockers are open (section 3). Each one needs its owner's decision. Nothing in this candidate is a published or downloadable wallpaper.
 
@@ -17,9 +17,9 @@ python scripts/release-candidate.py check reviews/gates/L3/release-candidate-1.0
 
 | Requirement | State | Evidence |
 | --- | --- | --- |
-| Source-kind conformance (`LQA-004`) | Partial: `scene` and `image` pass on Windows. `video`, `rendered-video` and `ascii-clip` are blocked at the reviewed pin. | [`conformance-windows.json`](../../reviews/gates/L3/conformance-windows.json), [conformance matrix](../conformance-matrix.md) |
+| Source-kind conformance (`LQA-004`) | Partial: `scene`, `image` and `ascii-clip` pass on Windows. `video` and `rendered-video` are blocked at the reviewed pin. | [`conformance-windows.json`](../../reviews/gates/L3/conformance-windows.json), [conformance matrix](../conformance-matrix.md) |
 | Malformed packages, deterministic pack, clean-machine import, signed-catalog vectors | Pass: 22/22 corpus cases, byte-identical double build, 24 curated packages imported offline into a fresh data root, exact-byte signature verified. | Same record |
-| Compatibility matrix (`LIB-005`) | Pass on every recorded pin (the superseded `01c4030c`, the `ec3a265a` rehearsal candidate and the reviewed `2f658274`) | [`compatibility-matrix.json`](../../schemas/compatibility-matrix.json), [compatibility matrix](../compatibility-matrix.md) |
+| Compatibility matrix (`LIB-005`) | Pass on every recorded pin (the superseded `01c4030c` and `2f658274`, the `ec3a265a` rehearsal candidate and the reviewed `dc4f5932`) | [`compatibility-matrix.json`](../../schemas/compatibility-matrix.json), [compatibility matrix](../compatibility-matrix.md) |
 | Immutable artifact receipts and publishing (`LREL-001`) | Rehearsal pass: 14 cases (tamper, unprotected commit, interrupted upload, conflicting version, sequence reuse, rollback, test key for production) | [`release-rehearsal.json`](../../reviews/gates/L3/release-rehearsal.json), [release runbook](../release-runbook.md) |
 | Signing and recovery (`LREL-003`) | Rehearsed with nonproduction keys. No production key exists. | [`key-drill-2026-12-15.json`](../../reviews/security/key-drill-2026-12-15.json), [key management runbook](../key-management-runbook.md) |
 | Rights and native dependency sign-off (`LLEG-003`) | Fonts: every candidate uses the built-in face, so no font ships. FFmpeg: not shipped and not used by any candidate package. A video or rendered-video release stays blocked on the open build-specific disposition. | [dependency license review](../dependency-license-review.md) |
@@ -68,7 +68,7 @@ The 24 candidates are the 20 procedural scene briefs (`matrix-rain` through `slo
 | Code | What blocks the release | Owner | Decision needed |
 | --- | --- | --- | --- |
 | `B-REVIEW` | No candidate has an approved human review. Production staging refuses unreviewed packages (`E-UNREVIEWED`). | Curator (`@NeerajCodz`) | Review each package to be featured, record `approved` with a named reviewer, and select the featured set in `reviews/collection-selection.json`. |
-| `B-SOURCE-KINDS` | `video`, `rendered-video` and `ascii-clip` conformance is missing, so the draft format cannot be frozen. | Maintainers | A reviewed engine re-pin with a WebM encoder and decoder available to library builds, and an `ascii-clip` writer with a built-in font. Or an explicit decision to ship 1.0 for `scene` and `image` only and defer the freeze. |
+| `B-SOURCE-KINDS` | `video` and `rendered-video` conformance is missing, so the draft format cannot be frozen. | Maintainers | A reviewed engine re-pin with a WebM encoder and decoder available to library builds. Or an explicit decision to ship 1.0 for `scene`, `image` and `ascii-clip` only and defer the freeze. |
 | `B-PLATFORMS` | macOS and Linux runs are deferred. | User | Keep deferred (1.0 then claims Windows only) or schedule the runs. |
 | `B-SIGNING-KEY` | No production catalog key or custodians exist. | User | Name the custodians and catalog signer, generate the key in the release environment, and commit `schemas/catalog-signing-keys.json` ([release runbook](../release-runbook.md#5-maintainer-decisions-before-the-first-production-release)). |
 | `B-ENVIRONMENT` | The `library-release` environment does not exist (API 404 on 2026-12-15), so the workflow stops at preflight. | Maintainers | Create it with required reviewers and a protected-branches policy ([CI and trusted release](../ci-and-release.md#maintainer-setup-one-time-repository-admin)). |

@@ -8,7 +8,7 @@ None yet. A wallpaper appears here only after its exact version has an approved 
 
 ## Candidates Awaiting Review
 
-These 21 recipes are implemented as original, engine-generated `scene` packages: the 20 procedural starter briefs and the Event Horizon recipe. Each was built twice with byte identity by the reviewed engine (`2f6582748345`), validated, and imported offline on Windows. They are candidates, not releases:
+These 21 recipes are implemented as original, engine-generated `scene` packages: the 20 procedural starter briefs and the Event Horizon recipe. Each was built twice with byte identity by the reviewed engine (`dc4f593276b8`), validated, and imported offline on Windows. They are candidates, not releases:
 
 - `org.asciiwall.library.amber-terminal` 1.0.0 (Amber Terminal)
 - `org.asciiwall.library.blue-hour` 1.0.0 (Blue Hour)
@@ -36,7 +36,8 @@ These 21 recipes are implemented as original, engine-generated `scene` packages:
 
 - The 8 rights-cleared media briefs (`mountain-study` through `ink-loop`). They need authorized source media and the blocked video and image-sequence paths. They are not implemented.
 - The 8 later-capability briefs (`lorenz-attractor` through `day-night-field`). They need future engine generators and signals. They are not implemented.
-- `video`, `rendered-video` and `ascii-clip` packages. These source kinds are blocked at the reviewed engine pin ([conformance matrix](../conformance-matrix.md)).
+- `video` and `rendered-video` packages. These source kinds are blocked at the reviewed engine pin ([conformance matrix](../conformance-matrix.md)).
+- `ascii-clip` wallpapers. The source kind is buildable and conformant on Windows, but the only clip is a non-publishable conformance fixture.
 - macOS and Linux. Conformance was exercised on Windows only. Other platforms are deferred.
 
 ## What 1.0 Will Guarantee
