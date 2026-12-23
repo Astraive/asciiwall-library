@@ -335,14 +335,49 @@ class MediaSourceKindTests(ReleaseCase):
         self.assertEqual(self.refused([scene], engine, allow_fixture=True), ["E-SOURCE-BLOCKED"])
         self.assertEqual(engine.calls, [])
 
+    def clip_recipe(self, root: Path, name: str, data: bytes) -> Path:
+        return image_fixture(root, name=name, still=("assets/clip.ascii-clip", data, "application/vnd.asciiwall.ascii-clip"),
+                             manifest_patch={"source": {"kind": "ascii-clip", "path": "assets/clip.ascii-clip"},
+                                             "engine": {"min_version": "0.1.0", "features_required": ["ascii-clip-v1"]}})
+
+    def test_ascii_clip_builds_with_a_clip_report_when_bake_is_conformant(self) -> None:
+        cells = [(x + y) % 3 for y in range(3) for x in range(5)]
+        clip = bytes(_media.encode_ascii_clip(5, 3, [" ", ".", "#"], [cells, cells[::-1]]))
+        [receipt] = self.build_twice([self.clip_recipe(self.tmp / "src", "clip-ok", clip)])
+        media = receipt["validation"]["media"]
+        self.assertEqual((receipt["package"]["source_kind"], media["source_media_type"]),
+                         ("ascii-clip", "application/vnd.asciiwall.ascii-clip"))
+        self.assertEqual(media["clips"], [{"path": "assets/clip.ascii-clip", "media_type": "application/vnd.asciiwall.ascii-clip",
+                                           "columns": 5, "rows": 3, "glyphs": 3, "distinct_glyphs": 3, "frames": 2,
+                                           "duration_us": 400_000, "codec": "raw", "version": 1}])
+        self.assertEqual(media["images"][0]["path"], "preview.png")
+
+    def test_a_corrupt_clip_and_an_unconformant_bake_are_refused_before_the_engine_runs(self) -> None:
+        clip = bytearray(_media.encode_ascii_clip(2, 1, [" ", "#"], [[0, 1]]))
+        clip[-1] ^= 0xFF
+        engine = ScriptedEngine()
+        self.assertEqual(self.refused([self.clip_recipe(self.tmp / "bad", "clip-bad", bytes(clip))], engine, allow_fixture=True),
+                         ["E-MEDIA-CLIP"])
+        self.assertEqual(engine.calls, [])
+        good = bytes(_media.encode_ascii_clip(2, 1, [" ", "#"], [[0, 1]]))
+        engine = ScriptedEngine()
+        for entry in engine.lock["interfaces"]:
+            if entry["command"] == "bake":
+                entry["status"] = "implemented"
+        self.assertEqual(self.refused([self.clip_recipe(self.tmp / "gate", "clip-gate", good)], engine, allow_fixture=True),
+                         ["E-SOURCE-BLOCKED"])
+        self.assertEqual(engine.calls, [])
+
     def test_kinds_command_reports_the_truthful_matrix(self) -> None:
         matrix = build_library.source_kind_matrix(verify_engine.load_lock())
         kinds = matrix["source_kinds"]
         self.assertEqual({kind: entry["status"] for kind, entry in kinds.items()},
                          {"scene": "buildable", "image": "buildable", "video": "blocked", "rendered-video": "blocked",
-                          "ascii-clip": "blocked"})
+                          "ascii-clip": "buildable"})
         self.assertEqual(kinds["image"]["media_types"], ["image/png", "image/jpeg"])
-        self.assertEqual(matrix["interfaces"]["bake"], "implemented")
+        self.assertEqual(kinds["ascii-clip"]["media_types"], ["application/vnd.asciiwall.ascii-clip"])
+        self.assertEqual(matrix["interfaces"]["bake"], "conformant")
+        self.assertEqual(list(matrix["uninspectable_media"]), ["video/webm"])
 
     def test_source_media_must_suit_its_kind(self) -> None:
         recipe = image_fixture(self.tmp, manifest_patch={"source": {"kind": "image", "path": "licenses/cc0-1.0.txt"}})
@@ -443,6 +478,34 @@ class RealEngineTests(ReleaseCase):
             self.assertFalse(receipt["validation"]["engine_validate"]["network"])
             for name in (receipt["artifact"]["path"], f"receipts/{Path(receipt['artifact']['path']).stem}.json"):
                 self.assertEqual((self.tmp / "a" / name).read_bytes(), (self.tmp / "b" / name).read_bytes(), name)
+
+    def test_ascii_clip_source_bakes_packs_reproducibly_and_validates_through_the_real_engine(self) -> None:
+        conformance = load_script("conformance-run.py")
+        engine = self.engine()
+        clip, evidence = conformance.bake_clip(engine, self.tmp / "bake")
+        self.assertTrue(evidence["deterministic"])
+        self.assertEqual(evidence["clip_sha256"], sha(clip))
+        recipe = conformance.write_image_fixture(self.tmp / "src", "clip-fixture", scene=False, clip=clip)
+        first = build_library.build_release([recipe], self.tmp / "a", engine, allow_fixture=True)
+        second = build_library.build_release([recipe], self.tmp / "b", engine, allow_fixture=True)
+        self.assertEqual(first, second)
+        [receipt] = first
+        self.assertEqual((receipt["package"]["source_kind"], receipt["validation"]["media"]["source_media_type"]),
+                         ("ascii-clip", "application/vnd.asciiwall.ascii-clip"))
+        [report] = receipt["validation"]["media"]["clips"]
+        self.assertEqual((report["path"], report["codec"], report["columns"], report["frames"]),
+                         ("assets/clip.ascii-clip", "raw", conformance.CLIP_COLUMNS, 5))
+        self.assertTrue(receipt["validation"]["engine_validate"]["valid"])
+        self.assertEqual((self.tmp / "a" / receipt["artifact"]["path"]).read_bytes(),
+                         (self.tmp / "b" / receipt["artifact"]["path"]).read_bytes())
+
+    def test_a_hostile_clip_is_refused_by_the_library_before_the_engine_packs_it(self) -> None:
+        conformance = load_script("conformance-run.py")
+        clip, _ = conformance.bake_clip(self.engine(), self.tmp / "bake")
+        corrupt = bytearray(clip)
+        corrupt[-5] ^= 0x01  # inside the last frame's payload: the CRC-32 no longer matches
+        recipe = conformance.write_image_fixture(self.tmp / "src", "clip-corrupt", scene=False, clip=bytes(corrupt))
+        self.assertEqual(self.refused([recipe], self.engine(), allow_fixture=True), ["E-MEDIA-CLIP"])
 
     def test_receipts_record_the_engine_identity(self) -> None:
         [receipt] = build_library.build_release([EVENT_HORIZON], self.tmp / "out", self.engine())

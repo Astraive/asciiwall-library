@@ -6,7 +6,7 @@ This page defines how the `day-night-field` recipe must follow local time: which
 
 ## The engine clock capability this contract uses
 
-The pinned engine (`reviewed-0.1.0-2f658274`) already defines civil-time semantics host-side, in `ascii_runtime::schedule` (matrix capability `host-local-schedule-rules`):
+The pinned engine (`reviewed-0.1.0-dc4f5932`) already defines civil-time semantics host-side, in `ascii_runtime::schedule` (matrix capability `host-local-schedule-rules`):
 
 - `LocalTime { weekday, minute_of_day }` is the local civil time the user sees.
 - `WallClock::local_now()` supplies it. The host adapter owns the time-zone database, and the crate never reads the OS clock.

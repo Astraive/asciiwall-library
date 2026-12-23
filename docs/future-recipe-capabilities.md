@@ -6,7 +6,7 @@ This page is the human view of [`schemas/future-recipe-readiness.json`](../schem
 
 ## What the matrix is measured against
 
-The reviewed engine pin in [`schemas/engine-schema-lock.json`](../schemas/engine-schema-lock.json), recorded by name in the [compatibility matrix](compatibility-matrix.md) (`reviewed-0.1.0-2f658274`, `Astraive/asciiwall` commit `2f658274`, engine `0.1.0`, scene `1.4`, feature `scene-program-v1`, IR version 1). Three engine surfaces are checked for every recipe:
+The reviewed engine pin in [`schemas/engine-schema-lock.json`](../schemas/engine-schema-lock.json), recorded by name in the [compatibility matrix](compatibility-matrix.md) (`reviewed-0.1.0-dc4f5932`, `Astraive/asciiwall` commit `dc4f5932`, engine `0.1.0`, scene `1.4`, feature `scene-program-v1`, IR version 1). Three engine surfaces are checked for every recipe:
 
 1. **The scene node registry** (`ascii_package::scene_registry`): the 14 draft-v1 kinds, the `event-horizon` extensions and the three scene 1.4 program kinds (`program-field`, `particle-system`, `overlay-layout`). None of the eight recipes is a registry kind.
 2. **The scene 1.4 program VM** (`ascii_program`): a closed, structured, Q16.16 fixed-point instruction set run by a total, bounded interpreter. It gives bounded deterministic state per particle slot, a fixed-step scene clock, seeded random and noise, and hard static and per-frame budgets. It has no neighbor reads, no persistent grid, no wall clock and no audio input.

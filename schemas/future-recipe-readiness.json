@@ -3,9 +3,9 @@
   "ticket": "AST-038",
   "description": "Readiness of the eight later-capability recipe briefs against the reviewed engine pin (AST-038). A capability is available only with its exact engine API, version and a test at the pinned commit proving it; every unimplemented or unrecognized feature is unavailable. No recipe is advertised until upstream support and its own artifact review exist.",
   "engine_pin": {
-    "name": "reviewed-0.1.0-2f658274",
+    "name": "reviewed-0.1.0-dc4f5932",
     "repository": "Astraive/asciiwall",
-    "commit": "2f6582748345e8af79042f25c0d1d52fd6a8b423",
+    "commit": "dc4f593276b8323b80bec0b4ea24f68a698bfe60",
     "app_version": "0.1.0",
     "scene_version": "1.4",
     "program_feature": "scene-program-v1",

@@ -449,7 +449,7 @@
     "kind": "library-app-rotation-conformance",
     "engine": {
       "repository": "Astraive/asciiwall",
-      "commit": "2f6582748345e8af79042f25c0d1d52fd6a8b423",
+      "commit": "dc4f593276b8323b80bec0b4ea24f68a698bfe60",
       "crate": "ascii-library",
       "entry_points": [
         "TrustRoot::load_pinned",
@@ -493,5 +493,5 @@
     "mismatches": [],
     "result": "pass"
   },
-  "application_replay_refreshed": "2026-12-22 (LREL-006 pin refresh): the same 30-case drill corpus (cases_sha256 unchanged) replayed through the refreshed engine pin; the drill itself (keys, custodians, recovery) was not rerun"
+  "application_replay_refreshed": "2026-12-23 (LQA-004 pin refresh to dc4f5932): the same 30-case drill corpus (cases_sha256 unchanged) replayed through the refreshed engine pin; the drill itself (keys, custodians, recovery) was not rerun"
 }

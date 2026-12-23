@@ -58,7 +58,7 @@ Static previews (thumbnails) are inspected by the same worker after packing. A f
 | `scene` | buildable. Scene `image-source` nodes may reference declared `image/png` or `image/jpeg` assets. |
 | `image` (`image/png`, `image/jpeg`) | buildable |
 | `video`, `rendered-video` (`video/webm`), scene `video-source` | **blocked** (`E-SOURCE-BLOCKED`). Decoding, inspecting and previewing WebM needs the restricted FFmpeg video worker, which library builds do not have. The pinned engine also refuses to validate WebM without it. |
-| `ascii-clip` | **blocked**. These sources must be written by a conformant engine `bake` (`LQA-002`), and the pinned engine has none. |
+| `ascii-clip` (`application/vnd.asciiwall.ascii-clip`, extension `.ascii-clip`) | buildable **only while the reviewed lock marks `bake` `conformant`** (`LQA-002`); otherwise `E-SOURCE-BLOCKED`. The clip is decoded by the isolated worker before the engine starts: header, glyph table, frame index, region overlap, every payload CRC-32 and glyph reference, under the engine's caps (1,048,576 cells per frame, 65,536 frames, 64 MiB decoded). Only the raw baseline that `bake` writes is accepted; zstd clips and delta frames are refused (`E-MEDIA-CLIP`). The receipt records a `clips` report (grid, glyphs, frames, duration). Library clips must come from `bake --format ascii-clip` with the built-in face, because the library publishes only original, engine-generated media. |
 
 A blocked kind is refused before the engine starts. Library wallpapers must be original and engine-generated, so fabricated media is never a substitute.
 
