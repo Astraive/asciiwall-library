@@ -185,8 +185,8 @@ def derive_blockers(rows: list[dict], conformance: dict | None, rehearsal: dict 
         if blocked:
             blockers.append(blocker(
                 "B-SOURCE-KINDS", "required source-kind conformance is missing: the pinned engine cannot produce or "
-                                  "decode these kinds on the review host (no WebM encoder or FFmpeg worker, no ascii-clip "
-                                  "writer with a built-in font); the draft format cannot be frozen",
+                                  "decode these kinds on the review host (no WebM encoder or FFmpeg worker); the draft "
+                                  "format cannot be frozen",
                 OWNERS["maintainers"], [CONFORMANCE, "docs/conformance-matrix.md"],
                 [f"{k}: {conformance['source_kinds'][k].get('engine_probe', {}).get('code')}" for k in blocked]))
         if conformance["platforms"].get("macos", "").startswith("deferred") or \
