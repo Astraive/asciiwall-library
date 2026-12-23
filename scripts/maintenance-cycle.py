@@ -65,7 +65,15 @@ LOCK_PATH = ROOT / "schemas" / "engine-schema-lock.json"
 RECORDS = ROOT / "reviews" / "maintenance"
 WALLPAPERS = ROOT / "wallpapers"
 REVIEWS = ROOT / "reviews"
-RECORD_NAME = re.compile(r"^cycle-\d{4}-\d{2}-\d{2}\.json$")
+RECORD_NAME = re.compile(r"^cycle-(\d{4}-\d{2}-\d{2})(?:-([2-9]|[1-9]\d+))?\.json$")
+RECORD_ID = re.compile(r"^cycle-(\d{4}-\d{2}-\d{2})(?:-([2-9]|[1-9]\d+))?$")
+
+
+def record_order(name: str) -> tuple[str, int]:
+    """Sort key of a record file or id: its date, then its same-day sequence (the first cycle of a day has
+    no suffix, a later one ``-2``, ``-3``, ... such as a pin refresh after an earlier cycle that day)."""
+    match = RECORD_NAME.fullmatch(name) or RECORD_ID.fullmatch(name.removesuffix(".json"))
+    return (match.group(1), int(match.group(2) or 1)) if match else ("", 0)
 COMMIT = re.compile(r"^[0-9a-f]{40}$")
 SHA256 = re.compile(r"^[0-9a-f]{64}$")
 MAX_RECORD_BYTES = 4 * 1024 * 1024
@@ -398,8 +406,8 @@ def review_metadata(policy: dict, as_of: datetime.date, root: Path = ROOT) -> di
     return {"as_of": as_of.isoformat(), "items": items}
 
 
-def previous_cycle(as_of: datetime.date, root: Path = ROOT) -> dict | None:
-    best: tuple[datetime.date, dict] | None = None
+def previous_cycle(as_of: datetime.date, root: Path = ROOT, sequence: int = 1) -> dict | None:
+    best: tuple[tuple[str, int], dict] | None = None
     directory = root / "reviews" / "maintenance"
     for path in sorted(directory.glob("cycle-*.json")) if directory.is_dir() else []:
         try:
@@ -407,8 +415,9 @@ def previous_cycle(as_of: datetime.date, root: Path = ROOT) -> dict | None:
             when = parse_date(record["date"], path.name)
         except (CycleError, KeyError, TypeError):
             continue
-        if when < as_of and (best is None or when > best[0]):
-            best = (when, {"id": record.get("id"), "date": when.isoformat(), "path": path.relative_to(root).as_posix()})
+        order = record_order(path.name)
+        if order < (as_of.isoformat(), sequence) and (best is None or order > best[0]):
+            best = (order, {"id": record.get("id"), "date": when.isoformat(), "path": path.relative_to(root).as_posix()})
     return best[1] if best else None
 
 
@@ -817,7 +826,7 @@ def published_identities(catalog: Path | None) -> dict[tuple[str, str], str]:
 
 def run_cycle(*, checkout: Path, builds: list[Path], previous_lock: Path, as_of: datetime.date, cache: Path | None,
               previous_catalog: Path | None, refresh: bool, slugs: list[str] | None, policy: dict,
-              previous_packages: dict[str, str] | None = None) -> dict:
+              previous_packages: dict[str, str] | None = None, sequence: int = 1) -> dict:
     conformance = _load("app-conformance.py")
     build_library = _load("build-library.py")
     verify = _load("verify-engine.py")
@@ -854,7 +863,8 @@ def run_cycle(*, checkout: Path, builds: list[Path], previous_lock: Path, as_of:
         blocked += entry["blocked"]
     phases = {"pin": not any(b["subject"] in ("engine pin", "pinned executable") or b["code"] == "E-PIN-REGRESSION" for b in blocked),
               "recipes": all(e["disposition"] in HEALTHY for e in entries)}
-    metadata, metadata_blocked = settle_metadata(review_metadata(policy, as_of), phases, policy, as_of, previous_cycle(as_of))
+    metadata, metadata_blocked = settle_metadata(review_metadata(policy, as_of), phases, policy, as_of,
+                                                  previous_cycle(as_of, sequence=sequence))
     blocked += metadata_blocked
     holds = len(blocked)
     catalog = catalog_decision(previous_catalog, as_of, holds)
@@ -862,7 +872,7 @@ def run_cycle(*, checkout: Path, builds: list[Path], previous_lock: Path, as_of:
     counts = {name: sum(1 for e in entries if e["disposition"] == name) for name in DISPOSITIONS}
     record = {
         "cycle_version": 1, "kind": "library-maintenance-cycle", "ticket": "LREL-006",
-        "id": f"cycle-{as_of.isoformat()}", "date": as_of.isoformat(),
+        "id": f"cycle-{as_of.isoformat()}" + (f"-{sequence}" if sequence > 1 else ""), "date": as_of.isoformat(),
         "environment": f"{platform.system()} {platform.release()} {platform.machine()}, Python {platform.python_version()}, "
                        f"engine toolchain {lock['engine']['toolchain']}, offline (no origin was contacted)",
         "status": "blocked" if blocked or any(p["person"] is None for p in people) else "complete",
@@ -898,8 +908,9 @@ def record_errors(record: object, policy: dict, *, lock: dict | None = None, lat
         errors.append("cycle_version 1, kind library-maintenance-cycle and ticket LREL-006 are required")
     try:
         when = parse_date(record["date"], "date")
-        if record["id"] != f"cycle-{when.isoformat()}":
-            errors.append("id must be cycle-<date>")
+        named = RECORD_ID.fullmatch(str(record["id"]))
+        if not named or named.group(1) != when.isoformat():
+            errors.append("id must be cycle-<date> or cycle-<date>-<n> for the n-th cycle of that day")
     except CycleError as exc:
         errors.append(str(exc))
     role_ids = [r["id"] for r in policy["roles"]]
@@ -1021,9 +1032,10 @@ def check(root: Path = ROOT) -> tuple[list[str], list[str]]:
     directory = root / "reviews" / "maintenance"
     paths = sorted(directory.glob("*")) if directory.is_dir() else []
     records = []
-    for path in paths:
+    for path in sorted(paths, key=lambda item: record_order(item.name)):
         if not RECORD_NAME.fullmatch(path.name):
-            errors.append(f"{path.relative_to(root).as_posix()}: only cycle-YYYY-MM-DD.json records belong here")
+            errors.append(f"{path.relative_to(root).as_posix()}: only cycle-YYYY-MM-DD.json records belong here "
+                          "(a later cycle of the same day is cycle-YYYY-MM-DD-N.json)")
             continue
         try:
             document = read_json(path)
@@ -1064,6 +1076,8 @@ def main(argv: list[str] | None = None) -> int:
     run = commands.choices["run"]
     run.add_argument("--previous-lock", type=Path, required=True)
     run.add_argument("--date", required=True, help="the cycle date, YYYY-MM-DD")
+    run.add_argument("--sequence", type=int, default=1,
+                     help="n for the n-th cycle of the same date (record cycle-YYYY-MM-DD-n); default 1")
     run.add_argument("--out", type=Path, required=True)
     run.add_argument("--asset-cache", type=Path)
     run.add_argument("--previous-catalog", type=Path)
@@ -1102,7 +1116,8 @@ def main(argv: list[str] | None = None) -> int:
                            cache=args.asset_cache.resolve() if args.asset_cache else None,
                            previous_catalog=args.previous_catalog, refresh=args.refresh_receipts, slugs=args.recipe,
                            policy=load_policy(),
-                           previous_packages=read_json(args.previous_packages) if args.previous_packages else None)
+                           previous_packages=read_json(args.previous_packages) if args.previous_packages else None,
+                           sequence=args.sequence)
         write_json(args.out, record)
         summary = record["summary"]
         print(f"cycle {record['id']}: {record['status']}; {summary['recipes']} recipe(s), "

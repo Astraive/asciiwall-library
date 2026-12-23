@@ -18,6 +18,7 @@ import tempfile
 import unittest
 import zipfile
 
+import _media
 from _support import ROOT, load_script
 
 conformance = load_script("conformance-run.py")
@@ -134,6 +135,18 @@ class ImageFixtureTests(unittest.TestCase):
         origin = ROOT / "wallpapers" / conformance.STILL_RECIPE / "fallback.png"
         self.assertEqual((recipe / "assets" / "still.png").read_bytes(), origin.read_bytes())
 
+    def test_clip_fixture_is_an_ascii_clip_package_source(self) -> None:
+        clip = _media.encode_ascii_clip(2, 1, [" ", "#"], [[0, 1]])
+        recipe = conformance.write_image_fixture(self.tmp, "clip", scene=False, clip=clip)
+        manifest = json.loads((recipe / "manifest-source.json").read_text(encoding="utf-8"))
+        self.assertEqual(manifest["source"], {"kind": "ascii-clip", "path": "assets/clip.ascii-clip"})
+        self.assertEqual(manifest["engine"]["features_required"], ["ascii-clip-v1"])
+        self.assertEqual((recipe / "assets" / "clip.ascii-clip").read_bytes(), clip)
+        self.assertFalse((recipe / "assets" / "still.png").exists())
+        self.assertEqual(check_attribution.ledger_findings(recipe), [])
+        plan = build_library.build_plan(recipe)
+        self.assertIn("assets/clip.ascii-clip", {entry["path"] for entry in plan["files"]})
+
     def test_fixture_is_deterministic(self) -> None:
         first = conformance.write_image_fixture(self.tmp / "a", "still", scene=True)
         second = conformance.write_image_fixture(self.tmp / "b", "still", scene=True)
@@ -143,9 +156,12 @@ class ImageFixtureTests(unittest.TestCase):
 
 def record() -> dict:
     kinds = {kind: {"status": "blocked", "reason": "no worker", "engine_probe": {"code": "x"}}
-             for kind in ("video", "ascii-clip", "rendered-video")}
+             for kind in ("video", "rendered-video")}
     kinds["scene"] = {"status": "pass", "packages": [{"id": "a"}]}
     kinds["image"] = {"status": "pass", "packages": [{"id": "b"}]}
+    kinds["ascii-clip"] = {"status": "pass", "packages": [{"id": "c"}], "inspection": [{"codec": "raw"}],
+                           "bake": {"deterministic": True, "doctor_status": "conformant", "writer_validation": True,
+                                    "font": {"source": "builtin"}, "clip_sha256": "d" * 64}}
     return {"evidence_version": 1, "ticket": "LQA-004", "evidence": True, "result": "partial", "result_reason": "blocked",
             "library": {"revision": "a" * 40, "clean": True}, "engine": {"commit": "b" * 40, "executable_sha256": "c" * 64},
             "host": {}, "platforms": {"windows": "exercised", "macos": "deferred", "linux": "deferred"},
@@ -178,6 +194,17 @@ class EvidenceRuleTests(unittest.TestCase):
         self.assertTrue(conformance.check_record(doc))
         doc = record()
         doc["platforms"]["linux"] = "pass"
+        self.assertTrue(conformance.check_record(doc))
+
+    def test_an_ascii_clip_pass_needs_its_bake_evidence(self) -> None:
+        for edit in (lambda b: b.update(deterministic=False), lambda b: b.update(doctor_status="implemented"),
+                     lambda b: b.update(writer_validation=False), lambda b: b.update(font={"source": "local-file"}),
+                     lambda b: b.update(clip_sha256="x")):
+            doc = record()
+            edit(doc["source_kinds"]["ascii-clip"]["bake"])
+            self.assertTrue(conformance.check_record(doc))
+        doc = record()
+        doc["source_kinds"]["ascii-clip"]["inspection"] = []
         self.assertTrue(conformance.check_record(doc))
 
     def test_missing_kind_rejected(self) -> None:
@@ -218,7 +245,7 @@ class RealEngineConformanceTests(unittest.TestCase):
 
     def test_blocked_kinds_stay_blocked(self) -> None:
         probes = conformance.blocked_kind_probes(self.engine, self.tmp / "probes")
-        self.assertEqual(set(probes), {"video", "rendered-video", "ascii-clip"})
+        self.assertEqual(set(probes), {"video", "rendered-video"})
         for kind, probe in probes.items():
             with self.subTest(kind=kind):
                 self.assertEqual(probe["status"], "blocked")
@@ -236,6 +263,28 @@ class RealEngineConformanceTests(unittest.TestCase):
         self.assertEqual(answer["status"], "ok", answer)
         rows = conformance.installed_matches(self.engine, root, out, receipts)
         self.assertEqual([(r["source_kind"], r["result"]) for r in rows], [("image", "pass")])
+
+    def test_ascii_clip_is_baked_deterministically_packed_and_imported_offline(self) -> None:
+        clip, evidence = conformance.bake_clip(self.engine, self.tmp / "clip-work")
+        self.assertTrue(evidence["deterministic"])
+        self.assertEqual((evidence["font"]["source"], evidence["font"]["face"], evidence["font"]["license"]),
+                         ("builtin", "builtin-mono", "MIT"))
+        self.assertEqual(evidence["doctor_status"], "conformant")
+        self.assertTrue(evidence["writer_validation"])
+        self.assertEqual(evidence["clip_sha256"], hashlib.sha256(clip).hexdigest())
+        recipe = conformance.write_image_fixture(self.tmp / "fixtures", "conformance-clip", scene=False, clip=clip)
+        out = self.tmp / "clip-release"
+        build_library.build_release([recipe], out, self.engine, allow_fixture=True)
+        receipts = conformance.read_receipts(out)
+        [report] = receipts[0]["validation"]["media"]["clips"]
+        self.assertEqual((report["codec"], report["columns"], report["frames"]),
+                         ("raw", conformance.CLIP_COLUMNS, 5))
+        root = self.tmp / "clip-root"
+        answer = conformance.engine_json(self.engine, "package", "import", str(out / receipts[0]["artifact"]["path"]),
+                                         data_root=root, offline=True)
+        self.assertEqual(answer["status"], "ok", answer)
+        rows = conformance.installed_matches(self.engine, root, out, receipts)
+        self.assertEqual([(r["source_kind"], r["result"]) for r in rows], [("ascii-clip", "pass")])
 
 
 if __name__ == "__main__":

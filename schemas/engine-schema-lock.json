@@ -2,7 +2,7 @@
   "lock_version": 1,
   "engine": {
     "repository": "Astraive/asciiwall",
-    "commit": "2f6582748345e8af79042f25c0d1d52fd6a8b423",
+    "commit": "dc4f593276b8323b80bec0b4ea24f68a698bfe60",
     "version": "0.1.0",
     "toolchain": "1.100.0",
     "packer": {
@@ -58,8 +58,8 @@
     {
       "target": "x86_64-pc-windows-msvc",
       "binary": "asciiwall.exe",
-      "sha256": "09a0a3439fd2d9144e1ce47c2c113db5b79a1b0dd94282fa4e4aa41198ce11ed",
-      "size": 22941184,
+      "sha256": "fa96ffb712eb4d1e906c5ae8940e60df25c14d0ced98fa8fb3a120a8d90019f2",
+      "size": 22984704,
       "build": {
         "command": "python scripts/build-engine.py --engine-checkout <Astraive/asciiwall at the pinned commit> --check (cargo rustc --release --locked -p asciiwall-cli --bin asciiwall -- -C link-arg=/Brepro, with RUSTFLAGS remapping the checkout, target directory, CARGO_HOME and RUSTUP_HOME prefixes)",
         "toolchain": "1.100.0",
@@ -71,31 +71,31 @@
     {
       "command": "package pack",
       "status": "conformant",
-      "evidence": "LIB-003 conformance, rerun at the LREL-006 pin 2f658274: scripts/build-library.py packs scene and image recipes twice with byte-identical archives through the reviewed executable (the engine now deflates entries; the independent inspector admits Store and Deflate like the engine and verifies every inflated byte against the plan); tests/test_build_release.py RealEngineTests pass. Packages with a package-font face are refused at pack time because no host renders one (tests/license-fixtures/fonts/engine-receipt.json)"
+      "evidence": "LIB-003 conformance, rerun at the LQA-004 pin dc4f5932: scripts/build-library.py packs scene and image recipes twice with byte-identical archives through the reviewed executable (the engine now deflates entries; the independent inspector admits Store and Deflate like the engine and verifies every inflated byte against the plan); tests/test_build_release.py RealEngineTests pass. Packages with a package-font face are refused at pack time because no host renders one (tests/license-fixtures/fonts/engine-receipt.json)"
     },
     {
       "command": "package validate",
       "status": "conformant",
-      "evidence": "LIB-003 conformance, rerun at the LREL-006 pin 2f658274: package validate accepted every built archive (valid, network false) and library builds also inspect each archive independently"
+      "evidence": "LIB-003 conformance, rerun at the LQA-004 pin dc4f5932: package validate accepted every built archive (valid, network false) and library builds also inspect each archive independently"
     },
     {
       "command": "bake",
-      "status": "implemented",
-      "evidence": "asciiwall-cli bake exists at the pinned commit but has no ascii-clip writer or video encoder (VID-012/VID-013); library preview conformance (LQA-002) has not run, so library builds may not use it"
+      "status": "conformant",
+      "evidence": "LQA-004 conformance at the pin dc4f5932 (Astraive/asciiwall#675, VID-014): 'bake --format ascii-clip' without --font uses the built-in builtin-mono face (original MIT bitmap design, no third-party font data); two bakes of the committed quiet-waves engine render into different directories under different names are byte-identical, result.font records the provenance, the engine's own reader validates the output, 'doctor --json' reports bake.ascii_clip conformant, the clip passes the library's independent inspector (scripts/inspect-media.py) and a package built from it packs twice byte-identically, validates and imports offline (scripts/conformance-run.py, reviews/gates/L3/conformance-windows.json). Only the ascii-clip writer is conformant: 'bake --format video' has no WebM encoder and FFmpeg is not available to library builds, so the video and rendered-video source kinds stay blocked"
     }
   ],
   "review": {
-    "change": "LREL-006 engine and schema pin refresh to Astraive/asciiwall main 2f658274 (includes SDK-010 program packaging)",
-    "reason": "First maintenance cycle: the pin moves 116 engine commits (scene 1.3 and 1.4 schemas, scene programs, SDK-010 program packaging and compiled-program verification, deflated reproducible archives). The executable is the byte-identical result of two independent builds; schema bytes for the earlier versions are unchanged",
+    "change": "LQA-004 engine pin refresh to Astraive/asciiwall main dc4f5932 (includes the built-in bake font, VID-014) and bake marked conformant for ascii-clip",
+    "reason": "Unblocks the ascii-clip source kind: at the previous pin 2f658274 'bake --format ascii-clip' answered cli.capability-unavailable (no built-in font). The pin moves 20 engine commits; no schema changed. The executable is the byte-identical result of two independent builds",
     "compatibility": [
       {
-        "check": "schema bytes match git objects at the pinned commit (scene-1.3 and scene-1.4 added, no earlier schema changed)",
+        "check": "schema bytes match git objects at the pinned commit (no schema added, changed or removed)",
         "command": "python scripts/verify-engine.py --engine-checkout ../asciiwall",
         "result": "pass"
       },
       {
-        "check": "two independent builds with separate target directories reproduce one executable digest",
-        "command": "python scripts/build-engine.py --engine-checkout <checkout> --candidate --target-dir <dir> (twice)",
+        "check": "two independent builds with separate target directories reproduce one executable digest (fa96ffb7...19f2, 22,984,704 bytes)",
+        "command": "python scripts/maintenance-cycle.py pin --engine-checkout <checkout> --engine-bin <build-a> --engine-bin <build-b>",
         "result": "pass"
       },
       {
@@ -104,8 +104,13 @@
         "result": "pass"
       },
       {
-        "check": "scene and image recipes pack reproducibly, validate and pass independent archive inspection",
-        "command": "python -m unittest tests.test_build_release (LIBRARY_ENGINE_BIN=<pinned asciiwall.exe>)",
+        "check": "scene, image and ascii-clip recipes pack reproducibly, validate and pass independent archive and media inspection",
+        "command": "python -m unittest tests.test_build_release tests.test_conformance (LIBRARY_ENGINE_BIN=<pinned asciiwall.exe>)",
+        "result": "pass"
+      },
+      {
+        "check": "the LQA-004 conformance matrix runs through the pinned executable with ascii-clip passing",
+        "command": "python scripts/conformance-run.py run --engine-bin <pinned asciiwall.exe> --work <dir> --evidence reviews/gates/L3/conformance-windows.json",
         "result": "pass"
       },
       {

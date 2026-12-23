@@ -8,10 +8,14 @@
        ``schemas/engine-schema-lock.json`` before it is started (``build-library.py``).
     2. **Source kinds.** ``scene``: every curated recipe under ``wallpapers/``. ``image``: an
        image-source fixture whose pixels are a committed engine render of a curated CC0 recipe, plus
-       a scene that references the same still through ``image-source``. ``video``,
-       ``rendered-video`` and ``ascii-clip``: the library refusal (``E-SOURCE-BLOCKED``) and the
-       engine's own answer when asked to produce such a source with ``bake``; both are recorded and
-       the kind stays ``blocked``. A blocked kind is never reported as a pass.
+       a scene that references the same still through ``image-source``. ``ascii-clip``: the same
+       committed render is baked by ``bake --format ascii-clip`` with the engine's built-in face (twice,
+       into different directories and file names, byte-identical, font provenance recorded, ``doctor``
+       reporting the writer ``conformant``), the clip is inspected independently, packed and imported
+       like any other fixture. ``video`` and ``rendered-video``: the library refusal
+       (``E-SOURCE-BLOCKED``) and the engine's own answer when asked to produce such a source with
+       ``bake``; both are recorded and the kind stays ``blocked``. A blocked kind is never reported as a
+       pass.
     3. **Deterministic packs.** The full set is built twice into separate directories (each build
        already packs every recipe twice); every package, preview, attribution and receipt must be
        byte-identical across the two runs.
@@ -60,6 +64,9 @@ TEST_KEYS = ROOT / "tests" / "catalog-fixtures" / "signature" / "trusted-keys.js
 EVIDENCE_VERSION = 1
 SOURCE_KINDS = ("scene", "image", "video", "ascii-clip", "rendered-video")
 STILL_RECIPE = "quiet-waves"  # the committed engine render that becomes the image fixture's pixels
+CLIP_TYPE = "application/vnd.asciiwall.ascii-clip"
+CLIP_PATH = "assets/clip.ascii-clip"
+CLIP_COLUMNS, CLIP_FPS, CLIP_DURATION = 80, 5, "1s"  # small, deterministic bake of the committed still
 ZIP_EPOCH = (1980, 1, 1, 0, 0, 0)
 ENGINE_TIMEOUT = 600
 ENGINE_OUTPUT = 1 << 20
@@ -130,9 +137,10 @@ def installed_packages(engine, data_root: Path) -> list[dict]:
 
 # --- image fixtures ------------------------------------------------------------------------------
 
-def write_image_fixture(root: Path, name: str, *, scene: bool) -> Path:
+def write_image_fixture(root: Path, name: str, *, scene: bool, clip: bytes | None = None) -> Path:
     """An image-source recipe (or a scene that references the still through ``image-source``) whose
     pixels are the committed engine render ``wallpapers/<STILL_RECIPE>/fallback.png`` (original, CC0).
+    With ``clip`` the source is that ``bake --format ascii-clip`` output instead (``ascii-clip`` kind).
     Deterministic: the same repository bytes always give the same fixture."""
     origin = WALLPAPERS / STILL_RECIPE
     still = (origin / "fallback.png").read_bytes()
@@ -145,7 +153,12 @@ def write_image_fixture(root: Path, name: str, *, scene: bool) -> Path:
     (recipe / "licenses").mkdir()
     license_file = "licenses/cc0-1.0.txt"
     credit = f"{STILL_RECIPE} engine render by AsciiWall contributors (CC0-1.0)"
-    files = [("assets/still.png", still, "image/png", "source"), ("preview.png", preview, "image/png", "preview")]
+    if clip is not None:
+        credit = f"{STILL_RECIPE} engine render baked to an ASCII clip with the built-in builtin-mono face (CC0-1.0)"
+    if clip is not None:
+        files = [(CLIP_PATH, clip, CLIP_TYPE, "source"), ("preview.png", preview, "image/png", "preview")]
+    else:
+        files = [("assets/still.png", still, "image/png", "source"), ("preview.png", preview, "image/png", "preview")]
     if scene:
         graph = {"scene_version": "1.0", "seed": 7, "nodes": [{"id": "still", "kind": "image-source",
                                                                 "params": {"path": "assets/still.png"}}],
@@ -154,19 +167,25 @@ def write_image_fixture(root: Path, name: str, *, scene: bool) -> Path:
     (recipe / license_file).write_bytes(license_text)
     for path, data, _, _ in files:
         (recipe / path).write_bytes(data)
-    title = "Conformance Still Scene" if scene else "Conformance Still"
+    title = "Conformance Clip" if clip is not None else "Conformance Still Scene" if scene else "Conformance Still"
+    kind_label = "ascii-clip" if clip is not None else "scene image-source" if scene else "image"
+    source = ({"kind": "ascii-clip", "path": CLIP_PATH} if clip is not None else
+              {"kind": "scene", "path": "scene.json"} if scene else {"kind": "image", "path": "assets/still.png"})
     manifest = {
         "format": "asciiwall", "format_version": "1.0", "id": f"org.asciiwall.library.{name}", "version": "1.0.0",
-        "name": title, "summary": f"LQA-004 {'scene image-source' if scene else 'image'} conformance fixture: a still "
-                                  f"engine render of the {STILL_RECIPE} recipe.",
+        "name": title, "summary": f"LQA-004 {kind_label} conformance fixture: a still engine render of the "
+                                  f"{STILL_RECIPE} recipe.",
         "authors": [{"name": "AsciiWall contributors"}], "license": "CC0-1.0", "license_files": [license_file],
-        "engine": {"min_version": "0.1.0", "features_required": ["scene-v1", "image-v1"] if scene else []},
-        "source": {"kind": "scene", "path": "scene.json"} if scene else {"kind": "image", "path": "assets/still.png"},
+        "engine": {"min_version": "0.1.0",
+                   "features_required": ["ascii-clip-v1"] if clip is not None else
+                   ["scene-v1", "image-v1"] if scene else []},
+        "source": source,
         "assets": [*({"path": path, "media_type": media_type, "license": "CC0-1.0", "attribution": credit}
                      for path, _, media_type, _ in files),
                    {"path": license_file, "media_type": "text/plain", "license": "CC0-1.0"}],
-        "settings": {"grid.columns": 160}, "capabilities": {"required": [], "optional": []},
-        "tags": ["still", "conformance"], "preview": {"path": "preview.png"},
+        "settings": {"grid.columns": CLIP_COLUMNS if clip is not None else 160},
+        "capabilities": {"required": [], "optional": []},
+        "tags": ["clip" if clip is not None else "still", "conformance"], "preview": {"path": "preview.png"},
         "fallback": {"kind": "image", "path": "preview.png"},
     }
     (recipe / "manifest-source.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n")
@@ -192,19 +211,53 @@ def write_image_fixture(root: Path, name: str, *, scene: bool) -> Path:
     return recipe
 
 
+# --- ascii-clip: the engine writer --------------------------------------------------------------
+
+def bake_clip(engine, work: Path) -> tuple[bytes, dict]:
+    """Bakes the committed engine render twice with the built-in face, into different directories and
+    under different names, and returns the clip with the evidence for the ``bake`` writer: identical
+    bytes, the font provenance the engine reports, and ``doctor``'s own conformance statement."""
+    source = WALLPAPERS / STILL_RECIPE / "fallback.png"
+    runs = []
+    for label, name in (("a", "first.ascii-clip"), ("b", "second-name.ascii-clip")):
+        output = work / "bake" / label / name
+        output.parent.mkdir(parents=True, exist_ok=True)
+        answer = engine_json(engine, "bake", "--format", "ascii-clip", "--duration", CLIP_DURATION, "--fps",
+                             str(CLIP_FPS), "--width", str(CLIP_COLUMNS), "--output", str(output), str(source))
+        if answer["status"] != "ok" or not output.is_file():
+            raise ConformanceError(f"bake --format ascii-clip failed: {answer['code']} {answer['message']}")
+        runs.append((answer["result"], output.read_bytes()))
+    (first, clip), (second, other) = runs
+    doctor = engine_json(engine, "doctor")
+    writer = (((doctor["result"] or {}).get("bake") or {}).get("ascii_clip")) or {}
+    font = first["font"]
+    return clip, {
+        "command": f"asciiwall bake --format ascii-clip --duration {CLIP_DURATION} --fps {CLIP_FPS} "
+                   f"--width {CLIP_COLUMNS} wallpapers/{STILL_RECIPE}/fallback.png",
+        "source": f"wallpapers/{STILL_RECIPE}/fallback.png",
+        "clip_sha256": sha256_bytes(clip), "clip_size": len(clip),
+        "deterministic": clip == other and sha256_bytes(clip) == first["receipt"]["output_digest_sha256"],
+        "font": {key: font.get(key) for key in ("source", "face", "design_version", "license", "redistributable",
+                                                "glyph_table_sha256")},
+        "font_recorded_in_clip": False,
+        "grid": first["grid"], "frames": first["frames"], "writer_validation": first["receipt"]["validation"]["passed"],
+        "doctor_status": writer.get("status"),
+        "doctor_deterministic": writer.get("deterministic"),
+    }
+
+
 # --- blocked source kinds ------------------------------------------------------------------------
 
 def blocked_kind_probes(engine, work: Path) -> dict[str, dict]:
     """The library refusal for each blocked kind, plus what the engine answers when asked to produce
-    such a source from a curated scene. Neither ever turns a blocked kind into a pass."""
+    such a source from a curated scene. Neither ever turns a blocked kind into a pass. (``ascii-clip`` is
+    no longer probed here: it is exercised end to end by ``bake_clip`` and the clip fixture.)"""
     build_library = load_script("build-library.py")
     scene = WALLPAPERS / STILL_RECIPE / "scene.json"
     probes = work / "bake-probes"
     probes.mkdir(parents=True, exist_ok=True)
-    media = {"video": ("clip.webm", "video/webm"), "rendered-video": ("clip.webm", "video/webm"),
-             "ascii-clip": ("clip.asciiclip", "application/vnd.asciiwall.ascii-clip")}
-    bake = {"video": ("video", "probe.webm"), "rendered-video": ("video", "probe.webm"),
-            "ascii-clip": ("ascii-clip", "probe.asciiclip")}
+    media = {"video": ("clip.webm", "video/webm"), "rendered-video": ("clip.webm", "video/webm")}
+    bake = {"video": ("video", "probe.webm"), "rendered-video": ("video", "probe.webm")}
     result = {}
     for kind, (path, media_type) in media.items():
         desc = {"source": {"kind": kind, "path": path}, "assets": [{"path": path, "media_type": media_type}]}
@@ -449,8 +502,10 @@ def run(engine_bin: Path, work: Path, allow_dirty: bool = False) -> dict:
     work.mkdir(parents=True)
     curated = sorted(p for p in WALLPAPERS.iterdir() if (p / "manifest-source.json").is_file())
     fixtures_root = work / "fixtures"
+    clip, bake_evidence = bake_clip(engine, work)
     fixtures = [write_image_fixture(fixtures_root, "conformance-still", scene=False),
-                write_image_fixture(fixtures_root, "conformance-still-scene", scene=True)]
+                write_image_fixture(fixtures_root, "conformance-still-scene", scene=True),
+                write_image_fixture(fixtures_root, "conformance-clip", scene=False, clip=clip)]
     fixture_digests = {f"{fx.name}/{p.relative_to(fx).as_posix()}": sha256_file(p)
                        for fx in fixtures for p in sorted(fx.rglob("*")) if p.is_file()}
 
@@ -488,16 +543,24 @@ def run(engine_bin: Path, work: Path, allow_dirty: bool = False) -> dict:
         return [row for row in curated_rows + fixture_rows if row["source_kind"] == kind]
 
     kinds: dict[str, dict] = {}
-    for kind in ("scene", "image"):
+    for kind in ("scene", "image", "ascii-clip"):
         rows = kind_rows(kind)
         kinds[kind] = {"status": "pass" if rows and all(r["result"] == "pass" for r in rows) else "fail",
                        "packages": [{"id": r["id"], "version": r["version"], "sha256": r["sha256"],
                                      "curated": builds[r["id"]]["validation"]["curation"] == "check-recipe"}
                                     for r in rows]}
     kinds["scene"]["image_source_scene"] = [r["id"] for r in fixture_rows if r["source_kind"] == "scene"]
+    clip_media = [item for receipt in fixture_receipts if receipt["package"]["source_kind"] == "ascii-clip"
+                  for item in receipt["validation"]["media"].get("clips", [])]
+    kinds["ascii-clip"]["bake"] = bake_evidence
+    kinds["ascii-clip"]["inspection"] = clip_media
+    if not (bake_evidence["deterministic"] and bake_evidence["doctor_status"] == "conformant"
+            and bake_evidence["writer_validation"] and len(clip_media) == 1
+            and clip_media[0]["codec"] == "raw"):
+        kinds["ascii-clip"]["status"] = "fail"
     kinds.update(blocked_kind_probes(engine, work))
 
-    passed = (all(kinds[k]["status"] == "pass" for k in ("scene", "image"))
+    passed = (all(kinds[k]["status"] == "pass" for k in ("scene", "image", "ascii-clip"))
               and determinism["curated"]["identical"] and determinism["fixtures"]["identical"]
               and all(row["result"] == "pass" for row in corpus) and catalog["result"] == "pass")
     blocked = sorted(k for k in SOURCE_KINDS if kinds[k]["status"] == "blocked")
@@ -528,7 +591,9 @@ def run(engine_bin: Path, work: Path, allow_dirty: bool = False) -> dict:
                          "packages": curated_rows + fixture_rows},
         "malformed_corpus": {"corpus_sha256": sha256_file(CORPUS), "base": base.name, "cases": corpus},
         "signed_catalog": catalog,
-        "fixtures": {"image_still_origin": f"wallpapers/{STILL_RECIPE}/fallback.png", "files": fixture_digests},
+        "fixtures": {"image_still_origin": f"wallpapers/{STILL_RECIPE}/fallback.png", "files": fixture_digests,
+                     "ascii_clip": {"origin": bake_evidence["source"], "command": bake_evidence["command"],
+                                    "sha256": bake_evidence["clip_sha256"], "size": bake_evidence["clip_size"]}},
     }
     return record
 
@@ -564,6 +629,16 @@ def check_record(record: dict) -> list[str]:
                 problems.append(f"{kind}: a blocked kind records its reason and the engine probe")
         if status == "pass" and not entry.get("packages"):
             problems.append(f"{kind}: a passing kind names its packages")
+        if kind == "ascii-clip" and status == "pass":
+            bake = entry.get("bake") or {}
+            if not (bake.get("deterministic") is True and bake.get("doctor_status") == "conformant"
+                    and bake.get("writer_validation") is True
+                    and (bake.get("font") or {}).get("source") == "builtin"
+                    and SHA256.match(str(bake.get("clip_sha256")))):
+                problems.append("ascii-clip: a pass needs a deterministic built-in-font bake the engine's doctor "
+                                "reports conformant and whose own validation passed")
+            if not entry.get("inspection"):
+                problems.append("ascii-clip: a pass needs the independent clip inspection")
     cases = record["malformed_corpus"].get("cases") or []
     failed = [case["case"] for case in cases if case.get("result") != "pass"]
     if record["result"] == "pass" and (blocked or failed):

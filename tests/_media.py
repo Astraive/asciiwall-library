@@ -255,3 +255,27 @@ def encode_jpeg(width: int, height: int, rgb: bytes, *, quality: int = 90, resta
     out += segment(0xDA, bytes((3, 1, 0x00, 2, 0x11, 3, 0x11, 0, 63, 0)))
     out += writer.out + b"\xff\xd9"
     return bytes(out)
+
+
+# ------------------------------------------------------------------------------------- ASCII clip
+
+def encode_ascii_clip(columns: int, rows: int, glyphs: list[str], frames: list[list[int]], *,
+                      frame_us: int = 200_000) -> bytes:
+    """An independent writer for the draft-v1 raw ``ASCIICL1`` layout (docs/engine/ascii-clip-format.md in
+    the engine): header, glyph table, frame index, then complete-frame payloads of 12-byte cells
+    (``glyph_index:u32`` plus foreground and background RGBA). ``frames`` holds one glyph index per cell.
+    Used only to derive well-formed and malformed negative fixtures; real fixtures come from ``bake``."""
+    table = b"".join(struct.pack("<H", len(g.encode())) + g.encode() for g in glyphs)
+    glyph_offset = 64
+    index_offset = glyph_offset + len(table)
+    payload_offset = index_offset + 40 * len(frames)
+    index, payloads = b"", b""
+    for number, cells in enumerate(frames):
+        assert len(cells) == columns * rows
+        payload = b"".join(struct.pack("<I", cell) + bytes((255, 255, 255, 255, 0, 0, 0, 255)) for cell in cells)
+        index += struct.pack("<qQQIIBBHI", number * frame_us, frame_us, payload_offset + len(payloads), len(payload),
+                             len(payload), 0, 0, 0, zlib.crc32(payload))
+        payloads += payload
+    header = struct.pack("<8sHHIIIIIIQQQI", b"ASCIICL1", 1, 0, 64, columns, rows, len(glyphs), 1, 1_000_000,
+                         len(frames), glyph_offset, index_offset, 0)
+    return header + table + index + payloads

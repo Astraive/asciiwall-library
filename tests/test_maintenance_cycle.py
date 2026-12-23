@@ -482,6 +482,40 @@ class MaintenanceRehearsalTests(unittest.TestCase):
                         "an expired record cannot be dropped from the blocked list")
 
 
+class SameDayCycleTests(unittest.TestCase):
+    """A pin refresh after another cycle on the same date is cycle-YYYY-MM-DD-N, ordered after the first."""
+
+    def test_record_order_puts_a_later_same_day_cycle_after_the_first(self) -> None:
+        names = ["cycle-2026-12-22-2.json", "cycle-2026-12-23.json", "cycle-2026-12-22.json", "cycle-2026-12-22-10.json"]
+        self.assertEqual(sorted(names, key=cycle.record_order),
+                         ["cycle-2026-12-22.json", "cycle-2026-12-22-2.json", "cycle-2026-12-22-10.json",
+                          "cycle-2026-12-23.json"])
+        for bad in ("cycle-2026-12-22-1.json", "cycle-2026-12-22-02.json", "cycle-2026-12-22-0.json", "cycle-x.json"):
+            self.assertIsNone(cycle.RECORD_NAME.fullmatch(bad), bad)
+
+    def test_ids_name_the_date_and_optional_sequence(self) -> None:
+        for good in ("cycle-2026-12-22", "cycle-2026-12-22-2"):
+            record = base_record()
+            record["id"] = good
+            self.assertFalse(any("id must be" in e for e in cycle.record_errors(record, POLICY, lock=verify_engine.load_lock())), good)
+        for bad in ("cycle-2026-12-23", "cycle-2026-12-22-1", "cycle-2026-12-22-"):
+            record = base_record()
+            record["id"] = bad
+            self.assertTrue(any("id must be" in e for e in cycle.record_errors(record, POLICY, lock=verify_engine.load_lock())), bad)
+
+    def test_the_previous_cycle_of_a_later_same_day_cycle_is_the_first(self) -> None:
+        root = Path(tempfile.mkdtemp(prefix="asciiwall-root-"))
+        self.addCleanup(shutil.rmtree, root, True)
+        directory = root / "reviews" / "maintenance"
+        directory.mkdir(parents=True)
+        for name, date in (("cycle-2026-12-20.json", "2026-12-20"), ("cycle-2026-12-22.json", "2026-12-22")):
+            (directory / name).write_text(json.dumps({"id": name[:-5], "date": date}), encoding="utf-8")
+        day = datetime.date(2026, 12, 22)
+        self.assertEqual(cycle.previous_cycle(day, root)["id"], "cycle-2026-12-20")
+        self.assertEqual(cycle.previous_cycle(day, root, sequence=2)["id"], "cycle-2026-12-22")
+        self.assertEqual(cycle.previous_cycle(datetime.date(2026, 12, 20), root), None)
+
+
 class CommittedRecordTests(unittest.TestCase):
     def test_the_committed_records_and_policy_pass(self) -> None:
         errors, notes = cycle.check()

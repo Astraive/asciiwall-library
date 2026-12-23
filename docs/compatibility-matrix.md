@@ -26,7 +26,8 @@ Every pin records the registry its engine reports about itself (package formats,
 | --- | --- | --- | --- | --- |
 | `reviewed-0.1.0-01c4030c` | superseded (the reviewed pin before `LREL-006`; retained so older packages and receipts stay evaluable) | `01c4030c0530` | `1.0`–`1.3` | Event Horizon v1 and v2 extensions and responsive layout (`1.3`); no scene programs. Reports `engine_host_profile` for the live desktop. |
 | `candidate-0.1.0-ec3a265a` | candidate (pin-upgrade rehearsal target only; never trusted for builds) | `ec3a265a2463` | `1.0`–`1.4` | Adds scene programs (`1.4`, `scene-program-v1`) on top of the reviewed pin's responsive layout (`1.3`) and `ascii_scene::engine_host_profile`; 17 engine commits newer. |
-| `reviewed-0.1.0-2f658274` | reviewed (equals [`schemas/engine-schema-lock.json`](../schemas/engine-schema-lock.json)) | `2f6582748345` | `1.0`–`1.4` | Refreshed by the first maintenance cycle ([runbook](maintenance-runbook.md)): includes scene programs (`1.4`, `scene-program-v1`) and `SDK-010` program packaging; registry identical to the `ec3a265a` candidate; 116 engine commits newer than the previous reviewed pin; executable reproduced byte for byte by two independent builds. |
+| `reviewed-0.1.0-2f658274` | superseded (the reviewed pin before `LQA-004`; retained so older packages and receipts stay evaluable) | `2f6582748345` | `1.0`–`1.4` | Refreshed by the first maintenance cycle ([runbook](maintenance-runbook.md)): includes scene programs (`1.4`, `scene-program-v1`) and `SDK-010` program packaging; registry identical to the `ec3a265a` candidate; 116 engine commits newer than the previous reviewed pin; executable reproduced byte for byte by two independent builds. |
+| `reviewed-0.1.0-dc4f5932` | reviewed (equals [`schemas/engine-schema-lock.json`](../schemas/engine-schema-lock.json)) | `dc4f593276b8` | `1.0`–`1.4` | Refreshed for `LQA-004` by `maintenance-cycle.py pin`: includes the built-in `builtin-mono` face for `bake` (`VID-014`, Astraive/asciiwall#675), which unblocks the `ascii-clip` source kind; registry identical to `2f658274`, no schema changed; 20 engine commits newer than the previous reviewed pin; executable reproduced byte for byte by two independent builds. |
 
 Profiles on each pin:
 
@@ -71,6 +72,11 @@ Generated from `wallpapers/*/manifest-source.json` and their scenes; `check-comp
 | `amber-terminal` | 1.0.0 | `reviewed-0.1.0-2f658274` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
 | `amber-terminal` | 1.0.0 | `reviewed-0.1.0-2f658274` | `limited-preview` | scene valid | yes | live | no | - | - |
 | `amber-terminal` | 1.0.0 | `reviewed-0.1.0-2f658274` | `desktop-live` | scene valid | yes | live | no | - | - |
+| `amber-terminal` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `conformance-full` | scene valid | yes | live | no | - | - |
+| `amber-terminal` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `windows-default` | scene valid | yes | live | no | - | - |
+| `amber-terminal` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
+| `amber-terminal` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `limited-preview` | scene valid | yes | live | no | - | - |
+| `amber-terminal` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `desktop-live` | scene valid | yes | live | no | - | - |
 | `blue-hour` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `conformance-full` | scene valid | yes | live | no | - | - |
 | `blue-hour` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-default` | scene valid | yes | live | no | - | - |
 | `blue-hour` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
@@ -86,6 +92,11 @@ Generated from `wallpapers/*/manifest-source.json` and their scenes; `check-comp
 | `blue-hour` | 1.0.0 | `reviewed-0.1.0-2f658274` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
 | `blue-hour` | 1.0.0 | `reviewed-0.1.0-2f658274` | `limited-preview` | scene valid | yes | live | no | - | - |
 | `blue-hour` | 1.0.0 | `reviewed-0.1.0-2f658274` | `desktop-live` | scene valid | yes | live | no | - | - |
+| `blue-hour` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `conformance-full` | scene valid | yes | live | no | - | - |
+| `blue-hour` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `windows-default` | scene valid | yes | live | no | - | - |
+| `blue-hour` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
+| `blue-hour` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `limited-preview` | scene valid | yes | live | no | - | - |
+| `blue-hour` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `desktop-live` | scene valid | yes | live | no | - | - |
 | `botanical-study` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `conformance-full` | n/a | yes | live | no | - | - |
 | `botanical-study` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-default` | n/a | yes | live | no | - | - |
 | `botanical-study` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-observers-denied` | n/a | yes | live | no | - | - |
@@ -101,6 +112,11 @@ Generated from `wallpapers/*/manifest-source.json` and their scenes; `check-comp
 | `botanical-study` | 1.0.0 | `reviewed-0.1.0-2f658274` | `windows-observers-denied` | n/a | yes | live | no | - | - |
 | `botanical-study` | 1.0.0 | `reviewed-0.1.0-2f658274` | `limited-preview` | n/a | yes | live | no | - | - |
 | `botanical-study` | 1.0.0 | `reviewed-0.1.0-2f658274` | `desktop-live` | n/a | yes | blocked | yes | `feature-unknown`, `codec-disabled` | - |
+| `botanical-study` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `conformance-full` | n/a | yes | live | no | - | - |
+| `botanical-study` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `windows-default` | n/a | yes | live | no | - | - |
+| `botanical-study` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `windows-observers-denied` | n/a | yes | live | no | - | - |
+| `botanical-study` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `limited-preview` | n/a | yes | live | no | - | - |
+| `botanical-study` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `desktop-live` | n/a | yes | blocked | yes | `feature-unknown`, `codec-disabled` | - |
 | `city-outline` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `conformance-full` | n/a | yes | live | no | - | - |
 | `city-outline` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-default` | n/a | yes | live | no | - | - |
 | `city-outline` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-observers-denied` | n/a | yes | live | no | - | - |
@@ -116,6 +132,11 @@ Generated from `wallpapers/*/manifest-source.json` and their scenes; `check-comp
 | `city-outline` | 1.0.0 | `reviewed-0.1.0-2f658274` | `windows-observers-denied` | n/a | yes | live | no | - | - |
 | `city-outline` | 1.0.0 | `reviewed-0.1.0-2f658274` | `limited-preview` | n/a | yes | live | no | - | - |
 | `city-outline` | 1.0.0 | `reviewed-0.1.0-2f658274` | `desktop-live` | n/a | yes | blocked | yes | `feature-unknown`, `codec-disabled` | - |
+| `city-outline` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `conformance-full` | n/a | yes | live | no | - | - |
+| `city-outline` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `windows-default` | n/a | yes | live | no | - | - |
+| `city-outline` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `windows-observers-denied` | n/a | yes | live | no | - | - |
+| `city-outline` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `limited-preview` | n/a | yes | live | no | - | - |
+| `city-outline` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `desktop-live` | n/a | yes | blocked | yes | `feature-unknown`, `codec-disabled` | - |
 | `constellation-drift` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `conformance-full` | scene valid | yes | live | no | - | - |
 | `constellation-drift` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-default` | scene valid | yes | live | no | - | - |
 | `constellation-drift` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
@@ -131,6 +152,11 @@ Generated from `wallpapers/*/manifest-source.json` and their scenes; `check-comp
 | `constellation-drift` | 1.0.0 | `reviewed-0.1.0-2f658274` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
 | `constellation-drift` | 1.0.0 | `reviewed-0.1.0-2f658274` | `limited-preview` | scene valid | yes | live | no | - | - |
 | `constellation-drift` | 1.0.0 | `reviewed-0.1.0-2f658274` | `desktop-live` | scene valid | yes | live | no | - | - |
+| `constellation-drift` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `conformance-full` | scene valid | yes | live | no | - | - |
+| `constellation-drift` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `windows-default` | scene valid | yes | live | no | - | - |
+| `constellation-drift` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
+| `constellation-drift` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `limited-preview` | scene valid | yes | live | no | - | - |
+| `constellation-drift` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `desktop-live` | scene valid | yes | live | no | - | - |
 | `deep-starfield` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `conformance-full` | scene valid | yes | live | no | - | - |
 | `deep-starfield` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-default` | scene valid | yes | live | no | - | - |
 | `deep-starfield` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-observers-denied` | scene valid | yes | live | no | - | `optional-effect-pass-through` |
@@ -146,6 +172,11 @@ Generated from `wallpapers/*/manifest-source.json` and their scenes; `check-comp
 | `deep-starfield` | 1.0.0 | `reviewed-0.1.0-2f658274` | `windows-observers-denied` | scene valid | yes | live | no | - | `optional-effect-pass-through` |
 | `deep-starfield` | 1.0.0 | `reviewed-0.1.0-2f658274` | `limited-preview` | scene valid | yes | live | no | - | `optional-effect-pass-through` |
 | `deep-starfield` | 1.0.0 | `reviewed-0.1.0-2f658274` | `desktop-live` | scene valid | yes | live | no | - | `optional-effect-pass-through` |
+| `deep-starfield` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `conformance-full` | scene valid | yes | live | no | - | - |
+| `deep-starfield` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `windows-default` | scene valid | yes | live | no | - | - |
+| `deep-starfield` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `windows-observers-denied` | scene valid | yes | live | no | - | `optional-effect-pass-through` |
+| `deep-starfield` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `limited-preview` | scene valid | yes | live | no | - | `optional-effect-pass-through` |
+| `deep-starfield` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `desktop-live` | scene valid | yes | live | no | - | `optional-effect-pass-through` |
 | `desktop-ripples` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `conformance-full` | scene valid | yes | live | no | - | - |
 | `desktop-ripples` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-default` | scene valid | yes | live | no | - | - |
 | `desktop-ripples` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-observers-denied` | scene valid | yes | live | no | - | `optional-effect-pass-through` |
@@ -161,6 +192,11 @@ Generated from `wallpapers/*/manifest-source.json` and their scenes; `check-comp
 | `desktop-ripples` | 1.0.0 | `reviewed-0.1.0-2f658274` | `windows-observers-denied` | scene valid | yes | live | no | - | `optional-effect-pass-through` |
 | `desktop-ripples` | 1.0.0 | `reviewed-0.1.0-2f658274` | `limited-preview` | scene valid | yes | live | no | - | `optional-effect-pass-through` |
 | `desktop-ripples` | 1.0.0 | `reviewed-0.1.0-2f658274` | `desktop-live` | scene valid | yes | live | no | - | `optional-effect-pass-through` |
+| `desktop-ripples` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `conformance-full` | scene valid | yes | live | no | - | - |
+| `desktop-ripples` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `windows-default` | scene valid | yes | live | no | - | - |
+| `desktop-ripples` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `windows-observers-denied` | scene valid | yes | live | no | - | `optional-effect-pass-through` |
+| `desktop-ripples` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `limited-preview` | scene valid | yes | live | no | - | `optional-effect-pass-through` |
+| `desktop-ripples` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `desktop-live` | scene valid | yes | live | no | - | `optional-effect-pass-through` |
 | `event-horizon` | 2.0.1 | `reviewed-0.1.0-01c4030c` | `conformance-full` | scene valid | yes | live | no | - | - |
 | `event-horizon` | 2.0.1 | `reviewed-0.1.0-01c4030c` | `windows-default` | scene valid | yes | live | no | - | - |
 | `event-horizon` | 2.0.1 | `reviewed-0.1.0-01c4030c` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
@@ -176,6 +212,11 @@ Generated from `wallpapers/*/manifest-source.json` and their scenes; `check-comp
 | `event-horizon` | 2.0.1 | `reviewed-0.1.0-2f658274` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
 | `event-horizon` | 2.0.1 | `reviewed-0.1.0-2f658274` | `limited-preview` | scene valid | yes | live | no | - | - |
 | `event-horizon` | 2.0.1 | `reviewed-0.1.0-2f658274` | `desktop-live` | scene valid | yes | live | no | - | - |
+| `event-horizon` | 2.0.1 | `reviewed-0.1.0-dc4f5932` | `conformance-full` | scene valid | yes | live | no | - | - |
+| `event-horizon` | 2.0.1 | `reviewed-0.1.0-dc4f5932` | `windows-default` | scene valid | yes | live | no | - | - |
+| `event-horizon` | 2.0.1 | `reviewed-0.1.0-dc4f5932` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
+| `event-horizon` | 2.0.1 | `reviewed-0.1.0-dc4f5932` | `limited-preview` | scene valid | yes | live | no | - | - |
+| `event-horizon` | 2.0.1 | `reviewed-0.1.0-dc4f5932` | `desktop-live` | scene valid | yes | live | no | - | - |
 | `forest-rain` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `conformance-full` | scene valid | yes | live | no | - | - |
 | `forest-rain` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-default` | scene valid | yes | live | no | - | - |
 | `forest-rain` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
@@ -191,6 +232,11 @@ Generated from `wallpapers/*/manifest-source.json` and their scenes; `check-comp
 | `forest-rain` | 1.0.0 | `reviewed-0.1.0-2f658274` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
 | `forest-rain` | 1.0.0 | `reviewed-0.1.0-2f658274` | `limited-preview` | scene valid | yes | live | no | - | - |
 | `forest-rain` | 1.0.0 | `reviewed-0.1.0-2f658274` | `desktop-live` | scene valid | yes | live | no | - | - |
+| `forest-rain` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `conformance-full` | scene valid | yes | live | no | - | - |
+| `forest-rain` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `windows-default` | scene valid | yes | live | no | - | - |
+| `forest-rain` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
+| `forest-rain` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `limited-preview` | scene valid | yes | live | no | - | - |
+| `forest-rain` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `desktop-live` | scene valid | yes | live | no | - | - |
 | `magnetic-stars` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `conformance-full` | scene valid | yes | live | no | - | - |
 | `magnetic-stars` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-default` | scene valid | yes | live | no | - | - |
 | `magnetic-stars` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-observers-denied` | scene valid | yes | live | no | - | `optional-effect-pass-through` |
@@ -206,6 +252,11 @@ Generated from `wallpapers/*/manifest-source.json` and their scenes; `check-comp
 | `magnetic-stars` | 1.0.0 | `reviewed-0.1.0-2f658274` | `windows-observers-denied` | scene valid | yes | live | no | - | `optional-effect-pass-through` |
 | `magnetic-stars` | 1.0.0 | `reviewed-0.1.0-2f658274` | `limited-preview` | scene valid | yes | live | no | - | `optional-effect-pass-through` |
 | `magnetic-stars` | 1.0.0 | `reviewed-0.1.0-2f658274` | `desktop-live` | scene valid | yes | live | no | - | `optional-effect-pass-through` |
+| `magnetic-stars` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `conformance-full` | scene valid | yes | live | no | - | - |
+| `magnetic-stars` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `windows-default` | scene valid | yes | live | no | - | - |
+| `magnetic-stars` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `windows-observers-denied` | scene valid | yes | live | no | - | `optional-effect-pass-through` |
+| `magnetic-stars` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `limited-preview` | scene valid | yes | live | no | - | `optional-effect-pass-through` |
+| `magnetic-stars` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `desktop-live` | scene valid | yes | live | no | - | `optional-effect-pass-through` |
 | `matrix-rain` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `conformance-full` | scene valid | yes | live | no | - | - |
 | `matrix-rain` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-default` | scene valid | yes | live | no | - | - |
 | `matrix-rain` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-observers-denied` | scene valid | yes | live | no | - | `optional-effect-pass-through` |
@@ -221,6 +272,11 @@ Generated from `wallpapers/*/manifest-source.json` and their scenes; `check-comp
 | `matrix-rain` | 1.0.0 | `reviewed-0.1.0-2f658274` | `windows-observers-denied` | scene valid | yes | live | no | - | `optional-effect-pass-through` |
 | `matrix-rain` | 1.0.0 | `reviewed-0.1.0-2f658274` | `limited-preview` | scene valid | yes | live | no | - | `optional-effect-pass-through` |
 | `matrix-rain` | 1.0.0 | `reviewed-0.1.0-2f658274` | `desktop-live` | scene valid | yes | live | no | - | `optional-effect-pass-through` |
+| `matrix-rain` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `conformance-full` | scene valid | yes | live | no | - | - |
+| `matrix-rain` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `windows-default` | scene valid | yes | live | no | - | - |
+| `matrix-rain` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `windows-observers-denied` | scene valid | yes | live | no | - | `optional-effect-pass-through` |
+| `matrix-rain` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `limited-preview` | scene valid | yes | live | no | - | `optional-effect-pass-through` |
+| `matrix-rain` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `desktop-live` | scene valid | yes | live | no | - | `optional-effect-pass-through` |
 | `mist-field` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `conformance-full` | scene valid | yes | live | no | - | - |
 | `mist-field` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-default` | scene valid | yes | live | no | - | - |
 | `mist-field` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
@@ -236,6 +292,11 @@ Generated from `wallpapers/*/manifest-source.json` and their scenes; `check-comp
 | `mist-field` | 1.0.0 | `reviewed-0.1.0-2f658274` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
 | `mist-field` | 1.0.0 | `reviewed-0.1.0-2f658274` | `limited-preview` | scene valid | yes | live | no | - | - |
 | `mist-field` | 1.0.0 | `reviewed-0.1.0-2f658274` | `desktop-live` | scene valid | yes | live | no | - | - |
+| `mist-field` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `conformance-full` | scene valid | yes | live | no | - | - |
+| `mist-field` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `windows-default` | scene valid | yes | live | no | - | - |
+| `mist-field` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
+| `mist-field` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `limited-preview` | scene valid | yes | live | no | - | - |
+| `mist-field` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `desktop-live` | scene valid | yes | live | no | - | - |
 | `monochrome-orbit` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `conformance-full` | scene valid | yes | live | no | - | - |
 | `monochrome-orbit` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-default` | scene valid | yes | live | no | - | - |
 | `monochrome-orbit` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
@@ -251,6 +312,11 @@ Generated from `wallpapers/*/manifest-source.json` and their scenes; `check-comp
 | `monochrome-orbit` | 1.0.0 | `reviewed-0.1.0-2f658274` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
 | `monochrome-orbit` | 1.0.0 | `reviewed-0.1.0-2f658274` | `limited-preview` | scene valid | yes | live | no | - | - |
 | `monochrome-orbit` | 1.0.0 | `reviewed-0.1.0-2f658274` | `desktop-live` | scene valid | yes | live | no | - | - |
+| `monochrome-orbit` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `conformance-full` | scene valid | yes | live | no | - | - |
+| `monochrome-orbit` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `windows-default` | scene valid | yes | live | no | - | - |
+| `monochrome-orbit` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
+| `monochrome-orbit` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `limited-preview` | scene valid | yes | live | no | - | - |
+| `monochrome-orbit` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `desktop-live` | scene valid | yes | live | no | - | - |
 | `mountain-study` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `conformance-full` | n/a | yes | live | no | - | - |
 | `mountain-study` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-default` | n/a | yes | live | no | - | - |
 | `mountain-study` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-observers-denied` | n/a | yes | live | no | - | - |
@@ -266,6 +332,11 @@ Generated from `wallpapers/*/manifest-source.json` and their scenes; `check-comp
 | `mountain-study` | 1.0.0 | `reviewed-0.1.0-2f658274` | `windows-observers-denied` | n/a | yes | live | no | - | - |
 | `mountain-study` | 1.0.0 | `reviewed-0.1.0-2f658274` | `limited-preview` | n/a | yes | live | no | - | - |
 | `mountain-study` | 1.0.0 | `reviewed-0.1.0-2f658274` | `desktop-live` | n/a | yes | blocked | yes | `feature-unknown`, `codec-disabled` | - |
+| `mountain-study` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `conformance-full` | n/a | yes | live | no | - | - |
+| `mountain-study` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `windows-default` | n/a | yes | live | no | - | - |
+| `mountain-study` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `windows-observers-denied` | n/a | yes | live | no | - | - |
+| `mountain-study` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `limited-preview` | n/a | yes | live | no | - | - |
+| `mountain-study` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `desktop-live` | n/a | yes | blocked | yes | `feature-unknown`, `codec-disabled` | - |
 | `ocean-lines` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `conformance-full` | scene valid | yes | live | no | - | - |
 | `ocean-lines` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-default` | scene valid | yes | live | no | - | - |
 | `ocean-lines` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
@@ -281,6 +352,11 @@ Generated from `wallpapers/*/manifest-source.json` and their scenes; `check-comp
 | `ocean-lines` | 1.0.0 | `reviewed-0.1.0-2f658274` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
 | `ocean-lines` | 1.0.0 | `reviewed-0.1.0-2f658274` | `limited-preview` | scene valid | yes | live | no | - | - |
 | `ocean-lines` | 1.0.0 | `reviewed-0.1.0-2f658274` | `desktop-live` | scene valid | yes | live | no | - | - |
+| `ocean-lines` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `conformance-full` | scene valid | yes | live | no | - | - |
+| `ocean-lines` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `windows-default` | scene valid | yes | live | no | - | - |
+| `ocean-lines` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
+| `ocean-lines` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `limited-preview` | scene valid | yes | live | no | - | - |
+| `ocean-lines` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `desktop-live` | scene valid | yes | live | no | - | - |
 | `paper-cube` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `conformance-full` | scene valid | yes | live | no | - | - |
 | `paper-cube` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-default` | scene valid | yes | live | no | - | - |
 | `paper-cube` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
@@ -296,6 +372,11 @@ Generated from `wallpapers/*/manifest-source.json` and their scenes; `check-comp
 | `paper-cube` | 1.0.0 | `reviewed-0.1.0-2f658274` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
 | `paper-cube` | 1.0.0 | `reviewed-0.1.0-2f658274` | `limited-preview` | scene valid | yes | live | no | - | - |
 | `paper-cube` | 1.0.0 | `reviewed-0.1.0-2f658274` | `desktop-live` | scene valid | yes | live | no | - | - |
+| `paper-cube` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `conformance-full` | scene valid | yes | live | no | - | - |
+| `paper-cube` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `windows-default` | scene valid | yes | live | no | - | - |
+| `paper-cube` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
+| `paper-cube` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `limited-preview` | scene valid | yes | live | no | - | - |
+| `paper-cube` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `desktop-live` | scene valid | yes | live | no | - | - |
 | `paper-waves` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `conformance-full` | scene valid | yes | live | no | - | - |
 | `paper-waves` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-default` | scene valid | yes | live | no | - | - |
 | `paper-waves` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
@@ -311,6 +392,11 @@ Generated from `wallpapers/*/manifest-source.json` and their scenes; `check-comp
 | `paper-waves` | 1.0.0 | `reviewed-0.1.0-2f658274` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
 | `paper-waves` | 1.0.0 | `reviewed-0.1.0-2f658274` | `limited-preview` | scene valid | yes | live | no | - | - |
 | `paper-waves` | 1.0.0 | `reviewed-0.1.0-2f658274` | `desktop-live` | scene valid | yes | live | no | - | - |
+| `paper-waves` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `conformance-full` | scene valid | yes | live | no | - | - |
+| `paper-waves` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `windows-default` | scene valid | yes | live | no | - | - |
+| `paper-waves` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
+| `paper-waves` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `limited-preview` | scene valid | yes | live | no | - | - |
+| `paper-waves` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `desktop-live` | scene valid | yes | live | no | - | - |
 | `quiet-waves` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `conformance-full` | scene valid | yes | live | no | - | - |
 | `quiet-waves` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-default` | scene valid | yes | live | no | - | - |
 | `quiet-waves` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
@@ -326,6 +412,11 @@ Generated from `wallpapers/*/manifest-source.json` and their scenes; `check-comp
 | `quiet-waves` | 1.0.0 | `reviewed-0.1.0-2f658274` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
 | `quiet-waves` | 1.0.0 | `reviewed-0.1.0-2f658274` | `limited-preview` | scene valid | yes | live | no | - | - |
 | `quiet-waves` | 1.0.0 | `reviewed-0.1.0-2f658274` | `desktop-live` | scene valid | yes | live | no | - | - |
+| `quiet-waves` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `conformance-full` | scene valid | yes | live | no | - | - |
+| `quiet-waves` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `windows-default` | scene valid | yes | live | no | - | - |
+| `quiet-waves` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
+| `quiet-waves` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `limited-preview` | scene valid | yes | live | no | - | - |
+| `quiet-waves` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `desktop-live` | scene valid | yes | live | no | - | - |
 | `rain-duet` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `conformance-full` | scene valid | yes | live | no | - | - |
 | `rain-duet` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-default` | scene valid | yes | live | no | - | - |
 | `rain-duet` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
@@ -341,6 +432,11 @@ Generated from `wallpapers/*/manifest-source.json` and their scenes; `check-comp
 | `rain-duet` | 1.0.0 | `reviewed-0.1.0-2f658274` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
 | `rain-duet` | 1.0.0 | `reviewed-0.1.0-2f658274` | `limited-preview` | scene valid | yes | live | no | - | - |
 | `rain-duet` | 1.0.0 | `reviewed-0.1.0-2f658274` | `desktop-live` | scene valid | yes | live | no | - | - |
+| `rain-duet` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `conformance-full` | scene valid | yes | live | no | - | - |
+| `rain-duet` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `windows-default` | scene valid | yes | live | no | - | - |
+| `rain-duet` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
+| `rain-duet` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `limited-preview` | scene valid | yes | live | no | - | - |
+| `rain-duet` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `desktop-live` | scene valid | yes | live | no | - | - |
 | `slow-tide` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `conformance-full` | scene valid | yes | live | no | - | - |
 | `slow-tide` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-default` | scene valid | yes | live | no | - | - |
 | `slow-tide` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
@@ -356,6 +452,11 @@ Generated from `wallpapers/*/manifest-source.json` and their scenes; `check-comp
 | `slow-tide` | 1.0.0 | `reviewed-0.1.0-2f658274` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
 | `slow-tide` | 1.0.0 | `reviewed-0.1.0-2f658274` | `limited-preview` | scene valid | yes | live | no | - | - |
 | `slow-tide` | 1.0.0 | `reviewed-0.1.0-2f658274` | `desktop-live` | scene valid | yes | live | no | - | - |
+| `slow-tide` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `conformance-full` | scene valid | yes | live | no | - | - |
+| `slow-tide` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `windows-default` | scene valid | yes | live | no | - | - |
+| `slow-tide` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
+| `slow-tide` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `limited-preview` | scene valid | yes | live | no | - | - |
+| `slow-tide` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `desktop-live` | scene valid | yes | live | no | - | - |
 | `solar-haze` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `conformance-full` | scene valid | yes | live | no | - | - |
 | `solar-haze` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-default` | scene valid | yes | live | no | - | - |
 | `solar-haze` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
@@ -371,6 +472,11 @@ Generated from `wallpapers/*/manifest-source.json` and their scenes; `check-comp
 | `solar-haze` | 1.0.0 | `reviewed-0.1.0-2f658274` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
 | `solar-haze` | 1.0.0 | `reviewed-0.1.0-2f658274` | `limited-preview` | scene valid | yes | live | no | - | - |
 | `solar-haze` | 1.0.0 | `reviewed-0.1.0-2f658274` | `desktop-live` | scene valid | yes | live | no | - | - |
+| `solar-haze` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `conformance-full` | scene valid | yes | live | no | - | - |
+| `solar-haze` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `windows-default` | scene valid | yes | live | no | - | - |
+| `solar-haze` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
+| `solar-haze` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `limited-preview` | scene valid | yes | live | no | - | - |
+| `solar-haze` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `desktop-live` | scene valid | yes | live | no | - | - |
 | `still-night` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `conformance-full` | scene valid | yes | live | no | - | - |
 | `still-night` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-default` | scene valid | yes | live | no | - | - |
 | `still-night` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
@@ -386,6 +492,11 @@ Generated from `wallpapers/*/manifest-source.json` and their scenes; `check-comp
 | `still-night` | 1.0.0 | `reviewed-0.1.0-2f658274` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
 | `still-night` | 1.0.0 | `reviewed-0.1.0-2f658274` | `limited-preview` | scene valid | yes | live | no | - | - |
 | `still-night` | 1.0.0 | `reviewed-0.1.0-2f658274` | `desktop-live` | scene valid | yes | live | no | - | - |
+| `still-night` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `conformance-full` | scene valid | yes | live | no | - | - |
+| `still-night` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `windows-default` | scene valid | yes | live | no | - | - |
+| `still-night` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
+| `still-night` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `limited-preview` | scene valid | yes | live | no | - | - |
+| `still-night` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `desktop-live` | scene valid | yes | live | no | - | - |
 | `window-wake` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `conformance-full` | scene valid | yes | live | no | - | - |
 | `window-wake` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-default` | scene valid | yes | live | no | - | - |
 | `window-wake` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-observers-denied` | scene valid | yes | live | no | - | `optional-effect-pass-through` |
@@ -401,6 +512,11 @@ Generated from `wallpapers/*/manifest-source.json` and their scenes; `check-comp
 | `window-wake` | 1.0.0 | `reviewed-0.1.0-2f658274` | `windows-observers-denied` | scene valid | yes | live | no | - | `optional-effect-pass-through` |
 | `window-wake` | 1.0.0 | `reviewed-0.1.0-2f658274` | `limited-preview` | scene valid | yes | live | no | - | `optional-effect-pass-through` |
 | `window-wake` | 1.0.0 | `reviewed-0.1.0-2f658274` | `desktop-live` | scene valid | yes | live | no | - | `optional-effect-pass-through` |
+| `window-wake` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `conformance-full` | scene valid | yes | live | no | - | - |
+| `window-wake` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `windows-default` | scene valid | yes | live | no | - | - |
+| `window-wake` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `windows-observers-denied` | scene valid | yes | live | no | - | `optional-effect-pass-through` |
+| `window-wake` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `limited-preview` | scene valid | yes | live | no | - | `optional-effect-pass-through` |
+| `window-wake` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `desktop-live` | scene valid | yes | live | no | - | `optional-effect-pass-through` |
 | `wireframe-cube` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `conformance-full` | scene valid | yes | live | no | - | - |
 | `wireframe-cube` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-default` | scene valid | yes | live | no | - | - |
 | `wireframe-cube` | 1.0.0 | `reviewed-0.1.0-01c4030c` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
@@ -416,6 +532,11 @@ Generated from `wallpapers/*/manifest-source.json` and their scenes; `check-comp
 | `wireframe-cube` | 1.0.0 | `reviewed-0.1.0-2f658274` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
 | `wireframe-cube` | 1.0.0 | `reviewed-0.1.0-2f658274` | `limited-preview` | scene valid | yes | live | no | - | - |
 | `wireframe-cube` | 1.0.0 | `reviewed-0.1.0-2f658274` | `desktop-live` | scene valid | yes | live | no | - | - |
+| `wireframe-cube` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `conformance-full` | scene valid | yes | live | no | - | - |
+| `wireframe-cube` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `windows-default` | scene valid | yes | live | no | - | - |
+| `wireframe-cube` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `windows-observers-denied` | scene valid | yes | live | no | - | - |
+| `wireframe-cube` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `limited-preview` | scene valid | yes | live | no | - | - |
+| `wireframe-cube` | 1.0.0 | `reviewed-0.1.0-dc4f5932` | `desktop-live` | scene valid | yes | live | no | - | - |
 
 <!-- compatibility-matrix:end -->
 

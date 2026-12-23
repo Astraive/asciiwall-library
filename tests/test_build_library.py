@@ -178,7 +178,7 @@ class GateTests(unittest.TestCase):
         lock = build_library.load_lock(LOCK_PATH)
         self.assertEqual(build_library.gate_findings(lock), [])
         statuses = {entry["command"]: entry["status"] for entry in lock["interfaces"]}
-        self.assertEqual(statuses, {"package pack": "conformant", "package validate": "conformant", "bake": "implemented"})
+        self.assertEqual(statuses, {"package pack": "conformant", "package validate": "conformant", "bake": "conformant"})
 
     def test_gate_stays_closed_while_an_interface_is_unconformed(self) -> None:
         lock = copy.deepcopy(build_library.load_lock(LOCK_PATH))

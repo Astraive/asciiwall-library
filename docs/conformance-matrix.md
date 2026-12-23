@@ -30,9 +30,11 @@ The run refuses a checkout with uncommitted changes, because evidence must name 
 | `image` | pass | `conformance-still`: an image-source fixture. Its pixels are the committed engine render `wallpapers/quiet-waves/fallback.png`, an original CC0 render. It is built with `--fixture`, so its receipt is marked non-publishable and it never enters a catalog. |
 | `video` | blocked | Library builds refuse it with `E-SOURCE-BLOCKED`: decoding WebM needs the restricted FFmpeg worker, which library builds do not have. The run also asks the engine for a WebM. At the reviewed pin, `bake --format video` answers `cli.capability-unavailable` (no WebM encoder; only GIF and APNG). |
 | `rendered-video` | blocked | Same reasons as `video`. |
-| `ascii-clip` | blocked | Library builds refuse it with `E-SOURCE-BLOCKED`. At the reviewed pin, `bake --format ascii-clip` answers `cli.capability-unavailable` (no built-in font, and `bake` has no font option). |
+| `ascii-clip` | pass | `conformance-clip`: the committed engine render `wallpapers/quiet-waves/fallback.png` baked by `bake --format ascii-clip` (80 columns, 5 fps, 1 s) with the engine's built-in `builtin-mono` face (original, MIT, no third-party font data). The run bakes it twice into different directories under different names and requires byte-identical clips, the font provenance in `result.font`, the engine's own validation to pass and `doctor` to report the writer `conformant`. The library inspects the clip independently (`inspect-media.py`: header, glyph table, frame index, region overlap, every CRC and glyph reference), packs it twice byte-identically, validates it and imports it offline into a fresh data root. Built with `--fixture`, so its receipt is non-publishable and it never enters a catalog. |
 
-Library wallpapers must be original and engine-generated, so fabricated media never stands in for a blocked kind. The three blocked kinds become buildable only through a reviewed engine re-pin. That pin needs a WebM encoder and decoder that are available to library builds, and an `ascii-clip` writer with a built-in font. The pin is then marked conformant in the lock (`LQA-002`). Until then, `LQA-004` stays open and the format freeze does not happen.
+Library wallpapers must be original and engine-generated, so fabricated media never stands in for a blocked kind. `ascii-clip` became buildable through the reviewed re-pin to `dc4f5932`, whose `bake` has a built-in face; the lock marks `bake` conformant for that writer only (`LQA-002`). `video` and `rendered-video` become buildable only through a further reviewed re-pin that has a WebM encoder and a decoder available to library builds. FFmpeg is not installed and is not downloaded, so both stay blocked and `LQA-004` stays open.
+
+One engine caveat applies to clip fixtures: `bake` refuses 1920x1080 sources with `cli.resource-limit`. The committed 1600x896 render is within the limit.
 
 ## 3. Malformed and Incompatible Packages
 
@@ -51,6 +53,6 @@ Only Windows is exercised. macOS and Linux runs are deferred by user decision. T
 
 ## 5. What Keeps `LQA-004` Open
 
-- The three blocked source kinds (section 2).
+- The `video` and `rendered-video` source kinds (section 2).
 - The macOS and Linux runs, which are deferred.
 - Promotion of the draft-v1 format, which needs upstream `PKG-012` conformance and this matrix to agree on all five kinds.

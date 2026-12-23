@@ -17,9 +17,12 @@ Four commands, all fail-closed:
 ``kinds [--lock PATH]``
     Prints which source kinds and media types can be built and, for each blocked one, why. ``scene``
     and ``image`` (``image/png``, ``image/jpeg``, also as scene ``image-source`` media) are buildable;
-    ``video``, ``rendered-video`` and ``ascii-clip`` are refused (``E-SOURCE-BLOCKED``) because the
-    library has no FFmpeg video worker and the pinned engine has no conformant ``bake`` writer, and
-    original engine-generated media of those kinds cannot be produced or inspected.
+    ``ascii-clip`` (``application/vnd.asciiwall.ascii-clip``, written by ``bake --format ascii-clip``) is
+    buildable once the reviewed lock marks ``bake`` ``conformant``; the clip is structurally decoded by the
+    isolated inspector (``inspect-media.py``) before the engine runs. ``video`` and ``rendered-video`` are
+    refused (``E-SOURCE-BLOCKED``) because library builds have no FFmpeg video worker and the pinned
+    engine has no WebM encoder, so original engine-generated media of those kinds cannot be produced or
+    inspected.
 
 ``build RECIPE_DIR... --engine-bin EXE --out DIR [--cache DIR] [--fixture] [--lock PATH]``
     For each recipe: the curation gate (``check-recipe.py`` for ``wallpapers/``; fixtures only with
@@ -81,7 +84,11 @@ CREATOR_PATH = re.compile(r"^(?:[A-Za-z]:[\\/]|\\\\|/(?:home|Users|root|tmp|var|
 SOURCE_KINDS = {
     "scene": ("application/json",),
     "image": ("image/png", "image/jpeg"),
+    "ascii-clip": ("application/vnd.asciiwall.ascii-clip",),
 }
+# Source kinds that need an extra interface to be ``conformant`` in the reviewed lock before they build:
+# the engine writes them with ``bake`` (LQA-002), so the lock must say that writer was exercised.
+KIND_INTERFACES = {"ascii-clip": "bake"}
 # Source kinds that are refused, with the reason. The library publishes only original,
 # engine-generated media, and it never packs media it cannot inspect.
 BLOCKED_SOURCE_KINDS = {
@@ -91,9 +98,8 @@ BLOCKED_SOURCE_KINDS = {
     "rendered-video": "rendered-video sources are WebM written by 'bake --format video'; the pinned engine has no "
                       "video encoder (VID-012/VID-013), 'bake' is not conformant in the lock and FFmpeg is not "
                       "available to library builds",
-    "ascii-clip": "ascii-clip sources must be written by 'bake --format ascii-clip'; the pinned engine has no "
-                  "conformant ascii-clip writer ('bake' is not conformant in the lock, LQA-002)",
 }
+CLIP_TYPE = "application/vnd.asciiwall.ascii-clip"
 # Scene nodes that reference media, with the media types they may reference.
 SCENE_MEDIA_NODES = {"image-source": ("image/png", "image/jpeg")}
 BLOCKED_SCENE_NODES = {"video-source": BLOCKED_SOURCE_KINDS["video"]}
@@ -693,6 +699,7 @@ def inspect_inputs(recipe: Path, plan: dict, desc: dict, resolved: dict[str, Pat
     types = {asset["path"]: asset["media_type"] for asset in desc["assets"]}
     findings: list[Finding] = []
     images: list[dict[str, object]] = []
+    clips: list[dict[str, object]] = []
     contents: dict[str, bytes] = {}
     requested: list[tuple[str, str, Path]] = []
     for entry in plan["files"]:
@@ -716,15 +723,18 @@ def inspect_inputs(recipe: Path, plan: dict, desc: dict, resolved: dict[str, Pat
         elif (result.get("sha256"), result.get("size")) != planned[rel]:
             findings.append(Finding("E-STAGING", rel, "the media worker inspected bytes other than the planned file"))
         elif result.get("report") is not None:
-            images.append({"path": rel, "media_type": types[rel], **result["report"]})
+            (clips if types[rel] == CLIP_TYPE else images).append({"path": rel, "media_type": types[rel], **result["report"]})
     if findings:
         raise BuildRefused(findings)
     kind = desc["source"]["kind"]
     scene_media: list[dict[str, str]] = []
     if kind == "scene":
         scene_media = check_scene_media(contents[desc["source"]["path"]], types)
-    return {"source_kind": kind, "source_media_type": types[desc["source"]["path"]],
-            "images": sorted(images, key=lambda item: item["path"]), "scene_media": scene_media}
+    report = {"source_kind": kind, "source_media_type": types[desc["source"]["path"]],
+              "images": sorted(images, key=lambda item: item["path"]), "scene_media": scene_media}
+    if clips:
+        report["clips"] = sorted(clips, key=lambda item: item["path"])
+    return report
 
 
 def check_scene_media(raw: bytes, types: dict[str, str]) -> list[dict[str, str]]:
@@ -781,9 +791,28 @@ def schema_pins(lock: dict, desc: dict) -> list[dict[str, str]]:
     return [{"id": entry["id"], "sha256": entry["sha256"]} for entry in lock["schemas"]]
 
 
+def kind_gate_findings(lock: dict[str, object], kind: object) -> list[Finding]:
+    """A buildable source kind that depends on another interface (``ascii-clip`` on ``bake``) is refused
+    unless the reviewed lock marks that interface ``conformant``."""
+    command = KIND_INTERFACES.get(kind) if isinstance(kind, str) else None
+    if command is None:
+        return []
+    statuses = {entry.get("command"): entry.get("status") for entry in lock.get("interfaces", [])
+                if isinstance(entry, dict)}
+    if statuses.get(command) == "conformant":
+        return []
+    return [Finding("E-SOURCE-BLOCKED", "manifest-source.source",
+                    f"{kind}: needs {command!r} to be conformant in the reviewed lock (status "
+                    f"{statuses.get(command)!r}, LQA-002)")]
+
+
 def build_one(recipe: Path, engine: Engine, work: Path, cache: Path, allow_fixture: bool) -> dict:
     curation = curation_gate(recipe, allow_fixture)
     desc = strict_json(read_regular_file(recipe / DESCRIPTOR, MAX_DESCRIPTOR_BYTES, DESCRIPTOR), DESCRIPTOR)
+    if isinstance(desc, dict) and isinstance(desc.get("source"), dict):
+        refused = kind_gate_findings(engine.lock, desc["source"].get("kind"))
+        if refused:
+            raise BuildRefused(refused)
     slug = desc["id"].rsplit(".", 1)[-1] if isinstance(desc, dict) and isinstance(desc.get("id"), str) else recipe.name
     # Versions of one package may share a release (pin-upgrade rehearsals, LIB-005): scratch per version.
     scratch = work / ".scratch" / f"{slug}-{desc['version'] if isinstance(desc, dict) else 'unknown'}"
@@ -938,9 +967,15 @@ def source_kind_matrix(lock: dict[str, object]) -> dict[str, object]:
     packer = "open" if not gate_findings(lock) else "closed"
     kinds: dict[str, object] = {}
     for kind, types in SOURCE_KINDS.items():
-        kinds[kind] = {"status": "buildable" if packer == "open" else "blocked", "media_types": list(types)}
+        needs = KIND_INTERFACES.get(kind)
         if packer != "open":
-            kinds[kind]["reason"] = "the pinned packer is not conformant in the lock"
+            kinds[kind] = {"status": "blocked", "media_types": list(types),
+                           "reason": "the pinned packer is not conformant in the lock"}
+        elif needs and statuses.get(needs) != "conformant":
+            kinds[kind] = {"status": "blocked", "media_types": list(types),
+                           "reason": f"{needs!r} is {statuses.get(needs)!r}, not conformant, in the lock"}
+        else:
+            kinds[kind] = {"status": "buildable", "media_types": list(types)}
     for kind, reason in BLOCKED_SOURCE_KINDS.items():
         kinds[kind] = {"status": "blocked", "reason": reason}
     return {"packer_gate": packer, "interfaces": dict(sorted(statuses.items())), "source_kinds": kinds,

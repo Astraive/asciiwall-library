@@ -5,17 +5,17 @@
   "status": "candidate",
   "library": {
     "repository": "Astraive/asciiwall-library",
-    "revision": "39ab928676da05234ce8531fd0778f88b5397a84"
+    "revision": "5b139f587a9b36f218391b7f80571233664c938c"
   },
   "engine": {
-    "commit": "2f6582748345e8af79042f25c0d1d52fd6a8b423",
+    "commit": "dc4f593276b8323b80bec0b4ea24f68a698bfe60",
     "version": "0.1.0",
     "toolchain": "1.100.0",
-    "lock_sha256": "491ea93260b412bdb1a55a702212143f6900d33396c2f70f4599a69b3a0987a8",
+    "lock_sha256": "51533bc4327874840f768793a2b5237bb88d5fe67bfe88f8ab0dcfecb30572ed",
     "executables": [
       {
         "target": "x86_64-pc-windows-msvc",
-        "sha256": "09a0a3439fd2d9144e1ce47c2c113db5b79a1b0dd94282fa4e4aa41198ce11ed"
+        "sha256": "fa96ffb712eb4d1e906c5ae8940e60df25c14d0ced98fa8fb3a120a8d90019f2"
       }
     ]
   },
@@ -36,7 +36,7 @@
         "sha256": "8015c846750fe1d577d8dea954bf2f0098b11d2eceaab27ab4a73b858564864f",
         "size": 50040
       },
-      "receipt_sha256": "255e8daef045a425712bab2725f3685b0aa05d909449e2cc037c72cda47177e2",
+      "receipt_sha256": "4f94ba425688feeb26e8b8e22d9984ebf90b9c52c429b905c0c789e34f20453b",
       "previews": {
         "preview": {
           "sha256": "200bcab6fc10caaac0382a6eded300713bfdadb19192dedf15969280e6e281a2",
@@ -82,7 +82,7 @@
         "sha256": "c398302d73e49709d116c04f2428e5cf36728942f15af84cf58ae56a725c7aa6",
         "size": 138100
       },
-      "receipt_sha256": "08f5e1fcf55235b3b0eff915d1226e394943dc24b66c9d9a9ff7d1bdd338f377",
+      "receipt_sha256": "0b8962c5f1b272082adcf786df3daf29938324a06f4b91e128936aedd454e269",
       "previews": {
         "preview": {
           "sha256": "d20b340c4d995bdbe65cfcffd324a256e4fb1e07e68ea5bc207bb6af94346898",
@@ -128,7 +128,7 @@
         "sha256": "14728732c609a449f14d55fe27ccd2eb8d30895a8f69bf9b5d755d4cf98b860b",
         "size": 167594
       },
-      "receipt_sha256": "c9c7cf1d229a9c66ce4fc936816775c43aee9e138ae5f900a1fba2b7c6d5afb5",
+      "receipt_sha256": "99df1a27ac1bb187d0b02323ed89a92e62ae6b1ef0844730e4cc9c3c68f11c44",
       "previews": {
         "preview": {
           "sha256": "fa11e2719448c85f4de2bf73beda9c4b9a18920e8f049f5559e003095d6c9bc5",
@@ -174,7 +174,7 @@
         "sha256": "4f9f9573d7ebcfbddca76060db3e0d952216e212fc1fce4a8961aee1825f1f87",
         "size": 73984
       },
-      "receipt_sha256": "f49be4e929e1e65a8c2bb360d6f8a101fe7a6573dd498d88a14132c5aaf116a9",
+      "receipt_sha256": "1ad09a1d746153a1527369cdf555c222be6404dc4139588ac7ac3cf5863b2f88",
       "previews": {
         "preview": {
           "sha256": "31cd168d3c0bd4e44f360c7d021ee8c67117e426f767c80304c0744e2dcc3625",
@@ -220,7 +220,7 @@
         "sha256": "86f1f2413db748db8c4d6a9f03170b901ba5552fc7e8b800f5e5fbe1dd24fbe9",
         "size": 43683
       },
-      "receipt_sha256": "d1ae9df48b066772ef6571680e9ddc0a79e70433175061e65b9fe0116704f3b6",
+      "receipt_sha256": "87e5589636ae4521a210f696e3f78c16837fdd462d7e0d9329b43ac08fdec777",
       "previews": {
         "preview": {
           "sha256": "533968133f73cb1ae1ca64908db88a961430a100366933b8f25bc3b4d3734a83",
@@ -266,7 +266,7 @@
         "sha256": "c5b33c5a2aaff9a660e7c4a97d6290e85a6fe2876ebea60e51558174159ae864",
         "size": 139608
       },
-      "receipt_sha256": "b525691b8880117f424d201ba0dde1d710fbb2df6307e99c7507282e84a4fd1f",
+      "receipt_sha256": "a20141db5023b190c0bd21dc3d0d68a7fc4798cb032e1ce8b143552b8ae99c7e",
       "previews": {
         "preview": {
           "sha256": "c07a6d40197118421b47e3400a37db701978a5ec912460f65c6730ead6ac14a5",
@@ -312,7 +312,7 @@
         "sha256": "967f7dda02cb73965b8e795097ed9b3a92cdb1b46168ca7f0aef0a8b5e8e9f6a",
         "size": 134141
       },
-      "receipt_sha256": "88303b27a66ce452c44d0f2913009bf9aaebc55e3f3a2e8fed1974198ecd2777",
+      "receipt_sha256": "c147a6ac73073a36bad15d33b2a3d1b5a45d4496e9601c8a46ef6d4dcd30a045",
       "previews": {
         "preview": {
           "sha256": "94942db08181707cd44118c834808ac470e5f049bc05a44c9b29366a79832aba",
@@ -358,7 +358,7 @@
         "sha256": "d106c202b8356d851f5af37675f0890449e2006a4481c0c2d808361cd6876866",
         "size": 334122
       },
-      "receipt_sha256": "17c638a5b04708ceb691e9598e3d4ee3d24e8a226552df255995872d7cf75976",
+      "receipt_sha256": "5f364470cab2b24e0fc17e75869dd0fd15f8185d22fe0427f60000d42819f7e3",
       "previews": {
         "preview": {
           "sha256": "48673cd5737ad693c5c6b773e861f5821cc1535605de59d31c3f642acc44e3b4",
@@ -404,7 +404,7 @@
         "sha256": "c57dac7f26394c6270225dcc6f0f200784b8b664b2b662706e69536e1e3e47d1",
         "size": 169516
       },
-      "receipt_sha256": "5c8ade79bad4973444ebf4837ff82d68c67f4199e8b599408719cb208032bf6b",
+      "receipt_sha256": "4deda0ac3f07025ca2848077d622ba14a263016d4e69b6f62d83ae8e187c1ae0",
       "previews": {
         "preview": {
           "sha256": "135b31529501740b770169d90f60f987afeaaf9208840ded36657a1a19e94e6a",
@@ -450,7 +450,7 @@
         "sha256": "e868ebf213811ea8691c24775bb9d874e650277e4d0a53e8cde3bc0ea763bdba",
         "size": 142290
       },
-      "receipt_sha256": "01e6e20a9c923887da57b880e1d5503f9b8ed46c10904b0c11bf74d0945b723c",
+      "receipt_sha256": "5f6ed6b74a60c56848632bd3314d209bdee19cd192a126efd3cacbcfdcada45a",
       "previews": {
         "preview": {
           "sha256": "43522bde1ef25f575af7ff1f1dfcd4a7d0393f57104941b51dd24b42adddb126",
@@ -496,7 +496,7 @@
         "sha256": "f73940e5bc7a21ed52a44bcb0d5f24956d35a7e04c2b5494603ca370ab917269",
         "size": 145295
       },
-      "receipt_sha256": "26b29e6238e86b88ef76c43fe30908b5bf5df3a01ff204659d81886a37d9ed1d",
+      "receipt_sha256": "abe88156285151fc8ffae3a5e0b8ef11fcbd87269934f8c121c2590fe93d3363",
       "previews": {
         "preview": {
           "sha256": "06f010d7e195aed056d8645e382ff1aef90fa6e9d831eed822d58616774ea863",
@@ -542,7 +542,7 @@
         "sha256": "e98dbbbd050e93d7005cac63cf91cc1fca826f1f84db123355ef93fb20a66d45",
         "size": 283806
       },
-      "receipt_sha256": "93896ce25a1093965c589c30b85587657a9c44663bc5b01f395ec2b1d32015c4",
+      "receipt_sha256": "dc49ab2484ab683a26b75689718ff36f93027217a679dadf1d893f0d40defdb5",
       "previews": {
         "preview": {
           "sha256": "f8ba58985b1fbdde7d7ca06f58e914677041044eefed8c5201131e3610202a46",
@@ -588,7 +588,7 @@
         "sha256": "3254378a572bc0dadf100da77fa5b3e22515d9e7377cfa367ed9d36f2520917c",
         "size": 27049
       },
-      "receipt_sha256": "4d077283d5ddbdb95ca7d13a58428b68da6f90dd7845dc6dd1fb682710ecd31c",
+      "receipt_sha256": "e9e243d56b3461eab0125079a342e334f11562e70ccd8d76a7961e79237e6037",
       "previews": {
         "preview": {
           "sha256": "232319e873a82c94da9b46b078a0204e42af7c475841358c659eb4f3a74ce5e6",
@@ -634,7 +634,7 @@
         "sha256": "3f2c09c57314d924d55589225263ad7a03b3e289b2cb93799b94b731e9e39088",
         "size": 97684
       },
-      "receipt_sha256": "c8e55e4702ee29b474549cb6f2994e37d68f7821c80d9980737d9621efacb75b",
+      "receipt_sha256": "923029aa1d6524c503bae7f120673cb767fee8a32958b3c873d2fe85479ae307",
       "previews": {
         "preview": {
           "sha256": "8cbc4c21d163d569756fc4f438eefeae4a0e0e9afe27eaa4e7f0d0792491da41",
@@ -680,7 +680,7 @@
         "sha256": "babe963b78cd445b1bab75ec6cc689f258e5d46721729f13c77b2c3c59f37f1d",
         "size": 201204
       },
-      "receipt_sha256": "1bceffe83a04f7a182f5a68078ad3c2032b78faa636d7627adb3e98403696987",
+      "receipt_sha256": "d618afb52e29b09f858fb0e299b0cb4891f55253a1fc516ef145ccb83e8c5b07",
       "previews": {
         "preview": {
           "sha256": "4dfb5b1b835fafaa4a10815f1fb35bce443fadda9dcceefb05409780887965fd",
@@ -726,7 +726,7 @@
         "sha256": "c948aadcba396a55bf496a9d674c8e5c7262171fd44110cacbda837915b9c40d",
         "size": 24025
       },
-      "receipt_sha256": "194003b1d1eba1a3e6aa2e0599de020f725d13b48cd962b0a418217276054b9f",
+      "receipt_sha256": "63b6e73e62577b9f4a2ff2a68b19eba884626cbf912c5ad02f5c452c9965f459",
       "previews": {
         "preview": {
           "sha256": "3d15c9ddd91dada50d66c4795b34f0a9cce2c25beefce60035acc9179f21cfd4",
@@ -772,7 +772,7 @@
         "sha256": "63d90e804a2cd558e1c09b0e2972e875518d79791b9d1f3fcafde91bc994d0b2",
         "size": 160821
       },
-      "receipt_sha256": "0113fdde5062cbe814ffef9abe5620b0b3e117935467a2c3b884d9e23de4edec",
+      "receipt_sha256": "21cec00738715ca6203892c5ce12ec8b22888492bda15fad9a83c6e8bf2b4ec6",
       "previews": {
         "preview": {
           "sha256": "49db1f2933c060ecc66e491b1cb3e1cecdd3eeaebebb078cecc2c5aacfab4453",
@@ -818,7 +818,7 @@
         "sha256": "340f6f862bd797955ad20ca46796a894a9ef0a3d5ddf9875d4548153c2d71dcb",
         "size": 124246
       },
-      "receipt_sha256": "a053840ce6d63f7dd69fbdfc052f77db54f7ba606b0b47e2e91de7275dac6c37",
+      "receipt_sha256": "bd66d914fca4376c1e0f57da220d1c1dc6148ff1a49e2e2a2bd72f41cfe70eb2",
       "previews": {
         "preview": {
           "sha256": "f5e2ee4d4a4433b9936a92a8558140ffa56d3c69e2db90e83694ec71902b471f",
@@ -864,7 +864,7 @@
         "sha256": "bec5760794e27195a410f0b3a0362e8a13b44120edf6b60fe25c56882bffb547",
         "size": 164492
       },
-      "receipt_sha256": "e6f2ced3cf2b04b2ed446a4ea77be3f3178b9361b7f7cde0b53ffe858c9923c2",
+      "receipt_sha256": "d2583b6f9677692ddbe098a14e602bd57bef5d948cf5fd46addcf0634da8794d",
       "previews": {
         "preview": {
           "sha256": "c63c238be0ae06c0d2e2d7f6b368668dffe019f857f8e73df95d451ee41b51df",
@@ -910,7 +910,7 @@
         "sha256": "4cc58c23c2a73c08dc86e7935afad6a554a11a966852572e3eae9fc6b0530098",
         "size": 160665
       },
-      "receipt_sha256": "2784a97c4b9a1e58649db7eae4bfab4df961789f5a072571906b601d80b5a849",
+      "receipt_sha256": "0c6c5b0ba408f1b048d1806c64ffbbd307f6428dde4ef2cb522b833d8abb235b",
       "previews": {
         "preview": {
           "sha256": "0f52104446c13cbe5bc5886c5e308141492a8467ad0650416618c5ffe41c4efe",
@@ -956,7 +956,7 @@
         "sha256": "a4e4260cc1f2f7b340df2038f80af14e4b95f5db92d0a5b88b057ad26bdc7dcd",
         "size": 485855
       },
-      "receipt_sha256": "a6b622a6a89da8d7e020ba0fa28caffb8d0af588713cc5612498002bf3f9f3e5",
+      "receipt_sha256": "676909b2a6891364d54e390036dbed6ea4eeb03c2a743c85ff7d4e1f7be11912",
       "previews": {
         "preview": {
           "sha256": "bab2e924842ee617b86e437fe253d4e74348c9662cbee5365f05ae5348cfb8f5",
@@ -1002,7 +1002,7 @@
         "sha256": "f74cdb2eb7987d939fc0708e71fa71d47ecb375bc28bccf0847d212fb4cb6410",
         "size": 117319
       },
-      "receipt_sha256": "6d8ce1921b52d8a8ceab1e38f99cd37fff7cdfcdb0affeabc1f769dc7c667ad4",
+      "receipt_sha256": "07894306b4ffea1d69758a7c4126cde2d8faeb7c04d8b5946d2579e571860183",
       "previews": {
         "preview": {
           "sha256": "379802a0137d7ac7a4f9ca9364dd3d04bdd4ea5e5592e0d157d75a0311ac1525",
@@ -1048,7 +1048,7 @@
         "sha256": "bbfa5bad1086bb261963eb8fd3dca93dbda90f0a579c77fcd3253e320dbfa472",
         "size": 455109
       },
-      "receipt_sha256": "f11cf574f029ef2c53906646dafca9101aad617bb15360190b8f30a58b60f315",
+      "receipt_sha256": "4e32ecfadb8973bea0c856bdd79df4520aa5cc5e201821b601e8c7800d8b976c",
       "previews": {
         "preview": {
           "sha256": "df0ddae81c292682e1bc601a8b79982f4378669526a41f378cb09086fc60ed7c",
@@ -1094,7 +1094,7 @@
         "sha256": "5439610dacc67180d3cf84d0be4c068b313a3bfb293135dd754432b551e1e746",
         "size": 24506
       },
-      "receipt_sha256": "4917ec15bb38f81499b5a48c0122f0ade3684ef65381c01e21c2506a3d35f666",
+      "receipt_sha256": "43c4ce1df618d3dd3b57899e64505a8bfb054856343156a09a7460f6eec454e0",
       "previews": {
         "preview": {
           "sha256": "b444e617a65b6776c05cc83a5a8b725da9569df01d2fe3e5a8f2a56c0ca669ce",
@@ -1169,12 +1169,12 @@
   },
   "conformance": {
     "result": "partial",
-    "library_revision": "39ab928676da05234ce8531fd0778f88b5397a84",
+    "library_revision": "e63d6a59bdd22f161e0376716d964fa2539e9d09",
     "source_kinds": {
       "scene": "pass",
       "image": "pass",
       "video": "blocked",
-      "ascii-clip": "blocked",
+      "ascii-clip": "pass",
       "rendered-video": "blocked"
     },
     "malformed_cases": 22,
@@ -1205,7 +1205,7 @@
       "path": "reviews/gates/L3/conformance-windows.json",
       "ticket": "LQA-004",
       "what": "Windows source-kind, malformed-package, clean-import and signed-catalog conformance",
-      "sha256": "7b464dd9996515548fd775a7f42f5013b7fd59110892cc52e21754a352f2e519"
+      "sha256": "746cc84273e607bce64457bc532253e3e783aeca2fc9b1fc1041f28b9a52a7b5"
     },
     {
       "path": "reviews/gates/L3/release-rehearsal.json",
@@ -1217,7 +1217,7 @@
       "path": "schemas/compatibility-matrix.json",
       "ticket": "LIB-005",
       "what": "compatibility matrix replayed through the engine at each pin",
-      "sha256": "8e5eba4dbb185fbfbb0e3c36c49395757c595a3c9ee84f3846f73936c442d19b"
+      "sha256": "6d4b916286f8dc48fc8b424ff690c745371893a8696173ea00b3e3ac10d4aaa8"
     },
     {
       "path": "reviews/compatibility/pin-upgrade-rehearsal-ec3a265a.json",
@@ -1229,7 +1229,7 @@
       "path": "reviews/security/key-drill-2026-12-15.json",
       "ticket": "LREL-003",
       "what": "nonproduction key rotation and recovery drill",
-      "sha256": "21c197eae18299d263ec8034f767daf00e2dd99f2140374e625dc440dac5919d"
+      "sha256": "9726de63f0e0ae8a90375c55af8a36c9941a4fc73f571ff930ede5ef7473ae13"
     },
     {
       "path": "reviews/moderation/tabletop-2026-12-15.json",
@@ -1259,7 +1259,7 @@
       "path": "schemas/engine-schema-lock.json",
       "ticket": "LIB-002",
       "what": "reviewed engine and schema pin",
-      "sha256": "491ea93260b412bdb1a55a702212143f6900d33396c2f70f4599a69b3a0987a8"
+      "sha256": "51533bc4327874840f768793a2b5237bb88d5fe67bfe88f8ab0dcfecb30572ed"
     }
   ],
   "unsupported": [
@@ -1306,14 +1306,13 @@
     },
     {
       "code": "B-SOURCE-KINDS",
-      "summary": "required source-kind conformance is missing: the pinned engine cannot produce or decode these kinds on the review host (no WebM encoder or FFmpeg worker, no ascii-clip writer with a built-in font); the draft format cannot be frozen",
+      "summary": "required source-kind conformance is missing: the pinned engine cannot produce or decode these kinds on the review host (no WebM encoder or FFmpeg worker); the draft format cannot be frozen",
       "owner": "@NeerajCodz",
       "evidence": [
         "reviews/gates/L3/conformance-windows.json",
         "docs/conformance-matrix.md"
       ],
       "items": [
-        "ascii-clip: cli.capability-unavailable",
         "rendered-video: cli.capability-unavailable",
         "video: cli.capability-unavailable"
       ],
@@ -1342,7 +1341,7 @@
     },
     {
       "code": "B-ENVIRONMENT",
-      "summary": "the protected library-release environment is not configured (observed 2026-12-15: GET /repos/Astraive/asciiwall-library/environments/library-release returned 404; not rechecked by LREL-006); the release workflow stops at preflight",
+      "summary": "the protected library-release environment is not configured; the release workflow stops at preflight",
       "owner": "@NeerajCodz",
       "evidence": [
         "docs/ci-and-release.md#maintainer-setup-one-time-repository-admin"

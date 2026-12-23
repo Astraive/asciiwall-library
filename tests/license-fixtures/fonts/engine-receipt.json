@@ -4,8 +4,8 @@
   "engine": {
     "target": "x86_64-pc-windows-msvc",
     "binary": "asciiwall.exe",
-    "sha256": "09a0a3439fd2d9144e1ce47c2c113db5b79a1b0dd94282fa4e4aa41198ce11ed",
-    "size": 22941184
+    "sha256": "fa96ffb712eb4d1e906c5ae8940e60df25c14d0ced98fa8fb3a120a8d90019f2",
+    "size": 22984704
   },
   "cases_sha256": "25ed6986dd8202064283019e4bf82cb40640d43e20518145d967e584adaf5827",
   "results": [

@@ -3,21 +3,21 @@
   "ticket": "LQA-004",
   "evidence": true,
   "result": "partial",
-  "result_reason": "source kinds ascii-clip, rendered-video, video are blocked on this host and engine pin",
+  "result_reason": "source kinds rendered-video, video are blocked on this host and engine pin",
   "library": {
     "repository": "Astraive/asciiwall-library",
-    "revision": "39ab928676da05234ce8531fd0778f88b5397a84",
+    "revision": "e63d6a59bdd22f161e0376716d964fa2539e9d09",
     "clean": true
   },
   "engine": {
     "repository": "Astraive/asciiwall",
-    "commit": "2f6582748345e8af79042f25c0d1d52fd6a8b423",
+    "commit": "dc4f593276b8323b80bec0b4ea24f68a698bfe60",
     "version": "0.1.0",
     "toolchain": "1.100.0",
-    "executable_sha256": "09a0a3439fd2d9144e1ce47c2c113db5b79a1b0dd94282fa4e4aa41198ce11ed",
-    "executable_size": 22941184,
+    "executable_sha256": "fa96ffb712eb4d1e906c5ae8940e60df25c14d0ced98fa8fb3a120a8d90019f2",
+    "executable_size": 22984704,
     "identity": "reviewed-digest",
-    "lock_sha256": "491ea93260b412bdb1a55a702212143f6900d33396c2f70f4599a69b3a0987a8"
+    "lock_sha256": "51533bc4327874840f768793a2b5237bb88d5fe67bfe88f8ab0dcfecb30572ed"
   },
   "host": {
     "os": "Windows-11-10.0.26300-SP0",
@@ -222,25 +222,53 @@
       "reason": "the pinned engine cannot produce or decode this source kind on this host"
     },
     "ascii-clip": {
-      "status": "blocked",
-      "library": [
+      "status": "pass",
+      "packages": [
         {
-          "code": "E-MEDIA-BLOCKED",
-          "detail": "ascii-clip media must come from a conformant engine 'bake', and the pinned engine has no conformant ascii-clip writer"
-        },
-        {
-          "code": "E-SOURCE-BLOCKED",
-          "detail": "ascii-clip: ascii-clip sources must be written by 'bake --format ascii-clip'; the pinned engine has no conformant ascii-clip writer ('bake' is not conformant in the lock, LQA-002)"
+          "id": "org.asciiwall.library.conformance-clip",
+          "version": "1.0.0",
+          "sha256": "82007b55c92d3a6e30829dea8bf6dd96ac745f91ad05d351c933dd51746d67e5",
+          "curated": false
         }
       ],
-      "engine_probe": {
-        "command": "asciiwall bake --format ascii-clip --duration 1s --fps 5 wallpapers/quiet-waves/scene.json",
-        "status": "error",
-        "code": "cli.capability-unavailable",
-        "message": "no built-in font is available; select a local font with --font",
-        "produced_output": false
+      "bake": {
+        "command": "asciiwall bake --format ascii-clip --duration 1s --fps 5 --width 80 wallpapers/quiet-waves/fallback.png",
+        "source": "wallpapers/quiet-waves/fallback.png",
+        "clip_sha256": "48384f703ab9233c4089ab11af8abdb8e45eac051858dbd4126b6e7af93e1c94",
+        "clip_size": 144294,
+        "deterministic": true,
+        "font": {
+          "source": "builtin",
+          "face": "builtin-mono",
+          "design_version": 1,
+          "license": "MIT",
+          "redistributable": true,
+          "glyph_table_sha256": "d7881eb8aad939690678d8f9060a04cc8cfaa0075053513a05d9c047722833be"
+        },
+        "font_recorded_in_clip": false,
+        "grid": {
+          "columns": 80,
+          "rows": 30
+        },
+        "frames": 5,
+        "writer_validation": true,
+        "doctor_status": "conformant",
+        "doctor_deterministic": true
       },
-      "reason": "the pinned engine cannot produce or decode this source kind on this host"
+      "inspection": [
+        {
+          "codec": "raw",
+          "columns": 80,
+          "distinct_glyphs": 10,
+          "duration_us": 1000000,
+          "frames": 5,
+          "glyphs": 10,
+          "media_type": "application/vnd.asciiwall.ascii-clip",
+          "path": "assets/clip.ascii-clip",
+          "rows": 30,
+          "version": 1
+        }
+      ]
     },
     "rendered-video": {
       "status": "blocked",
@@ -271,22 +299,22 @@
       "files": 144,
       "identical": true,
       "differing": [],
-      "set_sha256": "1d39dbbdce31f09282aac59646bdad596d7d110e3ba889c37c8e17172e556a59"
+      "set_sha256": "b816644f92f9a6fc8bdeb71b60eb7f80eaf5dd1a63c95f3c142ca5b2ad78c113"
     },
     "fixtures": {
       "runs": 2,
       "packs_per_run": 2,
-      "files": 8,
+      "files": 12,
       "identical": true,
       "differing": [],
-      "set_sha256": "3688863c4d2e6e1986cf0c00db44900fb4bded4bcf8e32c3bad26f6332be5654"
+      "set_sha256": "88baed5da29e7ba00341f3b70816615ca47e3d7cce5658e116912dd6e7300841"
     }
   },
   "clean_import": {
     "offline_kit_files": 72,
     "kit_sums_sha256": "7ddcd888e9932824c98cde8e062c40011ce710eed161c6a4f940f9286f9ed421",
     "network": "--offline on every engine run; package validate reports network false",
-    "imports": 26,
+    "imports": 27,
     "compatibility": "the CLI importer stores compatibility as not evaluated; activation-time feature and codec decisions are the LIB-005 matrix",
     "packages": [
       {
@@ -572,6 +600,18 @@
         "sha256": "5439610dacc67180d3cf84d0be4c068b313a3bfb293135dd754432b551e1e746",
         "size": 24506,
         "installed_files": 6,
+        "font_face": "builtin (default)",
+        "active": false,
+        "result": "pass",
+        "problems": []
+      },
+      {
+        "id": "org.asciiwall.library.conformance-clip",
+        "version": "1.0.0",
+        "source_kind": "ascii-clip",
+        "sha256": "82007b55c92d3a6e30829dea8bf6dd96ac745f91ad05d351c933dd51746d67e5",
+        "size": 37257,
+        "installed_files": 4,
         "font_face": "builtin (default)",
         "active": false,
         "result": "pass",
@@ -990,7 +1030,20 @@
       "conformance-still-scene/manifest-source.json": "3579afe14f4dedfec79d2d1e2fd25094ced35b752e89ba3eb365559ca9f75ee4",
       "conformance-still-scene/preview.png": "f5e2ee4d4a4433b9936a92a8558140ffa56d3c69e2db90e83694ec71902b471f",
       "conformance-still-scene/rights.json": "a27e08b903d3b528c7a8192a3aa6ed21f92c12798205093363a029f4b27a9c6c",
-      "conformance-still-scene/scene.json": "482b10149344d389182b1846ff7b189fef1d3cab43e47f1e0a747243b2929307"
+      "conformance-still-scene/scene.json": "482b10149344d389182b1846ff7b189fef1d3cab43e47f1e0a747243b2929307",
+      "conformance-clip/assets/clip.ascii-clip": "48384f703ab9233c4089ab11af8abdb8e45eac051858dbd4126b6e7af93e1c94",
+      "conformance-clip/assets.lock.json": "8346acba192e0e327d64cc8283861c9072e4da8019e7f0538da506a9f60ca11c",
+      "conformance-clip/attribution.md": "3c8ae6717a2f5b2046f41a18dc09ab3f36cd1957d77b0ca8f02dd0ba17408c94",
+      "conformance-clip/licenses/cc0-1.0.txt": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "conformance-clip/manifest-source.json": "82105782997cece683365e5826fd4dc4d2aadafea526f7bd7fe19c155606be04",
+      "conformance-clip/preview.png": "f5e2ee4d4a4433b9936a92a8558140ffa56d3c69e2db90e83694ec71902b471f",
+      "conformance-clip/rights.json": "59ccb06f4928cbd7fd8a91bd2bf2c3e3cb66358efcc0628cd6a407e35d676268"
+    },
+    "ascii_clip": {
+      "origin": "wallpapers/quiet-waves/fallback.png",
+      "command": "asciiwall bake --format ascii-clip --duration 1s --fps 5 --width 80 wallpapers/quiet-waves/fallback.png",
+      "sha256": "48384f703ab9233c4089ab11af8abdb8e45eac051858dbd4126b6e7af93e1c94",
+      "size": 144294
     }
   }
 }
