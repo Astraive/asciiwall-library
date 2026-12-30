@@ -7,6 +7,7 @@ from pathlib import Path
 import shutil
 import tempfile
 import unittest
+from unittest import mock
 
 from _support import EVENT_HORIZON_VERSION, ROOT, load_script
 from test_build_catalog import RELEASE, built_release
@@ -78,21 +79,63 @@ class OfflineKitTests(unittest.TestCase):
         sums.unlink()
         self.assertEqual(self.refused(kit.verify_kit, self.kit), "E-SUMS")
 
+    def test_verification_refuses_checksums_for_wrong_extensions(self) -> None:
+        files = kit.build_kit(self.release, self.kit)
+        sums = self.kit / "SHA256SUMS"
+        text = sums.read_text(encoding="ascii")
+        wrong_extensions = {"packages": ".png", "previews": ".txt", "attribution": ".asciiwall"}
+        for rel in files:
+            path = Path(rel)
+            wrong = path.with_suffix(wrong_extensions[path.parent.name]).as_posix()
+            (self.kit / rel).rename(self.kit / wrong)
+            sums.write_text(text.replace(f"  {rel}\n", f"  {wrong}\n"), encoding="ascii", newline="\n")
+            with self.subTest(path=wrong):
+                self.assertEqual(self.refused(kit.verify_kit, self.kit), "E-SUMS")
+            (self.kit / wrong).rename(self.kit / rel)
+
+    def test_verification_requires_a_checksummed_readme_and_package(self) -> None:
+        kit.build_kit(self.release, self.kit)
+        sums = self.kit / "SHA256SUMS"
+        lines = sums.read_text(encoding="ascii").splitlines(keepends=True)
+        removed = self.tmp / "removed-kit-file"
+        for rel in ("README.txt", f"packages/event-horizon-{EVENT_HORIZON_VERSION}.asciiwall"):
+            path = self.kit / rel
+            path.rename(removed)
+            sums.write_text("".join(line for line in lines if not line.endswith(f"  {rel}\n")),
+                            encoding="ascii", newline="\n")
+            with self.subTest(path=rel):
+                self.assertEqual(self.refused(kit.verify_kit, self.kit), "E-INVENTORY")
+            removed.rename(path)
+
+    def test_verification_refuses_a_duplicate_readme_checksum(self) -> None:
+        kit.build_kit(self.release, self.kit)
+        sums = self.kit / "SHA256SUMS"
+        text = sums.read_text(encoding="ascii")
+        readme = next(line for line in text.splitlines(keepends=True) if line.endswith("  README.txt\n"))
+        sums.write_text(text + readme, encoding="ascii", newline="\n")
+        self.assertEqual(self.refused(kit.verify_kit, self.kit), "E-SUMS")
+
     @unittest.skipUnless(os.environ.get("LIBRARY_ENGINE_BIN"), "set LIBRARY_ENGINE_BIN to the reviewed engine executable")
-    def test_kit_imports_through_the_ordinary_engine_validator_offline(self) -> None:
+    def test_kit_imports_only_verified_packages_through_the_engine_offline(self) -> None:
+        from test_build_catalog import CLEAN_SOURCE
         from test_build_release import EVENT_HORIZON
 
         build_library = load_script("build-library.py")
         engine = build_library.open_engine(Path(os.environ["LIBRARY_ENGINE_BIN"]), ROOT / "schemas" / "engine-schema-lock.json")
         release = self.tmp / "real-release"
-        from unittest import mock
-        from test_build_catalog import CLEAN_SOURCE
-
         with mock.patch.object(build_library, "git_source", lambda recipe: CLEAN_SOURCE):
             build_library.build_release([EVENT_HORIZON], release, engine)
         kit.build_kit(release, self.kit)
         data_root = self.tmp / "data-root"
-        results = kit.import_kit(self.kit, Path(os.environ["LIBRARY_ENGINE_BIN"]), data_root)
+        verify = kit.verify_kit
+
+        def verify_then_add_unlisted_package(path: Path) -> list[str]:
+            verified = verify(path)
+            (path / "packages" / "unlisted.asciiwall").write_bytes(b"not a package")
+            return verified
+
+        with mock.patch.object(kit, "verify_kit", side_effect=verify_then_add_unlisted_package):
+            results = kit.import_kit(self.kit, Path(os.environ["LIBRARY_ENGINE_BIN"]), data_root)
         self.assertEqual([item["package"] for item in results], [f"event-horizon-{EVENT_HORIZON_VERSION}.asciiwall"])
         self.assertTrue(any(data_root.rglob("*")))
 
