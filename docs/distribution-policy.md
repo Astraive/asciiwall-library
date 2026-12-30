@@ -40,7 +40,7 @@ These rules are the library's half of the upstream `LIBAPP` download contract. T
 
 ## 4. v1 Offline Kit
 
-A v1 offline kit is a plain folder that needs no server: ordinary `.asciiwall` packages, their static previews and attribution sidecars, a `README.txt`, and `SHA256SUMS` covering every file. It has no catalog, no URLs and no bundle index. The optional multi-package [offline collection bundle](offline-bundle.md) (`LREL-005`) is a separate, separately versioned format; the kit stays the supported v1 path.
+A v1 offline kit is a plain folder that needs no server: ordinary `.asciiwall` packages, their static previews and attribution sidecars, a `README.txt`, and `SHA256SUMS` covering every other file. It has no catalog, no URLs and no bundle index. The optional multi-package [offline collection bundle](offline-bundle.md) (`LREL-005`) is a separate, separately versioned format; the kit stays the supported v1 path.
 
 ```sh
 python scripts/build-library.py build wallpapers/<slug> --engine-bin <reviewed asciiwall.exe> --out dist
@@ -50,6 +50,6 @@ python scripts/build-offline-kit.py import kit --engine-bin <reviewed asciiwall.
 ```
 
 - `build` takes only curated ArtifactReceipts. It re-hashes every package, preview and sidecar against its receipt, so a byte changed after the receipt fails the kit.
-- `verify` checks that `SHA256SUMS` names exactly the kit's files, with portable relative paths (no `file:` URLs, drive letters or links) and matching digests.
-- `import` verifies first. It then installs each package through the digest-checked engine with `asciiwall --offline package import`, which validates the whole archive again. Every engine run is bounded in time, output and memory.
+- `verify` checks that `SHA256SUMS` lists every other file exactly once, with portable relative paths (no `file:` URLs, drive letters or links) and matching digests. It requires one `README.txt` and at least one `packages/*.asciiwall` entry. Files under `previews/` must end in `.png`, and files under `attribution/` must end in `.txt`.
+- `import` verifies first. It installs only packages from the verified checksum list through the digest-checked engine with `asciiwall --offline package import`, which validates the whole archive again. Every engine run is bounded in time, output and memory.
 - **Remote catalogs never reference kit files:** local, relative, UNC, `http:` and private-network targets fail catalog validation (`tests/catalog-fixtures/distribution/cases.json`).

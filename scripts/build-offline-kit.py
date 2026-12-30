@@ -19,8 +19,9 @@ bundle is a separate specification.)
     copies them with a ``SHA256SUMS`` manifest. Fixtures and unvalidated receipts are refused.
 
 ``verify KIT``
-    Checks ``SHA256SUMS`` line syntax and portable relative paths, that it names exactly the kit's
-    files, and every digest. Runs before anything is imported.
+    Checks every digest and requires ``SHA256SUMS`` to name exactly the kit's files, with portable
+    paths and the extension allowed in each directory. The kit must include one ``README.txt`` and
+    at least one ``packages/*.asciiwall``. Runs before anything is imported.
 
 ``import KIT --engine-bin EXE --data-root DIR``
     ``verify`` first, then ``asciiwall --offline package import`` for each package through the
@@ -43,7 +44,11 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 SUMS = "SHA256SUMS"
 README = "README.txt"
-SUM_LINE = re.compile(r"^([0-9a-f]{64})  ((?:packages|previews|attribution)/[a-z0-9][a-z0-9.-]*\.(?:asciiwall|png|txt))$")
+_KIT_STEM = r"[a-z0-9][a-z0-9.-]*"
+SUM_LINE = re.compile(
+    rf"([0-9a-f]{{64}})  ({re.escape(README)}|packages/{_KIT_STEM}\.asciiwall|"
+    rf"previews/{_KIT_STEM}\.png|attribution/{_KIT_STEM}\.txt)"
+)
 MAX_SUMS_BYTES = 1024 * 1024
 README_TEXT = """AsciiWall offline wallpaper kit (v1)
 
@@ -141,14 +146,14 @@ def verify_kit(kit: Path) -> list[str]:
     listed: dict[str, str] = {}
     for number, line in enumerate(text.splitlines(), 1):
         match = SUM_LINE.fullmatch(line)
-        if line.endswith(f"  {README}") and re.fullmatch(r"[0-9a-f]{64}  " + README, line):
-            listed[README] = line[:64]
-            continue
         if not match:
-            raise KitError("E-SUMS", f"{SUMS}:{number}", "expected '<sha256>  <packages|previews|attribution>/<file>'")
-        if match[2] in listed:
-            raise KitError("E-SUMS", f"{SUMS}:{number}", f"{match[2]} is listed twice")
-        listed[match[2]] = match[1]
+            raise KitError("E-SUMS", f"{SUMS}:{number}",
+                           f"expected '<sha256>  <path>' for {README}, packages/*.asciiwall, "
+                           "previews/*.png or attribution/*.txt")
+        rel = match[2]
+        if rel in listed:
+            raise KitError("E-SUMS", f"{SUMS}:{number}", f"{rel} is listed twice")
+        listed[rel] = match[1]
     present = {p.relative_to(kit).as_posix() for p in kit.rglob("*") if p.is_file() or p.is_symlink()} - {SUMS}
     if present != set(listed):
         raise KitError("E-INVENTORY", kit.name, f"unlisted {sorted(present - set(listed))}, "
@@ -159,6 +164,8 @@ def verify_kit(kit: Path) -> list[str]:
             raise KitError("E-INVENTORY", rel, "links are not allowed in a kit")
         if build_catalog.file_digest(path, rel)[0] != digest:
             raise KitError("E-DIGEST", rel, "SHA-256 does not match SHA256SUMS; do not use this file")
+    if README not in listed:
+        raise KitError("E-INVENTORY", kit.name, f"the kit is missing a checksummed {README}")
     if not any(rel.startswith("packages/") for rel in listed):
         raise KitError("E-INVENTORY", kit.name, "the kit holds no package")
     return sorted(listed)
@@ -211,10 +218,13 @@ class OfflineEngine:
 
 
 def import_kit(kit: Path, engine_bin: Path, data_root: Path) -> list[dict]:
-    verify_kit(kit)
+    files = verify_kit(kit)
     engine = OfflineEngine(engine_bin)
     results = []
-    for package in sorted((kit / "packages").glob("*.asciiwall")):
+    for rel in files:
+        if not rel.startswith("packages/"):
+            continue
+        package = kit / rel
         status = engine.import_package(package, data_root)
         results.append({"package": package.name, "result": status.get("result")})
     return results
